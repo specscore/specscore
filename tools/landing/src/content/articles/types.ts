@@ -435,6 +435,36 @@ export interface BmadArticleCopy {
 /** English-only explainer at /articles/task-master-ai/. Same shape as the BMAD article, plus a machine-readable updated date. */
 export type TaskMasterArticleCopy = BmadArticleCopy & { updatedDate: string };
 
+/** English-only explainer at /articles/spec-drift/. */
+export interface DriftSection {
+  id: string;
+  title: string;
+  paragraphs: Block[];
+  items?: Block[];
+}
+
+export interface DriftArticleCopy {
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  updated: string;
+  updatedDate: string;
+  breadcrumb: string;
+  hero: Block;
+  sections: DriftSection[];
+  faqTitle: string;
+  faqs: { q: string; a: Block }[];
+  sourcesTitle: string;
+  sourcesNote: string;
+  sources: { href: string; label: string }[];
+  relatedTitle: string;
+  related: { href: string; label: string }[];
+  ctaTitle: string;
+  ctaInstall: string;
+  ctaSkills: string;
+  ctaGithub: string;
+}
+
 
 /** English-only explainer at /articles/spec-kit/: SpecScore as a specification kit. */
 export interface SpecKitSample {

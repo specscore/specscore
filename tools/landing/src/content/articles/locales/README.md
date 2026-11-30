@@ -27,6 +27,8 @@ EARS keywords, example sentences, and the linted SpecScore samples stay in Engli
 
 [`delivery/`](delivery/) contains complete weekly delivery translations, including English, plus the homepage copy and optional mentor invitation.
 
+[`drift/`](drift/) is the English-only copy for `/articles/spec-drift/`.
+
 ## Outstanding Questions
 
 None at this time.

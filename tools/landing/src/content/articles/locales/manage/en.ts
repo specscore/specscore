@@ -313,7 +313,9 @@ export const manage: ManageArticleCopy = {
       a: [
         'Put the specification in the repository and fail the pull request when ',
         { c: 'specscore spec lint' },
-        ' reports a structural violation, including an index row that does not match its feature file. The command does not decide whether the code implements the requirement. A sentence that has drifted from the code still needs a person to read the diff.',
+        ' reports a structural violation, including an index row that does not match its feature file. The command does not decide whether the code implements the requirement. A sentence that has drifted from the code still needs a person to read the diff. ',
+        t('Spec drift: how to keep specs and code in sync', '/articles/spec-drift/'),
+        ' is the longer account.',
       ],
     },
   ],
@@ -347,6 +349,7 @@ export const manage: ManageArticleCopy = {
   },
   relatedTitle: 'Related',
   related: [
+    { href: '/articles/spec-drift/', label: 'Spec drift: how to keep specs and code in sync' },
     { href: manageHref.lintArticle, label: 'Lint specs in CI with a spec linter' },
     { href: manageHref.templateArticle, label: 'PRD template in Markdown for AI coding' },
     { href: manageHref.acceptanceArticle, label: 'How to write acceptance criteria AI agents can verify' },

@@ -942,6 +942,13 @@ const lint: LintArticleCopy = {
       { c: '--fix' },
       '.',
     ],
+    [
+      'A specification that no longer describes the code is a different problem, called ',
+      t('spec drift', '/articles/spec-drift/'),
+      '. ',
+      { c: 'specscore spec lint' },
+      ' fails the pull request when the file’s structure is wrong. It does not decide whether the sentence still matches the implementation.',
+    ],
   ],
   compareTitle: 'Tools that do not lint this format in CI',
   compare: [
@@ -1076,6 +1083,7 @@ const lint: LintArticleCopy = {
   },
   relatedTitle: 'Related',
     related: [
+    { href: '/articles/spec-drift/', label: 'Spec drift: how to keep specs and code in sync' },
     { href: '/articles/spec-management/', label: manageLabel },
     { href: '/articles/claude-code-specs/', label: agentsLabel },
     { href: templateHref.article, label: templateLabel },
@@ -1120,6 +1128,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Published',
     articles: [
+      {
+        href: '/articles/spec-drift/',
+        title: 'Spec drift: how to keep specs and code in sync',
+        summary:
+          'What spec drift (specification drift) is, why it shows up when AI coding agents edit chat or code without updating the file, and how repo files, pull-request review, and a CI lint keep the specification and the code in sync.',
+      },
       {
         href: '/articles/task-master-ai/',
         title: 'What is Task Master AI? The task-based approach to AI coding explained',
