@@ -122,6 +122,15 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       <div class="section-inner section-inner--prose">
         <h2 id="why-title" class="section-title">{content.whyTitle}</h2>
         <p class="prose-p">{content.why}</p>
+        {!ru && (
+          <p class="prose-p">
+            When the specification and the code stop describing the same behavior, that gap is spec drift.
+            {' '}
+            <a href="/articles/spec-drift/" class="xref">How to keep specs and code in sync</a>
+            {' '}
+            covers files in the repository, review on the pull request, and a CI lint.
+          </p>
+        )}
       </div>
     </section>
 

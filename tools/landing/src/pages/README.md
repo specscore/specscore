@@ -13,6 +13,7 @@ Astro file-based routes. One file per route.
 | `articles/feature-spec-template/index.astro` | `/articles/feature-spec-template/` | A PRD and feature spec template in Markdown for AI coding. |
 | `articles/claude-code-specs/index.astro` | `/articles/claude-code-specs/` | Spec-driven development with Claude Code and Cursor. |
 | `articles/spec-management/index.astro` | `/articles/spec-management/` | Spec management: store, version, and review specifications as Markdown in git, and lint them in CI. |
+| `articles/spec-drift/index.astro` | `/articles/spec-drift/` | Spec drift: how to keep specs and code in sync. English only (`DriftArticle.astro`, copy in `content/articles/locales/drift/`). |
 | `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English only (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
 | `articles/spec-kit/index.astro` | `/articles/spec-kit/` | A spec kit for specifications (format, linter, and CLI). English only (`SpecKitArticle.astro`, copy in `content/articles/locales/spec-kit/`). |
 | `alternatives/index.astro` | `/alternatives/` | Hub of the alternatives guides (`AlternativesHub.astro`); Russian counterpart under `ru/`. |

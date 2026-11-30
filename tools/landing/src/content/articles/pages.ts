@@ -2,11 +2,13 @@ import { deliveryCopy, deliveryRoute } from './delivery.ts';
 import type { LangCode } from '../../lib/languages.ts';
 import { acceptanceHref, agentsHref, earsHref, lintHref, manageHref, patternExample, patternForm, patternOrder, templateHref } from './facts.ts';
 import { bmad } from './locales/bmad/en.ts';
+import { drift } from './locales/drift/en.ts';
 import { specKit } from './locales/spec-kit/en.ts';
 import { taskMaster } from './locales/task-master/en.ts';
 import type {
   AcceptanceArticleCopy,
   BmadArticleCopy,
+  DriftArticleCopy,
   SpecKitArticleCopy,
   TaskMasterArticleCopy,
   AgentsArticleCopy,
@@ -96,6 +98,11 @@ export function specKitCopy(): SpecKitArticleCopy {
 /** The Task Master AI explainer is English only. */
 export function taskMasterCopy(): TaskMasterArticleCopy {
   return taskMaster;
+}
+
+/** The spec-drift explainer is English only. */
+export function driftCopy(): DriftArticleCopy {
+  return drift;
 }
 
 export function manageCopy(code: LangCode): ManageArticleCopy {

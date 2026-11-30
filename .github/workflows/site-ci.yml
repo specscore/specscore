@@ -115,6 +115,16 @@ jobs:
           grep -q 'FAQPage' public/articles/task-master-ai/index.html
           grep -q '"@type":"Article"' public/articles/task-master-ai/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/task-master-ai/index.html
+          test -s public/articles/spec-drift/index.html
+          test -s public/articles/spec-drift.md
+          grep -q 'https://specscore.md/articles/spec-drift/' public/sitemap.xml
+          grep -q 'https://specscore.md/articles/spec-drift.md' public/llms.txt
+          grep -q 'https://specscore.md/articles/spec-drift.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.md/articles/spec-drift/' public/articles/spec-drift.md
+          grep -q 'Spec drift' public/articles/spec-drift/index.html
+          grep -q 'FAQPage' public/articles/spec-drift/index.html
+          grep -q '"@type":"Article"' public/articles/spec-drift/index.html
+          grep -q '"@type":"BreadcrumbList"' public/articles/spec-drift/index.html
           test -s public/what-is-specscore/index.html
           grep -q 'https://specscore.md/what-is-specscore/' public/sitemap.xml
           grep -q 'https://specscore.md/what-is-specscore.md' public/llms.txt

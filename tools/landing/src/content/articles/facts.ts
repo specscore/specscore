@@ -20,6 +20,10 @@ export const specKitArticleMdHref = '/articles/spec-kit.md';
 export const taskMasterSlug = 'task-master-ai';
 export const taskMasterArticleHref = '/articles/task-master-ai/';
 export const taskMasterArticleMdHref = '/articles/task-master-ai.md';
+/** English only: Spec drift explainer at /articles/spec-drift/. */
+export const driftSlug = 'spec-drift';
+export const driftArticleHref = '/articles/spec-drift/';
+export const driftArticleMdHref = '/articles/spec-drift.md';
 
 export const earsHref = {
   sdd: '/spec-driven-development/',

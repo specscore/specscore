@@ -24,6 +24,7 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `DeliveryArticle.astro` | — | Localized weekly delivery article, worksheet, and CommittedMe introduction. |
 | `DeliveryPromo.astro` | — | Quiet homepage entry to the localized delivery article. |
 | `ArticlesIndex.astro` | — | Index of `/articles/`. |
+| `DriftArticle.astro` | — | `/articles/spec-drift/`. English only. Copy comes from `src/content/articles/locales/drift/`. |
 | `MoreComparisons.astro` | — | Cross-links to the other comparison pages. |
 | `Inlines.astro` | — | Renders a typed prose run (text, links, code). |
 
