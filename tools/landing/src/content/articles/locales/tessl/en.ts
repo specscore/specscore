@@ -1,0 +1,341 @@
+import type { Block, TesslArticleCopy } from '../../types.ts';
+
+// Official Tessl sources, checked on 1 December 2026.
+const home = 'https://tessl.io/';
+const docs = 'https://docs.tessl.io/';
+const installDocs = 'https://docs.tessl.io/introduction-to-tessl/installation';
+const migrationDocs = 'https://docs.tessl.io/guides/use/tile-to-plugin-migration';
+const org = 'https://github.com/tesslio';
+const cliRepo = 'https://github.com/tesslio/cli';
+const tileRepo = 'https://github.com/tesslio/spec-driven-development-tile';
+const tileLicense = 'https://github.com/tesslio/spec-driven-development-tile/blob/main/LICENSE';
+const tilePage = 'https://tessl.io/registry/tessl-labs/spec-driven-development';
+const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
+
+const them = (a: string, href: string): Block[number] => ({ a, href, kind: 'them' });
+const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' });
+const page = (a: string, href: string): Block[number] => ({ a, href });
+
+export const tessl: TesslArticleCopy = {
+  metaTitle: 'What is Tessl? Spec-driven development with Tessl explained (2026) | SpecScore',
+  metaDescription:
+    'What is Tessl? Tessl is a platform for agent skills and context. This explains its docs, GitHub, spec-driven development tile, and how a CI-validated spec format like SpecScore differs.',
+  h1: 'What is Tessl? Spec-driven development with Tessl explained',
+  updated:
+    'Last updated: 1 December 2026. Tessl facts checked against tessl.io, docs.tessl.io, and the tesslio GitHub organization on 1 December 2026.',
+  updatedDate: '2026-12-01',
+  breadcrumb: 'Articles',
+  hero: [
+    'Tessl is a platform for the skills and context that coding agents use. Artificial intelligence (AI) here means software that drafts and edits code from instructions. Spec-driven development (SDD) is the practice of writing down what software must do before the code, and treating that written specification as the source of truth. Continuous integration (CI) is an automatic check on every proposed change; ',
+    page('lint specs in CI', '/articles/lint-specs-in-ci/'),
+    ' shows that check for a specification. A command-line interface (CLI) is a program you run in the terminal: Tessl’s is the ',
+    { c: 'tessl' },
+    ' command, and SpecScore’s is on the ',
+    page('CLI page', '/cli/'),
+    '. The Model Context Protocol (MCP) is a way for an editor to call a small program. YAML (YAML Ain’t Markup Language) is a plain-text format for structured data. A product requirements document (PRD) is prose that states what to build and for whom. Source-control management (SCM) is how a team stores code, such as in GitHub or GitLab. Role-based access control (RBAC) decides who may create, publish, or view something. The Massachusetts Institute of Technology (MIT) License is a common software licence. ',
+    page('Spec-driven development', '/spec-driven-development/'),
+    ' is the longer guide, and ',
+    page('SpecScore vs Tessl', '/vs/tessl/'),
+    ' has the full comparison.',
+  ],
+  sections: [
+    {
+      id: 'what',
+      title: 'What Tessl is',
+      paragraphs: [
+        [
+          'The ',
+          them('Tessl docs', docs),
+          ' open with “What is Tessl?” and describe Tessl as an open platform for managing agentic development across an organization. The ',
+          them('CLI repository', cliRepo),
+          ' describes it as an agent enablement platform that gives agents context. The ',
+          them('homepage', home),
+          ' calls it a control plane for agent context and names the company Tessl AI Ltd. “Open” on that docs page means the skills, rules, and configuration are plain files in your repository, which you can take with you. The docs do not publish the platform’s source code.',
+        ],
+        [
+          'The same docs page lists six parts. A registry and package manager discovers, installs, versions, and rolls back skills and plugins. Governance scans and scores skills, including Snyk security scoring, and adds RBAC, install and publish policies, and an audit trail. Evals run an agent on tasks with and without a skill so a change has a measured result. Observability shows where skills activate in agent sessions. Context and Findings connects SCM accounts and reports drift, overlap, and unmanaged copies. The Tessl Agent is a conversational agent that drives the platform; the docs call it open beta.',
+        ],
+        [
+          'The homepage’s frequently asked questions say Tessl works with Claude Code, Cursor, GitHub Copilot, Gemini, and others. It also says the free tier includes 1,000 credits a month on a single workspace, with no credit card required, and that publishing and installing skills is always free.',
+        ],
+      ],
+    },
+    {
+      id: 'docs',
+      title: 'Where the Tessl docs and GitHub live',
+      paragraphs: [
+        [
+          'The documentation site is ',
+          them('docs.tessl.io', docs),
+          '. It covers setup, the CLI, skills and plugins, evals, factories, and a command reference. The ',
+          them('installation guide', installDocs),
+          ' shows the native install as ',
+          { c: 'curl -fsSL https://get.tessl.io | sh' },
+          ', plus Homebrew and winget. It marks ',
+          { c: 'npm install -g @tessl/cli' },
+          ' as deprecated. After install, the guide says to run ',
+          { c: 'tessl --help' },
+          ', and ',
+          { c: 'tessl login' },
+          ' when you want an account.',
+        ],
+        [
+          'The official GitHub organization is ',
+          them('github.com/tesslio', org),
+          '. Its profile links to tessl.io. The docs’ feedback page points GitHub issues at ',
+          them('tesslio/cli', cliRepo),
+          ', the public repository for the CLI. The spec-driven development tile, below, has its own public repository in that organization. Searchers looking for “tessl docs” or “tessl github” want these two places: the docs site, and the tesslio organization.',
+        ],
+      ],
+    },
+    {
+      id: 'tile',
+      title: 'How Tessl’s spec-driven development tile works',
+      paragraphs: [
+        [
+          'Spec-driven development inside Tessl is a published package, ',
+          them('tessl-labs/spec-driven-development', tilePage),
+          ', with source in ',
+          them('tesslio/spec-driven-development-tile', tileRepo),
+          '. The README calls it a methodology tile: the agent asks questions one at a time, writes specification documents, waits for approval, then implements against those specs. The documented install is ',
+          { c: 'tessl init' },
+          ' and ',
+          { c: 'tessl install tessl-labs/spec-driven-development' },
+          ', or ',
+          { c: 'npx @tessl/cli install tessl-labs/spec-driven-development' },
+          ' without a global install. You then include “use spec-driven development” in the prompt. The agent writes ',
+          { c: '.spec.md' },
+          ' files under ',
+          { c: 'specs/' },
+          '.',
+        ],
+        [
+          'The README’s spec format is Markdown with YAML frontmatter. The frontmatter includes ',
+          { c: 'name' },
+          ', ',
+          { c: 'description' },
+          ', and ',
+          { c: 'targets' },
+          ' (files or glob patterns the spec describes). Requirements can point at tests with ',
+          { c: '[@test]' },
+          ' links. The tile ships ',
+          { c: 'scripts/validate-specs.sh' },
+          ' for frontmatter and structure, and ',
+          { c: 'scripts/check-spec-links.sh' },
+          ' so those links and targets point at files that exist. Skills in the tile cover requirement gathering, writing specs, verifying that implementation and tests still match the specs, and reviewing finished work. Two rules always apply: do not start implementation without an approved spec, and ask one question per message while gathering requirements.',
+        ],
+        [
+          'The README calls the tile a steering tile. Installing it copies the tile’s files into the project’s ',
+          { c: '.tessl/' },
+          ' directory, and an MCP-compatible agent such as Claude Code or Cursor reads that context. The README says there are no special commands, annotations, or framework. It also lists nine evaluation scenarios and GitHub Actions that lint the tile and publish it to the Tessl registry. The tile is under the ',
+          them('MIT License', tileLicense),
+          ' in that ',
+          them('public repository', tileRepo),
+          '.',
+        ],
+        [
+          'The current docs are moving the package format from tiles to plugins. The ',
+          them('migration guide', migrationDocs),
+          ' says tiles and plugins coexist, the CLI still reads and publishes ',
+          { c: 'tile.json' },
+          ', and no existing tile breaks. It says new work should use a plugin manifest at ',
+          { c: '.tessl-plugin/plugin.json' },
+          '. The spec-driven development package on the registry is still the tile described above.',
+        ],
+      ],
+    },
+    {
+      id: 'essay',
+      title: 'The 2025 essay: spec as source',
+      paragraphs: [
+        [
+          'A separate Tessl argument is Simon Maple’s essay of 27 June 2025, ',
+          them('Why Code Alone Isn’t Enough', essay),
+          '. Maple is identified on the page as Head of Developer Relations at Tessl. The essay says a PRD usually goes stale, while the code becomes the only source of truth, because enhancements, bug fixes, and dependency updates land in the code and are rarely written back. Its alternative is spec-centric development: the spec is the artifact you change, and a large language model generates the code, the tests, and the docs from that spec.',
+        ],
+        [
+          'That essay and the tile are easy to mix up. The essay says code is derived from the spec. The tile README, on the page read 1 December 2026, has the agent implement against an approved ',
+          { c: '.spec.md' },
+          ' and does not describe a compiler that replaces the source tree. Both are Tessl’s. They are not the same workflow.',
+        ],
+      ],
+    },
+    {
+      id: 'sdd',
+      title: 'Where Tessl sits in spec-driven development',
+      paragraphs: [
+        [
+          'SDD is the practice. Tessl is a product that participates in it in two documented ways: the tile steers an agent to write and approve a spec before coding, and the 2025 essay argues that the spec should be the long-lived source. The platform around those pieces manages skills, plugins, governance, and evals for whatever agent a team already runs.',
+        ],
+        [
+          'The tile’s shell scripts check the ',
+          { c: '.spec.md' },
+          ' files that the tile asked the agent to write: frontmatter, structure, and links. ',
+          page('A spec kit for specifications', '/articles/spec-kit/'),
+          ' explains why a format still needs a linter and a CLI. ',
+          page('Spec drift', '/articles/spec-drift/'),
+          ' is the problem of a spec and the code falling out of sync; the tile README lists a spec-verification skill and an evaluation for drift after a refactor. ',
+          page('What is the BMAD Method?', '/articles/bmad-method/'),
+          ' (Breakthrough Method for Agile AI-Driven Development) and ',
+          page('What is Task Master AI?', '/articles/task-master-ai/'),
+          ' are other approaches on this site. ',
+          page('Spec-driven development tools', '/spec-driven-development/tools/'),
+          ' puts them on one page.',
+        ],
+      ],
+    },
+    {
+      id: 'together',
+      title: 'How a CI-validated spec format differs',
+      paragraphs: [
+        [
+          page('SpecScore', '/'),
+          ' is a Markdown and YAML format for features, requirements, and acceptance criteria, plus a ',
+          page('command-line interface', '/cli/'),
+          ' whose ',
+          { c: 'specscore spec lint' },
+          ' checks structure, references, and status. The format is in ',
+          us('specscore/specscore', 'https://github.com/specscore/specscore'),
+          ' under the ',
+          us('Creative Commons Attribution 4.0 licence', 'https://github.com/specscore/specscore/blob/main/LICENSE'),
+          ', and the CLI is in ',
+          us('specscore/specscore-cli', 'https://github.com/specscore/specscore-cli'),
+          ' under the ',
+          us('Apache-2.0 licence', 'https://github.com/specscore/specscore-cli/blob/main/LICENSE'),
+          '. In this repository, ',
+          us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
+          ' installs a pinned CLI release and runs ',
+          { c: 'specscore spec lint' },
+          ' on every pull request. That job checks the SpecScore format. It does not regenerate the application from the spec.',
+        ],
+        [
+          'Tessl and SpecScore can sit side by side. Tessl distributes skills and can steer an agent, including through the spec-driven development tile. SpecScore is a specification file a CI job can reject when the structure, the links, or the status are wrong, including in a repository that does not install Tessl. The tile’s scripts check ',
+          { c: '.spec.md' },
+          ' files. ',
+          { c: 'specscore spec lint' },
+          ' checks SpecScore files. They are different artifacts.',
+        ],
+        [
+          page('SpecScore vs Tessl', '/vs/tessl/'),
+          ' has the full comparison. ',
+          page('Tessl alternatives', '/alternatives/tessl/'),
+          ' lists other tools, and ',
+          page('spec-driven development tools', '/spec-driven-development/tools/'),
+          ' puts them on one page.',
+        ],
+      ],
+    },
+  ],
+  faqTitle: 'Frequently asked questions',
+  faqs: [
+    {
+      q: 'What is Tessl?',
+      a: [
+        'A platform for managing the skills and context that coding agents use, from Tessl AI Ltd. The ',
+        them('docs', docs),
+        ' call it an open platform for agentic development. The ',
+        them('CLI repository', cliRepo),
+        ' calls it an agent enablement platform. “Open” there means skills, rules, and config are plain files in your repository.',
+      ],
+    },
+    {
+      q: 'Where are the Tessl docs?',
+      a: [
+        'At ',
+        them('docs.tessl.io', docs),
+        '. Setup, the CLI, skills, plugins, and factories are documented there. The ',
+        them('installation guide', installDocs),
+        ' is the page for installing the ',
+        { c: 'tessl' },
+        ' command.',
+      ],
+    },
+    {
+      q: 'Where is Tessl on GitHub?',
+      a: [
+        'The official organization is ',
+        them('github.com/tesslio', org),
+        '. The CLI repository is ',
+        them('tesslio/cli', cliRepo),
+        '. The spec-driven development tile is ',
+        them('tesslio/spec-driven-development-tile', tileRepo),
+        '.',
+      ],
+    },
+    {
+      q: 'What is Tessl spec-driven development?',
+      a: [
+        'The ',
+        them('spec-driven development tile', tileRepo),
+        ' teaches an agent to gather requirements, write ',
+        { c: '.spec.md' },
+        ' files, wait for approval, and then implement. It is published as ',
+        them('tessl-labs/spec-driven-development', tilePage),
+        '. Tessl’s ',
+        them('June 2025 essay', essay),
+        ' makes a further claim: the spec is the long-lived artifact, and code is generated from it.',
+      ],
+    },
+    {
+      q: 'Is Tessl open source?',
+      a: [
+        'The spec-driven development tile is under the ',
+        them('MIT License', tileLicense),
+        ' in its ',
+        them('public repository', tileRepo),
+        '. The docs describe the platform as writing skills, rules, and config into your repository, and they do not link a public repository for the whole platform. The CLI’s public repository is ',
+        them('tesslio/cli', cliRepo),
+        '. That repository root has no LICENSE file, checked on 1 December 2026, so this article does not state a licence for the CLI.',
+      ],
+    },
+    {
+      q: 'What is the difference between Tessl and SpecScore?',
+      a: [
+        'Tessl manages agent skills and context, and its tile steers an agent to write ',
+        { c: '.spec.md' },
+        ' files. SpecScore is a specification format that ',
+        { c: 'specscore spec lint' },
+        ' can check in CI. See ',
+        page('SpecScore vs Tessl', '/vs/tessl/'),
+        ' and ',
+        page('Tessl alternatives', '/alternatives/tessl/'),
+        '.',
+      ],
+    },
+  ],
+  sourcesTitle: 'Sources',
+  sourcesNote: 'Tessl facts checked on 1 December 2026.',
+  sources: [
+    { href: docs, label: 'Tessl docs — What is Tessl?' },
+    { href: home, label: 'Tessl homepage' },
+    { href: installDocs, label: 'Tessl docs — Installation' },
+    { href: migrationDocs, label: 'Tessl docs — Migrating from tiles to plugins' },
+    { href: org, label: 'tesslio GitHub organization' },
+    { href: cliRepo, label: 'tesslio/cli repository and README' },
+    { href: tileRepo, label: 'tesslio/spec-driven-development-tile repository and README' },
+    { href: tileLicense, label: 'Spec-driven development tile — MIT License' },
+    { href: tilePage, label: 'Tessl registry — tessl-labs/spec-driven-development' },
+    { href: essay, label: 'Tessl blog — Why Code Alone Isn’t Enough (27 June 2025)' },
+    { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
+    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecScore format licence (Creative Commons Attribution 4.0)' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
+    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'SpecScore CLI licence (Apache-2.0)' },
+    { href: 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml', label: 'specscore/specscore — dogfood CI workflow' },
+  ],
+  relatedTitle: 'Related',
+  related: [
+    { href: '/vs/tessl/', label: 'SpecScore vs Tessl' },
+    { href: '/alternatives/tessl/', label: 'Tessl alternatives' },
+    { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
+    { href: '/spec-driven-development/', label: 'Spec-driven development' },
+    { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
+    { href: '/articles/spec-kit/', label: 'A spec kit for specifications' },
+    { href: '/articles/spec-drift/', label: 'Spec drift: how to keep specs and code in sync' },
+    { href: '/articles/bmad-method/', label: 'What is the BMAD Method?' },
+    { href: '/articles/task-master-ai/', label: 'What is Task Master AI?' },
+  ],
+  ctaTitle: 'Keep the specification checkable.',
+  ctaInstall: 'Install the CLI',
+  ctaSkills: 'AI skills',
+  ctaGithub: 'Format on GitHub',
+};

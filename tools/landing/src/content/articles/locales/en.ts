@@ -1113,7 +1113,7 @@ export const locale: ArticleLocale = {
   index: {
     metaTitle: 'Articles | SpecScore',
     metaDescription:
-      'SpecScore articles: spec management for specifications stored as Markdown, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
+      'SpecScore articles: what Tessl is, spec drift, spec management for specifications stored as Markdown, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
     h1: 'Articles',
     hero: [
 'Articles here explain a requirements notation or a spec-driven development (SDD) practice, then show the same idea as a SpecScore requirement (REQ) that ',
@@ -1128,6 +1128,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Published',
     articles: [
+      {
+        href: '/articles/tessl/',
+        title: 'What is Tessl? Spec-driven development with Tessl explained',
+        summary:
+          'What Tessl is, where its docs and GitHub live, how its spec-driven development tile and 2025 essay treat specs, and how a CI-validated spec format like SpecScore differs or can complement it.',
+      },
       {
         href: '/articles/spec-drift/',
         title: 'Spec drift: how to keep specs and code in sync',

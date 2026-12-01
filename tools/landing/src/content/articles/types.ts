@@ -435,6 +435,9 @@ export interface BmadArticleCopy {
 /** English-only explainer at /articles/task-master-ai/. Same shape as the BMAD article, plus a machine-readable updated date. */
 export type TaskMasterArticleCopy = BmadArticleCopy & { updatedDate: string };
 
+/** English-only explainer at /articles/tessl/. */
+export type TesslArticleCopy = BmadArticleCopy & { updatedDate: string };
+
 /** English-only explainer at /articles/spec-drift/. */
 export interface DriftSection {
   id: string;

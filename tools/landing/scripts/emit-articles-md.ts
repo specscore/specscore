@@ -12,6 +12,8 @@ import {
   specKitSlug,
   taskMasterArticleMdHref,
   taskMasterSlug,
+  tesslArticleMdHref,
+  tesslSlug,
   driftArticleMdHref,
   driftSlug,
   earsArticleMdHref,
@@ -25,8 +27,8 @@ import {
   templateArticleMdHref,
   templateSlug,
 } from '../src/content/articles/facts.ts';
-import { acceptanceCopy, agentsCopy, bmadCopy, driftCopy, earsCopy, indexCopy, lintCopy, manageCopy, specKitCopy, taskMasterCopy, templateCopy } from '../src/content/articles/pages.ts';
-import { renderAcceptanceMarkdown, renderAgentsMarkdown, renderBmadMarkdown, renderDriftMarkdown, renderEarsMarkdown, renderIndexMarkdown, renderLintMarkdown, renderManageMarkdown, renderSpecKitMarkdown, renderTaskMasterMarkdown, renderTemplateMarkdown } from '../src/content/articles/render-md.ts';
+import { acceptanceCopy, agentsCopy, bmadCopy, driftCopy, earsCopy, indexCopy, lintCopy, manageCopy, specKitCopy, taskMasterCopy, templateCopy, tesslCopy } from '../src/content/articles/pages.ts';
+import { renderAcceptanceMarkdown, renderAgentsMarkdown, renderBmadMarkdown, renderDriftMarkdown, renderEarsMarkdown, renderIndexMarkdown, renderLintMarkdown, renderManageMarkdown, renderSpecKitMarkdown, renderTaskMasterMarkdown, renderTemplateMarkdown, renderTesslMarkdown } from '../src/content/articles/render-md.ts';
 
 function markdownFor(locale: LangCode, slug: string | undefined): string | undefined {
   if (slug === deliverySlug) return deliveryMarkdown(locale);
@@ -65,6 +67,10 @@ function markdownFor(locale: LangCode, slug: string | undefined): string | undef
   if (slug === taskMasterSlug) {
     if (locale !== 'en') return undefined;
     return renderTaskMasterMarkdown(taskMasterCopy(), 'https://specscore.md/articles/task-master-ai/');
+  }
+  if (slug === tesslSlug) {
+    if (locale !== 'en') return undefined;
+    return renderTesslMarkdown(tesslCopy(), 'https://specscore.md/articles/tessl/');
   }
   if (slug === driftSlug) {
     if (locale !== 'en') return undefined;
@@ -109,7 +115,7 @@ if (printUrl) {
       [templateArticleMdHref(lang.code), templateSlug],
       [agentsArticleMdHref(lang.code), agentsSlug],
       [manageArticleMdHref(lang.code), manageSlug],
-      ...(lang.code === 'en' ? [[bmadArticleMdHref, bmadSlug] as [string, string], [specKitArticleMdHref, specKitSlug] as [string, string], [taskMasterArticleMdHref, taskMasterSlug] as [string, string], [driftArticleMdHref, driftSlug] as [string, string]] : []),
+      ...(lang.code === 'en' ? [[bmadArticleMdHref, bmadSlug] as [string, string], [specKitArticleMdHref, specKitSlug] as [string, string], [taskMasterArticleMdHref, taskMasterSlug] as [string, string], [tesslArticleMdHref, tesslSlug] as [string, string], [driftArticleMdHref, driftSlug] as [string, string]] : []),
     ];
     for (const [relHref, slug] of files) {
       const body = markdownFor(lang.code, slug);
