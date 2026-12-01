@@ -30,7 +30,9 @@ export const tessl: ComparePage = {
     { a: 'command-line interface', href: '/cli/' },
     ' (CLI). ',
     { a: 'Continuous integration', href: '/validators/' },
-    ' (CI) — an automatic check on every proposed change — runs that check in this repository.',
+    ' (CI) — an automatic check on every proposed change — runs that check in this repository. ',
+    { a: 'What is Tessl?', href: '/articles/tessl/' },
+    ' explains the platform, its docs, and its spec-driven development tile.',
   ],
   shared: [
     ['Both say a prompt is a weak place to keep intent. A written spec should outlive the chat.'],

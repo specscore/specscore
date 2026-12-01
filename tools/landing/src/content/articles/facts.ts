@@ -20,6 +20,10 @@ export const specKitArticleMdHref = '/articles/spec-kit.md';
 export const taskMasterSlug = 'task-master-ai';
 export const taskMasterArticleHref = '/articles/task-master-ai/';
 export const taskMasterArticleMdHref = '/articles/task-master-ai.md';
+/** English only: What is Tessl? at /articles/tessl/. */
+export const tesslSlug = 'tessl';
+export const tesslArticleHref = '/articles/tessl/';
+export const tesslArticleMdHref = '/articles/tessl.md';
 /** English only: Spec drift explainer at /articles/spec-drift/. */
 export const driftSlug = 'spec-drift';
 export const driftArticleHref = '/articles/spec-drift/';

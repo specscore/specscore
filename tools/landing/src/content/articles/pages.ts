@@ -5,12 +5,14 @@ import { bmad } from './locales/bmad/en.ts';
 import { drift } from './locales/drift/en.ts';
 import { specKit } from './locales/spec-kit/en.ts';
 import { taskMaster } from './locales/task-master/en.ts';
+import { tessl } from './locales/tessl/en.ts';
 import type {
   AcceptanceArticleCopy,
   BmadArticleCopy,
   DriftArticleCopy,
   SpecKitArticleCopy,
   TaskMasterArticleCopy,
+  TesslArticleCopy,
   AgentsArticleCopy,
   ArticleLocale,
   EarsArticleCopy,
@@ -98,6 +100,11 @@ export function specKitCopy(): SpecKitArticleCopy {
 /** The Task Master AI explainer is English only. */
 export function taskMasterCopy(): TaskMasterArticleCopy {
   return taskMaster;
+}
+
+/** The Tessl explainer is English only. */
+export function tesslCopy(): TesslArticleCopy {
+  return tessl;
 }
 
 /** The spec-drift explainer is English only. */
