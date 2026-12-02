@@ -6,9 +6,11 @@ import { drift } from './locales/drift/en.ts';
 import { specKit } from './locales/spec-kit/en.ts';
 import { taskMaster } from './locales/task-master/en.ts';
 import { tessl } from './locales/tessl/en.ts';
+import { codeSpeak } from './locales/codespeak/en.ts';
 import type {
   AcceptanceArticleCopy,
   BmadArticleCopy,
+  CodeSpeakArticleCopy,
   DriftArticleCopy,
   SpecKitArticleCopy,
   TaskMasterArticleCopy,
@@ -105,6 +107,11 @@ export function taskMasterCopy(): TaskMasterArticleCopy {
 /** The Tessl explainer is English only. */
 export function tesslCopy(): TesslArticleCopy {
   return tessl;
+}
+
+/** The CodeSpeak explainer is English only. */
+export function codeSpeakCopy(): CodeSpeakArticleCopy {
+  return codeSpeak;
 }
 
 /** The spec-drift explainer is English only. */

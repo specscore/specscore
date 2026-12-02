@@ -22,7 +22,7 @@ import {
 } from './facts.ts';
 import { acceptanceSourcesFor, agentsSourcesFor, earsSourcesFor, lintSourcesFor, manageSourcesFor, patternsFor, templateSourcesFor } from './pages.ts';
 import type { AcceptanceArticleCopy, AgentsArticleCopy, Block, BmadArticleCopy,
-  DriftArticleCopy, SpecKitArticleCopy, TaskMasterArticleCopy, TesslArticleCopy, EarsArticleCopy, IndexCopy, Inline, LintArticleCopy, ManageArticleCopy, TemplateArticleCopy } from './types.ts';
+  CodeSpeakArticleCopy, DriftArticleCopy, SpecKitArticleCopy, TaskMasterArticleCopy, TesslArticleCopy, EarsArticleCopy, IndexCopy, Inline, LintArticleCopy, ManageArticleCopy, TemplateArticleCopy } from './types.ts';
 
 function isLanding(href: string): boolean {
   return localizedPrefixes.some((prefix) => href === prefix || href.startsWith(prefix));
@@ -409,6 +409,10 @@ export function renderTaskMasterMarkdown(copy: TaskMasterArticleCopy, canonical:
 }
 
 export function renderTesslMarkdown(copy: TesslArticleCopy, canonical: string): string {
+  return renderBmadMarkdown(copy, canonical);
+}
+
+export function renderCodeSpeakMarkdown(copy: CodeSpeakArticleCopy, canonical: string): string {
   return renderBmadMarkdown(copy, canonical);
 }
 

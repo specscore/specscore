@@ -31,6 +31,8 @@ EARS keywords, example sentences, and the linted SpecScore samples stay in Engli
 
 [`tessl/`](tessl/) is the English-only copy for `/articles/tessl/`.
 
+[`codespeak/`](codespeak/) is the English-only copy for `/articles/codespeak/`.
+
 ## Outstanding Questions
 
 None at this time.

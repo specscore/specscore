@@ -15,6 +15,7 @@ Astro file-based routes. One file per route.
 | `articles/spec-management/index.astro` | `/articles/spec-management/` | Spec management: store, version, and review specifications as Markdown in git, and lint them in CI. |
 | `articles/spec-drift/index.astro` | `/articles/spec-drift/` | Spec drift: how to keep specs and code in sync. English only (`DriftArticle.astro`, copy in `content/articles/locales/drift/`). |
 | `articles/tessl/index.astro` | `/articles/tessl/` | What is Tessl? English only (`TesslArticle.astro`, copy in `content/articles/locales/tessl/`). |
+| `articles/codespeak/index.astro` | `/articles/codespeak/` | What is CodeSpeak? English only (`CodeSpeakArticle.astro`, copy in `content/articles/locales/codespeak/`). |
 | `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English only (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
 | `articles/spec-kit/index.astro` | `/articles/spec-kit/` | A spec kit for specifications (format, linter, and CLI). English only (`SpecKitArticle.astro`, copy in `content/articles/locales/spec-kit/`). |
 | `alternatives/index.astro` | `/alternatives/` | Hub of the alternatives guides (`AlternativesHub.astro`); Russian counterpart under `ru/`. |

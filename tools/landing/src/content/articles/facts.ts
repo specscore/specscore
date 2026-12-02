@@ -24,6 +24,10 @@ export const taskMasterArticleMdHref = '/articles/task-master-ai.md';
 export const tesslSlug = 'tessl';
 export const tesslArticleHref = '/articles/tessl/';
 export const tesslArticleMdHref = '/articles/tessl.md';
+/** English only: What is CodeSpeak? at /articles/codespeak/. */
+export const codeSpeakSlug = 'codespeak';
+export const codeSpeakArticleHref = '/articles/codespeak/';
+export const codeSpeakArticleMdHref = '/articles/codespeak.md';
 /** English only: Spec drift explainer at /articles/spec-drift/. */
 export const driftSlug = 'spec-drift';
 export const driftArticleHref = '/articles/spec-drift/';
