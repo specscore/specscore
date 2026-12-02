@@ -438,6 +438,9 @@ export type TaskMasterArticleCopy = BmadArticleCopy & { updatedDate: string };
 /** English-only explainer at /articles/tessl/. */
 export type TesslArticleCopy = BmadArticleCopy & { updatedDate: string };
 
+/** English-only explainer at /articles/codespeak/. */
+export type CodeSpeakArticleCopy = BmadArticleCopy & { updatedDate: string };
+
 /** English-only explainer at /articles/spec-drift/. */
 export interface DriftSection {
   id: string;

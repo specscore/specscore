@@ -26,6 +26,7 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `ArticlesIndex.astro` | — | Index of `/articles/`. |
 | `DriftArticle.astro` | — | `/articles/spec-drift/`. English only. Copy comes from `src/content/articles/locales/drift/`. |
 | `TesslArticle.astro` | — | `/articles/tessl/`. English only. Copy comes from `src/content/articles/locales/tessl/`. |
+| `CodeSpeakArticle.astro` | — | `/articles/codespeak/`. English only. Copy comes from `src/content/articles/locales/codespeak/`. |
 | `MoreComparisons.astro` | — | Cross-links to the other comparison pages. |
 | `Inlines.astro` | — | Renders a typed prose run (text, links, code). |
 

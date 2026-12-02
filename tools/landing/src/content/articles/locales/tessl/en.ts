@@ -333,6 +333,7 @@ export const tessl: TesslArticleCopy = {
     { href: '/articles/spec-drift/', label: 'Spec drift: how to keep specs and code in sync' },
     { href: '/articles/bmad-method/', label: 'What is the BMAD Method?' },
     { href: '/articles/task-master-ai/', label: 'What is Task Master AI?' },
+    { href: '/articles/codespeak/', label: 'What is CodeSpeak?' },
   ],
   ctaTitle: 'Keep the specification checkable.',
   ctaInstall: 'Install the CLI',

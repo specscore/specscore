@@ -1113,7 +1113,7 @@ export const locale: ArticleLocale = {
   index: {
     metaTitle: 'Articles | SpecScore',
     metaDescription:
-      'SpecScore articles: what Tessl is, spec drift, spec management for specifications stored as Markdown, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
+      'SpecScore articles: what CodeSpeak is, what Tessl is, spec drift, spec management for specifications stored as Markdown, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
     h1: 'Articles',
     hero: [
 'Articles here explain a requirements notation or a spec-driven development (SDD) practice, then show the same idea as a SpecScore requirement (REQ) that ',
@@ -1128,6 +1128,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Published',
     articles: [
+      {
+        href: '/articles/codespeak/',
+        title: 'What is CodeSpeak? Spec-as-source explained',
+        summary:
+          'What CodeSpeak is, how its homepage, July 2026 announcement, and takeover post describe specs and intent recovery, and how a CI-validated spec format like SpecScore differs.',
+      },
       {
         href: '/articles/tessl/',
         title: 'What is Tessl? Spec-driven development with Tessl explained',
