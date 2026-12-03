@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Porównanie', manageHref.vsKiro), '. ', t('Alternatywy', manageHref.altKiro), '.'],
-      store: [{ c: 'requirements.md' }, ' w EARS oraz ', { c: 'design.md' }, ' i ', { c: 'tasks.md' }, '. Strona feature specs została zaktualizowana 4 sierpnia 2026.'],
+      store: [{ c: 'requirements.md' }, ' w EARS oraz ', { c: 'design.md' }, ' i ', { c: 'tasks.md' }, '. Strona feature specs została zaktualizowana 15 listopada 2026.'],
       version: ['Ta strona opisuje trzy pliki. Nie opisuje commita git jako wersji.'],
       review: ['Wewnątrz Kiro. Quick Spec może wykonać wszystkie trzy bez zatrzymania na akceptację między nimi.'],
       check: ['Analyze Requirements szuka niespójności, niejednoznaczności, sprzecznych ograniczeń i luk przed projektem. Ta analiza działa wewnątrz Kiro.'],
@@ -369,7 +369,9 @@ export const manage: ManageArticleCopy = {
     [
       'Poniższy fragment to kroki instalacji i lintu z ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      '. Plik workflow ustawia też uprawnienia, grupę współbieżności i komentarz, dlaczego pin nie jest ',
+      '. Plik workflow ustawia też ',
+      { c: 'workflow_dispatch' },
+      ', uprawnienia, grupę współbieżności i komentarz, dlaczego pin nie jest ',
       { c: 'latest' },
       '. Te linie są tu pominięte. Polecenia są tymi, które uruchamia ten plik.',
     ],

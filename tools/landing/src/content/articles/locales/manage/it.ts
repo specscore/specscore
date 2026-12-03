@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Confronto', manageHref.vsKiro), '. ', t('Alternative', manageHref.altKiro), '.'],
-      store: [{ c: 'requirements.md' }, ' in EARS, più ', { c: 'design.md' }, ' e ', { c: 'tasks.md' }, '. La pagina feature specs è stata aggiornata il 4 agosto 2026.'],
+      store: [{ c: 'requirements.md' }, ' in EARS, più ', { c: 'design.md' }, ' e ', { c: 'tasks.md' }, '. La pagina feature specs è stata aggiornata il 15 novembre 2026.'],
       version: ['Quella pagina descrive i tre file. Non descrive un commit git come versione.'],
       review: ['Dentro Kiro. Quick Spec può eseguire tutti e tre senza una sosta di approvazione tra l’uno e l’altro.'],
       check: ['Analyze Requirements cerca incoerenze, ambiguità, vincoli in conflitto e lacune prima del design. Quell’analisi gira dentro Kiro.'],
@@ -371,7 +371,9 @@ export const manage: ManageArticleCopy = {
     [
       'L’estratto sotto riporta i passi di installazione e di lint di ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      '. Il file del workflow imposta anche i permessi, un gruppo di concorrenza e un commento sul perché il pin non è ',
+      '. Il file del workflow imposta anche ',
+      { c: 'workflow_dispatch' },
+      ', i permessi, un gruppo di concorrenza e un commento sul perché il pin non è ',
       { c: 'latest' },
       '. Quelle righe sono omesse qui. I comandi sono quelli che quel file esegue.',
     ],

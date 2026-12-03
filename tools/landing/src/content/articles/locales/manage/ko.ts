@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('비교', manageHref.vsKiro), '. ', t('대안', manageHref.altKiro), '.'],
-      store: ['EARS의 ', { c: 'requirements.md' }, '와 ', { c: 'design.md' }, ', ', { c: 'tasks.md' }, '. 기능 spec 페이지는 2026년 8월 4일에 갱신되었습니다.'],
+      store: ['EARS의 ', { c: 'requirements.md' }, '와 ', { c: 'design.md' }, ', ', { c: 'tasks.md' }, '. 기능 spec 페이지는 2026년 11월 15일에 갱신되었습니다.'],
       version: ['그 페이지는 세 파일을 설명합니다. 버전으로서 git 커밋은 설명하지 않습니다.'],
       review: ['Kiro 안. Quick Spec은 사이에 승인 멈춤 없이 셋을 실행할 수 있습니다.'],
       check: ['Analyze Requirements는 설계 전에 불일치, 모호함, 충돌하는 제약, 빈틈을 찾습니다. 그 분석은 Kiro 안에서 돕니다.'],
@@ -370,7 +370,9 @@ export const manage: ManageArticleCopy = {
     [
       '아래 발췌는 ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      '의 설치와 린트 단계입니다. 워크플로 파일은 권한, 동시성 그룹, 핀이 ',
+      '의 설치와 린트 단계입니다. 워크플로 파일은 ',
+      { c: 'workflow_dispatch' },
+      ', 권한, 동시성 그룹, 핀이 ',
       { c: 'latest' },
       '가 아닌 이유에 대한 주석도 설정합니다. 그 줄은 여기서 빠집니다. 명령은 그 파일이 실행하는 것입니다.',
     ],
