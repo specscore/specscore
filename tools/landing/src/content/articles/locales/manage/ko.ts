@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: '명세 관리: git의 Markdown 명세를 CI에서 린트 | SpecScore',
+  metaTitle: 'git에서의 명세 관리 | SpecScore',
   metaDescription:
-    'SpecScore의 명세 관리. 명세는 git 저장소의 Markdown이고, 풀 리퀘스트가 그것을 검토하며, specscore spec lint가 지속적 통합(CI)에서 그 트리를 유효하게 유지합니다.',
-  h1: '명세 관리: 명세를 코드로 저장하고, 버전을 관리하고, 검토하기',
-  updated: '마지막 업데이트: 2026년 11월 9일',
+    '명세 관리란 무엇이며, git에서 명세를 어떻게 관리하고, 어떤 도구가 명세를 저장하고 버전을 매기고 검사하는가.',
+  h1: 'git에서의 명세 관리',
+  updated: '마지막 업데이트: 2026년 12월 3일',
+  updatedDate: '2026-12-03',
   breadcrumb: '글',
   hero: [
+    [
+      '명세 관리란 명세를 쓰고, 저장하고, 버전을 매기고, 검토하고, 최신으로 유지하는 실천입니다. 명세(spec)는 소프트웨어가 무엇을 해야 하는지를 말하는 문서입니다. ',
+      t('명세 주도 개발', manageHref.sdd),
+      ' (SDD, spec-driven development)은 그 명세를 코드보다 먼저 쓰고 명세를 진실의 원천으로 다루는 실천입니다. ',
+      t('지속적 통합', manageHref.validators),
+      ' (CI, continuous integration)은 제안된 변경마다 도는 자동 검사입니다. 풀 리퀘스트(PR)는 합치기 전에 사람이 검토하는 제안된 변경입니다. 제품 요구사항 문서(PRD, product requirements document)는 문제와 범위를 말하는 산문입니다. ',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      ' (EARS)는 요구사항을 위한 문장 틀입니다. ',
+      t('명령줄 인터페이스', manageHref.cli),
+      ' (CLI, command-line interface)는 터미널에서 실행하는 프로그램입니다. ',
+      t('SpecScore', manageHref.whatIs),
+      ' 는 그 명세를 위한 열린 파일 형식입니다.',
+    ],
+    [
     '명세 관리는 팀이 소프트웨어 명세를 저장하고, 각 변경을 기록하고, 그 변경을 검토하고, 명세를 최신으로 유지하는 방식입니다. 명세서를 관리하는 일도 같은 일입니다. 명세는 소프트웨어가 무엇을 해야 하는지를 말하는 문서이고, 그것을 관리한다는 것은 그 문서를 찾을 수 있고 믿을 수 있게 두는 일입니다. 명세를 코드로 관리한다는 것은 그 문서가 버전 관리 시스템의 파일이라는 뜻이며, 명세의 변경은 리뷰어가 diff할 수 있는 커밋입니다. 명세 버전 관리는 그 커밋의 이력과, 각 문서에 적힌 상태를 함께 가리킵니다. 명세를 코드와 동기화된 상태로 유지한다는 것은, 명세의 구조를 깨는 제안된 변경이 코드 변경이 거치는 것과 같은 자동 검사에서 실패한다는 뜻입니다. ',
     t('명세 주도 개발', manageHref.sdd),
     '(SDD, spec-driven development)은 코드보다 먼저 명세를 쓰고, 명세를 진실의 원천으로 다루는 방식입니다. ',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     '(',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     ')에 있습니다.',
+    ],
+  ],
+  whatTitle: '명세 관리란 무엇입니까',
+  what: [
+    [
+      '명세 관리란 명세를 쓰고, 팀이 찾을 수 있는 곳에 저장하고, 각 변경의 버전을 매기고, 그 변경을 검토하고, 문서를 최신으로 유지하는 실천입니다. 명세가 여러 개여도 같은 일입니다.',
+    ],
+    [
+      'git 저장소에서 명세는 파일이고, 버전은 커밋이고, 검토는 풀 리퀘스트이며, 지속적 통합은 파일이 아직 형식에 맞는지를 검사할 수 있습니다. SpecScore는 그 검사를 ', { c: 'specscore spec lint' }, '로 합니다. 아래 단계가 그 설정입니다.',
+    ],
+  ],
+  howTitle: 'SpecScore로 저장소의 명세를 관리하는 방법',
+  how: [
+    [
+      '이 단계는 ',
+      t('CLI README', manageHref.cliReadme, 'us'),
+      ' 의 명령과 승인된 ',
+      t('init 기능', manageHref.initFeature, 'us'),
+      ' 를 씁니다. 그 기능은 ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      ' 에 있습니다. 지속적 통합의 예는 ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      ' 이며, 이것은 ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      ' 에 있고 CLI를 다음으로 고정합니다: ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: 'CLI를 설치한다',
+      body: [
+        'CLI README는 Linux 설치를 적습니다: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows, 고정한 버전은 설치 페이지에 있습니다. ', { c: 'specscore --version' }, '으로 확인합니다.',
+      ],
+    },
+    {
+      title: '저장소를 준비한다',
+      body: [
+        '저장소 루트에서 ', { c: 'specscore init' }, '을 실행합니다. init 기능은 명령이 ', { c: 'specscore.yaml' }, '(1행의 스키마 주석), ', { c: 'spec/ideas/README.md' }, ', ', { c: 'spec/features/README.md' }, '를 쓰고, 성공한 실행은 ', { c: 'specscore spec lint' }, '가 받아들이는 나무를 남긴다고 말합니다. ', { c: 'specscore.yaml' }, '이 이미 있으면 ', { c: '--force' }, '를 넘기지 않는 한 명령은 1로 끝납니다. 아래에서 인용한 버전에서 ', { c: 'specscore spec lint' }, '는 ', { c: 'specscore.yaml' }, '을 찾을 때까지 위로 걷고, 파일이 없으면 3으로 끝납니다.',
+      ],
+    },
+    {
+      title: '명세를 Markdown으로 쓴다',
+      body: [
+        '기능은 ', { c: 'spec/features/' }, ' 아래의 ', { c: 'README.md' }, '가 있는 디렉터리입니다. 파일을 커밋합니다. git 이력이 버전 이력입니다. CLI README는 ', { c: 'specscore feature list' }, '도 적습니다.',
+      ],
+    },
+    {
+      title: '변경을 풀 리퀘스트에서 검토한다',
+      body: [
+        '사람이 diff를 읽도록 풀 리퀘스트를 엽니다. 상태 ', { c: 'In Review' }, '는 기능이 검토에 올려졌음을 뜻합니다. ', { c: 'specscore spec lint' }, '는 사람이 산문에 동의했음을 기록하지 않습니다.',
+      ],
+    },
+    {
+      title: '지속적 통합에서 나무를 린트한다',
+      body: [
+        '추가 플래그 없이 ', { c: 'specscore spec lint' }, '를 실행합니다. ', { c: 'dogfood.yml' }, '은 ', { c: 'SPECSCORE_VERSION' }, '을 ', { c: 'v0.39.1' }, '로 하여 CLI를 설치한 뒤 ', { c: 'pull_request' }, '와 ', { c: 'main' }, '으로의 push에서 그렇게 합니다. 명령은 구조를 검사합니다. 코드가 요구사항을 구현하는지는 정하지 않습니다.',
+      ],
+    },
+  ],
+  toolsTitle: '명세 관리 도구 비교',
+  toolsIntro: [
+    [
+      '도구는 명세가 어디에 있는지, 무엇이 버전인지, 누가 변경을 검토하는지, 검사가 지속적 통합을 실패시킬 수 있는지에서 다릅니다. 행은 순위가 아니라 역할입니다. 처음 두 행은 범주입니다. 이름이 있는 명세 주도 도구는 2026년 10월 30일에 공개 페이지가 말한 것과, 다음 절의 2026년 11월 9일 Spec Kit 및 OpenSpec 검사로 한정합니다.',
+    ],
+  ],
+  toolsLabel: '저장, 버전, 검토, 검사로 본 명세 관리 도구',
+  colTool: '도구',
+  colStore: '저장',
+  colVersion: '버전',
+  colReview: '검토',
+  colCheck: '검사',
+  toolRows: [
+    {
+      name: ['문서와 위키'],
+      store: ['코드 저장소 밖에 있는 글쓰기 도구의 페이지.'],
+      version: ['그 도구 자신의 페이지 이력.'],
+      review: ['페이지의 댓글.'],
+      check: ['코드 저장소의 지속적 통합 작업은 그 페이지를 읽지 않으므로, 코드 변경은 병합되고 페이지는 그대로 남을 수 있습니다.'],
+    },
+    {
+      name: ['요구사항 관리 도구'],
+      store: ['코드의 git 이력과 분리된, 그 제품 자신의 시스템에 있는 요구사항.'],
+      version: ['그 제품의 개정 이력.'],
+      review: ['그 제품 안의 흐름.'],
+      check: ['이 페이지는 공급자 이름을 대지 않습니다. 도구 개관은 전통적인 요구사항 관리 제품을 넣지 않았으므로, 이 페이지는 이름 있는 제품이 명세를 어떻게 검사하는지를 주장하지 않습니다.'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('비교', manageHref.vsSpecKit), '. ', t('대안', manageHref.altSpecKit), '.'],
+      store: [{ c: 'specs/' }, ' 아래의 기능 디렉터리: ', { c: 'spec.md' }, ', ', { c: 'plan.md' }, ', ', { c: 'tasks.md' }, '. 2026년 10월 30일에 읽은 업그레이드 안내는 ', { c: 'specs/001-my-feature/spec.md' }, ' 같은 경로를 줍니다.'],
+      version: ['그 Markdown 파일을 커밋하는 경우. 인용한 페이지는 두 번째 버전 번호를 더하지 않습니다.'],
+      review: ['파일이 저장소에 있으면 풀 리퀘스트. 인용한 페이지는 그것을 요구하지 않습니다.'],
+      check: [{ c: '/speckit.analyze' }, '는 에이전트 세션에서 spec, 계획, 작업 사이의 불일치를 보고하고 파일을 고치지 않습니다. 그 명령 목록은 ', { c: 'specscore spec lint' }, '를 돌리는 CI 작업을 설명하지 않습니다.'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('비교', manageHref.vsOpenSpec), '. ', t('대안', manageHref.altOpenSpec), '.'],
+      store: [{ c: 'proposal.md' }, ', ', { c: 'specs/' }, ' 디렉터리, ', { c: 'design.md' }, ', ', { c: 'tasks.md' }, '가 있는 ', { c: 'openspec/changes/' }, ' 아래의 디렉터리. 2026년 10월 30일에 읽은 README는 ', { c: 'openspec/changes/add-dark-mode/' }, '를 보여 줍니다.'],
+      version: ['그 파일을 커밋하는 경우.'],
+      review: ['파일이 저장소에 있으면 풀 리퀘스트.'],
+      check: [{ c: 'openspec validate' }, '는 변경과 spec의 구조 문제를 검사하고 0이 아닌 코드로 끝날 수 있습니다. CI 스크립트에서도 그렇습니다. 그 검사는 OpenSpec의 형태이지 SpecScore의 ', { c: '### AC:' }, ' 제목이 아닙니다.'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('비교', manageHref.vsKiro), '. ', t('대안', manageHref.altKiro), '.'],
+      store: ['EARS의 ', { c: 'requirements.md' }, '와 ', { c: 'design.md' }, ', ', { c: 'tasks.md' }, '. 기능 spec 페이지는 2026년 8월 4일에 갱신되었습니다.'],
+      version: ['그 페이지는 세 파일을 설명합니다. 버전으로서 git 커밋은 설명하지 않습니다.'],
+      review: ['Kiro 안. Quick Spec은 사이에 승인 멈춤 없이 셋을 실행할 수 있습니다.'],
+      check: ['Analyze Requirements는 설계 전에 불일치, 모호함, 충돌하는 제약, 빈틈을 찾습니다. 그 분석은 Kiro 안에서 돕니다.'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('비교', manageHref.vsTessl), '. ', t('대안', manageHref.altTessl), '.'],
+      store: ['명세 주도 개발 타일은 ', { c: 'specs/' }, ' 아래에 ', { c: '.spec.md' }, ' 파일을 씁니다. 스킬은 저장소의 파일입니다. 2026년 10월 30일에 읽었습니다.'],
+      version: ['그 파일을 커밋하는 경우. 타일 README는 두 번째 버전 번호를 더하지 않습니다.'],
+      review: ['타일은 코드보다 먼저 spec을 쓰도록 에이전트를 이끕니다. README는 풀 리퀘스트 규칙을 말하지 않습니다.'],
+      check: ['타일은 ', { c: 'scripts/validate-specs.sh' }, '와 ', { c: 'scripts/check-spec-links.sh' }, '를 포함합니다. 그 GitHub Actions는 타일을 린트합니다.'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('비교', manageHref.vsBmad), '. ', t('대안', manageHref.altBmad), '.'],
+      store: ['이미 가진 흐름으로 옮길 수 있는 브리프, 명세, 아키텍처. README는 2026년 10월 30일에 읽었습니다.'],
+      version: ['README는 그 산출물의 git 버전을 문서화하지 않습니다.'],
+      review: ['README는 그 산출물의 풀 리퀘스트 검토를 문서화하지 않습니다.'],
+      check: ['README는 지속적 통합을 위한 형식 린터를 문서화하지 않습니다.'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('비교', manageHref.vsTaskMaster), '. ', t('대안', manageHref.altTaskMaster), '.'],
+      store: ['흔히 ', { c: '.taskmaster/docs/prd.txt' }, '에 있는 제품 요구사항 문서와, 그다음 ', { c: 'task-master parse-prd' }, '의 작업. README는 2026년 10월 30일에 읽었습니다.'],
+      version: ['README는 문서를 입력으로 다룹니다. 별도의 버전 번호는 설명하지 않습니다.'],
+      review: ['README는 문장 검토를 설명하지 않습니다.'],
+      check: ['README는 제품 요구사항 문서의 린터를 설명하지 않습니다.'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('비교', manageHref.vsCodeSpeak), '. ', t('대안', manageHref.altCodeSpeak), '.'],
+      store: ['제품 안에 있고 코드에 매핑된 구조화된 요구사항. 사이트는 2026년 10월 30일에 읽었습니다.'],
+      version: ['제품 안. 사이트는 버전으로서 git 커밋을 설명하지 않고 툴킷의 소스 저장소를 공개하지 않습니다.'],
+      review: ['제품 안. 사이트는 풀 리퀘스트를 설명하지 않습니다.'],
+      check: ['사이트는 그 요구사항을 변경마다 제품 안에서 강제한다고 말합니다.'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('형식', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: [{ c: 'spec/' }, ' 아래의 Markdown과 ', { c: 'specscore.yaml' }, '.'],
+      version: ['git 커밋과 문서의 상태 줄. SpecScore는 기능에 두 번째 버전 번호를 더하지 않습니다.'],
+      review: ['풀 리퀘스트 diff. 린터는 사람이 산문에 동의했음을 기록하지 않습니다.'],
+      check: [{ c: 'dogfood.yml' }, '은 풀 리퀘스트와 main으로의 push에서 ', { c: 'specscore spec lint' }, '를 실행합니다.'],
+    },
+  ],
+  toolsAfter: [
+    [
+      '더 긴 비교는 ',
+      t('도구 개관', manageHref.tools),
+      '입니다. 나란히 둔 페이지는 ',
+      t('/vs/', manageHref.vs),
+      '에서 시작합니다. 대안 안내는 ',
+      t('/alternatives/', manageHref.alternatives),
+      '에 있습니다. 다음 절은 Spec Kit과 OpenSpec 검사를 더 가까이 읽습니다.',
+    ],
   ],
   storeTitle: '명세를 저장하는 곳',
   store: [
@@ -314,10 +484,28 @@ export const manage: ManageArticleCopy = {
         '가 구조 위반을 보고하면, 기능 파일과 일치하지 않는 인덱스 행을 포함하여, 풀 리퀘스트를 실패시키십시오. 명령은 코드가 요구사항을 구현하는지를 정하지 않습니다. 코드에서 벗어난 문장은 여전히 사람이 diff를 읽어야 합니다.',
       ],
     },
+    {
+      q: '명세 관리와 요구사항 관리의 차이는 무엇입니까',
+      a: [
+        '명세 관리란 명세를 쓰고, 저장하고, 버전을 매기고, 검토하고, 최신으로 유지하는 것입니다. 요구사항 관리는 개별 요구사항을 좇습니다. 많은 경우 코드 저장소의 파일이 아니라 요구사항 도구 자신의 시스템 안에서입니다. 명세는 요구사항을 담을 수 있습니다. 이 페이지에서 명세 관리란 명세가 git의 Markdown이고, 검토가 풀 리퀘스트이며, ',
+        { c: 'specscore spec lint' },
+        ' 가 구조가 깨질 때 지속적 통합을 실패시킬 수 있다는 뜻입니다. 요구사항 도구의 개정 이력은 그 git 이력과 다른 기록입니다.',
+      ],
+    },
+    {
+      q: '명세 관리에는 어떤 도구를 씁니까',
+      a: [
+        '문서와 위키, 요구사항 관리 도구, 명세 주도 개발 도구를 씁니다. 이 사이트가 공개 페이지를 읽은 도구 가운데 GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI, CodeSpeak는 표가 말하는 대로 명세를 저장하거나 초안을 만듭니다. SpecScore는 그것들을 git 저장소의 Markdown으로 저장하고 ',
+        { c: 'specscore spec lint' },
+        ' 로 검사합니다. 표는 위에 있습니다. ',
+        t('도구 개관', manageHref.tools),
+        ' 가 더 긴 설명입니다.',
+      ],
+    },
   ],
   sourcesTitle: '출처',
   sourcesNote:
-    'CLI 파일과 lint 목록은 2026년 11월 9일, specscore-cli 태그 v0.39.1(dogfood.yml이 설치하는 버전)과 v0.55.1에서 읽었습니다. 기능과 계획의 요구사항은 아래에 링크한 specscore/specscore의 파일입니다. 경쟁 제품의 페이지는 같은 날 가져왔습니다.',
+    'CLI 파일과 lint 목록은 2026년 11월 9일, specscore-cli 태그 v0.39.1(dogfood.yml이 설치하는 버전)과 v0.55.1에서 읽었습니다. 기능과 계획의 요구사항은 아래에 링크한 specscore/specscore의 파일입니다. 경쟁 제품의 페이지는 같은 날 가져왔습니다. CLI README와 init 기능은 2026년 12월 3일에 읽었습니다. 비교표는 2026년 10월 30일 도구 개관의 읽기를 씁니다.',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — 기능 상태 값',
@@ -341,6 +529,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — 에이전트형 SDD 참고 (/speckit.analyze)',
     openSpecCli: 'OpenSpec CLI 참고 — openspec validate와 openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — init 기능 (specscore init)',
+    specKitDocs: 'GitHub Spec Kit — 문서',
+    specKitUpgrade: 'Spec Kit — 업그레이드 안내',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: '명세 주도 개발 도구',
   },
   relatedTitle: '관련',
@@ -364,9 +561,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: '명세 관리: 명세를 코드로 저장하고, 버전을 관리하고, 검토하기',
+  title: 'git에서의 명세 관리',
   summary:
-    '명세 관리. git에서 명세를 코드로 관리하고, 명세 버전을 관리하고, 풀 리퀘스트에서 검토하고, 지속적 통합(CI)의 specscore spec lint로 명세를 코드와 동기화된 상태로 유지합니다.',
+    '명세 관리가 무엇인지, specscore spec lint로 git의 명세를 어떻게 관리하는지, 문서와 요구사항 도구와 명세 주도 도구가 명세를 어떻게 저장하고 버전을 매기고 검토하고 검사하는지.',
 };
 
-export const relatedLabel = '명세 관리: 명세를 코드로 저장하고, 버전을 관리하고, 검토하기';
+export const relatedLabel = 'git에서의 명세 관리';

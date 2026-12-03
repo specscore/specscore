@@ -450,7 +450,7 @@ export const specKit: SpecKitArticleCopy = {
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
     { href: '/articles/feature-spec-template/', label: 'PRD and feature spec template in Markdown' },
-    { href: '/articles/spec-management/', label: 'Spec management' },
+    { href: '/articles/spec-management/', label: 'Spec management: specification management in git' },
     { href: '/cli/', label: 'SpecScore CLI' },
     { href: '/cli/install/', label: 'Install the CLI' },
     { href: '/what-is-specscore/', label: 'What is SpecScore?' },

@@ -355,11 +355,20 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
     '',
     copy.updated,
     '',
-    block(copy.hero, locale),
-    '',
-    `## ${copy.storeTitle}`,
-    '',
   ];
+  for (const paragraph of copy.hero) lines.push(block(paragraph, locale), '');
+
+  lines.push(`## ${copy.whatTitle}`, '');
+  for (const paragraph of copy.what) lines.push(block(paragraph, locale), '');
+
+  lines.push(`## ${copy.howTitle}`, '');
+  for (const paragraph of copy.how) lines.push(block(paragraph, locale), '');
+  copy.howSteps.forEach((step, index) => {
+    lines.push(`${index + 1}. **${step.title}.** ${block(step.body, locale)}`);
+  });
+  lines.push('');
+
+  lines.push(`## ${copy.storeTitle}`, '');
   for (const paragraph of copy.store) lines.push(block(paragraph, locale), '');
 
   lines.push(`## ${copy.versionTitle}`, '');
@@ -372,6 +381,19 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
   for (const paragraph of copy.current) lines.push(block(paragraph, locale), '');
   lines.push(`### ${copy.workflowCaption}`, '', fence('yaml', dogfoodLintSteps), '');
   for (const paragraph of copy.currentAfter) lines.push(block(paragraph, locale), '');
+
+  lines.push(`## ${copy.toolsTitle}`, '');
+  for (const paragraph of copy.toolsIntro) lines.push(block(paragraph, locale), '');
+  lines.push(
+    `| ${copy.colTool} | ${copy.colStore} | ${copy.colVersion} | ${copy.colReview} | ${copy.colCheck} |`,
+    '| --- | --- | --- | --- | --- |',
+  );
+  for (const row of copy.toolRows) {
+    const cell = (parts: Block) => block(parts, locale).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+    lines.push(`| ${cell(row.name)} | ${cell(row.store)} | ${cell(row.version)} | ${cell(row.review)} | ${cell(row.check)} |`);
+  }
+  lines.push('');
+  for (const paragraph of copy.toolsAfter) lines.push(block(paragraph, locale), '');
 
   lines.push(`## ${copy.compareTitle}`, '');
   for (const paragraph of copy.compare) lines.push(block(paragraph, locale), '');

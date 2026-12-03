@@ -78,6 +78,7 @@ const faqs = [
       <div class="section-inner section-inner--prose">
         <h2 id="check-title" class="section-title">How specs are checked: locally and in CI</h2>
         <p class="prose-p">Run <code>specscore spec lint</code> on your machine or in a pre-commit hook, then add the same command as a CI step so a pull request with a broken spec fails before it merges. This repository does that in its own <a href={href.dogfood} class="xref">dogfood workflow</a>, with a pinned CLI version. The step-by-step guide is <a href="/articles/lint-specs-in-ci/" class="xref">how to lint specs in CI</a>, and <a href="/cli/install/" class="xref">install the CLI</a> covers macOS, Linux and Windows.</p>
+        <p class="prose-p">Storing those files in git, reviewing the diff, and keeping them current is <a href="/articles/spec-management/" class="xref">spec management</a> (specification management).</p>
       </div>
     </section>
 

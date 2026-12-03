@@ -58,8 +58,8 @@ export const drift: DriftArticleCopy = {
         ],
         [
           'The specification lives in a tool outside the repository. A reviewer of the code change cannot see the specification diff, because the specification is not in the same commit. ',
-          page('Spec management', '/articles/spec-management/'),
-          ' is the practice of keeping that file in git, where the diff is visible.',
+          page('spec management in git', '/articles/spec-management/'),
+          ' is the practice of keeping that file in the repository, where the diff is visible.',
         ],
       ],
     },
@@ -124,7 +124,7 @@ export const drift: DriftArticleCopy = {
         ],
         [
           'That command checks structure: links, required sections, status, and an index row that does not match its feature file. It does not decide whether the code implements the requirement. A sentence that has drifted from the code still needs a person to read the diff. ',
-          page('Spec management', '/articles/spec-management/'),
+          page('spec management in git', '/articles/spec-management/'),
           ' states that limit, and the ',
           page('validators page', '/validators/'),
           ' lists drift between the specification and the code among the things the linter does not catch.',
@@ -299,7 +299,7 @@ export const drift: DriftArticleCopy = {
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/articles/spec-management/', label: 'Spec management: store, version, and review specifications as code' },
+    { href: '/articles/spec-management/', label: 'Spec management: specification management in git' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI with a spec linter' },
     { href: '/articles/acceptance-criteria/', label: 'How to write acceptance criteria AI agents can verify' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },

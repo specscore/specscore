@@ -330,13 +330,27 @@ export interface AgentsArticleCopy {
   ctaGithub: string;
 }
 
+export interface ManageToolRow {
+  name: Block;
+  store: Block;
+  version: Block;
+  review: Block;
+  check: Block;
+}
+
 export interface ManageArticleCopy {
   metaTitle: string;
   metaDescription: string;
   h1: string;
   updated: string;
+  updatedDate: string;
   breadcrumb: string;
-  hero: Block;
+  hero: Block[];
+  whatTitle: string;
+  what: Block[];
+  howTitle: string;
+  how: Block[];
+  howSteps: { title: string; body: Block }[];
   storeTitle: string;
   store: Block[];
   versionTitle: string;
@@ -347,6 +361,16 @@ export interface ManageArticleCopy {
   current: Block[];
   workflowCaption: string;
   currentAfter: Block[];
+  toolsTitle: string;
+  toolsIntro: Block[];
+  toolsLabel: string;
+  colTool: string;
+  colStore: string;
+  colVersion: string;
+  colReview: string;
+  colCheck: string;
+  toolRows: ManageToolRow[];
+  toolsAfter: Block[];
   compareTitle: string;
   compare: Block[];
   faqTitle: string;
@@ -361,6 +385,8 @@ export interface ManageArticleCopy {
     formatLicense: string;
     cli: string;
     cliLicense: string;
+    cliReadme: string;
+    initFeature: string;
     specGo39: string;
     specGo55: string;
     lintRules39: string;
@@ -373,9 +399,16 @@ export interface ManageArticleCopy {
     templateArticle: string;
     feature: string;
     plan: string;
+    specKitDocs: string;
+    specKitUpgrade: string;
     specKitSdd: string;
     openSpecCli: string;
     openSpecRepo: string;
+    kiroSpecs: string;
+    tesslTile: string;
+    bmadRepo: string;
+    tmRepo: string;
+    codespeak: string;
     tools: string;
   };
   relatedTitle: string;

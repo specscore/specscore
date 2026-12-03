@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Gestión de especificaciones: Markdown en git, lint en CI | SpecScore',
+  metaTitle: 'Gestión de especificaciones en git | SpecScore',
   metaDescription:
-    'Gestión de especificaciones con SpecScore: la especificación es Markdown en el repositorio git, una pull request la revisa, y specscore spec lint mantiene válido ese árbol en la integración continua (CI).',
-  h1: 'Gestión de especificaciones: guardar, versionar y revisar especificaciones como código',
-  updated: 'Última actualización: 9 de noviembre de 2026',
+    'Gestión de especificaciones: qué es, cómo gestionar especificaciones en git y qué herramientas las guardan, versionan y comprueban.',
+  h1: 'Gestión de especificaciones en git',
+  updated: 'Última actualización: 3 de diciembre de 2026',
+  updatedDate: '2026-12-03',
   breadcrumb: 'Artículos',
   hero: [
+    [
+      'La gestión de especificaciones es la práctica de escribir, guardar, versionar, revisar y mantener al día las especificaciones. Una especificación (spec) es el documento que dice qué debe hacer el software. ',
+      t('Desarrollo guiado por especificaciones', manageHref.sdd),
+      ' (SDD, spec-driven development) es la práctica de escribir esa especificación antes del código y tratar la especificación como la fuente de verdad. ',
+      t('Integración continua', manageHref.validators),
+      ' (CI, continuous integration) es una comprobación automática en cada cambio propuesto. Una pull request (PR) es un cambio propuesto que una persona revisa antes de que se fusione. Un documento de requisitos de producto (PRD, product requirements document) es la prosa que enuncia el problema y el alcance. ',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      ' (EARS) es un patrón de frase para un requisito. Una ',
+      t('interfaz de línea de comandos', manageHref.cli),
+      ' (CLI, command-line interface) es un programa que ejecutas en un terminal. ',
+      t('SpecScore', manageHref.whatIs),
+      ' es un formato de archivo abierto para esas especificaciones.',
+    ],
+    [
     'La gestión de especificaciones es la forma en que un equipo guarda una especificación de software, registra cada cambio, revisa ese cambio y mantiene la especificación al día. La gestión de la especificación es el mismo trabajo: una especificación es el documento que dice qué debe hacer el software, y gestionarla es cómo el documento sigue siendo localizable y fiable. Gestionar las especificaciones como código significa que esos documentos son archivos en el sistema de control de versiones, de modo que un cambio en una especificación es un commit que un revisor puede comparar. El versionado de especificaciones es el historial de esos commits, junto con el estado escrito en cada documento. Mantener las especificaciones sincronizadas con el código significa que un cambio propuesto que rompe la estructura de la especificación falla la misma comprobación automática por la que pasa el cambio de código. El ',
     t('desarrollo basado en especificaciones', manageHref.sdd),
     ' (SDD, spec-driven development) es la práctica de escribir la especificación antes del código y tratarla como la fuente de verdad. La ',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     ' (',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     ').',
+    ],
+  ],
+  whatTitle: '¿Qué es la gestión de especificaciones?',
+  what: [
+    [
+      'La gestión de especificaciones es la práctica de escribir una especificación, guardarla donde el equipo pueda encontrarla, versionar cada cambio, revisar ese cambio y mantener el documento al día. Es el mismo trabajo cuando hay más de una especificación.',
+    ],
+    [
+      'En un repositorio git la especificación es un archivo, la versión es el commit, la revisión es la pull request, y la integración continua puede comprobar que el archivo sigue coincidiendo con el formato. SpecScore hace esa comprobación con ', { c: 'specscore spec lint' }, '. Los pasos de abajo muestran cómo montarlo.',
+    ],
+  ],
+  howTitle: 'Cómo gestionar especificaciones en un repositorio con SpecScore',
+  how: [
+    [
+      'Estos pasos usan comandos de la ',
+      t('README de la CLI', manageHref.cliReadme, 'us'),
+      ' y de la ',
+      t('funcionalidad init', manageHref.initFeature, 'us'),
+      ' aprobada en ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      '. El ejemplo de integración continua es ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      ' en ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      ', que fija la CLI en ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: 'Instalar la CLI',
+      body: [
+        'La README de la CLI documenta una instalación en Linux: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows y una versión fijada están en la página de instalación. Compruébala con ', { c: 'specscore --version' }, '.',
+      ],
+    },
+    {
+      title: 'Preparar el repositorio',
+      body: [
+        'Desde la raíz del repositorio, ejecuta ', { c: 'specscore init' }, '. La funcionalidad init dice que el comando escribe ', { c: 'specscore.yaml' }, ' (el comentario de esquema en la línea 1), ', { c: 'spec/ideas/README.md' }, ' y ', { c: 'spec/features/README.md' }, ', y que una ejecución correcta deja un árbol que ', { c: 'specscore spec lint' }, ' acepta. Si ', { c: 'specscore.yaml' }, ' ya existe, el comando sale con 1 salvo que pases ', { c: '--force' }, '. En las versiones citadas abajo, ', { c: 'specscore spec lint' }, ' sube directorios hasta encontrar ', { c: 'specscore.yaml' }, ' y sale con 3 si el archivo falta.',
+      ],
+    },
+    {
+      title: 'Escribir la especificación en Markdown',
+      body: [
+        'Una funcionalidad es un directorio bajo ', { c: 'spec/features/' }, ' con un ', { c: 'README.md' }, '. Haz commit de los archivos. El historial de git es el historial de versiones. La README de la CLI también documenta ', { c: 'specscore feature list' }, '.',
+      ],
+    },
+    {
+      title: 'Revisar el cambio en una pull request',
+      body: [
+        'Abre una pull request para que una persona lea el diff. El estado ', { c: 'In Review' }, ' significa que la funcionalidad se presenta para revisión. ', { c: 'specscore spec lint' }, ' no registra que una persona haya estado de acuerdo con la prosa.',
+      ],
+    },
+    {
+      title: 'Lintear el árbol en integración continua',
+      body: [
+        'Ejecuta ', { c: 'specscore spec lint' }, ' sin flags extra. ', { c: 'dogfood.yml' }, ' lo hace en ', { c: 'pull_request' }, ' y en un push a ', { c: 'main' }, ', tras instalar la CLI con ', { c: 'SPECSCORE_VERSION' }, ' en ', { c: 'v0.39.1' }, '. El comando comprueba la estructura. No decide si el código implementa el requisito.',
+      ],
+    },
+  ],
+  toolsTitle: 'Herramientas de gestión de especificaciones comparadas',
+  toolsIntro: [
+    [
+      'Las herramientas difieren en dónde vive la especificación, qué cuenta como versión, quién revisa un cambio y si una comprobación puede hacer fallar la integración continua. Las filas son roles, no un ranking. Las dos primeras describen una categoría. Las herramientas nombradas se limitan a lo que decían sus páginas públicas el 30 de octubre de 2026, más las comprobaciones de Spec Kit y OpenSpec del 9 de noviembre de 2026 en la sección siguiente.',
+    ],
+  ],
+  toolsLabel: 'Herramientas de gestión de especificaciones por almacenamiento, versión, revisión y comprobación',
+  colTool: 'Herramienta',
+  colStore: 'Dónde se guarda',
+  colVersion: 'Cómo se versiona',
+  colReview: 'Cómo se revisa',
+  colCheck: 'Qué la comprueba',
+  toolRows: [
+    {
+      name: ['Documentos y wikis'],
+      store: ['Una página en una herramienta de escritura, fuera del repositorio de código.'],
+      version: ['El historial de páginas de esa herramienta.'],
+      review: ['Comentarios en la página.'],
+      check: ['El job de integración continua del repositorio de código no lee la página, así que un cambio de código puede fusionarse mientras la página sigue igual.'],
+    },
+    {
+      name: ['Herramientas de gestión de requisitos'],
+      store: ['Requisitos en el propio sistema de ese producto, aparte del historial git del código.'],
+      version: ['El historial de revisiones de ese producto.'],
+      review: ['Un flujo dentro de ese producto.'],
+      check: ['Esta página no nombra un proveedor. El resumen de herramientas no incluyó un producto tradicional de gestión de requisitos, así que esta página no afirma cómo uno concreto comprueba una especificación.'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('Comparación', manageHref.vsSpecKit), '. ', t('Alternativas', manageHref.altSpecKit), '.'],
+      store: ['Un directorio de funcionalidad bajo ', { c: 'specs/' }, ': ', { c: 'spec.md' }, ', ', { c: 'plan.md' }, ' y ', { c: 'tasks.md' }, '. La guía de actualización, leída el 30 de octubre de 2026, da rutas como ', { c: 'specs/001-my-feature/spec.md' }, '.'],
+      version: ['Esos archivos Markdown, si los confirmas en git. Las páginas citadas no añaden un segundo número de versión.'],
+      review: ['Una pull request, si los archivos están en el repositorio. Las páginas citadas no exigen una.'],
+      check: [{ c: '/speckit.analyze' }, ' informa de incoherencias entre la spec, el plan y las tareas en la sesión del agente, y no edita los archivos. Esa lista de comandos no describe un job de CI que ejecute ', { c: 'specscore spec lint' }, '.'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('Comparación', manageHref.vsOpenSpec), '. ', t('Alternativas', manageHref.altOpenSpec), '.'],
+      store: ['Un directorio bajo ', { c: 'openspec/changes/' }, ' con ', { c: 'proposal.md' }, ', un directorio ', { c: 'specs/' }, ', ', { c: 'design.md' }, ' y ', { c: 'tasks.md' }, '. La README, leída el 30 de octubre de 2026, muestra ', { c: 'openspec/changes/add-dark-mode/' }, '.'],
+      version: ['Esos archivos, si los confirmas en git.'],
+      review: ['Una pull request, si los archivos están en el repositorio.'],
+      check: [{ c: 'openspec validate' }, ' comprueba cambios y specs por problemas de estructura y puede salir con un código distinto de cero, también desde un script de CI. Esa comprobación es la forma de OpenSpec, no un encabezado ', { c: '### AC:' }, ' de SpecScore.'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Comparación', manageHref.vsKiro), '. ', t('Alternativas', manageHref.altKiro), '.'],
+      store: [{ c: 'requirements.md' }, ' en EARS, más ', { c: 'design.md' }, ' y ', { c: 'tasks.md' }, '. La página de feature specs se actualizó el 4 de agosto de 2026.'],
+      version: ['Esa página describe los tres archivos. No describe un commit de git como la versión.'],
+      review: ['Dentro de Kiro. Quick Spec puede ejecutar los tres sin una parada de aprobación entre ellos.'],
+      check: ['Analyze Requirements busca incoherencias, ambigüedad, restricciones en conflicto y huecos antes del diseño. Ese análisis corre dentro de Kiro.'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('Comparación', manageHref.vsTessl), '. ', t('Alternativas', manageHref.altTessl), '.'],
+      store: ['El tile de desarrollo guiado por especificaciones escribe archivos ', { c: '.spec.md' }, ' bajo ', { c: 'specs/' }, '. Las skills son archivos en el repositorio. Leído el 30 de octubre de 2026.'],
+      version: ['Esos archivos, si los confirmas en git. La README del tile no añade un segundo número de versión.'],
+      review: ['El tile orienta a un agente para escribir la spec antes del código. La README no enuncia una regla de pull request.'],
+      check: ['El tile incluye ', { c: 'scripts/validate-specs.sh' }, ' y ', { c: 'scripts/check-spec-links.sh' }, '. Sus GitHub Actions lintan el tile.'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('Comparación', manageHref.vsBmad), '. ', t('Alternativas', manageHref.altBmad), '.'],
+      store: ['Briefs, especificaciones y arquitectura que puedes llevar a un flujo que ya tienes. README leída el 30 de octubre de 2026.'],
+      version: ['La README no documenta una versión git para esos artefactos.'],
+      review: ['La README no documenta una revisión por pull request para esos artefactos.'],
+      check: ['La README no documenta un linter de formato para la integración continua.'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('Comparación', manageHref.vsTaskMaster), '. ', t('Alternativas', manageHref.altTaskMaster), '.'],
+      store: ['Un documento de requisitos de producto, a menudo en ', { c: '.taskmaster/docs/prd.txt' }, ', y luego tareas de ', { c: 'task-master parse-prd' }, '. README leída el 30 de octubre de 2026.'],
+      version: ['La README trata el documento como entrada. No describe un número de versión aparte.'],
+      review: ['La README no describe una revisión de la redacción.'],
+      check: ['La README no describe un linter para el documento de requisitos de producto.'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('Comparación', manageHref.vsCodeSpeak), '. ', t('Alternativas', manageHref.altCodeSpeak), '.'],
+      store: ['Requisitos estructurados dentro del producto, asociados al código. Sitio leído el 30 de octubre de 2026.'],
+      version: ['Dentro del producto. El sitio no describe un commit de git como la versión y no publica un repositorio de código del toolkit.'],
+      review: ['Dentro del producto. El sitio no describe una pull request.'],
+      check: ['El sitio dice que hace cumplir esos requisitos en cada cambio, dentro del producto.'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('Formato', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: ['Markdown bajo ', { c: 'spec/' }, ', más ', { c: 'specscore.yaml' }, '.'],
+      version: ['El commit de git, más la línea de estado del documento. SpecScore no añade un segundo número de versión en una funcionalidad.'],
+      review: ['El diff de la pull request. El linter no registra que una persona haya estado de acuerdo con la prosa.'],
+      check: [{ c: 'dogfood.yml' }, ' ejecuta ', { c: 'specscore spec lint' }, ' en pull requests y en pushes a main.'],
+    },
+  ],
+  toolsAfter: [
+    [
+      'La comparación más larga es el ',
+      t('resumen de herramientas', manageHref.tools),
+      '. Las páginas lado a lado empiezan en ',
+      t('/vs/', manageHref.vs),
+      '. Las guías de alternativas están en ',
+      t('/alternatives/', manageHref.alternatives),
+      '. La sección siguiente lee con más detalle las comprobaciones de Spec Kit y OpenSpec.',
+    ],
   ],
   storeTitle: 'Dónde se guarda la especificación',
   store: [
@@ -316,10 +486,28 @@ export const manage: ManageArticleCopy = {
         ' informe de una violación estructural, incluida una fila de índice que no coincide con su archivo de funcionalidad. El comando no decide si el código implementa el requisito. Una frase que se ha desviado del código sigue necesitando que una persona lea el diff.',
       ],
     },
+    {
+      q: '¿Cuál es la diferencia entre la gestión de especificaciones y la gestión de requisitos?',
+      a: [
+        'La gestión de especificaciones es escribir, guardar, versionar, revisar y mantener al día las especificaciones. La gestión de requisitos sigue requisitos sueltos, a menudo en el sistema propio de una herramienta de requisitos y no como archivos en el repositorio de código. Una especificación puede contener requisitos. En esta página, la gestión de especificaciones significa que la especificación es Markdown en git, la revisión es la pull request, y ',
+        { c: 'specscore spec lint' },
+        ' puede hacer fallar la integración continua cuando la estructura se rompe. El historial de revisiones de una herramienta de requisitos es un registro distinto de ese historial git.',
+      ],
+    },
+    {
+      q: '¿Qué herramientas se usan para la gestión de especificaciones?',
+      a: [
+        'Se usan documentos y wikis, herramientas de gestión de requisitos y herramientas de desarrollo guiado por especificaciones. Entre las herramientas cuyas páginas públicas ha leído este sitio, GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI y CodeSpeak guardan o redactan especificaciones como describe la tabla. SpecScore las guarda como Markdown en el repositorio git y las comprueba con ',
+        { c: 'specscore spec lint' },
+        '. La tabla está arriba. El ',
+        t('resumen de herramientas', manageHref.tools),
+        ' es el relato más largo.',
+      ],
+    },
   ],
   sourcesTitle: 'Fuentes',
   sourcesNote:
-    'Archivos de la CLI y catálogos de lint leídos el 9 de noviembre de 2026 en las etiquetas v0.39.1 de specscore-cli (la versión que instala dogfood.yml) y v0.55.1. Los requisitos de funcionalidad y de plan son los archivos enlazados abajo en specscore/specscore. Las páginas de la competencia se obtuvieron el mismo día.',
+    'Archivos de la CLI y catálogos de lint leídos el 9 de noviembre de 2026 en las etiquetas v0.39.1 de specscore-cli (la versión que instala dogfood.yml) y v0.55.1. Los requisitos de funcionalidad y de plan son los archivos enlazados abajo en specscore/specscore. Las páginas de la competencia se obtuvieron el mismo día. La README de la CLI y la funcionalidad init se leyeron el 3 de diciembre de 2026. La tabla usa las lecturas del resumen de herramientas del 30 de octubre de 2026.',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — valores de estado de la funcionalidad',
@@ -343,6 +531,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — referencia de SDD agéntico (/speckit.analyze)',
     openSpecCli: 'Referencia de la CLI de OpenSpec — openspec validate y openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — funcionalidad init (specscore init)',
+    specKitDocs: 'GitHub Spec Kit — documentación',
+    specKitUpgrade: 'Spec Kit — guía de actualización',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: 'Herramientas de desarrollo basado en especificaciones',
   },
   relatedTitle: 'Relacionado',
@@ -366,9 +563,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: 'Gestión de especificaciones: guardar, versionar y revisar especificaciones como código',
+  title: 'Gestión de especificaciones en git',
   summary:
-    'Gestión de especificaciones: gestionar las especificaciones como código en git, versionado de especificaciones, revisión en una pull request y mantener las especificaciones sincronizadas con el código con specscore spec lint en la integración continua (CI).',
+    'Qué es la gestión de especificaciones, cómo gestionar especificaciones en git con specscore spec lint, y cómo documentos, herramientas de requisitos y herramientas de desarrollo guiado por especificaciones las guardan, versionan, revisan y comprueban.',
 };
 
-export const relatedLabel = 'Gestión de especificaciones: guardar, versionar y revisar especificaciones como código';
+export const relatedLabel = 'Gestión de especificaciones en git';
