@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Порівняння', manageHref.vsKiro), '. ', t('Альтернативи', manageHref.altKiro), '.'],
-      store: [{ c: 'requirements.md' }, ' в EARS, плюс ', { c: 'design.md' }, ' і ', { c: 'tasks.md' }, '. Сторінку feature specs оновлено 4 серпня 2026 року.'],
+      store: [{ c: 'requirements.md' }, ' в EARS, плюс ', { c: 'design.md' }, ' і ', { c: 'tasks.md' }, '. Сторінку feature specs оновлено 15 листопада 2026 року.'],
       version: ['Ця сторінка описує три файли. Вона не описує коміт git як версію.'],
       review: ['Усередині Kiro. Quick Spec може виконати всі три без зупинки на погодження між ними.'],
       check: ['Analyze Requirements шукає невідповідності, двозначність, суперечливі обмеження і прогалини до проєктування. Цей розбір іде всередині Kiro.'],
@@ -371,7 +371,9 @@ export const manage: ManageArticleCopy = {
     [
       'Уривок нижче — кроки встановлення і lint із ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      '. Файл воркфлоу також задає дозволи, групу конкурентності і коментар про те, чому закріплення — не ',
+      '. Файл воркфлоу також задає ',
+      { c: 'workflow_dispatch' },
+      ', дозволи, групу конкурентності і коментар про те, чому закріплення — не ',
       { c: 'latest' },
       '. Ці рядки тут опущено. Команди — ті, які виконує цей файл.',
     ],

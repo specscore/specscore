@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('代替', manageHref.altKiro), '.'],
-      store: ['EARS の ', { c: 'requirements.md' }, ' に加え、', { c: 'design.md' }, ' と ', { c: 'tasks.md' }, '。機能 spec のページは 2026年8月4日に更新されました。'],
+      store: ['EARS の ', { c: 'requirements.md' }, ' に加え、', { c: 'design.md' }, ' と ', { c: 'tasks.md' }, '。機能 spec のページは 2026年11月15日に更新されました。'],
       version: ['そのページは 3 つのファイルを説明します。版として git のコミットは説明しません。'],
       review: ['Kiro の中。Quick Spec は、間に承認の停止なしで 3 つを実行できます。'],
       check: ['Analyze Requirements は、設計の前に不整合、曖昧さ、相反する制約、欠落を探します。その分析は Kiro の中で走ります。'],
@@ -370,7 +370,9 @@ export const manage: ManageArticleCopy = {
     [
       '下の抜粋は、',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      ' のインストールと lint のステップです。ワークフローのファイルは、権限、並行性グループ、ピンが ',
+      ' のインストールと lint のステップです。ワークフローのファイルは、',
+      { c: 'workflow_dispatch' },
+      '、権限、並行性グループ、ピンが ',
       { c: 'latest' },
       ' ではない理由のコメントも設定します。それらの行は、ここでは省いています。コマンドは、そのファイルが実行するものです。',
     ],

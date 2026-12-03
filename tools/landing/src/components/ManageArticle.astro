@@ -68,7 +68,7 @@ const canonical = `https://specscore.md${localeHref(locale, '/articles/spec-mana
 const mdHref = manageArticleMdHref(locale);
 ---
 
-<BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang={lang}>
+<BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang={lang} ogType="article">
   <link slot="head" rel="alternate" type="text/markdown" href={mdHref} />
   <SiteHeader />
 

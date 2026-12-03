@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Vergleich', manageHref.vsKiro), '. ', t('Alternativen', manageHref.altKiro), '.'],
-      store: [{ c: 'requirements.md' }, ' in EARS, plus ', { c: 'design.md' }, ' und ', { c: 'tasks.md' }, '. Die Feature-Specs-Seite wurde am 4. August 2026 aktualisiert.'],
+      store: [{ c: 'requirements.md' }, ' in EARS, plus ', { c: 'design.md' }, ' und ', { c: 'tasks.md' }, '. Die Feature-Specs-Seite wurde am 15. November 2026 aktualisiert.'],
       version: ['Diese Seite beschreibt die drei Dateien. Sie beschreibt keinen Git-Commit als Version.'],
       review: ['Innerhalb von Kiro. Quick Spec kann alle drei ohne einen Freigabestopp dazwischen ausführen.'],
       check: ['Analyze Requirements sucht Widersprüche, Mehrdeutigkeit, widersprüchliche Einschränkungen und Lücken vor dem Design. Diese Analyse läuft innerhalb von Kiro.'],
@@ -371,7 +371,9 @@ export const manage: ManageArticleCopy = {
     [
       'Der Auszug unten zeigt die Installations- und Lint-Schritte aus ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      '. Die Workflow-Datei setzt außerdem Berechtigungen, eine Concurrency-Gruppe und einen Kommentar, warum der Pin nicht ',
+      '. Die Workflow-Datei setzt außerdem ',
+      { c: 'workflow_dispatch' },
+      ', Berechtigungen, eine Concurrency-Gruppe und einen Kommentar, warum der Pin nicht ',
       { c: 'latest' },
       ' ist. Diese Zeilen sind hier weggelassen. Die Befehle sind die, die diese Datei ausführt.',
     ],

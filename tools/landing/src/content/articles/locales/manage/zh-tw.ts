@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
-      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能規格頁更新於 2026年8月4日。'],
+      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能規格頁更新於 2026年11月15日。'],
       version: ['該頁描述這三個檔案。它沒有把 git 提交描述為版本。'],
       review: ['在 Kiro 內部。Quick Spec 可以連續產生三者，中間沒有核准停頓。'],
       check: ['Analyze Requirements 在設計之前尋找不一致、含糊、相互衝突的約束和缺口。該分析在 Kiro 內部執行。'],
@@ -370,7 +370,9 @@ export const manage: ManageArticleCopy = {
     [
       '下面的摘錄是 ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      ' 裡的安裝與檢查步驟。工作流程檔案還設定權限、一個並行群組，以及一條說明為何釘選不是 ',
+      ' 裡的安裝與檢查步驟。工作流程檔案還設定 ',
+      { c: 'workflow_dispatch' },
+      '、權限、一個並行群組，以及一條說明為何釘選不是 ',
       { c: 'latest' },
       ' 的註解。那些行在這裡省略。命令就是該檔案所執行的命令。',
     ],

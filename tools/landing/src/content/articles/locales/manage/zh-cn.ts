@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('对比', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
-      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能规格页更新于 2026年8月4日。'],
+      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能规格页更新于 2026年11月15日。'],
       version: ['该页描述这三个文件。它没有把 git 提交描述为版本。'],
       review: ['在 Kiro 内部。Quick Spec 可以连续生成三者，中间没有批准停顿。'],
       check: ['Analyze Requirements 在设计之前查找不一致、含糊、相互冲突的约束和缺口。该分析在 Kiro 内部运行。'],
@@ -370,7 +370,9 @@ export const manage: ManageArticleCopy = {
     [
       '下面的摘录是 ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      ' 里的安装与检查步骤。工作流文件还设置权限、一个并发组，以及一条说明为何钉扎不是 ',
+      ' 里的安装与检查步骤。工作流文件还设置 ',
+      { c: 'workflow_dispatch' },
+      '、权限、一个并发组，以及一条说明为何钉扎不是 ',
       { c: 'latest' },
       ' 的注释。那些行在这里省略。命令就是该文件所运行的命令。',
     ],

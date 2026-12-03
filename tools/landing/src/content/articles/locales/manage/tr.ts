@@ -158,7 +158,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Karşılaştırma', manageHref.vsKiro), '. ', t('Alternatifler', manageHref.altKiro), '.'],
-      store: ['EARS ile ', { c: 'requirements.md' }, ', artı ', { c: 'design.md' }, ' ve ', { c: 'tasks.md' }, '. Özellik spec sayfası 4 Ağustos 2026’da güncellendi.'],
+      store: ['EARS ile ', { c: 'requirements.md' }, ', artı ', { c: 'design.md' }, ' ve ', { c: 'tasks.md' }, '. Özellik spec sayfası 15 Kasım 2026’da güncellendi.'],
       version: ['Bu sayfa üç dosyayı anlatır. Sürüm olarak bir git commit’i anlatmaz.'],
       review: ['Kiro’nun içinde. Quick Spec üçünü arada bir onay durağı olmadan çalıştırabilir.'],
       check: ['Analyze Requirements, tasarımdan önce tutarsızlık, belirsizlik, çelişen kısıtlar ve boşluklar arar. Bu çözümleme Kiro’nun içinde çalışır.'],
@@ -371,7 +371,9 @@ export const manage: ManageArticleCopy = {
     [
       'Aşağıdaki alıntı, ',
       t('dogfood.yml', manageHref.dogfood, 'us'),
-      ' dosyasındaki kurulum ve lint adımlarıdır. İş akışı dosyası ayrıca izinleri, bir eşzamanlılık grubunu ve sabitlemenin neden ',
+      ' dosyasındaki kurulum ve lint adımlarıdır. İş akışı dosyası ayrıca ',
+      { c: 'workflow_dispatch' },
+      ' tetikleyicisini, izinleri, bir eşzamanlılık grubunu ve sabitlemenin neden ',
       { c: 'latest' },
       ' olmadığını anlatan bir yorumu ayarlar. Bu satırlar burada atlanır. Komutlar, o dosyanın çalıştırdığı komutlardır.',
     ],
