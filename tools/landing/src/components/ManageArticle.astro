@@ -77,8 +77,37 @@ const mdHref = manageArticleMdHref(locale);
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href={articlesIndexHref(locale)} class="xref">{page.breadcrumb}</a></p>
         <h1 id="article-title" class="hero__headline">{page.h1}</h1>
-        <p class="hero__sub"><Inlines parts={localize(page.hero)} /></p>
-        <p class="article-updated">{page.updated}</p>
+        {page.hero.map((paragraph, index) => (
+          <p class={index === 0 ? 'hero__sub' : 'prose-p'}><Inlines parts={localize(paragraph)} /></p>
+        ))}
+        <p class="article-updated"><time datetime={page.updatedDate}>{page.updated}</time></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what-title">
+      <div class="section-inner section-inner--prose">
+        <h2 id="what-title" class="section-title">{page.whatTitle}</h2>
+        {page.what.map((paragraph) => (
+          <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-inner section-inner--prose">
+        <h2 id="how-title" class="section-title">{page.howTitle}</h2>
+        {page.how.map((paragraph) => (
+          <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+        ))}
+        <ol class="steps">
+          {page.howSteps.map((step) => (
+            <li>
+              <strong>{step.title}.</strong>
+              {' '}
+              <Inlines parts={localize(step.body)} />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
@@ -125,6 +154,42 @@ const mdHref = manageArticleMdHref(locale);
       </div>
     </section>
 
+    <section class="section" aria-labelledby="tools-title">
+      <div class="section-inner section-inner--prose">
+        <h2 id="tools-title" class="section-title">{page.toolsTitle}</h2>
+        {page.toolsIntro.map((paragraph) => (
+          <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+        ))}
+        <div class="table-wrap">
+          <table class="compare-table" aria-label={page.toolsLabel}>
+            <thead>
+              <tr>
+                <th scope="col">{page.colTool}</th>
+                <th scope="col">{page.colStore}</th>
+                <th scope="col">{page.colVersion}</th>
+                <th scope="col">{page.colReview}</th>
+                <th scope="col">{page.colCheck}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.toolRows.map((row) => (
+                <tr>
+                  <th scope="row"><Inlines parts={localize(row.name)} /></th>
+                  <td><Inlines parts={localize(row.store)} /></td>
+                  <td><Inlines parts={localize(row.version)} /></td>
+                  <td><Inlines parts={localize(row.review)} /></td>
+                  <td><Inlines parts={localize(row.check)} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {page.toolsAfter.map((paragraph) => (
+          <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+        ))}
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="compare-title">
       <div class="section-inner section-inner--prose">
         <h2 id="compare-title" class="section-title">{page.compareTitle}</h2>
@@ -139,8 +204,8 @@ const mdHref = manageArticleMdHref(locale);
         <h2 id="faq-title" class="section-title">{page.faqTitle}</h2>
         {page.faqs.map((faq) => (
           <div class="faq-item">
-            <h3 class="faq-item__q">{faq.q}</h3>
-            <p class="faq-item__a"><Inlines parts={localize(faq.a)} /></p>
+            <h2 class="faq-item__q">{faq.q}</h2>
+            <div class="faq-item__a"><p><Inlines parts={localize(faq.a)} /></p></div>
           </div>
         ))}
       </div>
@@ -219,6 +284,43 @@ const mdHref = manageArticleMdHref(locale);
     color: var(--mid-ink);
     line-height: 1.55;
   }
+  .hero .prose-p {
+    margin-top: var(--space-3);
+    font-size: 1.05rem;
+  }
+  .steps {
+    margin: var(--space-3) 0 0;
+    padding-left: 1.25rem;
+    color: var(--mid-ink);
+    line-height: 1.65;
+  }
+  .steps li { margin-bottom: var(--space-3); }
+  .steps li:last-child { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: var(--space-3) 0; }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    min-width: 52rem;
+  }
+  .compare-table th,
+  .compare-table td {
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+  .compare-table thead th {
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mid-ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .compare-table tbody th { font-weight: 600; color: var(--ink); }
   .article-updated {
     margin-top: var(--space-3);
     font-family: var(--font-code);

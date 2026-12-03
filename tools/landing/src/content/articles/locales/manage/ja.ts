@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: '仕様管理：git の Markdown 仕様を CI でリントする | SpecScore',
+  metaTitle: 'gitでの仕様管理 | SpecScore',
   metaDescription:
-    'SpecScore の仕様管理。仕様は git リポジトリの Markdown であり、プルリクエストがそれをレビューし、specscore spec lint が継続的インテグレーション（CI）でそのツリーを妥当なまま保ちます。',
-  h1: '仕様管理：仕様をコードとして保存し、バージョン管理し、レビューする',
-  updated: '最終更新: 2026年11月9日',
+    '仕様管理とは何か、gitで仕様をどう管理するか、どのツールが仕様を保存し、版を追い、検査するか。',
+  h1: 'gitでの仕様管理',
+  updated: '最終更新: 2026年12月3日',
+  updatedDate: '2026-12-03',
   breadcrumb: '記事',
   hero: [
+    [
+      '仕様管理とは、仕様を書き、保存し、版を追い、レビューし、最新に保つ実践です。仕様 (spec) とは、ソフトウェアが何をしなければならないかを述べる文書です。',
+      t('仕様駆動開発', manageHref.sdd),
+      ' (SDD, spec-driven development) とは、その仕様をコードの前に書き、仕様を真実の源として扱う実践です。',
+      t('継続的インテグレーション', manageHref.validators),
+      ' (CI, continuous integration) とは、提案された変更のたびに走る自動の検査です。プルリクエスト (PR) とは、マージの前に人がレビューする提案された変更です。製品要求文書 (PRD, product requirements document) とは、問題と範囲を述べる散文です。',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      ' (EARS) とは、要求のための文の型です。',
+      t('コマンドラインインタフェース', manageHref.cli),
+      ' (CLI, command-line interface) とは、端末で実行するプログラムです。',
+      t('SpecScore', manageHref.whatIs),
+      ' は、それらの仕様のための開かれたファイル形式です。',
+    ],
+    [
     '仕様管理とは、チームがソフトウェアの仕様を保存し、各変更を記録し、その変更をレビューし、仕様を最新に保つやり方です。仕様の管理は同じ仕事です。仕様とは、ソフトウェアが何をしなければならないかを述べる文書であり、それを管理するとは、その文書が見つけられ、信頼できるままになることです。仕様をコードとして管理するとは、それらの文書がバージョン管理システムのファイルであることであり、仕様への変更はレビューアが diff できるコミットです。仕様のバージョン管理とは、それらのコミットの履歴と、各文書に書かれた状態とを合わせたものです。仕様をコードと同期したまま保つとは、仕様の構造を壊す提案された変更が、コードの変更が通るのと同じ自動検査で失敗することです。',
     t('仕様駆動開発', manageHref.sdd),
     '（SDD、spec-driven development）は、コードの前に仕様を書き、仕様を真実の源として扱うやり方です。',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     '（',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     '）にあります。',
+    ],
+  ],
+  whatTitle: '仕様管理とは何ですか',
+  what: [
+    [
+      '仕様管理とは、仕様を書き、チームが見つけられる場所に保存し、各変更の版を追い、その変更をレビューし、文書を最新に保つ実践です。仕様が複数でも同じ仕事です。',
+    ],
+    [
+      'git リポジトリでは、仕様はファイルであり、版はコミットであり、レビューはプルリクエストであり、継続的インテグレーションはファイルがまだ形式に合うかを検査できます。SpecScore はその検査を ', { c: 'specscore spec lint' }, ' で行います。下の手順はその設定です。',
+    ],
+  ],
+  howTitle: 'SpecScore でリポジトリの仕様を管理する手順',
+  how: [
+    [
+      'これらの手順は ',
+      t('CLI README', manageHref.cliReadme, 'us'),
+      ' のコマンドと、承認済みの ',
+      t('init 機能', manageHref.initFeature, 'us'),
+      ' を使います。その機能は ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      ' にあります。継続的インテグレーションの例は ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      ' で、これは ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      ' にあり、CLI を次に固定します: ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: 'CLI をインストールする',
+      body: [
+        'CLI README は Linux のインストールを記します: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '。macOS、Windows、固定した版はインストールのページにあります。', { c: 'specscore --version' }, ' で確認します。',
+      ],
+    },
+    {
+      title: 'リポジトリを用意する',
+      body: [
+        'リポジトリのルートで ', { c: 'specscore init' }, ' を実行します。init 機能は、コマンドが ', { c: 'specscore.yaml' }, '（1 行目のスキーマコメント）、', { c: 'spec/ideas/README.md' }, '、', { c: 'spec/features/README.md' }, ' を書き、成功した実行は ', { c: 'specscore spec lint' }, ' が受け入れる木を残す、と述べます。', { c: 'specscore.yaml' }, ' が既にあるときは、', { c: '--force' }, ' を渡さない限りコマンドは 1 で終わります。下で引用する版では、', { c: 'specscore spec lint' }, ' は ', { c: 'specscore.yaml' }, ' を見つけるまで上へ歩き、ファイルが無いときは 3 で終わります。',
+      ],
+    },
+    {
+      title: '仕様を Markdown として書く',
+      body: [
+        '機能は ', { c: 'spec/features/' }, ' の下の、', { c: 'README.md' }, ' を持つディレクトリです。ファイルをコミットします。git の履歴が版の履歴です。CLI README は ', { c: 'specscore feature list' }, ' も記します。',
+      ],
+    },
+    {
+      title: '変更をプルリクエストでレビューする',
+      body: [
+        '人が diff を読むためにプルリクエストを開きます。状態 ', { c: 'In Review' }, ' は、機能がレビューに出されていることを意味します。', { c: 'specscore spec lint' }, ' は、人が散文に同意したことを記録しません。',
+      ],
+    },
+    {
+      title: '継続的インテグレーションで木をリントする',
+      body: [
+        '追加のフラグなしで ', { c: 'specscore spec lint' }, ' を実行します。', { c: 'dogfood.yml' }, ' は、', { c: 'SPECSCORE_VERSION' }, ' を ', { c: 'v0.39.1' }, ' にして CLI をインストールしたあと、', { c: 'pull_request' }, ' と ', { c: 'main' }, ' への push でそれを行います。コマンドは構造を検査します。コードが要求を実装しているかは決めません。',
+      ],
+    },
+  ],
+  toolsTitle: '仕様管理ツールの比較',
+  toolsIntro: [
+    [
+      'ツールは、仕様がどこにあるか、何が版になるか、誰が変更をレビューするか、検査が継続的インテグレーションを失敗させられるかで違います。行は順位ではなく役割です。最初の 2 行は分類です。名前のある仕様駆動のツールは、2026年10月30日に公開ページが述べていたことと、次の節にある 2026年11月9日の Spec Kit と OpenSpec の検査に限ります。',
+    ],
+  ],
+  toolsLabel: '保存、版、レビュー、検査による仕様管理ツール',
+  colTool: 'ツール',
+  colStore: '保存',
+  colVersion: '版',
+  colReview: 'レビュー',
+  colCheck: '検査',
+  toolRows: [
+    {
+      name: ['文書とウィキ'],
+      store: ['コードのリポジトリの外にある、執筆ツールのページ。'],
+      version: ['そのツール自身のページ履歴。'],
+      review: ['ページ上のコメント。'],
+      check: ['コードのリポジトリの継続的インテグレーションのジョブはそのページを読まないので、コードの変更はマージでき、ページは元のまま残り得ます。'],
+    },
+    {
+      name: ['要求管理ツール'],
+      store: ['コードの git 履歴とは別の、その製品自身のシステムにある要求。'],
+      version: ['その製品の改訂履歴。'],
+      review: ['その製品の中の流れ。'],
+      check: ['このページは販売者の名を挙げません。ツール一覧は伝統的な要求管理製品を含まなかったので、このページは名のある製品が仕様をどう検査するかを主張しません。'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('比較', manageHref.vsSpecKit), '. ', t('代替', manageHref.altSpecKit), '.'],
+      store: [{ c: 'specs/' }, ' の下の機能ディレクトリ: ', { c: 'spec.md' }, '、', { c: 'plan.md' }, '、', { c: 'tasks.md' }, '。2026年10月30日に読んだアップグレード案内は ', { c: 'specs/001-my-feature/spec.md' }, ' のようなパスを示します。'],
+      version: ['それらの Markdown ファイルをコミットした場合。引用したページは第二の版番号を足しません。'],
+      review: ['ファイルがリポジトリにあるならプルリクエスト。引用したページはそれを要求しません。'],
+      check: [{ c: '/speckit.analyze' }, ' は、エージェントのセッションで spec、計画、タスクの間の不整合を報告し、ファイルを編集しません。そのコマンド一覧は ', { c: 'specscore spec lint' }, ' を走らせる CI ジョブを説明しません。'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('比較', manageHref.vsOpenSpec), '. ', t('代替', manageHref.altOpenSpec), '.'],
+      store: [{ c: 'proposal.md' }, '、', { c: 'specs/' }, ' ディレクトリ、', { c: 'design.md' }, '、', { c: 'tasks.md' }, ' を持つ ', { c: 'openspec/changes/' }, ' の下のディレクトリ。2026年10月30日に読んだ README は ', { c: 'openspec/changes/add-dark-mode/' }, ' を示します。'],
+      version: ['それらのファイルをコミットした場合。'],
+      review: ['ファイルがリポジトリにあるならプルリクエスト。'],
+      check: [{ c: 'openspec validate' }, ' は変更と spec の構造上の問題を検査し、ゼロ以外のコードで終われます。CI のスクリプトからもです。その検査は OpenSpec の形であり、SpecScore の ', { c: '### AC:' }, ' 見出しではありません。'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('代替', manageHref.altKiro), '.'],
+      store: ['EARS の ', { c: 'requirements.md' }, ' に加え、', { c: 'design.md' }, ' と ', { c: 'tasks.md' }, '。機能 spec のページは 2026年8月4日に更新されました。'],
+      version: ['そのページは 3 つのファイルを説明します。版として git のコミットは説明しません。'],
+      review: ['Kiro の中。Quick Spec は、間に承認の停止なしで 3 つを実行できます。'],
+      check: ['Analyze Requirements は、設計の前に不整合、曖昧さ、相反する制約、欠落を探します。その分析は Kiro の中で走ります。'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('比較', manageHref.vsTessl), '. ', t('代替', manageHref.altTessl), '.'],
+      store: ['仕様駆動開発のタイルは ', { c: 'specs/' }, ' の下に ', { c: '.spec.md' }, ' を書きます。スキルはリポジトリのファイルです。2026年10月30日に読みました。'],
+      version: ['それらのファイルをコミットした場合。タイルの README は第二の版番号を足しません。'],
+      review: ['タイルは、コードの前に spec を書くようエージェントを導きます。README はプルリクエストの規則を述べません。'],
+      check: ['タイルは ', { c: 'scripts/validate-specs.sh' }, ' と ', { c: 'scripts/check-spec-links.sh' }, ' を含みます。その GitHub Actions はタイルをリントします。'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('比較', manageHref.vsBmad), '. ', t('代替', manageHref.altBmad), '.'],
+      store: ['すでに持つ流れへ持ち運べるブリーフ、仕様、アーキテクチャ。README は 2026年10月30日に読みました。'],
+      version: ['README はそれらの成果物の git の版を文書化しません。'],
+      review: ['README はそれらの成果物のプルリクエストによるレビューを文書化しません。'],
+      check: ['README は継続的インテグレーションのための形式リンターを文書化しません。'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('比較', manageHref.vsTaskMaster), '. ', t('代替', manageHref.altTaskMaster), '.'],
+      store: ['しばしば ', { c: '.taskmaster/docs/prd.txt' }, ' にある製品要求文書と、その後の ', { c: 'task-master parse-prd' }, ' によるタスク。README は 2026年10月30日に読みました。'],
+      version: ['README は文書を入力として扱います。別の版番号は説明しません。'],
+      review: ['README は文言のレビューを説明しません。'],
+      check: ['README は製品要求文書のリンターを説明しません。'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('比較', manageHref.vsCodeSpeak), '. ', t('代替', manageHref.altCodeSpeak), '.'],
+      store: ['製品の中にあり、コードに対応づけられた構造化された要求。サイトは 2026年10月30日に読みました。'],
+      version: ['製品の中。サイトは版として git のコミットを説明せず、ツールキットのソースリポジトリを公開しません。'],
+      review: ['製品の中。サイトはプルリクエストを説明しません。'],
+      check: ['サイトは、それらの要求を変更のたびに、製品の中で強制すると述べます。'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('形式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: [{ c: 'spec/' }, ' の下の Markdown と ', { c: 'specscore.yaml' }, '。'],
+      version: ['git のコミットと、文書の状態の行。SpecScore は機能に第二の版番号を足しません。'],
+      review: ['プルリクエストの diff。リンターは、人が散文に同意したことを記録しません。'],
+      check: [{ c: 'dogfood.yml' }, ' は、プルリクエストと main への push で ', { c: 'specscore spec lint' }, ' を実行します。'],
+    },
+  ],
+  toolsAfter: [
+    [
+      'より長い比較は',
+      t('ツール一覧', manageHref.tools),
+      'です。並べたページは ',
+      t('/vs/', manageHref.vs),
+      ' から始まります。代替の案内は ',
+      t('/alternatives/', manageHref.alternatives),
+      ' にあります。次の節は Spec Kit と OpenSpec の検査をより近く読みます。',
+    ],
   ],
   storeTitle: '仕様を保存する場所',
   store: [
@@ -314,10 +484,28 @@ export const manage: ManageArticleCopy = {
         ' が構造違反を報告したときは、機能ファイルと一致しないインデックスの行を含めて、プルリクエストを失敗させます。コマンドは、コードが要件を実装しているかを決めません。コードからずれてしまった文は、いまも人が diff を読む必要があります。',
       ],
     },
+    {
+      q: '仕様管理と要求管理の違いは何ですか',
+      a: [
+        '仕様管理とは、仕様を書き、保存し、版を追い、レビューし、最新に保つことです。要求管理は個々の要求を追います。多くの場合、コードのリポジトリのファイルとしてではなく、要求ツール自身のシステムの中です。仕様は要求を含められます。このページで仕様管理とは、仕様が git の Markdown であり、レビューがプルリクエストであり、',
+        { c: 'specscore spec lint' },
+        ' が構造の破れで継続的インテグレーションを失敗させられることです。要求ツールの改訂履歴は、その git の履歴とは別の記録です。',
+      ],
+    },
+    {
+      q: '仕様管理にはどのツールを使いますか',
+      a: [
+        '文書とウィキ、要求管理ツール、仕様駆動開発のツールが使われます。このサイトが公開ページを読んだツールのうち、GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI、CodeSpeak は、表が述べるとおりに仕様を保存し、または下書きします。SpecScore はそれらを git リポジトリの Markdown として保存し、',
+        { c: 'specscore spec lint' },
+        ' で検査します。表は上にあります。',
+        t('ツール一覧', manageHref.tools),
+        ' がより長い説明です。',
+      ],
+    },
   ],
   sourcesTitle: '出典',
   sourcesNote:
-    'CLI のファイルと lint カタログは、2026年11月9日、specscore-cli のタグ v0.39.1（dogfood.yml がインストールする版）と v0.55.1 で読みました。機能とプランの要件は、下にリンクした specscore/specscore のファイルです。競合のページは、同じ日に取得しました。',
+    'CLI のファイルと lint カタログは、2026年11月9日、specscore-cli のタグ v0.39.1（dogfood.yml がインストールする版）と v0.55.1 で読みました。機能とプランの要件は、下にリンクした specscore/specscore のファイルです。競合のページは、同じ日に取得しました。 CLI README と init 機能は 2026年12月3日に読みました。比較表は 2026年10月30日のツール一覧の読みを使います。',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — 機能の状態の値',
@@ -341,6 +529,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — エージェント型 SDD のリファレンス（/speckit.analyze）',
     openSpecCli: 'OpenSpec の CLI リファレンス — openspec validate と openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — init 機能 (specscore init)',
+    specKitDocs: 'GitHub Spec Kit — ドキュメント',
+    specKitUpgrade: 'Spec Kit — アップグレード案内',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: '仕様駆動開発ツール',
   },
   relatedTitle: '関連',
@@ -364,9 +561,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: '仕様管理：仕様をコードとして保存し、バージョン管理し、レビューする',
+  title: 'gitでの仕様管理',
   summary:
-    '仕様管理と仕様の管理。git で仕様をコードとして管理すること、仕様のバージョン管理、プルリクエストでのレビュー、そして継続的インテグレーション（CI）の specscore spec lint で仕様をコードと同期したまま保つこと。',
+    '仕様管理とは何か、specscore spec lint で git の仕様をどう管理するか、文書、要求管理ツール、仕様駆動のツールが仕様をどう保存し、版を追い、レビューし、検査するか。',
 };
 
-export const relatedLabel = '仕様管理：仕様をコードとして保存し、バージョン管理し、レビューする';
+export const relatedLabel = 'gitでの仕様管理';

@@ -12,7 +12,7 @@ Astro file-based routes. One file per route.
 | `articles/lint-specs-in-ci/index.astro` | `/articles/lint-specs-in-ci/` | How to lint specifications in CI. |
 | `articles/feature-spec-template/index.astro` | `/articles/feature-spec-template/` | A PRD and feature spec template in Markdown for AI coding. |
 | `articles/claude-code-specs/index.astro` | `/articles/claude-code-specs/` | Spec-driven development with Claude Code and Cursor. |
-| `articles/spec-management/index.astro` | `/articles/spec-management/` | Spec management: store, version, and review specifications as Markdown in git, and lint them in CI. |
+| `articles/spec-management/index.astro` | `/articles/spec-management/` | Spec management and specification management: how to manage specifications in git, and how tools store, version, review, and check them. |
 | `articles/spec-drift/index.astro` | `/articles/spec-drift/` | Spec drift: how to keep specs and code in sync. English only (`DriftArticle.astro`, copy in `content/articles/locales/drift/`). |
 | `articles/tessl/index.astro` | `/articles/tessl/` | What is Tessl? English only (`TesslArticle.astro`, copy in `content/articles/locales/tessl/`). |
 | `articles/codespeak/index.astro` | `/articles/codespeak/` | What is CodeSpeak? English only (`CodeSpeakArticle.astro`, copy in `content/articles/locales/codespeak/`). |

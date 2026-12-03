@@ -506,6 +506,8 @@ export const page: RoundupPage = {
           { c: 'openspec validate' },
           ' is the closest structural check among the other tools here; it checks OpenSpec’s own change shape. The individual comparisons start at ',
           t('/vs/', '/vs/'),
+          '. Storing that tree in git, reviewing the diff, and keeping it current is ',
+          t('spec management', '/articles/spec-management/'),
           '.',
         ],
       ],

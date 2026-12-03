@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: '规格管理：git 里的 Markdown 规格，在 CI 中检查 | SpecScore',
+  metaTitle: 'git 中的规格管理 | SpecScore',
   metaDescription:
-    '用 SpecScore 做规格管理：规格是 git 仓库里的 Markdown，拉取请求审查它，specscore spec lint 在持续集成（CI）里让该树保持有效。',
-  h1: '规格管理：把规格当作代码来存放、版本管理并审查',
-  updated: '最近更新：2026年11月9日',
+    '规格管理是什么，如何在 git 中管理规格，以及哪些工具负责存储、版本和检查。',
+  h1: 'git 中的规格管理',
+  updated: '最近更新：2026年12月3日',
+  updatedDate: '2026-12-03',
   breadcrumb: '文章',
   hero: [
+    [
+      '规格管理是编写、存储、版本化、审查并保持规格最新的实践。规格（spec）是说明软件必须做什么的文档。',
+      t('规格驱动开发', manageHref.sdd),
+      '（SDD，spec-driven development）是在写代码之前先写该规格，并把规格当作事实来源的实践。',
+      t('持续集成', manageHref.validators),
+      '（CI，continuous integration）是对每一项提议的变更自动运行的检查。拉取请求（PR，pull request）是合并前由人审查的提议变更。产品需求文档（PRD，product requirements document）是陈述问题和范围的散文。',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      '（EARS）是需求的一种句式。',
+      t('命令行界面', manageHref.cli),
+      '（CLI，command-line interface）是你在终端里运行的程序。',
+      t('SpecScore', manageHref.whatIs),
+      ' 是这些规格的开放文件格式。',
+    ],
+    [
     '规格管理是团队存放一份软件规格、记录每一次变更、审查该变更，并让规格保持最新的方式。对规格的管理是同一项工作：规格是说明软件必须做什么的文档，管理它，是让这份文档仍然找得到、仍然可信。把规格当作代码来管理，是说这些文档是版本控制系统里的文件，因此规格的一次变更就是审阅者能够 diff 的一次提交。规格的版本管理，是这些提交的历史，加上写在每份文档上的状态。让规格与代码保持同步，是说一项破坏规格结构的提议变更，会在代码变更所经过的同一项自动检查上失败。',
     t('规范驱动开发', manageHref.sdd),
     '（SDD，spec-driven development）是在写代码之前写下规格，并把规格当作事实来源。',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     '（',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     '）。',
+    ],
+  ],
+  whatTitle: '什么是规格管理？',
+  what: [
+    [
+      '规格管理是编写一份规格、把它存在团队找得到的地方、为每次变更做版本、审查那次变更，并保持文档最新的实践。多份规格也是同一项工作。',
+    ],
+    [
+      '在 git 仓库里，规格是文件，版本是提交，审查是拉取请求，持续集成可以检查文件是否仍然符合格式。SpecScore 用 ', { c: 'specscore spec lint' }, ' 做这项检查。下面的步骤说明如何建立它。',
+    ],
+  ],
+  howTitle: '如何用 SpecScore 在仓库里管理规格',
+  how: [
+    [
+      '这些步骤使用 ',
+      t('CLI README', manageHref.cliReadme, 'us'),
+      ' 里的命令，以及已批准的 ',
+      t('init 功能', manageHref.initFeature, 'us'),
+      '。该功能位于 ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      '。持续集成的例子是 ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      '，它位于 ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      '，并把 CLI 固定为 ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: '安装 CLI',
+      body: [
+        'CLI README 记录了 Linux 安装：', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '。macOS、Windows 和固定版本在安装页。用 ', { c: 'specscore --version' }, ' 确认。',
+      ],
+    },
+    {
+      title: '准备仓库',
+      body: [
+        '在仓库根目录运行 ', { c: 'specscore init' }, '。init 功能说明该命令会写入 ', { c: 'specscore.yaml' }, '（第 1 行的模式注释）、', { c: 'spec/ideas/README.md' }, ' 和 ', { c: 'spec/features/README.md' }, '，并且成功运行后留下 ', { c: 'specscore spec lint' }, ' 能接受的树。如果 ', { c: 'specscore.yaml' }, ' 已存在，除非传入 ', { c: '--force' }, '，命令以 1 退出。下面引用的版本里，', { c: 'specscore spec lint' }, ' 会向上查找 ', { c: 'specscore.yaml' }, '，文件缺失时以 3 退出。',
+      ],
+    },
+    {
+      title: '用 Markdown 写规格',
+      body: [
+        '一个功能是 ', { c: 'spec/features/' }, ' 下带 ', { c: 'README.md' }, ' 的目录。提交这些文件。git 历史就是版本历史。CLI README 也记录了 ', { c: 'specscore feature list' }, '。',
+      ],
+    },
+    {
+      title: '在拉取请求里审查变更',
+      body: [
+        '打开拉取请求，让人阅读 diff。状态 ', { c: 'In Review' }, ' 表示该功能已提交审查。', { c: 'specscore spec lint' }, ' 不记录某人同意了正文。',
+      ],
+    },
+    {
+      title: '在持续集成里检查这棵树',
+      body: [
+        '不加额外标志运行 ', { c: 'specscore spec lint' }, '。', { c: 'dogfood.yml' }, ' 在把 CLI 的 ', { c: 'SPECSCORE_VERSION' }, ' 设为 ', { c: 'v0.39.1' }, ' 并安装之后，于 ', { c: 'pull_request' }, ' 和推送到 ', { c: 'main' }, ' 时这样做。该命令检查结构。它不判断代码是否实现了需求。',
+      ],
+    },
+  ],
+  toolsTitle: '规格管理工具比较',
+  toolsIntro: [
+    [
+      '这些工具的差别在于规格放在哪里、什么算作版本、谁审查变更，以及检查能否让持续集成失败。各行是角色，不是排名。前两行描述类别。点名的规格驱动工具仅限于它们的公开页面在 2026年10月30日所说的内容，以及下一节里 2026年11月9日对 Spec Kit 和 OpenSpec 的检查。',
+    ],
+  ],
+  toolsLabel: '按存储、版本、审查和检查比较规格管理工具',
+  colTool: '工具',
+  colStore: '存储',
+  colVersion: '版本',
+  colReview: '审查',
+  colCheck: '检查',
+  toolRows: [
+    {
+      name: ['文档和维基'],
+      store: ['代码仓库之外、写作工具里的一页。'],
+      version: ['该工具自己的页面历史。'],
+      review: ['页面上的评论。'],
+      check: ['代码仓库的持续集成作业不读取该页，因此代码变更可以合并，而页面保持原样。'],
+    },
+    {
+      name: ['需求管理工具'],
+      store: ['该产品自己的系统里的需求，与代码的 git 历史分开。'],
+      version: ['该产品的修订历史。'],
+      review: ['该产品内部的流程。'],
+      check: ['本页不点名供应商。工具综述没有包含传统的需求管理产品，因此本页不声称某个具名产品如何检查规格。'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('对比', manageHref.vsSpecKit), '. ', t('替代', manageHref.altSpecKit), '.'],
+      store: [{ c: 'specs/' }, ' 下的功能目录：', { c: 'spec.md' }, '、', { c: 'plan.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日阅读的升级指南给出 ', { c: 'specs/001-my-feature/spec.md' }, ' 这样的路径。'],
+      version: ['这些 Markdown 文件，如果你提交它们。所引页面不另加第二个版本号。'],
+      review: ['如果文件在仓库里，可以用拉取请求。所引页面并不要求必须如此。'],
+      check: [{ c: '/speckit.analyze' }, ' 在代理会话里报告 spec、计划和任务之间的不一致，并且不编辑文件。该命令列表没有描述一个运行 ', { c: 'specscore spec lint' }, ' 的 CI 作业。'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('对比', manageHref.vsOpenSpec), '. ', t('替代', manageHref.altOpenSpec), '.'],
+      store: [{ c: 'openspec/changes/' }, ' 下的目录，含 ', { c: 'proposal.md' }, '、', { c: 'specs/' }, ' 目录、', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日阅读的 README 展示了 ', { c: 'openspec/changes/add-dark-mode/' }, '。'],
+      version: ['这些文件，如果你提交它们。'],
+      review: ['如果文件在仓库里，可以用拉取请求。'],
+      check: [{ c: 'openspec validate' }, ' 检查变更和 spec 的结构问题，并且可以以非零代码退出，包括从 CI 脚本退出。这项检查是 OpenSpec 的形状，不是 SpecScore 的 ', { c: '### AC:' }, ' 标题。'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('对比', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
+      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能规格页更新于 2026年8月4日。'],
+      version: ['该页描述这三个文件。它没有把 git 提交描述为版本。'],
+      review: ['在 Kiro 内部。Quick Spec 可以连续生成三者，中间没有批准停顿。'],
+      check: ['Analyze Requirements 在设计之前查找不一致、含糊、相互冲突的约束和缺口。该分析在 Kiro 内部运行。'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('对比', manageHref.vsTessl), '. ', t('替代', manageHref.altTessl), '.'],
+      store: ['规格驱动开发磁贴在 ', { c: 'specs/' }, ' 下写入 ', { c: '.spec.md' }, ' 文件。技能是仓库里的文件。阅读于 2026年10月30日。'],
+      version: ['这些文件，如果你提交它们。磁贴 README 不另加第二个版本号。'],
+      review: ['磁贴引导代理在写代码之前写 spec。README 没有陈述拉取请求规则。'],
+      check: ['磁贴带有 ', { c: 'scripts/validate-specs.sh' }, ' 和 ', { c: 'scripts/check-spec-links.sh' }, '。它的 GitHub Actions 会检查该磁贴。'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('对比', manageHref.vsBmad), '. ', t('替代', manageHref.altBmad), '.'],
+      store: ['你可以带进已有流程的简报、规格和架构。README 阅读于 2026年10月30日。'],
+      version: ['README 没有为这些产物记录 git 版本。'],
+      review: ['README 没有为这些产物记录拉取请求审查。'],
+      check: ['README 没有为持续集成记录格式检查器。'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('对比', manageHref.vsTaskMaster), '. ', t('替代', manageHref.altTaskMaster), '.'],
+      store: ['产品需求文档，常放在 ', { c: '.taskmaster/docs/prd.txt' }, '，然后由 ', { c: 'task-master parse-prd' }, ' 生成任务。README 阅读于 2026年10月30日。'],
+      version: ['README 把该文档当作输入。它没有描述单独的版本号。'],
+      review: ['README 没有描述对措辞的审查。'],
+      check: ['README 没有描述产品需求文档的检查器。'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('对比', manageHref.vsCodeSpeak), '. ', t('替代', manageHref.altCodeSpeak), '.'],
+      store: ['产品内部、映射到代码的结构化需求。网站阅读于 2026年10月30日。'],
+      version: ['在产品内部。该网站没有把 git 提交描述为版本，也没有公布工具包的源码仓库。'],
+      review: ['在产品内部。该网站没有描述拉取请求。'],
+      check: ['该网站说它在每次变更时、在产品内部强制这些需求。'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: [{ c: 'spec/' }, ' 下的 Markdown，加上 ', { c: 'specscore.yaml' }, '。'],
+      version: ['git 提交，加上文档上的状态行。SpecScore 不在功能上另加第二个版本号。'],
+      review: ['拉取请求的 diff。检查器不记录某人同意了正文。'],
+      check: [{ c: 'dogfood.yml' }, ' 在拉取请求和推送到 main 时运行 ', { c: 'specscore spec lint' }, '。'],
+    },
+  ],
+  toolsAfter: [
+    [
+      '更长的比较是',
+      t('工具综述', manageHref.tools),
+      '。并排页面从 ',
+      t('/vs/', manageHref.vs),
+      ' 开始。替代指南在 ',
+      t('/alternatives/', manageHref.alternatives),
+      '。下一节更仔细地阅读 Spec Kit 和 OpenSpec 的检查。',
+    ],
   ],
   storeTitle: '规格存放在哪里',
   store: [
@@ -314,10 +484,28 @@ export const manage: ManageArticleCopy = {
         ' 报告结构违规时让拉取请求失败，包括与其功能文件不一致的索引行。这条命令不判断代码是否实现了需求。一句已经偏离代码的话，仍然需要人来读 diff。',
       ],
     },
+    {
+      q: '规格管理和需求管理有什么区别？',
+      a: [
+        '规格管理是编写、存储、版本化、审查并保持规格最新。需求管理跟踪单条需求，常常在需求工具自己的系统里，而不是作为代码仓库中的文件。一份规格可以包含需求。在本页，规格管理意味着规格是 git 里的 Markdown，审查是拉取请求，并且 ',
+        { c: 'specscore spec lint' },
+        ' 可以在结构破坏时让持续集成失败。需求工具的修订历史是与这段 git 历史不同的记录。',
+      ],
+    },
+    {
+      q: '规格管理使用哪些工具？',
+      a: [
+        '人们使用文档和维基、需求管理工具，以及规格驱动开发工具。在本站读过其公开页面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述存储或起草规格。SpecScore 把它们存为 git 仓库里的 Markdown，并用 ',
+        { c: 'specscore spec lint' },
+        ' 检查。表在上方。',
+        t('工具综述', manageHref.tools),
+        ' 是更长的说明。',
+      ],
+    },
   ],
   sourcesTitle: '来源',
   sourcesNote:
-    'CLI 文件和 lint 规则一览于 2026年11月9日读取，对应 specscore-cli 标签 v0.39.1（dogfood.yml 所安装的版本）和 v0.55.1。功能和计划的需求，是下面链接的 specscore/specscore 里的文件。竞品页面于同一天获取。',
+    'CLI 文件和 lint 规则一览于 2026年11月9日读取，对应 specscore-cli 标签 v0.39.1（dogfood.yml 所安装的版本）和 v0.55.1。功能和计划的需求，是下面链接的 specscore/specscore 里的文件。竞品页面于同一天获取。 CLI README 和 init 功能于 2026年12月3日阅读。比较表使用 2026年10月30日工具综述的阅读记录。',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — 功能状态值',
@@ -341,6 +529,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — 代理式 SDD 参考（/speckit.analyze）',
     openSpecCli: 'OpenSpec CLI 参考 — openspec validate 和 openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — init 功能（specscore init）',
+    specKitDocs: 'GitHub Spec Kit — 文档',
+    specKitUpgrade: 'Spec Kit — 升级指南',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: '规范驱动开发工具',
   },
   relatedTitle: '相关',
@@ -364,9 +561,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: '规格管理：把规格当作代码来存放、版本管理并审查',
+  title: 'git 中的规格管理',
   summary:
-    '规格管理：在 git 里把规格当作代码来管理、规格的版本管理、在拉取请求上审查，并用持续集成（CI）里的 specscore spec lint 让规格与代码保持同步。',
+    '规格管理是什么，如何用 specscore spec lint 在 git 中管理规格，以及文档、需求工具和规格驱动工具如何存储、版本化、审查和检查规格。',
 };
 
-export const relatedLabel = '规格管理：把规格当作代码来存放、版本管理并审查';
+export const relatedLabel = 'git 中的规格管理';

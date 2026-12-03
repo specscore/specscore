@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Git’te Markdown, CI’da lint: spesifikasyon yönetimi | SpecScore',
+  metaTitle: 'Git’te spesifikasyon yönetimi | SpecScore',
   metaDescription:
-    'SpecScore ile spesifikasyon yönetimi: spesifikasyon git deposunda Markdown’dır, bir pull request onu gözden geçirir ve specscore spec lint bu ağacı sürekli entegrasyonda (CI) geçerli tutar.',
-  h1: 'Spesifikasyon yönetimi: kod olarak spesifikasyonları saklamak, sürümlendirmek ve gözden geçirmek',
-  updated: 'Son güncelleme: 9 Kasım 2026',
+    'Spesifikasyon yönetimi: nedir, spesifikasyonlar git’te nasıl yönetilir ve hangi araçlar onları saklar, sürümler ve denetler.',
+  h1: 'Git’te spesifikasyon yönetimi',
+  updated: 'Son güncelleme: 3 Aralık 2026',
+  updatedDate: '2026-12-03',
   breadcrumb: 'Makaleler',
   hero: [
+    [
+      'Spesifikasyon yönetimi, spesifikasyonları yazma, saklama, sürümlendirme, gözden geçirme ve güncel tutma pratiğidir. Bir spesifikasyon (spec), yazılımın ne yapması gerektiğini söyleyen belgedir. ',
+      t('Spesifikasyon odaklı geliştirme', manageHref.sdd),
+      ' (SDD, spec-driven development), bu spesifikasyonu koddan önce yazma ve spesifikasyonu doğruluk kaynağı olarak ele alma pratiğidir. ',
+      t('Sürekli entegrasyon', manageHref.validators),
+      ' (CI, continuous integration), önerilen her değişiklikte çalışan otomatik bir denetimdir. Bir pull request (PR), bir kişinin birleştirmeden önce gözden geçirdiği önerilen değişikliktir. Bir ürün gereksinimleri belgesi (PRD, product requirements document), sorunu ve kapsamı söyleyen düzyazıdır. ',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      ' (EARS), bir gereksinim için cümle kalıbıdır. Bir ',
+      t('komut satırı arayüzü', manageHref.cli),
+      ' (CLI, command-line interface), bir terminalde çalıştırdığınız programdır. ',
+      t('SpecScore', manageHref.whatIs),
+      ' bu spesifikasyonlar için açık bir dosya biçimidir.',
+    ],
+    [
     'Spesifikasyon yönetimi, bir ekibin yazılım spesifikasyonunu nasıl sakladığını, her değişikliği nasıl kaydettiğini, o değişikliği nasıl gözden geçirdiğini ve spesifikasyonu nasıl güncel tuttuğunu anlatır. Spesifikasyonun yönetimi aynı iştir: spesifikasyon, yazılımın ne yapması gerektiğini söyleyen belgedir ve onu yönetmek, belgenin bulunabilir ve güvenilir kalmasının yoludur. Spesifikasyonları kod olarak yönetmek, bu belgelerin sürüm kontrol sisteminde dosya olması demektir; böylece bir spesifikasyondaki değişiklik, inceleyenin karşılaştırabileceği bir commit’tir. Spesifikasyon sürümleme, bu commit’lerin geçmişidir; her belgede yazılı durumla birlikte. Spesifikasyonları kodla senkron tutmak, spesifikasyonun yapısını bozan bir önerinin, kod değişikliğinin geçtiği aynı otomatik denetimde başarısız olması demektir. ',
     t('Spesifikasyon odaklı geliştirme', manageHref.sdd),
     ' (SDD, spec-driven development), spesifikasyonu koddan önce yazmak ve spesifikasyonu doğruluk kaynağı saymaktır. ',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     ' içindedir (',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     ').',
+    ],
+  ],
+  whatTitle: 'Spesifikasyon yönetimi nedir?',
+  what: [
+    [
+      'Spesifikasyon yönetimi, bir spesifikasyon yazmak, ekibin bulacağı yerde saklamak, her değişikliği sürümlendirmek, o değişikliği gözden geçirmek ve belgeyi güncel tutmaktır. Birden fazla spesifikasyon için de aynı iştir.',
+    ],
+    [
+      'Bir git deposunda spesifikasyon bir dosyadır, sürüm bir commit’tir, gözden geçirme bir pull request’tir ve sürekli entegrasyon dosyanın biçime hâlâ uyup uymadığını denetleyebilir. SpecScore bu denetimi ', { c: 'specscore spec lint' }, ' ile yapar. Aşağıdaki adımlar bunu nasıl kuracağınızı gösterir.',
+    ],
+  ],
+  howTitle: 'SpecScore ile bir depoda spesifikasyonlar nasıl yönetilir',
+  how: [
+    [
+      'Bu adımlar ',
+      t('CLI README', manageHref.cliReadme, 'us'),
+      ' içindeki komutları ve onaylı ',
+      t('init özelliği', manageHref.initFeature, 'us'),
+      ' kaydını kullanır. Kayıt ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      ' deposundadır. Sürekli entegrasyon örneği ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      ' dosyasıdır. Bu dosya ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      ' deposundadır ve CLI sürümünü şuna sabitler: ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: 'CLI’yi kurun',
+      body: [
+        'CLI README bir Linux kurulumunu belgeler: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows ve sabitlenmiş bir sürüm kurulum sayfasındadır. ', { c: 'specscore --version' }, ' ile doğrulayın.',
+      ],
+    },
+    {
+      title: 'Depoyu hazırlayın',
+      body: [
+        'Depo kökünden ', { c: 'specscore init' }, ' çalıştırın. init özelliği, komutun ', { c: 'specscore.yaml' }, ' yazdığını (1. satırdaki şema yorumu), ', { c: 'spec/ideas/README.md' }, ' ve ', { c: 'spec/features/README.md' }, ' oluşturduğunu ve başarılı bir çalıştırmanın ', { c: 'specscore spec lint' }, ' tarafından kabul edilen bir ağaç bıraktığını söyler. ', { c: 'specscore.yaml' }, ' zaten varsa komut, ', { c: '--force' }, ' vermedikçe 1 ile çıkar. Aşağıda anılan sürümlerde ', { c: 'specscore spec lint' }, ', ', { c: 'specscore.yaml' }, ' bulana kadar yukarı yürür ve dosya yoksa 3 ile çıkar.',
+      ],
+    },
+    {
+      title: 'Spesifikasyonu Markdown olarak yazın',
+      body: [
+        'Bir özellik, ', { c: 'spec/features/' }, ' altında bir ', { c: 'README.md' }, ' içeren dizindir. Dosyaları commit edin. Git geçmişi sürüm geçmişidir. CLI README ayrıca ', { c: 'specscore feature list' }, ' belgeler.',
+      ],
+    },
+    {
+      title: 'Değişikliği bir pull request’te gözden geçirin',
+      body: [
+        'Bir kişinin diff’i okuması için bir pull request açın. ', { c: 'In Review' }, ' durumu, özelliğin gözden geçirmeye sunulduğu anlamına gelir. ', { c: 'specscore spec lint' }, ', bir kişinin düzyazıyı kabul ettiğini kaydetmez.',
+      ],
+    },
+    {
+      title: 'Ağacı sürekli entegrasyonda lint edin',
+      body: [
+        { c: 'specscore spec lint' }, ' komutunu ek bayrak olmadan çalıştırın. ', { c: 'dogfood.yml' }, ' bunu, CLI’yi ', { c: 'SPECSCORE_VERSION' }, ' değeri ', { c: 'v0.39.1' }, ' olacak şekilde kurduktan sonra ', { c: 'pull_request' }, ' üzerinde ve ', { c: 'main' }, ' dalına push’ta yapar. Komut yapıyı denetler. Kodun gereksinimi uygulayıp uygulamadığına karar vermez.',
+      ],
+    },
+  ],
+  toolsTitle: 'Spesifikasyon yönetimi araçları karşılaştırması',
+  toolsIntro: [
+    [
+      'Araçlar, spesifikasyonun nerede durduğu, sürümün ne sayıldığı, değişikliği kimin gözden geçirdiği ve bir denetimin sürekli entegrasyonu başarısız kılabildiği konusunda ayrılır. Satırlar bir sıralama değil, rollerdir. İlk iki satır bir kategoriyi anlatır. Adı geçen spesifikasyon odaklı araçlar, herkese açık sayfalarının 30 Ekim 2026’da söyledikleriyle ve sonraki bölümdeki 9 Kasım 2026 Spec Kit ile OpenSpec denetimleriyle sınırlıdır.',
+    ],
+  ],
+  toolsLabel: 'Saklama, sürüm, gözden geçirme ve denetime göre spesifikasyon yönetimi araçları',
+  colTool: 'Araç',
+  colStore: 'Nerede durur',
+  colVersion: 'Nasıl sürümlenir',
+  colReview: 'Nasıl gözden geçirilir',
+  colCheck: 'Neyi denetler',
+  toolRows: [
+    {
+      name: ['Belgeler ve vikiler'],
+      store: ['Kod deposunun dışında, bir yazma aracındaki sayfa.'],
+      version: ['O aracın kendi sayfa geçmişi.'],
+      review: ['Sayfadaki yorumlar.'],
+      check: ['Kod deposunun sürekli entegrasyon işi sayfayı okumaz, bu yüzden kod değişikliği birleşirken sayfa olduğu gibi kalabilir.'],
+    },
+    {
+      name: ['Gereksinim yönetimi araçları'],
+      store: ['Kodun git geçmişinden ayrı, o ürünün kendi sistemindeki gereksinimler.'],
+      version: ['O ürünün revizyon geçmişi.'],
+      review: ['O ürünün içindeki bir akış.'],
+      check: ['Bu sayfa bir satıcı adı vermez. Araç turu geleneksel bir gereksinim yönetimi ürününü içermediği için bu sayfa, adı geçen bir ürünün spesifikasyonu nasıl denetlediğini iddia etmez.'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('Karşılaştırma', manageHref.vsSpecKit), '. ', t('Alternatifler', manageHref.altSpecKit), '.'],
+      store: [{ c: 'specs/' }, ' altında bir özellik dizini: ', { c: 'spec.md' }, ', ', { c: 'plan.md' }, ' ve ', { c: 'tasks.md' }, '. 30 Ekim 2026’da okunan yükseltme kılavuzu ', { c: 'specs/001-my-feature/spec.md' }, ' gibi yollar verir.'],
+      version: ['Bu Markdown dosyaları, commit ederseniz. Anılan sayfalar ikinci bir sürüm numarası eklemez.'],
+      review: ['Dosyalar depodaysa bir pull request. Anılan sayfalar bunu zorunlu kılmaz.'],
+      check: [{ c: '/speckit.analyze' }, ', spec, plan ve görevler arasındaki tutarsızlıkları ajan oturumunda bildirir ve dosyaları düzenlemez. Bu komut listesi, ', { c: 'specscore spec lint' }, ' çalıştıran bir CI işi anlatmaz.'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('Karşılaştırma', manageHref.vsOpenSpec), '. ', t('Alternatifler', manageHref.altOpenSpec), '.'],
+      store: [{ c: 'proposal.md' }, ', bir ', { c: 'specs/' }, ' dizini, ', { c: 'design.md' }, ' ve ', { c: 'tasks.md' }, ' ile ', { c: 'openspec/changes/' }, ' altında bir dizin. 30 Ekim 2026’da okunan README, ', { c: 'openspec/changes/add-dark-mode/' }, ' gösterir.'],
+      version: ['Bu dosyalar, commit ederseniz.'],
+      review: ['Dosyalar depodaysa bir pull request.'],
+      check: [{ c: 'openspec validate' }, ' değişiklikleri ve spec’leri yapısal sorunlar için denetler ve sıfırdan farklı bir kodla çıkabilir; bu bir CI betiğinden de olur. Bu denetim OpenSpec’in biçimidir, SpecScore ', { c: '### AC:' }, ' başlığı değildir.'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Karşılaştırma', manageHref.vsKiro), '. ', t('Alternatifler', manageHref.altKiro), '.'],
+      store: ['EARS ile ', { c: 'requirements.md' }, ', artı ', { c: 'design.md' }, ' ve ', { c: 'tasks.md' }, '. Özellik spec sayfası 4 Ağustos 2026’da güncellendi.'],
+      version: ['Bu sayfa üç dosyayı anlatır. Sürüm olarak bir git commit’i anlatmaz.'],
+      review: ['Kiro’nun içinde. Quick Spec üçünü arada bir onay durağı olmadan çalıştırabilir.'],
+      check: ['Analyze Requirements, tasarımdan önce tutarsızlık, belirsizlik, çelişen kısıtlar ve boşluklar arar. Bu çözümleme Kiro’nun içinde çalışır.'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('Karşılaştırma', manageHref.vsTessl), '. ', t('Alternatifler', manageHref.altTessl), '.'],
+      store: ['Spesifikasyon odaklı geliştirme karosu, ', { c: 'specs/' }, ' altında ', { c: '.spec.md' }, ' dosyaları yazar. Beceriler depodaki dosyalardır. 30 Ekim 2026’da okundu.'],
+      version: ['Bu dosyalar, commit ederseniz. Karo README’si ikinci bir sürüm numarası eklemez.'],
+      review: ['Karo, ajanı koddan önce spec yazmaya yönlendirir. README bir pull request kuralı söylemez.'],
+      check: ['Karo ', { c: 'scripts/validate-specs.sh' }, ' ve ', { c: 'scripts/check-spec-links.sh' }, ' ile gelir. GitHub Actions’ı karoyu lint eder.'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('Karşılaştırma', manageHref.vsBmad), '. ', t('Alternatifler', manageHref.altBmad), '.'],
+      store: ['Halihazırda sahip olduğunuz bir akışa taşıyabileceğiniz özetler, spesifikasyonlar ve mimari. README 30 Ekim 2026’da okundu.'],
+      version: ['README bu yapıtlar için bir git sürümü belgelemez.'],
+      review: ['README bu yapıtlar için bir pull request gözden geçirmesi belgelemez.'],
+      check: ['README sürekli entegrasyon için bir biçim linter’ı belgelemez.'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('Karşılaştırma', manageHref.vsTaskMaster), '. ', t('Alternatifler', manageHref.altTaskMaster), '.'],
+      store: ['Çoğu zaman ', { c: '.taskmaster/docs/prd.txt' }, ' konumunda bir ürün gereksinimleri belgesi, sonra ', { c: 'task-master parse-prd' }, ' ile görevler. README 30 Ekim 2026’da okundu.'],
+      version: ['README belgeyi girdi olarak ele alır. Ayrı bir sürüm numarası anlatmaz.'],
+      review: ['README metnin gözden geçirilmesini anlatmaz.'],
+      check: ['README ürün gereksinimleri belgesi için bir linter anlatmaz.'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('Karşılaştırma', manageHref.vsCodeSpeak), '. ', t('Alternatifler', manageHref.altCodeSpeak), '.'],
+      store: ['Ürünün içinde, koda eşlenmiş yapılandırılmış gereksinimler. Site 30 Ekim 2026’da okundu.'],
+      version: ['Ürünün içinde. Site sürüm olarak bir git commit’i anlatmaz ve araç setinin kaynak deposunu yayımlamaz.'],
+      review: ['Ürünün içinde. Site bir pull request anlatmaz.'],
+      check: ['Site, bu gereksinimleri her değişiklikte, ürünün içinde uyguladığını söyler.'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('Biçim', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: [{ c: 'spec/' }, ' altında Markdown, artı ', { c: 'specscore.yaml' }, '.'],
+      version: ['Git commit’i, artı belgedeki durum satırı. SpecScore bir özelliğe ikinci bir sürüm numarası eklemez.'],
+      review: ['Pull request diff’i. Linter, bir kişinin düzyazıyı kabul ettiğini kaydetmez.'],
+      check: [{ c: 'dogfood.yml' }, ', pull request’lerde ve main’e yapılan push’larda ', { c: 'specscore spec lint' }, ' çalıştırır.'],
+    },
+  ],
+  toolsAfter: [
+    [
+      'Daha uzun karşılaştırma ',
+      t('araç turu', manageHref.tools),
+      '. Yan yana sayfalar ',
+      t('/vs/', manageHref.vs),
+      ' adresinde başlar. Alternatif rehberleri ',
+      t('/alternatives/', manageHref.alternatives),
+      ' adresindedir. Sonraki bölüm Spec Kit ve OpenSpec denetimlerini daha yakından okur.',
+    ],
   ],
   storeTitle: 'Spesifikasyonun saklandığı yer',
   store: [
@@ -316,10 +486,28 @@ export const manage: ManageArticleCopy = {
         ' bir yapısal ihlal bildirdiğinde, özellik dosyasıyla eşleşmeyen bir indeks satırı dahil, pull request’i başarısız kılın. Komut, kodun gereksinimi uygulayıp uygulamadığına karar vermez. Koddan sapmış bir tümceyi hâlâ bir kişinin diff’te okuması gerekir.',
       ],
     },
+    {
+      q: 'Spesifikasyon yönetimi ile gereksinim yönetimi arasındaki fark nedir?',
+      a: [
+        'Spesifikasyon yönetimi, spesifikasyonları yazmak, saklamak, sürümlendirmek, gözden geçirmek ve güncel tutmaktır. Gereksinim yönetimi tekil gereksinimleri izler; çoğu zaman kod deposundaki dosyalar olarak değil, bir gereksinim aracının kendi sisteminde. Bir spesifikasyon gereksinimler içerebilir. Bu sayfada spesifikasyon yönetimi, spesifikasyonun git’te Markdown olması, gözden geçirmenin pull request olması ve ',
+        { c: 'specscore spec lint' },
+        ' komutunun yapı bozulunca sürekli entegrasyonu başarısız kılabilmesi demektir. Bir gereksinim aracının revizyon geçmişi, bu git geçmişinden farklı bir kayıttır.',
+      ],
+    },
+    {
+      q: 'Spesifikasyon yönetimi için hangi araçlar kullanılır?',
+      a: [
+        'Belgeler ve vikiler, gereksinim yönetimi araçları ve spesifikasyon odaklı geliştirme araçları kullanılır. Bu sitenin herkese açık sayfalarını okuduğu araçlar arasında GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI ve CodeSpeak spesifikasyonları tablonun anlattığı gibi saklar veya taslaklar. SpecScore onları git deposunda Markdown olarak saklar ve ',
+        { c: 'specscore spec lint' },
+        ' ile denetler. Tablo yukarıdadır. ',
+        t('araç turu', manageHref.tools),
+        ' daha uzun anlatımdır.',
+      ],
+    },
   ],
   sourcesTitle: 'Kaynaklar',
   sourcesNote:
-    'CLI dosyaları ve lint katalogları 9 Kasım 2026’da specscore-cli etiketleri v0.39.1 (dogfood.yml’in kurduğu sürüm) ve v0.55.1 üzerinde okundu. Özellik ve plan gereksinimleri, aşağıda specscore/specscore içinde bağlanan dosyalardır. Rakip sayfalar aynı gün alındı.',
+    'CLI dosyaları ve lint katalogları 9 Kasım 2026’da specscore-cli etiketleri v0.39.1 (dogfood.yml’in kurduğu sürüm) ve v0.55.1 üzerinde okundu. Özellik ve plan gereksinimleri, aşağıda specscore/specscore içinde bağlanan dosyalardır. Rakip sayfalar aynı gün alındı. CLI README ve init özelliği 3 Aralık 2026’da okundu. Tablo, 30 Ekim 2026 araç turu okumalarını kullanır.',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — özellik durum değerleri',
@@ -343,6 +531,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — ajanlı SDD başvurusu (/speckit.analyze)',
     openSpecCli: 'OpenSpec CLI başvurusu — openspec validate ve openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — init özelliği (specscore init)',
+    specKitDocs: 'GitHub Spec Kit — belgeler',
+    specKitUpgrade: 'Spec Kit — yükseltme kılavuzu',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: 'Spesifikasyon odaklı geliştirme araçları',
   },
   relatedTitle: 'İlgili',
@@ -366,9 +563,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: 'Spesifikasyon yönetimi: kod olarak spesifikasyonları saklamak, sürümlendirmek ve gözden geçirmek',
+  title: 'Git’te spesifikasyon yönetimi',
   summary:
-    'Spesifikasyon yönetimi ve spesifikasyonun yönetimi: spesifikasyonları git’te kod olarak yönetmek, spesifikasyon sürümleme, bir pull request üzerinde gözden geçirme ve specscore spec lint ile sürekli entegrasyonda (CI) spesifikasyonları kodla senkron tutmak.',
+    'Spesifikasyon yönetiminin ne olduğu, spesifikasyonların git’te specscore spec lint ile nasıl yönetileceği ve belgelerin, gereksinim araçlarının ve spesifikasyon odaklı araçların onları nasıl sakladığı, sürümlediği, gözden geçirdiği ve denetlediği.',
 };
 
-export const relatedLabel = 'Spesifikasyon yönetimi: kod olarak spesifikasyonları saklamak, sürümlendirmek ve gözden geçirmek';
+export const relatedLabel = 'Git’te spesifikasyon yönetimi';

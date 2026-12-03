@@ -5,13 +5,28 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: '規格管理：git 裡的 Markdown 規格，在 CI 中檢查 | SpecScore',
+  metaTitle: 'git 中的規格管理 | SpecScore',
   metaDescription:
-    '用 SpecScore 做規格管理：規格是 git 儲存庫裡的 Markdown，拉取請求審查它，specscore spec lint 在持續整合（CI）裡讓該樹保持有效。',
-  h1: '規格管理：把規格當作程式碼來存放、版本管理並審查',
-  updated: '最近更新：2026年11月9日',
+    '規格管理是什麼，如何在 git 中管理規格，以及哪些工具負責儲存、版本和檢查。',
+  h1: 'git 中的規格管理',
+  updated: '最近更新：2026年12月3日',
+  updatedDate: '2026-12-03',
   breadcrumb: '文章',
   hero: [
+    [
+      '規格管理是編寫、儲存、版本化、審查並保持規格最新的實踐。規格（spec）是說明軟體必須做什麼的文件。',
+      t('規格驅動開發', manageHref.sdd),
+      '（SDD，spec-driven development）是在寫程式碼之前先寫該規格，並把規格當作事實來源的實踐。',
+      t('持續整合', manageHref.validators),
+      '（CI，continuous integration）是對每一項提議的變更自動執行的檢查。拉取請求（PR，pull request）是合併前由人審查的提議變更。產品需求文件（PRD，product requirements document）是陳述問題和範圍的散文。',
+      t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
+      '（EARS）是需求的一種句式。',
+      t('命令列介面', manageHref.cli),
+      '（CLI，command-line interface）是你在終端機裡執行的程式。',
+      t('SpecScore', manageHref.whatIs),
+      ' 是這些規格的開放檔案格式。',
+    ],
+    [
     '規格管理是團隊存放一份軟體規格、記錄每一次變更、審查該變更，並讓規格保持最新的方式。對規格的管理是同一項工作：規格是說明軟體必須做什麼的文件，管理它，是讓這份文件仍然找得到、仍然可信。把規格當作程式碼來管理，是說這些文件是版本控制系統裡的檔案，因此規格的一次變更就是審閱者能夠 diff 的一次提交。規格的版本管理，是這些提交的歷史，加上寫在每份文件上的狀態。讓規格與程式碼保持同步，是說一項破壞規格結構的提議變更，會在程式碼變更所經過的同一項自動檢查上失敗。',
     t('規範驅動開發', manageHref.sdd),
     '（SDD，spec-driven development）是在寫程式之前寫下規格，並把規格當作事實來源。',
@@ -39,6 +54,161 @@ export const manage: ManageArticleCopy = {
     '（',
     t('Apache-2.0', manageHref.cliLicense, 'us'),
     '）。',
+    ],
+  ],
+  whatTitle: '什麼是規格管理？',
+  what: [
+    [
+      '規格管理是編寫一份規格、把它存在團隊找得到的地方、為每次變更做版本、審查那次變更，並保持文件最新的實踐。多份規格也是同一項工作。',
+    ],
+    [
+      '在 git 倉庫裡，規格是檔案，版本是提交，審查是拉取請求，持續整合可以檢查檔案是否仍然符合格式。SpecScore 用 ', { c: 'specscore spec lint' }, ' 做這項檢查。下面的步驟說明如何建立它。',
+    ],
+  ],
+  howTitle: '如何用 SpecScore 在倉庫裡管理規格',
+  how: [
+    [
+      '這些步驟使用 ',
+      t('CLI README', manageHref.cliReadme, 'us'),
+      ' 裡的命令，以及已核准的 ',
+      t('init 功能', manageHref.initFeature, 'us'),
+      '。該功能位於 ',
+      t('specscore/specscore-cli', manageHref.cliRepo, 'us'),
+      '。持續整合的例子是 ',
+      t('dogfood.yml', manageHref.dogfood, 'us'),
+      '，它位於 ',
+      t('specscore/specscore', manageHref.formatRepo, 'us'),
+      '，並把 CLI 固定為 ',
+      { c: 'v0.39.1' },
+      '.',
+    ],
+  ],
+  howSteps: [
+    {
+      title: '安裝 CLI',
+      body: [
+        'CLI README 記錄了 Linux 安裝：', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '。macOS、Windows 和固定版本在安裝頁。用 ', { c: 'specscore --version' }, ' 確認。',
+      ],
+    },
+    {
+      title: '準備倉庫',
+      body: [
+        '在倉庫根目錄執行 ', { c: 'specscore init' }, '。init 功能說明該命令會寫入 ', { c: 'specscore.yaml' }, '（第 1 行的綱要註解）、', { c: 'spec/ideas/README.md' }, ' 和 ', { c: 'spec/features/README.md' }, '，並且成功執行後留下 ', { c: 'specscore spec lint' }, ' 能接受的樹。如果 ', { c: 'specscore.yaml' }, ' 已存在，除非傳入 ', { c: '--force' }, '，命令以 1 結束。下面引用的版本裡，', { c: 'specscore spec lint' }, ' 會向上尋找 ', { c: 'specscore.yaml' }, '，檔案缺失時以 3 結束。',
+      ],
+    },
+    {
+      title: '用 Markdown 寫規格',
+      body: [
+        '一個功能是 ', { c: 'spec/features/' }, ' 下帶 ', { c: 'README.md' }, ' 的目錄。提交這些檔案。git 歷史就是版本歷史。CLI README 也記錄了 ', { c: 'specscore feature list' }, '。',
+      ],
+    },
+    {
+      title: '在拉取請求裡審查變更',
+      body: [
+        '開啟拉取請求，讓人閱讀 diff。狀態 ', { c: 'In Review' }, ' 表示該功能已提交審查。', { c: 'specscore spec lint' }, ' 不記錄某人同意了正文。',
+      ],
+    },
+    {
+      title: '在持續整合裡檢查這棵樹',
+      body: [
+        '不加額外旗標執行 ', { c: 'specscore spec lint' }, '。', { c: 'dogfood.yml' }, ' 在把 CLI 的 ', { c: 'SPECSCORE_VERSION' }, ' 設為 ', { c: 'v0.39.1' }, ' 並安裝之後，於 ', { c: 'pull_request' }, ' 和推送到 ', { c: 'main' }, ' 時這樣做。該命令檢查結構。它不判斷程式碼是否實現了需求。',
+      ],
+    },
+  ],
+  toolsTitle: '規格管理工具比較',
+  toolsIntro: [
+    [
+      '這些工具的差別在於規格放在哪裡、什麼算作版本、誰審查變更，以及檢查能否讓持續整合失敗。各列是角色，不是排名。前兩列描述類別。點名的規格驅動工具僅限於它們的公開頁面在 2026年10月30日所說的內容，以及下一節裡 2026年11月9日對 Spec Kit 和 OpenSpec 的檢查。',
+    ],
+  ],
+  toolsLabel: '按儲存、版本、審查和檢查比較規格管理工具',
+  colTool: '工具',
+  colStore: '儲存',
+  colVersion: '版本',
+  colReview: '審查',
+  colCheck: '檢查',
+  toolRows: [
+    {
+      name: ['文件和維基'],
+      store: ['程式碼倉庫之外、寫作工具裡的一頁。'],
+      version: ['該工具自己的頁面歷史。'],
+      review: ['頁面上的評論。'],
+      check: ['程式碼倉庫的持續整合作業不讀取該頁，因此程式碼變更可以合併，而頁面保持原樣。'],
+    },
+    {
+      name: ['需求管理工具'],
+      store: ['該產品自己的系統裡的需求，與程式碼的 git 歷史分開。'],
+      version: ['該產品的修訂歷史。'],
+      review: ['該產品內部的流程。'],
+      check: ['本頁不點名供應商。工具綜述沒有包含傳統的需求管理產品，因此本頁不聲稱某個具名產品如何檢查規格。'],
+    },
+    {
+      name: [t('GitHub Spec Kit', manageHref.specKitDocs, 'them'), '. ', t('比較', manageHref.vsSpecKit), '. ', t('替代', manageHref.altSpecKit), '.'],
+      store: [{ c: 'specs/' }, ' 下的功能目錄：', { c: 'spec.md' }, '、', { c: 'plan.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日閱讀的升級指南給出 ', { c: 'specs/001-my-feature/spec.md' }, ' 這樣的路徑。'],
+      version: ['這些 Markdown 檔案，如果你提交它們。所引頁面不另加第二個版本號。'],
+      review: ['如果檔案在倉庫裡，可以用拉取請求。所引頁面並不要求必須如此。'],
+      check: [{ c: '/speckit.analyze' }, ' 在代理會話裡報告 spec、計畫和任務之間的不一致，並且不編輯檔案。該命令列表沒有描述一個執行 ', { c: 'specscore spec lint' }, ' 的 CI 作業。'],
+    },
+    {
+      name: [t('OpenSpec', manageHref.openSpecRepo, 'them'), '. ', t('比較', manageHref.vsOpenSpec), '. ', t('替代', manageHref.altOpenSpec), '.'],
+      store: [{ c: 'openspec/changes/' }, ' 下的目錄，含 ', { c: 'proposal.md' }, '、', { c: 'specs/' }, ' 目錄、', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日閱讀的 README 展示了 ', { c: 'openspec/changes/add-dark-mode/' }, '。'],
+      version: ['這些檔案，如果你提交它們。'],
+      review: ['如果檔案在倉庫裡，可以用拉取請求。'],
+      check: [{ c: 'openspec validate' }, ' 檢查變更和 spec 的結構問題，並且可以以非零代碼結束，包括從 CI 指令碼結束。這項檢查是 OpenSpec 的形狀，不是 SpecScore 的 ', { c: '### AC:' }, ' 標題。'],
+    },
+    {
+      name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
+      store: ['EARS 的 ', { c: 'requirements.md' }, '，加上 ', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。功能規格頁更新於 2026年8月4日。'],
+      version: ['該頁描述這三個檔案。它沒有把 git 提交描述為版本。'],
+      review: ['在 Kiro 內部。Quick Spec 可以連續產生三者，中間沒有核准停頓。'],
+      check: ['Analyze Requirements 在設計之前尋找不一致、含糊、相互衝突的約束和缺口。該分析在 Kiro 內部執行。'],
+    },
+    {
+      name: [t('Tessl', manageHref.tesslTile, 'them'), '. ', t('比較', manageHref.vsTessl), '. ', t('替代', manageHref.altTessl), '.'],
+      store: ['規格驅動開發磁貼在 ', { c: 'specs/' }, ' 下寫入 ', { c: '.spec.md' }, ' 檔案。技能是倉庫裡的檔案。閱讀於 2026年10月30日。'],
+      version: ['這些檔案，如果你提交它們。磁貼 README 不另加第二個版本號。'],
+      review: ['磁貼引導代理在寫程式碼之前寫 spec。README 沒有陳述拉取請求規則。'],
+      check: ['磁貼帶有 ', { c: 'scripts/validate-specs.sh' }, ' 和 ', { c: 'scripts/check-spec-links.sh' }, '。它的 GitHub Actions 會檢查該磁貼。'],
+    },
+    {
+      name: [t('BMAD Method', manageHref.bmadRepo, 'them'), '. ', t('比較', manageHref.vsBmad), '. ', t('替代', manageHref.altBmad), '.'],
+      store: ['你可以帶進已有流程的簡報、規格和架構。README 閱讀於 2026年10月30日。'],
+      version: ['README 沒有為這些產物記錄 git 版本。'],
+      review: ['README 沒有為這些產物記錄拉取請求審查。'],
+      check: ['README 沒有為持續整合記錄格式檢查器。'],
+    },
+    {
+      name: [t('Task Master AI', manageHref.tmRepo, 'them'), '. ', t('比較', manageHref.vsTaskMaster), '. ', t('替代', manageHref.altTaskMaster), '.'],
+      store: ['產品需求文件，常放在 ', { c: '.taskmaster/docs/prd.txt' }, '，然後由 ', { c: 'task-master parse-prd' }, ' 產生任務。README 閱讀於 2026年10月30日。'],
+      version: ['README 把該文件當作輸入。它沒有描述單獨的版本號。'],
+      review: ['README 沒有描述對措辭的審查。'],
+      check: ['README 沒有描述產品需求文件的檢查器。'],
+    },
+    {
+      name: [t('CodeSpeak', manageHref.codespeak, 'them'), '. ', t('比較', manageHref.vsCodeSpeak), '. ', t('替代', manageHref.altCodeSpeak), '.'],
+      store: ['產品內部、對應到程式碼的結構化需求。網站閱讀於 2026年10月30日。'],
+      version: ['在產品內部。該網站沒有把 git 提交描述為版本，也沒有公布工具包的原始碼倉庫。'],
+      review: ['在產品內部。該網站沒有描述拉取請求。'],
+      check: ['該網站說它在每次變更時、在產品內部強制這些需求。'],
+    },
+    {
+      name: [t('SpecScore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      store: [{ c: 'spec/' }, ' 下的 Markdown，加上 ', { c: 'specscore.yaml' }, '。'],
+      version: ['git 提交，加上文件上的狀態行。SpecScore 不在功能上另加第二個版本號。'],
+      review: ['拉取請求的 diff。檢查器不記錄某人同意了正文。'],
+      check: [{ c: 'dogfood.yml' }, ' 在拉取請求和推送到 main 時執行 ', { c: 'specscore spec lint' }, '。'],
+    },
+  ],
+  toolsAfter: [
+    [
+      '更長的比較是',
+      t('工具綜述', manageHref.tools),
+      '。並排頁面從 ',
+      t('/vs/', manageHref.vs),
+      ' 開始。替代指南在 ',
+      t('/alternatives/', manageHref.alternatives),
+      '。下一節更仔細地閱讀 Spec Kit 和 OpenSpec 的檢查。',
+    ],
   ],
   storeTitle: '規格存放在哪裡',
   store: [
@@ -314,10 +484,28 @@ export const manage: ManageArticleCopy = {
         ' 報告結構違規時讓拉取請求失敗，包括與其功能檔案不一致的索引列。這條命令不判斷程式碼是否實作了需求。一句已經偏離程式碼的話，仍然需要人來讀 diff。',
       ],
     },
+    {
+      q: '規格管理和需求管理有什麼區別？',
+      a: [
+        '規格管理是編寫、儲存、版本化、審查並保持規格最新。需求管理追蹤單條需求，常常在需求工具自己的系統裡，而不是作為程式碼倉庫中的檔案。一份規格可以包含需求。在本頁，規格管理意味著規格是 git 裡的 Markdown，審查是拉取請求，並且 ',
+        { c: 'specscore spec lint' },
+        ' 可以在結構破壞時讓持續整合失敗。需求工具的修訂歷史是與這段 git 歷史不同的記錄。',
+      ],
+    },
+    {
+      q: '規格管理使用哪些工具？',
+      a: [
+        '人們使用文件和維基、需求管理工具，以及規格驅動開發工具。在本站讀過其公開頁面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述儲存或起草規格。SpecScore 把它們存為 git 倉庫裡的 Markdown，並用 ',
+        { c: 'specscore spec lint' },
+        ' 檢查。表在上方。',
+        t('工具綜述', manageHref.tools),
+        ' 是更長的說明。',
+      ],
+    },
   ],
   sourcesTitle: '來源',
   sourcesNote:
-    'CLI 檔案和 lint 規則一覽於 2026年11月9日讀取，對應 specscore-cli 標籤 v0.39.1（dogfood.yml 所安裝的版本）和 v0.55.1。功能和計畫的需求，是下面連結的 specscore/specscore 裡的檔案。競品頁面於同一天取得。',
+    'CLI 檔案和 lint 規則一覽於 2026年11月9日讀取，對應 specscore-cli 標籤 v0.39.1（dogfood.yml 所安裝的版本）和 v0.55.1。功能和計畫的需求，是下面連結的 specscore/specscore 裡的檔案。競品頁面於同一天取得。 CLI README 和 init 功能於 2026年12月3日閱讀。比較表使用 2026年10月30日工具綜述的閱讀記錄。',
   sourceLabel: {
     specTree: 'specscore/specscore — spec/README.md',
     featureStatus: 'specscore/specscore — 功能狀態值',
@@ -341,6 +529,15 @@ export const manage: ManageArticleCopy = {
     specKitSdd: 'GitHub Spec Kit — 代理式 SDD 參考（/speckit.analyze）',
     openSpecCli: 'OpenSpec CLI 參考 — openspec validate 與 openspec status',
     openSpecRepo: 'Fission-AI/OpenSpec',
+    cliReadme: 'specscore-cli — README',
+    initFeature: 'specscore-cli — init 功能（specscore init）',
+    specKitDocs: 'GitHub Spec Kit — 文件',
+    specKitUpgrade: 'Spec Kit — 升級指南',
+    kiroSpecs: 'Kiro — feature specs',
+    tesslTile: 'tesslio/spec-driven-development-tile',
+    bmadRepo: 'bmad-code-org/BMAD-METHOD',
+    tmRepo: 'eyaltoledano/claude-task-master',
+    codespeak: 'CodeSpeak',
     tools: '規範驅動開發工具',
   },
   relatedTitle: '相關',
@@ -364,9 +561,9 @@ export const manage: ManageArticleCopy = {
 
 export const indexCard = {
   href: '/articles/spec-management/',
-  title: '規格管理：把規格當作程式碼來存放、版本管理並審查',
+  title: 'git 中的規格管理',
   summary:
-    '規格管理：在 git 裡把規格當作程式碼來管理、規格的版本管理、在拉取請求上審查，並用持續整合（CI）裡的 specscore spec lint 讓規格與程式碼保持同步。',
+    '規格管理是什麼，如何用 specscore spec lint 在 git 中管理規格，以及文件、需求工具和規格驅動工具如何儲存、版本化、審查和檢查規格。',
 };
 
-export const relatedLabel = '規格管理：把規格當作程式碼來存放、版本管理並審查';
+export const relatedLabel = 'git 中的規格管理';
