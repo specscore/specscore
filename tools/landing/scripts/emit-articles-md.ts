@@ -16,6 +16,7 @@ import {
   tesslSlug,
   codeSpeakArticleMdHref,
   codeSpeakSlug,
+  openSpecSlug,
   driftArticleMdHref,
   driftSlug,
   earsArticleMdHref,
@@ -29,8 +30,8 @@ import {
   templateArticleMdHref,
   templateSlug,
 } from '../src/content/articles/facts.ts';
-import { acceptanceCopy, agentsCopy, bmadCopy, codeSpeakCopy, driftCopy, earsCopy, indexCopy, lintCopy, manageCopy, specKitCopy, taskMasterCopy, templateCopy, tesslCopy } from '../src/content/articles/pages.ts';
-import { renderAcceptanceMarkdown, renderAgentsMarkdown, renderBmadMarkdown, renderCodeSpeakMarkdown, renderDriftMarkdown, renderEarsMarkdown, renderIndexMarkdown, renderLintMarkdown, renderManageMarkdown, renderSpecKitMarkdown, renderTaskMasterMarkdown, renderTemplateMarkdown, renderTesslMarkdown } from '../src/content/articles/render-md.ts';
+import { acceptanceCopy, agentsCopy, bmadCopy, codeSpeakCopy, driftCopy, earsCopy, indexCopy, lintCopy, manageCopy, openSpecCopy, specKitCopy, taskMasterCopy, templateCopy, tesslCopy } from '../src/content/articles/pages.ts';
+import { renderAcceptanceMarkdown, renderAgentsMarkdown, renderBmadMarkdown, renderCodeSpeakMarkdown, renderDriftMarkdown, renderEarsMarkdown, renderIndexMarkdown, renderLintMarkdown, renderManageMarkdown, renderOpenSpecMarkdown, renderSpecKitMarkdown, renderTaskMasterMarkdown, renderTemplateMarkdown, renderTesslMarkdown } from '../src/content/articles/render-md.ts';
 
 function markdownFor(locale: LangCode, slug: string | undefined): string | undefined {
   if (slug === deliverySlug) return deliveryMarkdown(locale);
@@ -78,6 +79,11 @@ function markdownFor(locale: LangCode, slug: string | undefined): string | undef
     if (locale !== 'en') return undefined;
     return renderCodeSpeakMarkdown(codeSpeakCopy(), 'https://specscore.md/articles/codespeak/');
   }
+  if (slug === openSpecSlug) {
+    if (locale !== 'en' && locale !== 'ru' && locale !== 'pl') return undefined;
+    const canonical = `https://specscore.md${localeHref(locale, '/articles/openspec/')}`;
+    return renderOpenSpecMarkdown(openSpecCopy(locale), canonical, locale);
+  }
   if (slug === driftSlug) {
     if (locale !== 'en') return undefined;
     return renderDriftMarkdown(driftCopy(), 'https://specscore.md/articles/spec-drift/');
@@ -122,6 +128,7 @@ if (printUrl) {
       [agentsArticleMdHref(lang.code), agentsSlug],
       [manageArticleMdHref(lang.code), manageSlug],
       ...(lang.code === 'en' ? [[bmadArticleMdHref, bmadSlug] as [string, string], [specKitArticleMdHref, specKitSlug] as [string, string], [taskMasterArticleMdHref, taskMasterSlug] as [string, string], [tesslArticleMdHref, tesslSlug] as [string, string], [codeSpeakArticleMdHref, codeSpeakSlug] as [string, string], [driftArticleMdHref, driftSlug] as [string, string]] : []),
+      ...((lang.code === 'en' || lang.code === 'ru' || lang.code === 'pl') ? [[localeHref(lang.code, '/articles/openspec.md'), openSpecSlug] as [string, string]] : []),
     ];
     for (const [relHref, slug] of files) {
       const body = markdownFor(lang.code, slug);

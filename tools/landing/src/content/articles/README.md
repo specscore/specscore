@@ -18,6 +18,7 @@ The Task Master AI explainer (`/articles/task-master-ai/`) is English only: its 
 The spec-drift explainer (`/articles/spec-drift/`) is English only: its copy is [`locales/drift/en.ts`](locales/drift/en.ts), `DriftArticle.astro` renders it, and the emitter writes `/articles/spec-drift.md` for English only.
 The Tessl explainer (`/articles/tessl/`) is English only: its copy is [`locales/tessl/en.ts`](locales/tessl/en.ts), `TesslArticle.astro` renders it, and the emitter writes `/articles/tessl.md` for English only.
 The CodeSpeak explainer (`/articles/codespeak/`) is English only: its copy is [`locales/codespeak/en.ts`](locales/codespeak/en.ts), `CodeSpeakArticle.astro` renders it, and the emitter writes `/articles/codespeak.md` for English only.
+The OpenSpec explainer (`/articles/openspec/`) has English, Russian, and Polish copies in [`locales/openspec/`](locales/openspec/). `OpenSpecArticle.astro` renders the copy for the current URL, and the emitter writes `/articles/openspec.md`, `/ru/articles/openspec.md`, and `/pl/articles/openspec.md`.
 
 `delivery.ts` and [`locales/delivery/`](locales/delivery/) own the weekly delivery article and its homepage introduction in all 14 locales. `DeliveryArticle.astro` renders it; the shared emitter produces its Markdown companion and includes it in the localized article indexes.
 

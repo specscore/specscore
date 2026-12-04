@@ -1129,6 +1129,12 @@ export const locale: ArticleLocale = {
     listLabel: 'Published',
     articles: [
       {
+        href: '/articles/openspec/',
+        title: 'What is OpenSpec? Change folders explained',
+        summary:
+          'What OpenSpec is, how its change folders, delta specs, and skills work, and how a CI-validated spec format like SpecScore differs.',
+      },
+      {
         href: '/articles/codespeak/',
         title: 'What is CodeSpeak? Spec-as-source explained',
         summary:

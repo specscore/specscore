@@ -145,6 +145,28 @@ jobs:
           grep -q 'FAQPage' public/articles/codespeak/index.html
           grep -q '"@type":"Article"' public/articles/codespeak/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/codespeak/index.html
+          test -s public/articles/openspec/index.html
+          test -s public/articles/openspec.md
+          test -s public/ru/articles/openspec/index.html
+          test -s public/ru/articles/openspec.md
+          test -s public/pl/articles/openspec/index.html
+          test -s public/pl/articles/openspec.md
+          grep -q 'https://specscore.md/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.md/ru/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.md/pl/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.md/articles/openspec.md' public/llms.txt
+          grep -q 'https://specscore.md/articles/openspec.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.md/articles/openspec/' public/articles/openspec.md
+          grep -q 'Canonical: https://specscore.md/ru/articles/openspec/' public/ru/articles/openspec.md
+          grep -q 'Canonical: https://specscore.md/pl/articles/openspec/' public/pl/articles/openspec.md
+          grep -q 'What is OpenSpec' public/articles/openspec/index.html
+          grep -q 'Что такое OpenSpec' public/ru/articles/openspec/index.html
+          grep -q 'OpenSpec co to' public/pl/articles/openspec/index.html
+          grep -q 'FAQPage' public/articles/openspec/index.html
+          grep -q 'FAQPage' public/ru/articles/openspec/index.html
+          grep -q 'FAQPage' public/pl/articles/openspec/index.html
+          grep -q '"@type":"Article"' public/articles/openspec/index.html
+          grep -q '"@type":"BreadcrumbList"' public/articles/openspec/index.html
           test -s public/what-is-specscore/index.html
           grep -q 'https://specscore.md/what-is-specscore/' public/sitemap.xml
           grep -q 'https://specscore.md/what-is-specscore.md' public/llms.txt

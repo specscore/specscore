@@ -22,7 +22,7 @@ import {
 } from './facts.ts';
 import { acceptanceSourcesFor, agentsSourcesFor, earsSourcesFor, lintSourcesFor, manageSourcesFor, patternsFor, templateSourcesFor } from './pages.ts';
 import type { AcceptanceArticleCopy, AgentsArticleCopy, Block, BmadArticleCopy,
-  CodeSpeakArticleCopy, DriftArticleCopy, SpecKitArticleCopy, TaskMasterArticleCopy, TesslArticleCopy, EarsArticleCopy, IndexCopy, Inline, LintArticleCopy, ManageArticleCopy, TemplateArticleCopy } from './types.ts';
+  CodeSpeakArticleCopy, DriftArticleCopy, OpenSpecArticleCopy, SpecKitArticleCopy, TaskMasterArticleCopy, TesslArticleCopy, EarsArticleCopy, IndexCopy, Inline, LintArticleCopy, ManageArticleCopy, TemplateArticleCopy } from './types.ts';
 
 function isLanding(href: string): boolean {
   return localizedPrefixes.some((prefix) => href === prefix || href.startsWith(prefix));
@@ -436,6 +436,22 @@ export function renderTesslMarkdown(copy: TesslArticleCopy, canonical: string): 
 
 export function renderCodeSpeakMarkdown(copy: CodeSpeakArticleCopy, canonical: string): string {
   return renderBmadMarkdown(copy, canonical);
+}
+
+export function renderOpenSpecMarkdown(copy: OpenSpecArticleCopy, canonical: string, locale: LangCode): string {
+  const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
+  for (const section of copy.sections) {
+    lines.push(`## ${section.title}`, '');
+    for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');
+  }
+  lines.push(`## ${copy.faqTitle}`, '');
+  for (const faq of copy.faqs) lines.push(`### ${faq.q}`, '', block(faq.a, locale), '');
+  lines.push(`## ${copy.sourcesTitle}`, '', copy.sourcesNote, '');
+  for (const source of copy.sources) lines.push(`- [${source.label}](${linked(source.href, locale)})`);
+  lines.push('', `## ${copy.relatedTitle}`, '');
+  for (const link of copy.related) lines.push(`- [${link.label}](${abs(link.href, locale)})`);
+  lines.push('');
+  return lines.join('\n');
 }
 
 export function renderDriftMarkdown(copy: DriftArticleCopy, canonical: string): string {
