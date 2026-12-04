@@ -33,6 +33,8 @@ EARS keywords, example sentences, and the linted SpecScore samples stay in Engli
 
 [`codespeak/`](codespeak/) is the English-only copy for `/articles/codespeak/`.
 
+[`openspec/`](openspec/) is the English, Russian, and Polish copy for `/articles/openspec/`.
+
 ## Outstanding Questions
 
 None at this time.

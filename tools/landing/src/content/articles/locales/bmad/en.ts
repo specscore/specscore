@@ -234,6 +234,7 @@ export const bmad: BmadArticleCopy = {
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/articles/feature-spec-template/', label: 'PRD and feature spec template in Markdown' },
+    { href: '/articles/openspec/', label: 'What is OpenSpec?' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
   ],
   ctaTitle: 'Keep the specification checkable.',

@@ -474,6 +474,9 @@ export type TesslArticleCopy = BmadArticleCopy & { updatedDate: string };
 /** English-only explainer at /articles/codespeak/. */
 export type CodeSpeakArticleCopy = BmadArticleCopy & { updatedDate: string };
 
+/** Explainer at /articles/openspec/, with English, Russian, and Polish copies. */
+export type OpenSpecArticleCopy = BmadArticleCopy & { updatedDate: string };
+
 /** English-only explainer at /articles/spec-drift/. */
 export interface DriftSection {
   id: string;
