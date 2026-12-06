@@ -1,0 +1,62 @@
+---
+// Shared one-click copyable CLI install strip for all homepage Hero variants.
+// Styles live in src/styles/global.css (.hero__install*).
+interface Props {
+  copyLabel?: string;
+  copiedLabel?: string;
+}
+const {
+  copyLabel = 'Copy',
+  copiedLabel = 'Copied',
+} = Astro.props;
+const command = 'curl -fsSL https://specscore.md/install/get-cli | sh';
+---
+
+<div class="hero__install" role="region" aria-label="CLI install command">
+  <span class="hero__install-prompt" aria-hidden="true">$</span>
+  <code class="hero__install-cmd">{command}</code>
+  <button
+    type="button"
+    class="hero__install-copy"
+    data-copy-text={command}
+    data-copy-label={copyLabel}
+    data-copied-label={copiedLabel}
+    aria-label={`${copyLabel}: ${command}`}
+  >
+    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="8.5" height="8.5" rx="1"></rect>
+      <path d="M10.5 5.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h2.5"></path>
+    </svg>
+    <span class="hero__install-copy-text">{copyLabel}</span>
+  </button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.hero__install-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      const copyLabel = btn.dataset.copyLabel || 'Copy';
+      const copiedLabel = btn.dataset.copiedLabel || 'Copied';
+      const textEl = btn.querySelector<HTMLElement>('.hero__install-copy-text');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.classList.add('is-copied');
+      if (textEl) textEl.textContent = copiedLabel;
+      window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (textEl) textEl.textContent = copyLabel;
+      }, 1800);
+    });
+  });
+</script>

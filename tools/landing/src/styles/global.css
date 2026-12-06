@@ -28,6 +28,8 @@
   --mid-ink: #4a4a4a;          /* secondary text */
   --pale-ink: #767676;         /* muted */
   --hairline: rgba(26, 26, 26, 0.12);
+  --hairline-strong: rgba(26, 26, 26, 0.22);
+  --paper-grid: #ebe3d0;       /* subtle drafting-paper grid underlay (palette.md) */
 
   --validator-green: #0f8a4e;  /* primary CTA, lint-pass marks */
   --mark-red: #c41e3a;          /* lint-fail, errors */
@@ -98,9 +100,10 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin: 0;
 }
+h1, h2 { text-wrap: balance; }
 p { margin: 0; }
 code, pre, kbd { font-family: var(--font-code); }
 
@@ -130,39 +133,44 @@ main > .section + .section.section--flush-top {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.72rem 1.25rem;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   letter-spacing: 0.01em;
   border-radius: 2px;
   border: 1.5px solid currentColor;
-  transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+  transition: transform 120ms ease, background 120ms ease, color 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
   white-space: nowrap;
 }
 .btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
 .btn:focus-visible {
   outline: 2px solid var(--ink-blue);
   outline-offset: 2px;
 }
 .btn--primary {
   background: var(--validator-green);
-  color: var(--cream);
+  color: var(--surface);
   border-color: var(--validator-green);
+  box-shadow: 0 1px 2px rgba(26, 26, 26, 0.12);
 }
 .btn--primary:hover {
-  background: #0d7a45;
-  border-color: #0d7a45;
+  background: #0c7542;
+  border-color: #0c7542;
+  box-shadow: 0 4px 12px rgba(15, 138, 78, 0.22);
 }
 .btn--secondary {
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
   border-color: var(--ink);
 }
 .btn--secondary:hover {
   background: var(--ink);
   color: var(--cream);
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.14);
 }
 .btn--tertiary {
   background: transparent;
@@ -215,6 +223,8 @@ pre.terminal.terminal--window,
 }
 .terminal--window .prompt { color: rgba(246, 239, 220, 0.65); }
 .terminal--window .dim { color: rgba(246, 239, 220, 0.72); }
+.terminal--window .mark-pass { color: #34c77b; }
+.terminal--window .mark-fail { color: #f25f73; }
 pre.terminal.terminal--window::before,
 .terminal.terminal--window::before {
   content: "";
@@ -477,6 +487,335 @@ pre.terminal.terminal--window::after,
   color: var(--ink);
   border-bottom-color: var(--validator-green);
   font-weight: 600;
+}
+
+/* --- Homepage Hero (.hero--home) ---
+   Consolidated from all 14 Hero*.astro variants per DESIGN-PRINCIPLES.md §9.
+   Scoped with .hero--home so product pages (/cli/, /ai/, /vs/, /alternatives/)
+   keep their own scoped hero geometry intact. */
+.hero--home {
+  position: relative;
+  padding: var(--space-5) var(--space-3) var(--space-5);
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(to right, rgba(235, 227, 208, 0.75) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 227, 208, 0.75) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border-bottom: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.hero--home .hero__inner {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+.hero--home .hero__copy {
+  min-width: 0;
+}
+.hero--home .hero__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-code);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--mid-ink);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--validator-green);
+  padding: 0.3rem 0.65rem;
+  margin-bottom: var(--space-3);
+}
+.hero--home .hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.05vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: var(--space-3);
+}
+.hero--home .hero__stakes {
+  font-size: 1.05rem;
+  color: var(--mid-ink);
+  line-height: 1.55;
+  max-width: 48ch;
+  text-wrap: pretty;
+  margin-bottom: var(--space-3);
+}
+.hero--home .hero__github {
+  margin-bottom: var(--space-2);
+}
+.hero--home .hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+}
+
+/* --- One-click copyable CLI install strip inside hero --- */
+.hero__install {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  padding: 0.42rem 0.45rem 0.42rem 0.72rem;
+  max-width: 100%;
+  box-shadow: 0 1px 3px rgba(26, 26, 26, 0.04);
+}
+.hero__install-prompt {
+  font-family: var(--font-code);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--validator-green);
+  user-select: none;
+  flex-shrink: 0;
+}
+.hero__install-cmd {
+  font-family: var(--font-code);
+  font-size: 0.74rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.hero__install-cmd::-webkit-scrollbar { display: none; }
+.hero__install-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 0.3rem 0.55rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.hero__install-copy:hover {
+  background: var(--cream-2);
+  border-color: var(--graphite);
+}
+.hero__install-copy:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+}
+.hero__install-copy.is-copied {
+  background: var(--validator-green);
+  border-color: var(--validator-green);
+  color: var(--surface);
+}
+
+/* --- Hero right-column Drafting Specimen Frame --- */
+.hero--home .hero__art {
+  margin: 0;
+  min-width: 0;
+}
+.hero__stage {
+  background: var(--surface);
+  border: 1px solid var(--graphite);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 0 var(--hairline),
+    0 14px 36px -22px rgba(26, 26, 26, 0.32);
+  overflow: hidden;
+}
+.hero__stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--cream-2);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--mid-ink);
+}
+.hero__stage-fig {
+  font-weight: 700;
+  color: var(--graphite);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero__stage-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+.hero__stage-pass { color: var(--validator-green); }
+.hero__stage-fail { color: var(--mark-red); }
+.hero__stage-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.hero__stage-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--mid-ink);
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.hero__stage-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+.hero__stage-tab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--hairline-strong);
+  font-weight: 600;
+}
+.hero__stage-tab:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 1px;
+}
+.hero__stage-panel[hidden] {
+  display: none;
+}
+.hero__stage .film__figure {
+  border: 0;
+  box-shadow: none;
+}
+.hero__stage-foot {
+  padding: 0.65rem 0.85rem;
+  background: var(--cream);
+  border-top: 1px solid var(--hairline);
+}
+.hero__stage .hero__film-caption {
+  margin-top: 0;
+  font-size: 0.8125rem;
+  line-height: 1.48;
+  color: var(--mid-ink);
+  text-wrap: pretty;
+}
+.hero__stage .hero__film-caption code {
+  font-size: 0.92em;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 0.05em 0.3em;
+  border-radius: 2px;
+  color: var(--ink);
+}
+.hero__stage-score-wrap {
+  background: var(--cream);
+  padding: var(--space-3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero__stage-score-wrap .hero__illustration,
+.hero__stage-score-wrap img {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+.hero__art--score .hero__stage-score-wrap {
+  padding: var(--space-2) var(--space-3);
+}
+.hero__art--score .hero__stage-score-wrap img {
+  max-height: 410px;
+}
+
+/* --- Editorial definition ledger at bottom of hero --- */
+.hero--home .hero__definition {
+  max-width: var(--max-content);
+  margin: var(--space-4) auto 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+.hero--home .hero__sub {
+  font-size: 0.9125rem;
+  color: var(--mid-ink);
+  line-height: 1.62;
+  max-width: none;
+  margin: 0;
+  text-wrap: pretty;
+}
+.hero--home .hero__sub a {
+  color: var(--ink-blue);
+  border-bottom: 1px solid rgba(30, 84, 196, 0.45);
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.hero--home .hero__sub a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.hero--home .hero__sub a:focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+}
+.hero--home .hero__sub code {
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: 0.05em 0.32em;
+  border-radius: 2px;
+  color: var(--ink);
+}
+.hero--home .page-updated {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .hero--home {
+    padding: var(--space-4) var(--space-3) var(--space-5);
+  }
+  .hero--home .hero__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .hero--home .hero__headline {
+    font-size: clamp(1.75rem, 6.2vw, 2.4rem);
+  }
+  .hero--home .hero__art {
+    max-width: 580px;
+    width: 100%;
+  }
+  .hero__install {
+    max-width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .hero--home {
+    padding: var(--space-3) var(--space-2) var(--space-4);
+  }
+  .hero--home .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero--home .hero__cta .btn {
+    width: 100%;
+  }
+  .hero__stage-bar {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
 }
 
 /* --- Hero GitHub line --- */
@@ -830,7 +1169,43 @@ pre.terminal.terminal--window::after,
 /* Match the English linter panel's shrink/wrap behavior in every locale. */
 .passes__grid > .pass { min-width: 0; }
 .passes__grid .pass__head { flex-wrap: wrap; }
+/* Prevent long lint diagnostics from clipping horizontally inside 2-column terminals,
+   and stretch both pass terminals to matching height across child components. */
+.passes__grid .pass__terminal pre.terminal {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  flex: 1;
+}
+/* Ensure inline cross-reference links in WhatSpecScoreIs intro prose stay visually distinct. */
+.what-is .what-is__intro a {
+  color: var(--ink-blue);
+  border-bottom: 1px solid rgba(30, 84, 196, 0.45);
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.what-is .what-is__intro a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
 /* Long requirement identifiers must wrap inside translated problem examples. */
 .problems .problem-card { overflow-wrap: anywhere; }
 /* Keep longer localized workflow tabs scrollable within their own row. */
 .aiskills .ais-tabs { overflow-x: auto; }
+/* Subtle drafting callout accent on centered editorial prose bands. */
+.limits-teaser .section-inner--prose,
+.tool-agnostic .section-inner--prose,
+.delivery-promo .section-inner--prose {
+  border-left: 2px solid var(--hairline-strong);
+  padding-left: var(--space-4);
+}
+/* Balance FAQ teaser width with the rest of the 1100px editorial grid. */
+.faq-teaser .faq-teaser__list {
+  max-width: 82ch;
+}
+.faq-teaser .faq-teaser__q {
+  transition: background 120ms ease;
+}
+.faq-teaser .faq-teaser__q:hover {
+  background: var(--cream-2);
+}

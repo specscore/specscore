@@ -76,6 +76,9 @@ function compareMarkdown() {
 export default defineConfig({
   site: 'https://specscore.md',
   trailingSlash: 'always',
+  // Astro's HTML compressor collapses source newlines right before inline tags
+  // (<a>, <strong>, <em>, <code>), fusing adjacent words across components.
+  compressHTML: false,
   // No `base` — this page is served from the site root.
   integrations: [
     sitemap({

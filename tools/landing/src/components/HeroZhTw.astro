@@ -2,25 +2,18 @@
 // Traditional Chinese variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
 // Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
 import HeroGitHubLink from './HeroGitHubLink.astro';
+import HeroInstallBar from './HeroInstallBar.astro';
+import HeroScoreStage from './HeroScoreStage.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__headline">
         規格說明中的每一處歧義，<br />都是你的 AI 代理燒掉的 token。
       </h1>
-      
-      
-      
-      <p class="hero__sub">
-        SpecsCore 是一種用於規格說明的開放、可 lint 的檔案格式，用 Markdown 和 YAML（YAML Ain't Markup Language）寫成，就像 JSON（JavaScript Object Notation）之於資料，並配有命令列介面（CLI），供你的 AI 代理呼叫以查詢和編輯它們，就像 <code>jq</code> 之於 JSON。 Spec score（規格評分）是對這些檔案的檢查：當必填章節、引用或生命週期狀態有誤時，檢查器會讓規格說明通過或失敗，而且你可以在 CI（continuous integration，持續整合）——每次變更都會執行的自動建置——中執行這項檢查。 SDD（<a href="/zh-tw/spec-driven-development/">spec-driven development，規格驅動開發</a>）是指在寫程式碼之前先寫該規格說明，並對照規格檢查程式碼。 <a href="/what-is-specscore/">spec score 是什麼意思</a>解釋這個名稱；<a href="/zh-tw/articles/lint-specs-in-ci/">如何在 CI 中檢查規格說明</a>展示建置中的檢查。
-      </p>
-      <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence['zh-tw']}</time></p>
       <p class="hero__stakes">
         然後是開發途中的一個澄清問題。然後是上線之後的一次修復。
         然後是你一遍遍重新解釋的上下文。
@@ -30,90 +23,16 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         <a href="/zh-tw/ai/" class="btn btn--primary">取得 AI 技能外掛</a>
         <a href="/zh-tw/cli/" class="btn btn--secondary">安裝 CLI</a>
       </div>
+      <HeroInstallBar copyLabel="複製" copiedLabel="已複製" />
     </div>
 
-    <figure
-      class="hero__art"
-      aria-label="一份 SpecsCore 規格說明呈現在奶油色的繪圖紙上：兩項需求通過檢查（綠色勾選），一項未通過（紅色標記）。"
-    >
-      <Image
-        src={heroImage}
-        widths={[700, 1050, 1400]}
-        sizes="(max-width: 860px) 88vw, 52vw"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
+    <HeroScoreStage ariaLabel="一份 SpecsCore 規格說明呈現在奶油色的繪圖紙上：兩項需求通過檢查（綠色勾選），一項未通過（紅色標記）。" />
+  </div>
+
+  <div class="hero__definition">
+    <p class="hero__sub">
+      SpecsCore 是一種用於規格說明的開放、可 lint 的檔案格式，用 Markdown 和 YAML（YAML Ain't Markup Language）寫成，就像 JSON（JavaScript Object Notation）之於資料，並配有命令列介面（CLI），供你的 AI 代理呼叫以查詢和編輯它們，就像 <code>jq</code> 之於 JSON。 Spec score（規格評分）是對這些檔案的檢查：當必填章節、引用或生命週期狀態有誤時，檢查器會讓規格說明通過或失敗，而且你可以在 CI（continuous integration，持續整合）——每次變更都會執行的自動建置——中執行這項檢查。 SDD（<a href="/zh-tw/spec-driven-development/">spec-driven development，規格驅動開發</a>）是指在寫程式碼之前先寫該規格說明，並對照規格檢查程式碼。 <a href="/what-is-specscore/">spec score 是什麼意思</a>解釋這個名稱；<a href="/zh-tw/articles/lint-specs-in-ci/">如何在 CI 中檢查規格說明</a>展示建置中的檢查。
+    </p>
+    <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence['zh-tw']}</time></p>
   </div>
 </section>
-
-<style>
-  .hero {
-    padding: var(--space-6) var(--space-3) var(--space-7);
-    background: var(--cream);
-    overflow: hidden;
-  }
-  .hero__inner {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 45fr 55fr;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero__copy {
-    animation: hero-copy-in 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both 280ms;
-  }
-  .hero__headline {
-    font-size: var(--fs-hero);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
-  }
-  .hero__sub {
-    font-size: 1.125rem;
-    color: var(--mid-ink);
-    margin-bottom: var(--space-4);
-    max-width: 42ch;
-    line-height: 1.5;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .hero__art {
-    margin: 0;
-    animation: hero-art-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both 100ms;
-  }
-  .hero__art img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  @keyframes hero-copy-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0);   }
-  }
-  @keyframes hero-art-in {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0);    }
-  }
-
-  @media (max-width: 860px) {
-    .hero {
-      padding: var(--space-5) var(--space-3) var(--space-5);
-    }
-    .hero__inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    .hero__art {
-      order: -1;
-      max-width: 460px;
-    }
-  }
-</style>
