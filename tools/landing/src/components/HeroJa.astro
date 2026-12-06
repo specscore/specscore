@@ -2,25 +2,18 @@
 // Japanese variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
 // Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
 import HeroGitHubLink from './HeroGitHubLink.astro';
+import HeroInstallBar from './HeroInstallBar.astro';
+import HeroScoreStage from './HeroScoreStage.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__headline">
         仕様のあいまいさは、<br />エージェントが燃やすトークンだ。
       </h1>
-      
-      
-      
-      <p class="hero__sub">
-        SpecsCoreは、仕様のためのオープンでリント可能なファイル形式です。MarkdownとYAML（YAML Ain't Markup Language）で書かれ、データに対するJSON（JavaScript Object Notation）のように、エージェントが照会と編集のために呼び出すコマンドラインインタフェース（CLI）を備えています。<code>jq</code>がJSONに対するのと同じ関係です。 スペックスコア（spec score）は、これらのファイルに対する検査です。必須セクション、参照、ライフサイクルのステータスに誤りがあるとリンターは仕様を合格または不合格にし、その検査はCI（continuous integration、継続的インテグレーション）、つまり変更のたびに走る自動ビルドで実行できます。 SDD（<a href="/ja/spec-driven-development/">spec-driven development、仕様駆動開発</a>）とは、コードの前にその仕様を書き、コードを仕様に照らし合わせて確認することです。 <a href="/what-is-specscore/">スペックスコアの意味</a>で名前を説明し、<a href="/ja/articles/lint-specs-in-ci/">CIで仕様をリントする方法</a>でビルド内の検査を示します。
-      </p>
-      <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.ja}</time></p>
       <p class="hero__stakes">
         次に、実装途中での確認の質問。次に、リリース後の修正。
         次に、何度も説明し直すコンテキスト。
@@ -30,83 +23,16 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         <a href="/ja/ai/" class="btn btn--primary">AIエージェント用スキルを入手</a>
         <a href="/ja/cli/" class="btn btn--secondary">CLIをインストール</a>
       </div>
+      <HeroInstallBar copyLabel="コピー" copiedLabel="コピー済み" />
     </div>
 
-    <figure
-      class="hero__art"
-      aria-label="クリーム色の製図用紙に描かれたSpecsCore仕様書：2つの要件がリントを通過（緑のチェック）、1つが失敗（赤のマーク）。"
-    >
-      <Image
-        src={heroImage}
-        widths={[700, 1050, 1400]}
-        sizes="(max-width: 860px) 88vw, 52vw"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
+    <HeroScoreStage ariaLabel="クリーム色の製図用紙に描かれたSpecsCore仕様書：2つの要件がリントを通過（緑のチェック）、1つが失敗（赤のマーク）。" />
+  </div>
+
+  <div class="hero__definition">
+    <p class="hero__sub">
+      SpecsCoreは、仕様のためのオープンでリント可能なファイル形式です。MarkdownとYAML（YAML Ain't Markup Language）で書かれ、データに対するJSON（JavaScript Object Notation）のように、エージェントが照会と編集のために呼び出すコマンドラインインタフェース（CLI）を備えています。<code>jq</code>がJSONに対するのと同じ関係です。 スペックスコア（spec score）は、これらのファイルに対する検査です。必須セクション、参照、ライフサイクルのステータスに誤りがあるとリンターは仕様を合格または不合格にし、その検査はCI（continuous integration、継続的インテグレーション）、つまり変更のたびに走る自動ビルドで実行できます。 SDD（<a href="/ja/spec-driven-development/">spec-driven development、仕様駆動開発</a>）とは、コードの前にその仕様を書き、コードを仕様に照らし合わせて確認することです。 <a href="/what-is-specscore/">スペックスコアの意味</a>で名前を説明し、<a href="/ja/articles/lint-specs-in-ci/">CIで仕様をリントする方法</a>でビルド内の検査を示します。
+    </p>
+    <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.ja}</time></p>
   </div>
 </section>
-
-<style>
-  .hero {
-    padding: var(--space-6) var(--space-3) var(--space-7);
-    background: var(--cream);
-    overflow: hidden;
-  }
-  .hero__inner {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 45fr 55fr;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero__copy {
-    animation: hero-copy-in 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both 280ms;
-  }
-  .hero__headline {
-    font-size: var(--fs-hero);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
-  }
-  .hero__sub {
-    font-size: 1.125rem;
-    color: var(--mid-ink);
-    margin-bottom: var(--space-4);
-    max-width: 42ch;
-    line-height: 1.5;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .hero__art {
-    margin: 0;
-    animation: hero-art-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both 100ms;
-  }
-  .hero__art img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  @keyframes hero-copy-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0);   }
-  }
-  @keyframes hero-art-in {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0);    }
-  }
-
-  @media (max-width: 860px) {
-    .hero { padding: var(--space-5) var(--space-3) var(--space-6); }
-    .hero__inner { grid-template-columns: 1fr; gap: var(--space-4); }
-    .hero__art { order: 2; max-width: 520px; }
-    .hero__copy { order: 1; }
-  }
-</style>

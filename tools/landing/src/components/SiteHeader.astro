@@ -107,7 +107,9 @@ const aiSkillsLabel: Record<string, string> = {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--cream);
+    background: rgba(246, 239, 220, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--hairline);
   }
   .site-header__inner {
@@ -237,22 +239,33 @@ const aiSkillsLabel: Record<string, string> = {
   }
 
   @media (max-width: 720px) {
-    /* Wordmark + language switcher stay on row 1; nav drops to row 2.
-       Achieved by wrapping the flex container and forcing the nav to
-       a 100% basis with explicit order. */
+    /* Wordmark + language switcher stay on row 1; nav sits cleanly on row 2
+       as a single non-wrapping strip so GitHub never drops to a third row. */
     .site-header__inner {
       flex-wrap: wrap;
-      row-gap: 0.5rem;
-      gap: var(--space-2);
-      padding: 0.625rem var(--space-2);
+      row-gap: 0.4rem;
+      column-gap: var(--space-2);
+      padding: 0.55rem var(--space-2);
     }
     .site-header__nav {
       order: 2;
       flex-basis: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
       justify-content: flex-start;
-      gap: 0.15rem;
+      gap: 0.1rem;
     }
-    .site-header__link { padding: 0.3rem 0.45rem; font-size: 0.82rem; }
+    .site-header__nav::-webkit-scrollbar { display: none; }
+    .site-header__link {
+      padding: 0.25rem 0.42rem;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .site-header__link--github {
+      margin-left: 0.15rem;
+    }
     .lang-switcher {
       margin-left: auto;  /* push to right edge of row 1 */
     }

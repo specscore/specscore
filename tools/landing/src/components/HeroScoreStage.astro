@@ -1,0 +1,36 @@
+---
+// Precision drafting specimen frame for Hero variants without a localized film
+// (all locales except English and Russian). Frames the drafting-paper score
+// illustration cleanly beside the copy column with semantic pass/fail marks.
+// Shared styles live in src/styles/global.css (.hero__stage*).
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.webp';
+
+interface Props {
+  ariaLabel: string;
+}
+
+const { ariaLabel } = Astro.props;
+---
+
+<figure class="hero__art hero__art--score" aria-label={ariaLabel}>
+  <div class="hero__stage">
+    <div class="hero__stage-bar">
+      <span class="hero__stage-fig">FIG. 01 — SPEC SCORE</span>
+      <span class="hero__stage-marks" aria-hidden="true">
+        <span class="hero__stage-pass">✓ 2</span>
+        <span class="hero__stage-fail">✗ 1</span>
+      </span>
+    </div>
+    <div class="hero__stage-score-wrap">
+      <Image
+        src={heroImage}
+        widths={[480, 760, 1050]}
+        sizes="(max-width: 960px) 88vw, 480px"
+        alt=""
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+  </div>
+</figure>
