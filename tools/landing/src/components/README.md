@@ -8,7 +8,7 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `Hero.astro` | 1 | Hero — headline, subhead, CTAs, score illustration. |
 | `FilmEmbed.astro` | — | Click-to-load product film, shown in the hero's right column under a smaller hero illustration on the English and Russian pages (other locales show the full-size illustration only). Copy lives in `Hero.astro` / `HeroRu.astro`; styles in `global.css`. |
 | `Problem.astro` | 2 | The Problem — only section in technical-but-warm voice. |
-| `WhatSpecsCoreIs.astro` | 3 | Format definition + hierarchy SVG + example spec block. |
+| `WhatSpecScoreIs.astro` | 3 | Format definition + hierarchy SVG + example spec block. |
 | `LinterDemo.astro` | 4 | Terminal block. Green/red marks match the hero illustration. |
 | `WhatShips.astro` | 5 | Two cards: format + linter, with wireframe icons. |
 | `ToolAgnostic.astro` | 6 | Short pivot. No logos. |
