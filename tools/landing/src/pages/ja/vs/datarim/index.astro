@@ -1,5 +1,5 @@
 ---
-// /ja/vs/datarim/ — SpecScore vs Datarim comparison (ja).
+// /ja/vs/datarim/ — SpecsCore vs Datarim comparison (ja).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterJa from '../../../../components/SiteFooterJa.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ja"
-  title="SpecScore vs Datarim — 誠実な比較"
-  description="SpecScore と Datarim の事実に基づいた比較：Claude Code ワークフローパック vs オープンで可搬なスペックフォーマット。異なるレイヤー — そして組み合わせられます。"
+  title="SpecsCore vs Datarim — 誠実な比較"
+  description="SpecsCore と Datarim の事実に基づいた比較：Claude Code ワークフローパック vs オープンで可搬なスペックフォーマット。異なるレイヤー — そして組み合わせられます。"
   canonical="https://specscore.md/ja/vs/datarim/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ja/vs/" class="xref">比較一覧</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           異なるレイヤーです。Datarim は Claude Code 向けの意見を持った
           <strong>ワークフローパック</strong> — 要件から完了までプロジェクトを動かす
-          スラッシュコマンドです。SpecScore はスペックを書く <strong>オープンフォーマット</strong>
+          スラッシュコマンドです。SpecsCore はスペックを書く <strong>オープンフォーマット</strong>
           であり、それを lint・クエリ・トレースする CLI です。ワークフローはこれを対象にできます。
         </p>
       </div>
@@ -39,7 +39,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>どちらも AI 支援開発に構造化された方法論をもたらします。</li>
           <li>どちらも MIT ライセンスのオープンソースです。</li>
-          <li>どちらも Claude Code の中で動作します — Datarim はコマンドとして、SpecScore は SpecStudio Skills を介して。</li>
+          <li>どちらも Claude Code の中で動作します — Datarim はコマンドとして、SpecsCore は SpecStudio Skills を介して。</li>
           <li>どちらも状態を Markdown としてリポジトリに保持し、バージョン管理します。</li>
         </ul>
       </div>
@@ -93,12 +93,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Datarim 機能比較">
+          <table class="compare-table" aria-label="SpecsCore vs Datarim 機能比較">
             <thead>
               <tr>
                 <th scope="col">機能</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -163,17 +163,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore が加えるもの。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore が加えるもの。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">出力はワークフローより長生きする</h3>
             <p class="diff-card__desc">
               Datarim の状態は、それ自身のバックログと <code>CLAUDE.md</code> の形に存在します —
-              Datarim を実行している間は価値があります。SpecScore のスペックは、SpecScore のツールを
+              Datarim を実行している間は価値があります。SpecsCore のスペックは、SpecsCore のツールを
               一切インストールしなくても、読め・lint でき・クエリできる可搬なフォーマットです。
               ワークフローは変わってもいい。スペックはあなたと共に残ります。
             </p>
@@ -182,7 +182,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">スペックは lint 可能</h3>
             <p class="diff-card__desc">
-              ワークフローは執筆を導きますが、結果をゲートしません。SpecScore の
+              ワークフローは執筆を導きますが、結果をゲートしません。SpecsCore の
               <code>lint</code> は、すべての要件に受け入れ基準があるか、相互参照が解決するか、
               ステータス遷移が妥当かを検査します。
             </p>
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">コードがスペックまでトレースできる</h3>
             <p class="diff-card__desc">
-              SpecScore は <code>specscore:</code> ソースアノテーションと
+              SpecsCore は <code>specscore:</code> ソースアノテーションと
               <code>Verifies:</code> コミットトレーラーを加えます — <code>specscore code refs</code>
               が「この要件を実装しているコードはどれか？」に、スペックを生み出したワークフローとは
               独立して確定的に答えます。
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">1つのエージェントに縛られない</h3>
             <p class="diff-card__desc">
-              Datarim は Claude Code 向けに作られています。SpecScore はどんなエージェントも読める
+              Datarim は Claude Code 向けに作られています。SpecsCore はどんなエージェントも読める
               フォーマットであり、どんな CI も実行できる単一の Go バイナリです — Claude Code も、
               <code>~/.claude/</code> へのインストールも不要です。
             </p>
@@ -231,7 +231,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore を使うべきなのは…</h3>
+            <h3 class="when-card__title">SpecsCore を使うべきなのは…</h3>
             <ul class="when-card__list">
               <li>単一のワークフローやツールより長生きするスペックが欲しい場合。</li>
               <li>lint、ID、ライフサイクル、コードからスペックへのトレーサビリティが必要な場合。</li>
@@ -250,12 +250,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">2つのワークフローパック、1つのオープンフォーマット。</h2>
         <p class="prose-p">
           Datarim と SpecStudio Skills は、どちらも Claude Code の上に乗る意見を持ったワークフローです。
-          SpecScore はその下にあるオープンフォーマット — パイプラインが終わった後もスペックが
+          SpecsCore はその下にあるオープンフォーマット — パイプラインが終わった後もスペックが
           可搬で・lint 可能で・トレース可能であり続けるよう、ワークフローが生成できるアーティファクトです。
-          SpecScore を出力する Datarim なら、その UX を保ちつつ永続的な出力を得られるでしょう。
+          SpecsCore を出力する Datarim なら、その UX を保ちつつ永続的な出力を得られるでしょう。
         </p>
         <p class="prose-p">
-          パイプラインには Datarim を。それが残すアーティファクトには SpecScore を。
+          パイプラインには Datarim を。それが残すアーティファクトには SpecsCore を。
         </p>
       </div>
     </section>

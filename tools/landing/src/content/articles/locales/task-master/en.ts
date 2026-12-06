@@ -14,9 +14,9 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const taskMaster: TaskMasterArticleCopy = {
-  metaTitle: 'What is Task Master AI? The task-based approach to AI coding explained (2026) | SpecScore',
+  metaTitle: 'What is Task Master AI? The task-based approach to AI coding explained (2026) | SpecsCore',
   metaDescription:
-    'What is Task Master AI? How the task-master-ai package turns a PRD into tasks, runs as an MCP server in Cursor and with Claude, and how a CI-validated spec format like SpecScore differs.',
+    'What is Task Master AI? How the task-master-ai package turns a PRD into tasks, runs as an MCP server in Cursor and with Claude, and how a CI-validated spec format like SpecsCore differs.',
   h1: 'What is Task Master AI? The task-based approach to AI coding explained',
   updated:
     'Last updated: 23 November 2026. Task Master facts checked against its repository and documentation on 23 November 2026.',
@@ -29,16 +29,16 @@ export const taskMaster: TaskMasterArticleCopy = {
     them('GitHub repository', repo),
     '. A product requirements document (PRD) is the prose that states what to build and for whom; the ',
     page('PRD template in Markdown', '/articles/feature-spec-template/'),
-    ' is one SpecScore file in that shape. Task Master turns a PRD into a list of tasks an agent can work through. ',
+    ' is one SpecsCore file in that shape. Task Master turns a PRD into a list of tasks an agent can work through. ',
     page('Spec-driven development', '/spec-driven-development/'),
     ' (SDD) is the practice of writing down what software must do before the code, and treating that written specification as the source of truth. Continuous integration (CI) is an automatic check on every proposed change; ',
     page('lint specs in CI', '/articles/lint-specs-in-ci/'),
     ' shows that check for a specification. The Model Context Protocol (MCP) is a way for an editor to call a small program; Task Master can run as an MCP server inside editors such as Cursor and with Claude. A command-line interface (CLI) is a program you run in the terminal — Task Master’s is the ',
     { c: 'task-master' },
-    ' command, and SpecScore’s is on the ',
+    ' command, and SpecsCore’s is on the ',
     page('CLI page', '/cli/'),
     '. ',
-    page('SpecScore vs Task Master AI', '/vs/task-master-ai/'),
+    page('SpecsCore vs Task Master AI', '/vs/task-master-ai/'),
     ' has the full comparison.',
   ],
   sections: [
@@ -154,7 +154,7 @@ export const taskMaster: TaskMasterArticleCopy = {
           'Task Master is a task workflow, not a specification format. The PRD it parses is free-text prose. Nothing in the README checks that PRD’s structure before a model parses it. In SDD terms, it helps sequence work once you already have a description of what to build.',
         ],
         [
-          page('SpecScore', '/'),
+          page('SpecsCore', '/'),
           ' is a Markdown and YAML format for features, requirements and acceptance criteria, plus a ',
           page('command-line interface', '/cli/'),
           ' whose ',
@@ -174,14 +174,14 @@ export const taskMaster: TaskMasterArticleCopy = {
       title: 'Tasks versus a CI-validated spec format',
       paragraphs: [
         [
-          'Task Master and SpecScore answer different questions, so they can be used together. Task Master sequences work for an agent. SpecScore is the contract that work can cite. Write the behavior as SpecScore feature files, and a CI job can lint them on every pull request. In this repository, ',
+          'Task Master and SpecsCore answer different questions, so they can be used together. Task Master sequences work for an agent. SpecsCore is the contract that work can cite. Write the behavior as SpecsCore feature files, and a CI job can lint them on every pull request. In this repository, ',
           us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
           ' runs ',
           { c: 'specscore spec lint' },
           ' on every pull request. That check does not call a model and does not need a provider API key. You can then keep the task list aligned with those requirement ids, or feed Task Master a PRD generated from a spec that already passed lint.',
         ],
         [
-          page('SpecScore vs Task Master AI', '/vs/task-master-ai/'),
+          page('SpecsCore vs Task Master AI', '/vs/task-master-ai/'),
           ' has the full comparison. ',
           page('Task Master AI alternatives', '/alternatives/task-master-ai/'),
           ' lists other tools, and ',
@@ -240,10 +240,10 @@ export const taskMaster: TaskMasterArticleCopy = {
       ],
     },
     {
-      q: 'What is the difference between Task Master AI and SpecScore?',
+      q: 'What is the difference between Task Master AI and SpecsCore?',
       a: [
-        'Task Master manages a task board parsed from a PRD. SpecScore is a lintable specification format. SDD is the practice of specifying behavior before code; Task Master sequences the work, and SpecScore is the artifact CI can check. See ',
-        page('SpecScore vs Task Master AI', '/vs/task-master-ai/'),
+        'Task Master manages a task board parsed from a PRD. SpecsCore is a lintable specification format. SDD is the practice of specifying behavior before code; Task Master sequences the work, and SpecsCore is the artifact CI can check. See ',
+        page('SpecsCore vs Task Master AI', '/vs/task-master-ai/'),
         ' and ',
         page('Task Master AI alternatives', '/alternatives/task-master-ai/'),
         '.',
@@ -260,13 +260,13 @@ export const taskMaster: TaskMasterArticleCopy = {
     { href: prdDocs, label: 'Task Master documentation: Writing and parsing a PRD' },
     { href: mcpDocs, label: 'Task Master documentation: MCP tools' },
     { href: cliDocs, label: 'Task Master documentation: CLI commands' },
-    { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
-    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
+    { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
     { href: 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml', label: 'specscore/specscore — dogfood CI workflow' },
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/vs/task-master-ai/', label: 'SpecScore vs Task Master AI' },
+    { href: '/vs/task-master-ai/', label: 'SpecsCore vs Task Master AI' },
     { href: '/alternatives/task-master-ai/', label: 'Task Master AI alternatives' },
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },

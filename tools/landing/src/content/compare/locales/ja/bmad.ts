@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'BMAD Method の代替: SpecScore と BMAD。',
+  metaTitle: 'BMAD Method の代替: SpecsCore と BMAD。',
   metaDescription:
-    'SpecScore と BMAD Method（アジャイルな AI 駆動開発のための突破法）。エージェントによるアジャイルの作業手順と、CI で検査される仕様フォーマットの対比です。2026年10月30日に確認。',
-  h1: 'SpecScore vs BMAD Method',
+    'SpecsCore と BMAD Method（アジャイルな AI 駆動開発のための突破法）。エージェントによるアジャイルの作業手順と、CI で検査される仕様フォーマットの対比です。2026年10月30日に確認。',
+  h1: 'SpecsCore vs BMAD Method',
   hero: [
     { a: 'BMAD Method', href: bmad, kind: 'them' },
     '（アジャイルな AI 駆動開発のための突破法）は、AI エージェントでアジャイルな提供を進める ',
@@ -23,14 +23,14 @@ export const bmadMethod: ComparePage = {
     ' なやり方です。作業を明確にし、計画し、作り、検査し、決定を書き残します。プロダクト要求文書（PRD）は、何を誰のために作るかを散文で説明したものです。この方法のワークフロー図は、まず PRD を作り、次にアーキテクチャとストーリーを作ります。',
     { a: '仕様駆動開発', href: '/ja/spec-driven-development/' },
     '（SDD）は、両者が置かれるより広い考えです。振る舞いはコードより先に指定されます。',
-    { a: 'SpecScore', href: '/ja/' },
+    { a: 'SpecsCore', href: '/ja/' },
     ' はその仕様のための ',
     { a: 'オープンソース', href: repo, kind: 'us' },
     'のフォーマットであり、',
     { a: 'コマンドラインインターフェース', href: '/ja/cli/' },
     '（CLI）が付きます。',
     { a: '継続的インテグレーション', href: '/ja/validators/' },
-    '（CI）、つまり提案された変更のたびに走る自動検査は、SpecScore のファイルの構造が誤っているときに失敗できます。',
+    '（CI）、つまり提案された変更のたびに走る自動検査は、SpecsCore のファイルの構造が誤っているときに失敗できます。',
   ],
   shared: [
     ['どちらも、コードを書きながらエージェントに製品を発明させることを拒みます。'],
@@ -75,8 +75,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'BMAD はプロセスです。SpecScore は、プロセスが対象にできる成果物のフォーマットです。表はその役割を比べます。',
-  tableLabel: 'SpecScore と BMAD Method の機能比較',
+  tableNote: 'BMAD はプロセスです。SpecsCore は、プロセスが対象にできる成果物のフォーマットです。表はその役割を比べます。',
+  tableLabel: 'SpecsCore と BMAD Method の機能比較',
   rows: [
     {
       cap: '主な役割',
@@ -101,7 +101,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: '要件 ID',
-      them: ['PRD とエピックのファイルの中のストーリーと機能要件。SpecScore の REQ: slug ではありません。'],
+      them: ['PRD とエピックのファイルの中のストーリーと機能要件。SpecsCore の REQ: slug ではありません。'],
       us: [{ s: 'REQ: slug' }, ' と受け入れ基準の ID'],
     },
     {
@@ -129,7 +129,7 @@ export const bmadMethod: ComparePage = {
       title: '検査はコマンドであり、方法の中の一段ではない',
       terminal: true,
       body: [
-        'BMAD の準備の結果は、そのワークフローの中の判断です。SpecScore の結果はプロセスの終了コードです。',
+        'BMAD の準備の結果は、そのワークフローの中の判断です。SpecsCore の結果はプロセスの終了コードです。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' はすべてのプルリクエストで ',
         { c: 'specscore spec lint' },
@@ -141,13 +141,13 @@ export const bmadMethod: ComparePage = {
     {
       title: 'フォーマットは別の方法を超えて残る',
       body: [
-        'BMAD の文書は、そのワークフローによって形作られます。BMAD を走らせるのをやめても Markdown は残りますが、方法の外で形を強制するものはありません。SpecScore のツリーは契約です。BMAD を含む別のワークフローがそれを書いても、リンターは同じように適用されます。',
+        'BMAD の文書は、そのワークフローによって形作られます。BMAD を走らせるのをやめても Markdown は残りますが、方法の外で形を強制するものはありません。SpecsCore のツリーは契約です。BMAD を含む別のワークフローがそれを書いても、リンターは同じように適用されます。',
       ],
     },
     {
       title: 'ストーリーと要件は ID で結び付いたまま',
       body: [
-        'BMAD のストーリーは文脈を先へ運ぶので、エージェントが製品を決め直さずに済みます。SpecScore はその結び付きを機械的にします。計画のタスクは ',
+        'BMAD のストーリーは文脈を先へ運ぶので、エージェントが製品を決め直さずに済みます。SpecsCore はその結び付きを機械的にします。計画のタスクは ',
         { c: 'REQ: slug' },
         ' を引き、',
         { c: 'specscore:' },
@@ -171,10 +171,10 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: '方法が、フォーマットを書ける。',
   bridge: [
     [
-      'BMAD が答えるのは「作業をどう進めるか」です。SpecScore が答えるのは「契約であるファイルは何か、そして CI はどうやってそれが壊れていないと知るか」です。チームは会話のために BMAD の PRD とストーリーを残し、検査しなければならない要件のために SpecScore の機能を残すことができます。',
+      'BMAD が答えるのは「作業をどう進めるか」です。SpecsCore が答えるのは「契約であるファイルは何か、そして CI はどうやってそれが壊れていないと知るか」です。チームは会話のために BMAD の PRD とストーリーを残し、検査しなければならない要件のために SpecsCore の機能を残すことができます。',
     ],
     [
-      '一巡には BMAD Method を。プルリクエストが検査する成果物には SpecScore を。',
+      '一巡には BMAD Method を。プルリクエストが検査する成果物には SpecsCore を。',
     ],
   ],
   sources: [

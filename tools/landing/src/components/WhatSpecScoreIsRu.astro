@@ -1,9 +1,9 @@
 ---
-// Russian variant of WhatSpecScoreIs.astro.
+// Russian variant of WhatSpecsCoreIs.astro.
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
 // Tab labels translate (идея / фича / план); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, REQ, AC, GIVEN/WHEN/THEN).
 //
 // JS for the tab strip queries `.wi-tab` and `.wi-track` — same class
@@ -20,13 +20,13 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore — это формат на основе Markdown + YAML</strong> для
+          <strong>SpecsCore — это формат на основе Markdown + YAML</strong> для
           фич, требований и критериев приёмки. Он задаёт структуру, понятную
           и вашей команде, и вашим ИИ-агентам — и это просто файлы в вашем
           репозитории.
         </p>
         <p class="what-is__intro">
-          Проект SpecScore состоит из трёх типов артефактов в едином жизненном
+          Проект SpecsCore состоит из трёх типов артефактов в едином жизненном
           цикле: <strong>Идея</strong> фиксирует полусформированное направление;
           <strong>Фича</strong> замораживает согласованное поведение;
           <strong>План</strong> раскладывает фичу на упорядоченные задачи,
@@ -45,7 +45,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="Иерархия SpecScore. Фича содержит требования (REQ). Каждое требование проверяется критериями приёмки (AC), записанными как Given / When / Then."
+          aria-label="Иерархия SpecsCore. Фича содержит требования (REQ). Каждое требование проверяется критериями приёмки (AC), записанными как Given / When / Then."
         >
           <svg
             viewBox="0 0 760 320"
@@ -96,7 +96,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="Жизненный цикл артефактов SpecScore">
+        <div class="wi-tabs" role="tablist" aria-label="Жизненный цикл артефактов SpecsCore">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">идея</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">фича</button>

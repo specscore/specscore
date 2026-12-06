@@ -10,7 +10,7 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 modules:
   - name: Highlevel
   - name: Backend
@@ -18,7 +18,7 @@ modules:
   - path: frontend
 ```
 (one implicit-root module without `path:`, two explicit-path modules)
-WHEN SpecScore validates the project
+WHEN SpecsCore validates the project
 THEN validation MUST succeed
 AND no nested-paths error MUST be emitted
 AND the implicit-root module's specs MUST resolve at `./specs/`

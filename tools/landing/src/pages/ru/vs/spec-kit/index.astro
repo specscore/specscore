@@ -1,5 +1,5 @@
 ---
-// /ru/vs/spec-kit/ — SpecScore vs GitHub Spec Kit comparison (ru).
+// /ru/vs/spec-kit/ — SpecsCore vs GitHub Spec Kit comparison (ru).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterRu from '../../../../components/SiteFooterRu.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ru"
-  title="SpecScore vs Spec Kit — Честное сравнение."
-  description="Фактологическое сравнение SpecScore и GitHub Spec Kit: рабочий процесс против формата, линтинг, жизненный цикл, трассируемость и CLI. Они дополняют друг друга — вот как."
+  title="SpecsCore vs Spec Kit — Честное сравнение."
+  description="Фактологическое сравнение SpecsCore и GitHub Spec Kit: рабочий процесс против формата, линтинг, жизненный цикл, трассируемость и CLI. Они дополняют друг друга — вот как."
   canonical="https://specscore.md/ru/vs/spec-kit/"
 >
   <SiteHeader />
@@ -21,13 +21,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ru/vs/" class="xref">Сравнения</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           Они работают на разных уровнях. Spec Kit — это <strong>рабочий процесс</strong>:
-          управляемый процесс, который ведёт агента от идеи к реализации. SpecScore — это
+          управляемый процесс, который ведёт агента от идеи к реализации. SpecsCore — это
           <strong>формат</strong>, в котором написаны спецификации, плюс CLI, который их
-          линтует, запрашивает и прослеживает. Spec Kit может производить файлы SpecScore.
+          линтует, запрашивает и прослеживает. Spec Kit может производить файлы SpecsCore.
         </p>
         <p class="hero__sub"><a href="/ru/alternatives/spec-kit/" class="xref">Аналоги Spec Kit в 2026 году</a></p>
       </div>
@@ -93,12 +93,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение возможностей SpecScore и Spec Kit">
+          <table class="compare-table" aria-label="Сравнение возможностей SpecsCore и Spec Kit">
             <thead>
               <tr>
                 <th scope="col">Возможность</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -149,7 +149,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>Взаимосвязь</td>
-                <td colspan="2"><strong>Они дополняют друг друга</strong> — Spec Kit может производить файлы SpecScore</td>
+                <td colspan="2"><strong>Они дополняют друг друга</strong> — Spec Kit может производить файлы SpecsCore</td>
               </tr>
               <tr>
                 <td>Лицензия</td>
@@ -162,17 +162,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Что добавляет SpecScore.</h2>
+        <h2 id="further-title" class="section-title">Что добавляет SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Вывод можно линтовать</h3>
             <p class="diff-card__desc">
               Spec Kit производит свободный Markdown — хороший или плохой, он отправляется.
-              SpecScore проверяет результат в два слоя: <code>spec lint</code> детерминированно проверяет обязательные секции, форму заголовков, перекрёстные ссылки и индексы, а также согласованность статусов, — а проверка ИИ
+              SpecsCore проверяет результат в два слоя: <code>spec lint</code> детерминированно проверяет обязательные секции, форму заголовков, перекрёстные ссылки и индексы, а также согласованность статусов, — а проверка ИИ
               (<code>/review</code>, <code>/score</code>) ловит неоднозначные критерии и
               расплывчатые глаголы.
             </p>
@@ -191,7 +191,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Вывод можно запрашивать</h3>
             <p class="diff-card__desc">
               Spec Kit пишет файлы; чтобы прочитать их обратно, нужно их открыть. Спецификации
-              SpecScore отвечают на вопросы из CLI: <code>specscore feature list</code>,
+              SpecsCore отвечают на вопросы из CLI: <code>specscore feature list</code>,
               <code>feature deps</code>, <code>code refs</code> — так что агент навигирует
               по графу спецификаций, не читая каждый файл в репозитории.
             </p>
@@ -200,7 +200,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">У каждого требования есть ID</h3>
             <p class="diff-card__desc">
-              Spec Kit ссылается на требования прозой. SpecScore присваивает ID на основе
+              Spec Kit ссылается на требования прозой. SpecsCore присваивает ID на основе
               slug (<code>REQ: slug-format</code>) и ID критериев приёмки, которые сохраняются
               при переименованиях, рефакторингах и передаче между агентами.
             </p>
@@ -210,7 +210,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Жизненный цикл контролируется</h3>
             <p class="diff-card__desc">
               В Spec Kit стадия спецификации — это то, где вы находитесь в рабочем процессе.
-              В SpecScore жизненный цикл — это контролируемое поле статуса: Draft → Approved
+              В SpecsCore жизненный цикл — это контролируемое поле статуса: Draft → Approved
               → Implementing → Stable → Deprecated — валидируется линтером и переключается
               командой <code>specscore feature change-status</code> из git-хуков или CI.
             </p>
@@ -219,7 +219,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Код прослеживается до спецификаций</h3>
             <p class="diff-card__desc">
-              У Spec Kit нет механизма трассируемости. В SpecScore есть аннотации
+              У Spec Kit нет механизма трассируемости. В SpecsCore есть аннотации
               <code>specscore:</code> в исходниках и трейлеры <code>Verifies:</code>
               в коммитах — запустите <code>specscore code refs</code> и получите
               детерминированный ответ на вопрос «какой код реализует это требование?»
@@ -229,7 +229,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Без зависимости от среды выполнения</h3>
             <p class="diff-card__desc">
-              SpecScore — это единый бинарный файл на Go: нет среды выполнения для установки.
+              SpecsCore — это единый бинарный файл на Go: нет среды выполнения для установки.
               Работает в проектах на Go, Rust, Python, Java или JavaScript без добавления
               чего-либо в инструментарий.
             </p>
@@ -254,7 +254,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Используйте SpecScore, когда…</h3>
+            <h3 class="when-card__title">Используйте SpecsCore, когда…</h3>
             <ul class="when-card__list">
               <li>Вам нужны спецификации, которые агенты могут линтовать, запрашивать и изменять, не читая каждый файл.</li>
               <li>Вам нужна трассируемость кода к спецификациям с детерминированным ответом.</li>
@@ -270,15 +270,15 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore расширяет Spec Kit — он его не заменяет.</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore расширяет Spec Kit — он его не заменяет.</h2>
         <p class="prose-p">
-          Spec Kit — это процесс производства спецификации; SpecScore — это формат, в котором
+          Spec Kit — это процесс производства спецификации; SpecsCore — это формат, в котором
           эта спецификация может быть написана. Расширение Spec Kit, которое выдаёт формат
-          SpecScore, уже в разработке — запустите рабочий процесс Spec Kit и получите на выходе
+          SpecsCore, уже в разработке — запустите рабочий процесс Spec Kit и получите на выходе
           спецификации, которые линтуются, запрашиваются и прослеживаются.
         </p>
         <p class="prose-p">
-          Выбирайте Spec Kit для процесса. Выбирайте SpecScore для артефакта. Запускайте оба,
+          Выбирайте Spec Kit для процесса. Выбирайте SpecsCore для артефакта. Запускайте оба,
           когда хотите обоих.
         </p>
       </div>

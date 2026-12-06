@@ -1,7 +1,7 @@
 ---
 // /uk/spec-driven-development/ — pillar page (Ukrainian).
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 // Design: docs/superpowers/specs/2026-05-29-spec-driven-development-pillar-page-design.md
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,8 +22,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/uk/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: 'Розробка за специфікаціями',
@@ -72,12 +72,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "Що таке SpecScore?",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScore — відкритий, лінтовний файловий формат для специфікацій на Markdown і YAML, з інтерфейсом командного рядка (CLI), який запитує, редагує й лінтить ці файли. Формат лежить у публічному репозиторії specscore/specscore (https://github.com/specscore/specscore)." },
+          name: "Що таке SpecsCore?",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCore — відкритий, лінтовний файловий формат для специфікацій на Markdown і YAML, з інтерфейсом командного рядка (CLI), який запитує, редагує й лінтить ці файли. Формат лежить у публічному репозиторії specscore/specscore (https://github.com/specscore/specscore)." },
         },
         {
           '@type': 'Question',
-          name: "Під якою ліцензією SpecScore?",
+          name: "Під якою ліцензією SpecsCore?",
           acceptedAnswer: { '@type': 'Answer', text: "Специфікація й документація в публічному репозиторії specscore/specscore (https://github.com/specscore/specscore) — CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE). Еталонний інтерфейс командного рядка (CLI) в specscore/specscore-cli (https://github.com/specscore/specscore-cli) — Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE)." },
         },
         {
@@ -95,7 +95,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/uk/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/uk/' },
         { '@type': 'ListItem', position: 2, name: "Розробка за специфікаціями за допомогою ШІ-агентів", item: 'https://specscore.md/uk/spec-driven-development/' },
       ],
     },
@@ -105,7 +105,7 @@ const ld = {
 
 <BaseLayout
   lang="uk"
-  title="Розробка за специфікаціями за допомогою ШІ-агентів — повний посібник | SpecScore"
+  title="Розробка за специфікаціями за допомогою ШІ-агентів — повний посібник | SpecsCore"
   description="Розробка за специфікаціями означає написання перевірюваної специфікації до коду, щоб ШІ-агенти будували те, що потрібно. Що це таке, як працює і чим відрізняється від TDD та програмування лише за промптами."
   canonical="https://specscore.md/uk/spec-driven-development/"
   markdownHref="/uk/spec-driven-development.md"
@@ -122,7 +122,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">Розробка за специфікаціями за допомогою ШІ-агентів</h1>
         <p class="sdd-hero__lede">
-          SpecScore — відкритий, лінтовний файловий формат для специфікацій, записаний у Markdown і YAML (YAML Ain't Markup Language), з інтерфейсом командного рядка (CLI), який їх перевіряє.           <strong>Розробка за специфікаціями (SDD) — це практика, за якої написана й перевірювана
+          SpecsCore — відкритий, лінтовний файловий формат для специфікацій, записаний у Markdown і YAML (YAML Ain't Markup Language), з інтерфейсом командного рядка (CLI), який їх перевіряє.           <strong>Розробка за специфікаціями (SDD) — це практика, за якої написана й перевірювана
           специфікація — вимоги та критерії приймання — є джерелом істини, за яким
           будується код і відносно якого він перевіряється.</strong> Замість того щоб іти напряму від
           промпта чи тикета до коду, ви спочатку домовляєтеся про те, що має робити ПЗ, а потім
@@ -237,7 +237,7 @@ const ld = {
           </table>
         </div>
         <p>
-          Докладне порівняння SpecScore з іншими інструментами для специфікацій дивіться на
+          Докладне порівняння SpecsCore з іншими інструментами для специфікацій дивіться на
           <a href="/uk/vs/">сторінках порівняння</a>.
         </p>
         <p>
@@ -284,7 +284,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">Розробка за специфікаціями з ШІ-агентами на практиці</h2>
@@ -294,7 +294,7 @@ const ld = {
           читати, писати й валідувати</strong> ці специфікації.
         </p>
         <p>
-          <strong>SpecScore</strong> — це одна з реалізацій саме цього. Це відкритий формат
+          <strong>SpecsCore</strong> — це одна з реалізацій саме цього. Це відкритий формат
           Markdown + YAML для фіч, вимог і критеріїв приймання — прості файли
           у вашому репозиторії — у парі з CLI, який ваші агенти викликають, щоб запитувати,
           редагувати й лінтити їх. Оскільки структура машиночитна, агент може
@@ -330,12 +330,12 @@ const ld = {
           <p class="sdd-faq__a">Коли специфікація машиночитна, агент запитує з неї вимоги та критерії приймання, що стосуються поточної задачі, замість того щоб завантажувати весь кодбейс, а потім звіряє свій результат із цими критеріями — захист від правдоподібного, але хибного коду.</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Що таке SpecScore?</p>
-          <p class="sdd-faq__a">SpecScore — відкритий, лінтовний файловий формат для специфікацій на Markdown і YAML, з інтерфейсом командного рядка (CLI), який запитує, редагує й лінтить ці файли. Формат лежить у публічному репозиторії <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
+          <p class="sdd-faq__q">Що таке SpecsCore?</p>
+          <p class="sdd-faq__a">SpecsCore — відкритий, лінтовний файловий формат для специфікацій на Markdown і YAML, з інтерфейсом командного рядка (CLI), який запитує, редагує й лінтить ці файли. Формат лежить у публічному репозиторії <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Під якою ліцензією SpecScore?</p>
+          <p class="sdd-faq__q">Під якою ліцензією SpecsCore?</p>
           <p class="sdd-faq__a">Специфікація й документація в публічному репозиторії <a href="https://github.com/specscore/specscore">specscore/specscore</a> — <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a>. Еталонний інтерфейс командного рядка (CLI) в <a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> — <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a>.</p>
         </div>
 
@@ -356,7 +356,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">Почніть розробку за специфікаціями зі своїм ШІ-агентом</h2>
-      <p>SpecScore дає вашому агенту відкритий формат специфікацій і CLI, щоб їх запитувати та лінтити.</p>
+      <p>SpecsCore дає вашому агенту відкритий формат специфікацій і CLI, щоб їх запитувати та лінтити.</p>
       <div class="sdd-cta__buttons">
         <a href="/uk/ai/" class="btn btn--primary">Отримати AI-скіли для вашого агента</a>
         <a href="/uk/cli/" class="btn btn--secondary">Встановити CLI</a>

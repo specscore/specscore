@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'git 中的规格管理 | SpecScore',
+  metaTitle: 'git 中的规格管理 | SpecsCore',
   metaDescription:
     '规格管理是什么，如何在 git 中管理规格，以及哪些工具负责存储、版本和检查。',
   h1: 'git 中的规格管理',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       '（EARS）是需求的一种句式。',
       t('命令行界面', manageHref.cli),
       '（CLI，command-line interface）是你在终端里运行的程序。',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' 是这些规格的开放文件格式。',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('持续集成', manageHref.validators),
     '（CI，continuous integration）是对每一项提议变更的自动检查。产品需求文档（PRD，product requirements document）是陈述问题和范围的散文。',
     t('Markdown PRD 模板', manageHref.templateArticle),
-    '就是一份这种形态的 SpecScore 功能文件。',
+    '就是一份这种形态的 SpecsCore 功能文件。',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     '（EARS）是一条需求的句式。在 ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ' 里，需求（REQ）是功能内部一条有名字的规则，',
     t('验收标准', manageHref.acceptanceArticle),
     '（AC，acceptance criterion）是可选的抽象条件，指向其中一条或多条规则。这项检查是',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       '规格管理是编写一份规格、把它存在团队找得到的地方、为每次变更做版本、审查那次变更，并保持文档最新的实践。多份规格也是同一项工作。',
     ],
     [
-      '在 git 仓库里，规格是文件，版本是提交，审查是拉取请求，持续集成可以检查文件是否仍然符合格式。SpecScore 用 ', { c: 'specscore spec lint' }, ' 做这项检查。下面的步骤说明如何建立它。',
+      '在 git 仓库里，规格是文件，版本是提交，审查是拉取请求，持续集成可以检查文件是否仍然符合格式。SpecsCore 用 ', { c: 'specscore spec lint' }, ' 做这项检查。下面的步骤说明如何建立它。',
     ],
   ],
-  howTitle: '如何用 SpecScore 在仓库里管理规格',
+  howTitle: '如何用 SpecsCore 在仓库里管理规格',
   how: [
     [
       '这些步骤使用 ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: [{ c: 'openspec/changes/' }, ' 下的目录，含 ', { c: 'proposal.md' }, '、', { c: 'specs/' }, ' 目录、', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日阅读的 README 展示了 ', { c: 'openspec/changes/add-dark-mode/' }, '。'],
       version: ['这些文件，如果你提交它们。'],
       review: ['如果文件在仓库里，可以用拉取请求。'],
-      check: [{ c: 'openspec validate' }, ' 检查变更和 spec 的结构问题，并且可以以非零代码退出，包括从 CI 脚本退出。这项检查是 OpenSpec 的形状，不是 SpecScore 的 ', { c: '### AC:' }, ' 标题。'],
+      check: [{ c: 'openspec validate' }, ' 检查变更和 spec 的结构问题，并且可以以非零代码退出，包括从 CI 脚本退出。这项检查是 OpenSpec 的形状，不是 SpecsCore 的 ', { c: '### AC:' }, ' 标题。'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('对比', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['该网站说它在每次变更时、在产品内部强制这些需求。'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: [{ c: 'spec/' }, ' 下的 Markdown，加上 ', { c: 'specscore.yaml' }, '。'],
-      version: ['git 提交，加上文档上的状态行。SpecScore 不在功能上另加第二个版本号。'],
+      version: ['git 提交，加上文档上的状态行。SpecsCore 不在功能上另加第二个版本号。'],
       review: ['拉取请求的 diff。检查器不记录某人同意了正文。'],
       check: [{ c: 'dogfood.yml' }, ' 在拉取请求和推送到 main 时运行 ', { c: 'specscore spec lint' }, '。'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: '规格的版本管理',
   version: [
     [
-      '对已提交到 git 的文件来说，规格的版本管理就是这些文件的提交历史。SpecScore 不在功能上再加第二个版本号。审阅者所看的修订，是分支上的那次提交。文档上的状态行说明该功能处在生命周期的哪一处。这是和 git 哈希不同的另一件事实。',
+      '对已提交到 git 的文件来说，规格的版本管理就是这些文件的提交历史。SpecsCore 不在功能上再加第二个版本号。审阅者所看的修订，是分支上的那次提交。文档上的状态行说明该功能处在生命周期的哪一处。这是和 git 哈希不同的另一件事实。',
     ],
     [
       '仓库里的 ',
@@ -417,7 +417,7 @@ export const manage: ManageArticleCopy = {
       { c: 'plan.md' },
       ' 和 ',
       { c: 'tasks.md' },
-      ' 的只读检查。它报告冲突、缺口和含糊之处，它从不编辑文件，并且你在实现之前于代理里运行它。同一页的命令列表没有描述一个 CI 作业，会针对 SpecScore 树运行 ',
+      ' 的只读检查。它报告冲突、缺口和含糊之处，它从不编辑文件，并且你在实现之前于代理里运行它。同一页的命令列表没有描述一个 CI 作业，会针对 SpecsCore 树运行 ',
       { c: 'specscore spec lint' },
       '。',
     ],
@@ -427,7 +427,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       ' 正下方的一个目录。',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ' 检查变更和规格的结构问题。该参考说，退出码 0 表示每一个被验证的项目都通过，退出码 1 表示某一项失败、报告请求无效、配置无法读取，或这次运行失败。那项检查是 OpenSpec 的形态，包括它的需求块和场景块，不是 SpecScore 的 ',
+      ' 检查变更和规格的结构问题。该参考说，退出码 0 表示每一个被验证的项目都通过，退出码 1 表示某一项失败、报告请求无效、配置无法读取，或这次运行失败。那项检查是 OpenSpec 的形态，包括它的需求块和场景块，不是 SpecsCore 的 ',
       { c: '### AC:' },
       ' 标题。对另一个命令 ',
       { c: 'openspec status' },
@@ -443,7 +443,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '什么是规格管理？',
       a: [
-        '规格管理是存放一份软件规格、记录每一次变更、审查该变更，并让规格保持最新。在 SpecScore 里，文件是 git 仓库中的 Markdown，',
+        '规格管理是存放一份软件规格、记录每一次变更、审查该变更，并让规格保持最新。在 SpecsCore 里，文件是 git 仓库中的 Markdown，',
         { c: 'specscore spec lint' },
         ' 是一项结构检查，CI 作业可以因此失败。',
       ],
@@ -497,7 +497,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '规格管理使用哪些工具？',
       a: [
-        '人们使用文档和维基、需求管理工具，以及规格驱动开发工具。在本站读过其公开页面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述存储或起草规格。SpecScore 把它们存为 git 仓库里的 Markdown，并用 ',
+        '人们使用文档和维基、需求管理工具，以及规格驱动开发工具。在本站读过其公开页面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述存储或起草规格。SpecsCore 把它们存为 git 仓库里的 Markdown，并用 ',
         { c: 'specscore spec lint' },
         ' 检查。表在上方。',
         t('工具综述', manageHref.tools),
@@ -521,7 +521,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint 规则一览',
     lintRules55: 'specscore-cli v0.55.1 — lint 规则一览',
     dogfood: 'specscore/specscore — dogfood.yml（CLI v0.39.1）',
-    validators: 'SpecScore 验证什么',
+    validators: 'SpecsCore 验证什么',
     lintArticle: '在 CI 中用规格检查器检查规格',
     earsArticle: 'EARS 需求语法详解与示例',
     acceptanceArticle: '怎样写出 AI 代理能够验证的验收标准',
@@ -553,7 +553,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: '功能规格' },
     { href: manageHref.plan, label: '计划规格' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'SpecScore 验证什么' },
+    { href: manageHref.validators, label: 'SpecsCore 验证什么' },
   ],
   ctaTitle: '把规格留在仓库里。',
   ctaInstall: '安装 CLI',

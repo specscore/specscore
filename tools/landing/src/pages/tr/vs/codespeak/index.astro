@@ -1,5 +1,5 @@
 ---
-// /tr/vs/codespeak/ — SpecScore vs CodeSpeak comparison (Turkish).
+// /tr/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (Turkish).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterTr from '../../../../components/SiteFooterTr.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="tr"
-  title="SpecScore vs CodeSpeak — Dürüst Karşılaştırma."
-  description="SpecScore ve CodeSpeak'in nesnel, yan yana karşılaştırması: kaynak olarak spesifikasyon vs sözleşme olarak spesifikasyon, kod üretimi, taşınabilirlik, linting ve izlenebilirlik."
+  title="SpecsCore vs CodeSpeak — Dürüst Karşılaştırma."
+  description="SpecsCore ve CodeSpeak'in nesnel, yan yana karşılaştırması: kaynak olarak spesifikasyon vs sözleşme olarak spesifikasyon, kod üretimi, taşınabilirlik, linting ve izlenebilirlik."
   canonical="https://specscore.md/tr/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/tr/vs/" class="xref">Karşılaştırmalar</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           "Spesifikasyonların ne işe yaraması gerektiği" sorusuna iki farklı yanıt. CodeSpeak spesifikasyonu
           <strong>kaynak kod</strong> olarak ele alır — bir LLM onu derler ve siz kod yerine spesifikasyonu
-          sürdürürsünüz. SpecScore ise spesifikasyonu <strong>açık ve kalıcı bir sözleşme</strong> olarak ele
+          sürdürürsünüz. SpecsCore ise spesifikasyonu <strong>açık ve kalıcı bir sözleşme</strong> olarak ele
           alır — kodunuz sizde kalır ve herhangi bir ajan (veya hiçbiri) onu okuyabilir, lint edebilir ve izleyebilir.
         </p>
       </div>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs CodeSpeak özellik karşılaştırması">
+          <table class="compare-table" aria-label="SpecsCore vs CodeSpeak özellik karşılaştırması">
             <thead>
               <tr>
                 <th scope="col">Yetenek</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,17 +162,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── SpecScore nerede farklılaşır ── */}
+    {/* ── SpecsCore nerede farklılaşır ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore nerede farklılaşır.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore nerede farklılaşır.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Kodunuz sizde kalır</h3>
             <p class="diff-card__desc">
               CodeSpeak uygulamayı üretir ve yeniden üretir; kod bir varlık değil,
-              çıktıdır. SpecScore kodu ait olduğu yerde bırakır — ellerinizde, dilinizde,
+              çıktıdır. SpecsCore kodu ait olduğu yerde bırakır — ellerinizde, dilinizde,
               satır satır incelenebilir. Spesifikasyon, kodunuzu elinizden almadan netlik
               ve izlenebilirlik katar.
             </p>
@@ -181,9 +181,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Spesifikasyonlarınız taşınabilirdir</h3>
             <p class="diff-card__desc">
-              Bir CodeSpeak spesifikasyonu değerlidir çünkü CodeSpeak onu derler. Bir SpecScore
+              Bir CodeSpeak spesifikasyonu değerlidir çünkü CodeSpeak onu derler. Bir SpecsCore
               spesifikasyonu kendi başına değerlidir — herhangi bir ajanın okuyabileceği iyi
-              yapılandırılmış Markdown'dır ve hiçbir SpecScore aracı yüklü olmasa bile faydalı
+              yapılandırılmış Markdown'dır ve hiçbir SpecsCore aracı yüklü olmasa bile faydalı
               kalır. Herhangi bir araçla benimseyin veya hiçbiriyle. İstediğiniz zaman ayrılın.
             </p>
           </div>
@@ -192,7 +192,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Belirsizlik maliyete yol açmadan önce yakalanır</h3>
             <p class="diff-card__desc">
               Bir LLM derleyicisinde belirsiz bir spesifikasyon derleme zamanında hatalı koda
-              dönüşür. SpecScore'un <code>lint</code> komutu, bir ajan harekete geçmeden
+              dönüşür. SpecsCore'un <code>lint</code> komutu, bir ajan harekete geçmeden
               <em>önce</em> belirsiz fiilleri, eksik kabul kriterlerini ve askıda kalan referansları ortaya çıkarır.
             </p>
             <div class="diff-card__example">
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Determinizm ve izlenebilirlik</h3>
             <p class="diff-card__desc">
               CodeSpeak'in "bu kodu ne uyguluyor?" sorusuna yanıtı "her şey,
-              yeniden üretildi"dir. SpecScore'un yanıtı ise <code>specscore code refs</code> ve
+              yeniden üretildi"dir. SpecsCore'un yanıtı ise <code>specscore code refs</code> ve
               <code>Verifies:</code> commit açıklamaları aracılığıyla belirli bir dosya ve satırdır
               — deterministik, denetlenebilir, diff alınabilir.
             </p>
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Yapılandırılmış bir yapı taşı grafı</h3>
             <p class="diff-card__desc">
-              CodeSpeak'in birimi düz metin bir spesifikasyon dosyasıdır. SpecScore tipli bir
+              CodeSpeak'in birimi düz metin bir spesifikasyon dosyasıdır. SpecsCore tipli bir
               hiyerarşiye sahiptir — Idea'lar Feature'lara yükseltilir, Feature'lar ID'li
               Gereksinimler ve Kabul Kriterleri taşır, Plan'lar AC'lere referans verir, Task'lar
               Plan'lara referans verir — hepsi makine tarafından gezilebilir.
@@ -225,7 +225,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Derleme hattında sağlayıcı bağımlılığı yok</h3>
             <p class="diff-card__desc">
-              SpecScore tek bir Go ikili dosyasıdır. Lint, hesabınız olmadan, servis çağrısı
+              SpecsCore tek bir Go ikili dosyasıdır. Lint, hesabınız olmadan, servis çağrısı
               olmadan, derleme hattınızda bir LLM'e gidiş-dönüş olmadan CI'da ve pre-commit
               hook'larında çalışır.
             </p>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Şu durumlarda SpecScore kullanın…</h3>
+            <h3 class="when-card__title">Şu durumlarda SpecsCore kullanın…</h3>
             <ul class="when-card__list">
               <li>Herhangi bir bireysel aracı aşacak spesifikasyonlar istediğinizde — yapısı gereği taşınabilir.</li>
               <li>Kendi dilinizde, incelenebilir ve size ait olan kodunuzu korumak istediğinizde.</li>
@@ -269,7 +269,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">İki farklı yaklaşım.</h2>
         <p class="prose-p">
           CodeSpeak bir derleyiciye odaklanır: spesifikasyonu teslim edin ve kodu üretip
-          yeniden üreteceğine güvenin. SpecScore bir formata odaklanır: spesifikasyonu açık
+          yeniden üreteceğine güvenin. SpecsCore bir formata odaklanır: spesifikasyonu açık
           ve taşınabilir tutun, kodu kendinize ait kılın ve herhangi bir ajanın onunla
           çalışmasına izin verin.
         </p>

@@ -26,17 +26,17 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const specKit: SpecKitArticleCopy = {
-  metaTitle: 'Spec kit: format, linter and CLI for specifications | SpecScore',
+  metaTitle: 'Spec kit: format, linter and CLI for specifications | SpecsCore',
   metaDescription:
-    'A spec format is not enough. A spec kit also needs a linter and CLI helpers so AI agents can use specifications efficiently and safely. SpecScore is that kit.',
+    'A spec format is not enough. A spec kit also needs a linter and CLI helpers so AI agents can use specifications efficiently and safely. SpecsCore is that kit.',
   h1: 'A spec kit for specifications: format, linter, and CLI',
   updated:
-    'Last updated: 21 November 2026. SpecScore CLI commands and lint output checked against specscore 0.55.1 on 21 November 2026. GitHub Spec Kit facts checked against its repository, documentation and the GitHub Blog on 21 November 2026.',
+    'Last updated: 21 November 2026. SpecsCore CLI commands and lint output checked against specscore 0.55.1 on 21 November 2026. GitHub Spec Kit facts checked against its repository, documentation and the GitHub Blog on 21 November 2026.',
   updatedDate: '2026-11-21',
   breadcrumb: 'Articles',
   hero: [
     'A specification format — even a clear Markdown template — is not enough when an AI coding agent will act on it. A missing section, a typo in an identifier, or a plan that does not cover the feature’s acceptance criteria (AC) will be treated as work to do. A spec kit, or specification kit, is the combination that makes that usage efficient and safe: a structured format, a linter that fails on missing or broken specs and references, including in continuous integration (CI), and command-line interface (CLI) helpers that scaffold, validate and navigate those specs. ',
-    page('SpecScore', '/'),
+    page('SpecsCore', '/'),
     ' is that kit: an open Markdown and YAML format, the ',
     { c: 'specscore spec lint' },
     ' command, and a ',
@@ -59,8 +59,8 @@ export const specKit: SpecKitArticleCopy = {
           { c: 'specify' },
           ' CLI initialises a project, and process commands such as ',
           { c: '/speckit.specify' },
-          ' run inside your coding agent, not in the terminal. That is a workflow for driving an agent from a specification through a plan, tasks and implementation. This article is about what belongs in a specification kit — a format you can check, a linter, and CLI helpers — and how SpecScore provides those parts. The side-by-side is ',
-          page('SpecScore vs Spec Kit', '/vs/spec-kit/'),
+          ' run inside your coding agent, not in the terminal. That is a workflow for driving an agent from a specification through a plan, tasks and implementation. This article is about what belongs in a specification kit — a format you can check, a linter, and CLI helpers — and how SpecsCore provides those parts. The side-by-side is ',
+          page('SpecsCore vs Spec Kit', '/vs/spec-kit/'),
           '; official sources are listed at the end.',
         ],
       ],
@@ -83,7 +83,7 @@ export const specKit: SpecKitArticleCopy = {
       paragraphs: [
         [
           'A ',
-          page('SpecScore feature', '/feature-specification'),
+          page('SpecsCore feature', '/feature-specification'),
           ' is a Markdown file. The header names the format URL and the lifecycle status. The body has a title, a ',
           { c: '**Status:**' },
           ' line that must match that header (the linter’s ',
@@ -259,7 +259,7 @@ export const specKit: SpecKitArticleCopy = {
           { c: 'specscore code deps' },
           ' scans source files for ',
           { c: 'specscore:' },
-          ' annotations and embedded SpecScore URLs, and shows which features, plans or docs the code refers to.',
+          ' annotations and embedded SpecsCore URLs, and shows which features, plans or docs the code refers to.',
         ],
         [
           page('Install the CLI', '/cli/install/'),
@@ -319,13 +319,13 @@ export const specKit: SpecKitArticleCopy = {
           ' page, checks that CLI-based AI coding agents are installed. It does not lint the specification files.',
         ],
         [
-          'That is a fair split, not a dismissal. Spec Kit is strong as a process: it keeps intent ahead of implementation and gives an agent a documented path. A format-plus-templates approach, on its own, still leaves a gap when a typo’d identifier or an uncovered acceptance criterion has to be caught the same way every time, including on a pull request, without waiting for an agent or a reviewer to notice. SpecScore’s linter and CLI close that gap for the specification files themselves.',
+          'That is a fair split, not a dismissal. Spec Kit is strong as a process: it keeps intent ahead of implementation and gives an agent a documented path. A format-plus-templates approach, on its own, still leaves a gap when a typo’d identifier or an uncovered acceptance criterion has to be caught the same way every time, including on a pull request, without waiting for an agent or a reviewer to notice. SpecsCore’s linter and CLI close that gap for the specification files themselves.',
         ],
         [
           'The two can sit together. Use a workflow you already like — Spec Kit’s, or another — and keep the resulting specs in a lintable format. Then ',
           { c: 'specscore spec lint' },
           ' fails the build when a reference is stale or a required section is missing. ',
-          page('SpecScore vs Spec Kit', '/vs/spec-kit/'),
+          page('SpecsCore vs Spec Kit', '/vs/spec-kit/'),
           ' is the full comparison; ',
           page('Spec Kit alternatives', '/alternatives/spec-kit/'),
           ' lists other tools, and ',
@@ -340,19 +340,19 @@ export const specKit: SpecKitArticleCopy = {
     {
       q: 'What is a spec kit?',
       a: [
-        'A spec kit, or specification kit, is the set of tools needed to write, check and use software specifications with AI coding agents: a structured format, a linter that catches missing or broken specs and references, and CLI helpers that scaffold, validate and navigate those specs. SpecScore is one such kit.',
+        'A spec kit, or specification kit, is the set of tools needed to write, check and use software specifications with AI coding agents: a structured format, a linter that catches missing or broken specs and references, and CLI helpers that scaffold, validate and navigate those specs. SpecsCore is one such kit.',
       ],
     },
     {
-      q: 'Is SpecScore the same as GitHub Spec Kit?',
+      q: 'Is SpecsCore the same as GitHub Spec Kit?',
       a: [
-        'No. GitHub Spec Kit is a spec-driven development workflow whose agent commands take a project from specification through planning, tasks and implementation. SpecScore is a specification format plus a linter and a CLI for those files. They can be used together. See ',
-        page('SpecScore vs Spec Kit', '/vs/spec-kit/'),
+        'No. GitHub Spec Kit is a spec-driven development workflow whose agent commands take a project from specification through planning, tasks and implementation. SpecsCore is a specification format plus a linter and a CLI for those files. They can be used together. See ',
+        page('SpecsCore vs Spec Kit', '/vs/spec-kit/'),
         '.',
       ],
     },
     {
-      q: 'What does the SpecScore linter actually check?',
+      q: 'What does the SpecsCore linter actually check?',
       a: [
         { c: 'specscore spec lint' },
         ' checks structural conventions: required files and sections, heading shapes such as ',
@@ -399,10 +399,10 @@ export const specKit: SpecKitArticleCopy = {
       ],
     },
     {
-      q: 'Can I use SpecScore with GitHub Spec Kit?',
+      q: 'Can I use SpecsCore with GitHub Spec Kit?',
       a: [
-        'Yes. Spec Kit can drive the workflow; SpecScore can be the format of the specification files and the check that runs in CI. A pull request then fails when the spec is structurally wrong, not only when the code breaks. The comparison is ',
-        page('SpecScore vs Spec Kit', '/vs/spec-kit/'),
+        'Yes. Spec Kit can drive the workflow; SpecsCore can be the format of the specification files and the check that runs in CI. A pull request then fails when the spec is structurally wrong, not only when the code breaks. The comparison is ',
+        page('SpecsCore vs Spec Kit', '/vs/spec-kit/'),
         '.',
       ],
     },
@@ -423,17 +423,17 @@ export const specKit: SpecKitArticleCopy = {
   ],
   sourcesTitle: 'Sources',
   sourcesNote:
-    'SpecScore CLI commands and lint output checked on 21 November 2026 against specscore 0.55.1. GitHub Spec Kit facts checked on 21 November 2026.',
+    'SpecsCore CLI commands and lint output checked on 21 November 2026 against specscore 0.55.1. GitHub Spec Kit facts checked on 21 November 2026.',
   sources: [
-    { href: formatRepo, label: 'SpecScore format repository' },
-    { href: formatLicense, label: 'SpecScore format licence (CC BY 4.0)' },
+    { href: formatRepo, label: 'SpecsCore format repository' },
+    { href: formatLicense, label: 'SpecsCore format licence (CC BY 4.0)' },
     { href: featureSpec, label: 'Feature specification in the format repository' },
-    { href: cliRepo, label: 'SpecScore CLI repository' },
-    { href: cliReadme, label: 'SpecScore CLI README' },
-    { href: cliLicense, label: 'SpecScore CLI licence (Apache-2.0)' },
+    { href: cliRepo, label: 'SpecsCore CLI repository' },
+    { href: cliReadme, label: 'SpecsCore CLI README' },
+    { href: cliLicense, label: 'SpecsCore CLI licence (Apache-2.0)' },
     { href: cliRelease, label: 'specscore-cli v0.55.1 release' },
-    { href: lintRules, label: 'SpecScore CLI lint rule catalog (v0.55.1)' },
-    { href: dogfood, label: 'SpecScore dogfood workflow (pins CLI v0.39.1 and runs spec lint in CI)' },
+    { href: lintRules, label: 'SpecsCore CLI lint rule catalog (v0.55.1)' },
+    { href: dogfood, label: 'SpecsCore dogfood workflow (pins CLI v0.39.1 and runs spec lint in CI)' },
     { href: specKitRepo, label: 'GitHub Spec Kit repository' },
     { href: specKitDocs, label: 'GitHub Spec Kit documentation' },
     { href: specKitQuickstart, label: 'GitHub Spec Kit: Spec-Driven Development Quickstart' },
@@ -444,16 +444,16 @@ export const specKit: SpecKitArticleCopy = {
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/vs/spec-kit/', label: 'SpecScore vs Spec Kit' },
+    { href: '/vs/spec-kit/', label: 'SpecsCore vs Spec Kit' },
     { href: '/alternatives/spec-kit/', label: 'Spec Kit alternatives' },
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
     { href: '/articles/feature-spec-template/', label: 'PRD and feature spec template in Markdown' },
     { href: '/articles/spec-management/', label: 'Spec management: specification management in git' },
-    { href: '/cli/', label: 'SpecScore CLI' },
+    { href: '/cli/', label: 'SpecsCore CLI' },
     { href: '/cli/install/', label: 'Install the CLI' },
-    { href: '/what-is-specscore/', label: 'What is SpecScore?' },
+    { href: '/what-is-specscore/', label: 'What is SpecsCore?' },
   ],
   ctaTitle: 'Keep the specification checkable.',
   ctaInstall: 'Install the CLI',

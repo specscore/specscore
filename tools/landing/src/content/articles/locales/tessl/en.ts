@@ -17,9 +17,9 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const tessl: TesslArticleCopy = {
-  metaTitle: 'What is Tessl? Spec-driven development with Tessl explained (2026) | SpecScore',
+  metaTitle: 'What is Tessl? Spec-driven development with Tessl explained (2026) | SpecsCore',
   metaDescription:
-    'What is Tessl? Tessl is a platform for agent skills and context. This explains its docs, GitHub, spec-driven development tile, and how a CI-validated spec format like SpecScore differs.',
+    'What is Tessl? Tessl is a platform for agent skills and context. This explains its docs, GitHub, spec-driven development tile, and how a CI-validated spec format like SpecsCore differs.',
   h1: 'What is Tessl? Spec-driven development with Tessl explained',
   updated:
     'Last updated: 1 December 2026. Tessl facts checked against tessl.io, docs.tessl.io, and the tesslio GitHub organization on 1 December 2026.',
@@ -30,12 +30,12 @@ export const tessl: TesslArticleCopy = {
     page('lint specs in CI', '/articles/lint-specs-in-ci/'),
     ' shows that check for a specification. A command-line interface (CLI) is a program you run in the terminal: Tessl’s is the ',
     { c: 'tessl' },
-    ' command, and SpecScore’s is on the ',
+    ' command, and SpecsCore’s is on the ',
     page('CLI page', '/cli/'),
     '. The Model Context Protocol (MCP) is a way for an editor to call a small program. YAML (YAML Ain’t Markup Language) is a plain-text format for structured data. A product requirements document (PRD) is prose that states what to build and for whom. Source-control management (SCM) is how a team stores code, such as in GitHub or GitLab. Role-based access control (RBAC) decides who may create, publish, or view something. The Massachusetts Institute of Technology (MIT) License is a common software licence. ',
     page('Spec-driven development', '/spec-driven-development/'),
     ' is the longer guide, and ',
-    page('SpecScore vs Tessl', '/vs/tessl/'),
+    page('SpecsCore vs Tessl', '/vs/tessl/'),
     ' has the full comparison.',
   ],
   sections: [
@@ -189,7 +189,7 @@ export const tessl: TesslArticleCopy = {
       title: 'How a CI-validated spec format differs',
       paragraphs: [
         [
-          page('SpecScore', '/'),
+          page('SpecsCore', '/'),
           ' is a Markdown and YAML format for features, requirements, and acceptance criteria, plus a ',
           page('command-line interface', '/cli/'),
           ' whose ',
@@ -206,17 +206,17 @@ export const tessl: TesslArticleCopy = {
           us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
           ' installs a pinned CLI release and runs ',
           { c: 'specscore spec lint' },
-          ' on every pull request. That job checks the SpecScore format. It does not regenerate the application from the spec.',
+          ' on every pull request. That job checks the SpecsCore format. It does not regenerate the application from the spec.',
         ],
         [
-          'Tessl and SpecScore can sit side by side. Tessl distributes skills and can steer an agent, including through the spec-driven development tile. SpecScore is a specification file a CI job can reject when the structure, the links, or the status are wrong, including in a repository that does not install Tessl. The tile’s scripts check ',
+          'Tessl and SpecsCore can sit side by side. Tessl distributes skills and can steer an agent, including through the spec-driven development tile. SpecsCore is a specification file a CI job can reject when the structure, the links, or the status are wrong, including in a repository that does not install Tessl. The tile’s scripts check ',
           { c: '.spec.md' },
           ' files. ',
           { c: 'specscore spec lint' },
-          ' checks SpecScore files. They are different artifacts.',
+          ' checks SpecsCore files. They are different artifacts.',
         ],
         [
-          page('SpecScore vs Tessl', '/vs/tessl/'),
+          page('SpecsCore vs Tessl', '/vs/tessl/'),
           ' has the full comparison. ',
           page('Tessl alternatives', '/alternatives/tessl/'),
           ' lists other tools, and ',
@@ -289,14 +289,14 @@ export const tessl: TesslArticleCopy = {
       ],
     },
     {
-      q: 'What is the difference between Tessl and SpecScore?',
+      q: 'What is the difference between Tessl and SpecsCore?',
       a: [
         'Tessl manages agent skills and context, and its tile steers an agent to write ',
         { c: '.spec.md' },
-        ' files. SpecScore is a specification format that ',
+        ' files. SpecsCore is a specification format that ',
         { c: 'specscore spec lint' },
         ' can check in CI. See ',
-        page('SpecScore vs Tessl', '/vs/tessl/'),
+        page('SpecsCore vs Tessl', '/vs/tessl/'),
         ' and ',
         page('Tessl alternatives', '/alternatives/tessl/'),
         '.',
@@ -316,15 +316,15 @@ export const tessl: TesslArticleCopy = {
     { href: tileLicense, label: 'Spec-driven development tile — MIT License' },
     { href: tilePage, label: 'Tessl registry — tessl-labs/spec-driven-development' },
     { href: essay, label: 'Tessl blog — Why Code Alone Isn’t Enough (27 June 2025)' },
-    { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
-    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecScore format licence (Creative Commons Attribution 4.0)' },
-    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
-    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'SpecScore CLI licence (Apache-2.0)' },
+    { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
+    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecsCore format licence (Creative Commons Attribution 4.0)' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
+    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'SpecsCore CLI licence (Apache-2.0)' },
     { href: 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml', label: 'specscore/specscore — dogfood CI workflow' },
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/vs/tessl/', label: 'SpecScore vs Tessl' },
+    { href: '/vs/tessl/', label: 'SpecsCore vs Tessl' },
     { href: '/alternatives/tessl/', label: 'Tessl alternatives' },
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },

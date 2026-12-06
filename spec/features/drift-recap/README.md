@@ -5,14 +5,14 @@ status: In Review
 
 # Feature: Drift Recap
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/drift-recap?op=request-change) |
 
 **Status:** In Review
 **Source Ideas:** recap-artifacts-drift-and-session
 
 ## Summary
 
-A **drift recap** is a machine-generated, per-acceptance-criterion record of how a Feature's specification compares to the code that claims to satisfy it, captured at a specific commit. It already exists in practice — produced by the `specstudio:recap` skill — but SpecScore has never *defined* it. This Feature formalizes it as a first-class, **status-less** SpecScore document type: a registry row, a `format:` frontmatter contract, a descriptive provenance metadata block, and a lint rule that validates the YAML summary block the producing tooling already emits. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), a drift recap is always written to the user's **hub repo** (a configured location; default a dedicated repo; may be configured to equal the current code repo) rather than co-located in `spec/`.
+A **drift recap** is a machine-generated, per-acceptance-criterion record of how a Feature's specification compares to the code that claims to satisfy it, captured at a specific commit. It already exists in practice — produced by the `specstudio:recap` skill — but SpecsCore has never *defined* it. This Feature formalizes it as a first-class, **status-less** SpecsCore document type: a registry row, a `format:` frontmatter contract, a descriptive provenance metadata block, and a lint rule that validates the YAML summary block the producing tooling already emits. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), a drift recap is always written to the user's **hub repo** (a configured location; default a dedicated repo; may be configured to equal the current code repo) rather than co-located in `spec/`.
 
 ## Problem
 
@@ -30,7 +30,7 @@ The drift recap MUST be registered in [`document-types-registry`](../document-ty
 
 #### REQ: storage-target
 
-A drift recap MUST be written to the user's **hub repo** — always the hub repo (a configured location; default a dedicated repo; may be configured to equal the current code repo) — namespaced by source repo at `<hub-repo>/<repo-key>/features/<feature-slug>/recap/<sha>.md`, where `<repo-key>` derives from the git origin (the same resolution the journal's `stream` uses). There is no separate local fallback: writing into the current repo is simply the degenerate case where the hub repo points at it, so resolution stays uniform — one storage target, one read path. This keeps verify/recap usable before a Hub backend exists (point the hub repo at a local/dedicated repo, which the skill writes directly) and gives non-SpecScore-managed repos a home (a dedicated hub repo). The recap is keyed by the producing commit `<sha>`. The hub repo is written by the **Hub backend reacting to the `recap.completed` event**, not by the agent or CI pushing cross-repo (per [D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md)). The prior `_recap`-inside-`spec/` "named exception" is eliminated.
+A drift recap MUST be written to the user's **hub repo** — always the hub repo (a configured location; default a dedicated repo; may be configured to equal the current code repo) — namespaced by source repo at `<hub-repo>/<repo-key>/features/<feature-slug>/recap/<sha>.md`, where `<repo-key>` derives from the git origin (the same resolution the journal's `stream` uses). There is no separate local fallback: writing into the current repo is simply the degenerate case where the hub repo points at it, so resolution stays uniform — one storage target, one read path. This keeps verify/recap usable before a Hub backend exists (point the hub repo at a local/dedicated repo, which the skill writes directly) and gives non-SpecsCore-managed repos a home (a dedicated hub repo). The recap is keyed by the producing commit `<sha>`. The hub repo is written by the **Hub backend reacting to the `recap.completed` event**, not by the agent or CI pushing cross-repo (per [D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md)). The prior `_recap`-inside-`spec/` "named exception" is eliminated.
 
 ### Frontmatter
 
@@ -66,7 +66,7 @@ After the summary block, a drift recap MUST contain one `## AC: <ac-slug>` secti
 
 **Requirements:** drift-recap#req:registry-row
 
-**Given** a SpecScore repo with the document-types registry
+**Given** a SpecsCore repo with the document-types registry
 **When** `specscore spec lint` resolves document types
 **Then** `drift-recap` is present with Kind `Document` and a Consumer Path covering the hub-repo target (`**/features/**/recap/*.md`).
 

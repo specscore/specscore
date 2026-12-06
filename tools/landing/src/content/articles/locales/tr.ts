@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS gereksinim sözdizimi örneklerle açıklandı | SpecScore',
+    metaTitle: 'EARS gereksinim sözdizimi örneklerle açıklandı | SpecsCore',
     metaDescription:
-      'EARS gereksinim notasyonu (Easy Approach to Requirements Syntax): cümle kalıpları, örnekler, sık hatalar, Kiro’nun EARS kullanımı ve linter’dan geçen bir SpecScore REQ.',
+      'EARS gereksinim notasyonu (Easy Approach to Requirements Syntax): cümle kalıpları, örnekler, sık hatalar, Kiro’nun EARS kullanımı ve linter’dan geçen bir SpecsCore REQ.',
     h1: 'EARS gereksinim sözdizimi örneklerle açıklandı',
     updated: 'Son güncelleme: 2 Kasım 2026',
     breadcrumb: 'Makaleler',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       ' (Easy Approach to Requirements Syntax) bir gereksinim notasyonudur: koşulu, tetikleyiciyi ve sistem yanıtını sabit bir sırada tutan küçük bir İngilizce cümle kalıbı kümesi. Buna EARS sözdizimi de denir. Gereksinim, bir sistemin karşılaması gereken tek bir sınanabilir yükümlülüktür. ',
       t('Spesifikasyon odaklı geliştirme', earsHref.sdd),
       ' (SDD, spec-driven development), bu yükümlülüğü koddan önce bir spesifikasyona yazmak ve spesifikasyonu doğruluk kaynağı saymaktır. Ürün gereksinimleri belgesi (PRD, product requirements document), iş görevlere bölünmeden önce sorunu ve kapsamı anlatan düzyazıdır. ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ' içinde bir gereksinim (REQ), bir özelliğin içindeki adlandırılmış kuraldır; bir kabul ölçütü (AC, acceptance criterion) ise bu kurallardan birine ya da birkaçına işaret eden isteğe bağlı soyut bir koşuldur. ',
       t('Sürekli entegrasyon', earsHref.validators),
       ' (CI, continuous integration), önerilen her değişiklikte otomatik bir denetimdir. Denetim, ',
@@ -112,7 +112,7 @@ const ears: EarsArticleCopy = {
         title: 'Bir cümlede birkaç yükümlülük',
         body: [
           'Makale bileşik cümleyi karmaşıklık sorunu sayar ve böler. ',
-          t('SpecScore gereksinim spesifikasyonu', earsHref.requirement),
+          t('SpecsCore gereksinim spesifikasyonu', earsHref.requirement),
           ' aynı şeyi kendi terimleriyle söyler: her ',
           { c: 'REQ' },
           ' tam olarak bir sınanabilir yükümlülük ifade etmelidir.',
@@ -189,14 +189,14 @@ const ears: EarsArticleCopy = {
         'Bu çözümleme Kiro’nun içindeki bir adımdır. Sayfa bunu kendi CI’nıza ekleyeceğiniz bir biçim linter’ı olarak anlatmaz. Diğer araçların bir spesifikasyonu nasıl denetlediği ',
         t('araç rehberinde', earsHref.tools),
         '. İki ürünün karşılaştırması ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
     ],
-    mapTitle: 'Aynı gereksinim SpecScore’da',
+    mapTitle: 'Aynı gereksinim SpecsCore’da',
     map: [
       [
-        'SpecScore, bir cümlenin bir EARS kalıbına uyup uymadığını denetlemez. ',
+        'SpecsCore, bir cümlenin bir EARS kalıbına uyup uymadığını denetlemez. ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
         ' deposundaki ',
         { c: 'specscore spec lint' },
@@ -284,11 +284,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScore EARS sözdizimini doğrular mı?',
+        q: 'SpecsCore EARS sözdizimini doğrular mı?',
         a: [
           'Hayır. ',
           { c: 'specscore spec lint' },
-          ' SpecScore dosya yapısını doğrular. Bir EARS cümlesi bir ',
+          ' SpecsCore dosya yapısını doğrular. Bir EARS cümlesi bir ',
           { c: 'REQ' },
           ' düzyazısı olabilir. Linter İngilizceyi notlamaz.',
         ],
@@ -322,7 +322,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "Bir yapay zeka ajanının doğrulayabileceği kabul kriterleri nasıl yazılır" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: 'Spesifikasyon odaklı geliştirme araçları' },
       { href: earsHref.sdd, label: 'Spesifikasyon odaklı geliştirme' },
       { href: earsHref.requirement, label: 'Gereksinim spesifikasyonu' },
@@ -353,9 +353,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('Spesifikasyon odaklı geliştirme', acceptanceHref.sdd),
       ' (SDD, spec-driven development), yapılandırılmış bir spesifikasyonu, tek başına o düz yazıyı değil, uygulamanın kendisine göre denetlendiği kaynak olarak ele alır. ',
       t('EARS', acceptanceHref.ears, 'them'),
-      ' (Easy Approach to Requirements Syntax), bir gereksinim tümcesini, yan tümceleri sabit bir sırada kalacak biçimde sınırlama yoludur. Sürekli entegrasyon (CI, continuous integration), önerilen her değişiklikte çalışan otomatik bir denetimdir; bu site SpecScore’un iki denetimini ',
+      ' (Easy Approach to Requirements Syntax), bir gereksinim tümcesini, yan tümceleri sabit bir sırada kalacak biçimde sınırlama yoludur. Sürekli entegrasyon (CI, continuous integration), önerilen her değişiklikte çalışan otomatik bir denetimdir; bu site SpecsCore’un iki denetimini ',
       t('doğrulayıcılar sayfasında', acceptanceHref.validators),
-      ' anlatır. Bu sayfa, yapay zeka (AI, artificial intelligence) kodlama ajanının doğrulayabileceği test edilebilir kabul kriterlerinin nasıl yazılacağını, kabul kriteri örnekleriyle birlikte gösterir ve SpecScore komut satırı arayüzünün (CLI, command-line interface) gerçekte neyi denetlediğini anlatır.',
+      ' anlatır. Bu sayfa, yapay zeka (AI, artificial intelligence) kodlama ajanının doğrulayabileceği test edilebilir kabul kriterlerinin nasıl yazılacağını, kabul kriteri örnekleriyle birlikte gösterir ve SpecsCore komut satırı arayüzünün (CLI, command-line interface) gerçekte neyi denetlediğini anlatır.',
     ],
     whatTitle: 'Kabul kriterleri nedir',
     what: [
@@ -363,7 +363,7 @@ const acceptance: AcceptanceArticleCopy = {
         'Bir kabul kriteri «ne doğru olmalıdır?» sorusunu yanıtlar. Bir inceleyenin, bir testin veya bir ajanın kabul ya da ret edebileceği koşulu adlandırır. Çağrılacak işlevi ve düzenlenecek dosyayı adlandırmaz. Bu seçimler uygulamaya aittir.',
       ],
       [
-        'Gereksinim kuraldır. SpecScore ',
+        'Gereksinim kuraldır. SpecsCore ',
         t('gereksinim spesifikasyonunda', acceptanceHref.requirementRepo, 'us'),
         ' bir gereksinim, bir özelliğin içindeki ',
         { c: '#### REQ:' },
@@ -421,7 +421,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber’in ',
         t('Gherkin başvurusu', acceptanceHref.gherkin, 'them'),
-        ' adımlara Given, When, Then, And ve But anahtar sözcüklerini verir. Başvuru İngilizce kullanır; Gherkin’in bu sözcüklerin çevirileri de vardır. Anahtar sözcükten sonraki metin, Cucumber dosyayı çalıştırdığında step definition denen kodla eşleştirilir. SpecScore bu step definition katmanını kullanmaz. Aşağıdaki örnek, biçim tanıdık olsun diye gösterilen Gherkin’dir. Bir SpecScore dosyası değildir.',
+        ' adımlara Given, When, Then, And ve But anahtar sözcüklerini verir. Başvuru İngilizce kullanır; Gherkin’in bu sözcüklerin çevirileri de vardır. Anahtar sözcükten sonraki metin, Cucumber dosyayı çalıştırdığında step definition denen kodla eşleştirilir. SpecsCore bu step definition katmanını kullanmaz. Aşağıdaki örnek, biçim tanıdık olsun diye gösterilen Gherkin’dir. Bir SpecsCore dosyası değildir.',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -449,7 +449,7 @@ const acceptance: AcceptanceArticleCopy = {
         'Bu tümce yükümlülüktür: sistemin karşılaması gereken kural. Kabul kriteri, yükümlülüğün yerine gelmiş sayılması için doğru olması gereken koşuldur. Bir Given/When/Then senaryosu, bu koşulun tek bir somut durumudur. Gereksinimi bir EARS tümcesiyle yazıp kriteri örnek girdilerden arınmış tutabilirsiniz.',
       ],
       [
-        'Bir SpecScore özelliğinde gereksinim, ',
+        'Bir SpecsCore özelliğinde gereksinim, ',
         { c: '#### REQ:' },
         ' başlığı altında EARS biçiminde bir tümce olabilir. Kriter soyut koşul olarak kalır. Örneği senaryo taşır. EARS bu ikisinin yerine geçmez. Yalnızca gereksinim tümcesini sınırlar.',
       ],
@@ -483,10 +483,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'SpecScore bunları nasıl saklar ve CI neyi denetler',
+    specscoreTitle: 'SpecsCore bunları nasıl saklar ve CI neyi denetler',
     specscore: [
       [
-        'SpecScore biçimi ',
+        'SpecsCore biçimi ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' deposunda, CLI’ı ise ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -641,13 +641,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Kabul kriterleri nedir?',
         a: [
-          'Kabul kriterleri (AC), bir değişikliğin tamamlanmış sayılması için doğru olması gereken koşullardır. SpecScore kabul kriterleri spesifikasyonunda soyutturlar: neyin doğru olması gerektiğini söylerler ve somut adımları bir senaryoya bırakırlar.',
+          'Kabul kriterleri (AC), bir değişikliğin tamamlanmış sayılması için doğru olması gereken koşullardır. SpecsCore kabul kriterleri spesifikasyonunda soyutturlar: neyin doğru olması gerektiğini söylerler ve somut adımları bir senaryoya bırakırlar.',
         ],
       },
       {
         q: 'Given/When/Then nedir?',
         a: [
-          'Given/When/Then, Gherkin’deki adım biçimidir: Given bir başlangıç durumu, When tek bir eylem gerçekleşir, Then gözlemlenebilir bir sonuç gelir. Cucumber anahtar sözcükleri Gherkin başvurusunda belgeler. SpecScore senaryo spesifikasyonu, senaryo dosyası başına tam olarak bir WHEN ile büyük harfli GIVEN, WHEN, THEN ve AND anahtar sözcüklerini kullanır.',
+          'Given/When/Then, Gherkin’deki adım biçimidir: Given bir başlangıç durumu, When tek bir eylem gerçekleşir, Then gözlemlenebilir bir sonuç gelir. Cucumber anahtar sözcükleri Gherkin başvurusunda belgeler. SpecsCore senaryo spesifikasyonu, senaryo dosyası başına tam olarak bir WHEN ile büyük harfli GIVEN, WHEN, THEN ve AND anahtar sözcüklerini kullanır.',
         ],
       },
       {
@@ -659,7 +659,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Kabul kriterleri test durumlarıyla aynı şey midir?',
         a: [
-          'Hayır. Bir kriter koşulu belirtir. Bir test durumu, ya da bir SpecScore senaryosu, koşulun tuttuğunu ya da tutmadığını gösteren, somut girdilerle tek bir çalıştırmadır. Birkaç senaryo bir kriteri destekleyebilir.',
+          'Hayır. Bir kriter koşulu belirtir. Bir test durumu, ya da bir SpecsCore senaryosu, koşulun tuttuğunu ya da tutmadığını gösteren, somut girdilerle tek bir çalıştırmadır. Birkaç senaryo bir kriteri destekleyebilir.',
         ],
       },
       {
@@ -671,7 +671,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Given/When/Then adımları SpecScore’da nereye konur?',
+        q: 'Given/When/Then adımları SpecsCore’da nereye konur?',
         a: [
           'Kabul kriterine değil, bir senaryoya. Kabul kriterleri spesifikasyonu, kriterin içinde Given/When/Then adımlarını yasaklar. Senaryo spesifikasyonu onları _tests/ altında, ## Steps bölümüne koyar. Rehearse, ilgili bir biçimi çalıştırır: _tests/ altında başlıklar ve çitli komutlar; Rehearse rehberinde belgelenmiştir. Linter adım anahtar sözcüklerini zorlamaz.',
         ],
@@ -685,14 +685,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — davranış güdümlü geliştirme',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS gereksinim sözdizimi örneklerle açıklandı",
-      acceptance: 'SpecScore — kabul kriterleri spesifikasyonu',
+      acceptance: 'SpecsCore — kabul kriterleri spesifikasyonu',
       acceptanceRepo: 'specscore/specscore — kabul kriterleri özelliği',
       scenarioRepo: 'specscore/specscore — senaryo özelliği',
       requirementRepo: 'specscore/specscore — gereksinim özelliği',
-      feature: 'SpecScore — özellik spesifikasyonu',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — oturum açma örneği',
-      questions: 'SpecScore — İyi sorular sormak',
+      feature: 'SpecsCore — özellik spesifikasyonu',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — oturum açma örneği',
+      questions: 'SpecsCore — İyi sorular sormak',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'Dogfood iş akışı (CLI v0.39.1)',
@@ -710,7 +710,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: 'İyi sorular sormak' },
       { href: acceptanceHref.example, label: 'Örnekle bir oturum açma özelliği' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'SpecScore neyi doğrular' },
+      { href: acceptanceHref.validators, label: 'SpecsCore neyi doğrular' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: 'Elinizdeki spesifikasyonu denetleyin.',
@@ -727,15 +727,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: 'Makaleler | SpecScore',
-    metaDescription: "Gereksinim notasyonu ve spesifikasyon odaklı geliştirme üzerine makaleler; EARS gereksinim sözdizimi ve SpecScore’a yazımı dahil. Kabul kriterlerinin nasıl yazılacağı, Given/When/Then ve yapay zeka kodlama ajanları için test edilebilir kabul kriterleri üzerine SpecScore makaleleri.",
+    metaTitle: 'Makaleler | SpecsCore',
+    metaDescription: "Gereksinim notasyonu ve spesifikasyon odaklı geliştirme üzerine makaleler; EARS gereksinim sözdizimi ve SpecsCore’a yazımı dahil. Kabul kriterlerinin nasıl yazılacağı, Given/When/Then ve yapay zeka kodlama ajanları için test edilebilir kabul kriterleri üzerine SpecsCore makaleleri.",
     h1: 'Makaleler',
     hero: [
 'Buradaki makaleler bir gereksinim notasyonunu ya da spesifikasyon odaklı geliştirme (SDD, spec-driven development) pratiğini açıklar, sonra aynı fikri ',
       { c: 'specscore spec lint' },
-      ' komutunun sürekli entegrasyonda (CI, continuous integration) denetleyebildiği bir SpecScore gereksinimi (REQ) olarak gösterir.',
+      ' komutunun sürekli entegrasyonda (CI, continuous integration) denetleyebildiği bir SpecsCore gereksinimi (REQ) olarak gösterir.',
       ' ',
-'SpecScore makaleleri spesifikasyonu yalın bir dille açıklar. ',
+'SpecsCore makaleleri spesifikasyonu yalın bir dille açıklar. ',
       t('Kabul kriterleri', acceptanceHref.acceptance),
       ' (AC, acceptance criteria), bir değişikliğin tamamlanmış sayılması için doğru olması gereken koşullardır. ',
       t('Spesifikasyon odaklı geliştirme', acceptanceHref.sdd),
@@ -754,7 +754,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS gereksinim sözdizimi örneklerle açıklandı',
-        summary: 'EARS (Easy Approach to Requirements Syntax) nedir, cümle kalıpları, Kiro’nun EARS notasyonunu nasıl kullandığı ve linter’dan geçen bir SpecScore gereksinimi.',
+        summary: 'EARS (Easy Approach to Requirements Syntax) nedir, cümle kalıpları, Kiro’nun EARS notasyonunu nasıl kullandığı ve linter’dan geçen bir SpecsCore gereksinimi.',
       },
     ],
   },

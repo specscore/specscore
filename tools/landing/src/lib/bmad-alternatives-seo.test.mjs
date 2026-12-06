@@ -9,7 +9,7 @@ const landingSrc = join(here, '..');
 
 const TITLE = 'BMAD Method alternatives compared in 2026';
 const DESCRIPTION =
-  'Compare BMAD alternatives by spec format, agent workflow and CI validation: SpecScore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI and Markdown.';
+  'Compare BMAD alternatives by spec format, agent workflow and CI validation: SpecsCore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI and Markdown.';
 
 function read(path) {
   return readFileSync(path, 'utf8');
@@ -33,7 +33,7 @@ describe('BMAD Method alternatives English SEO', () => {
     assert.match(DESCRIPTION, /spec format/);
     assert.match(DESCRIPTION, /agent workflow/);
     assert.match(DESCRIPTION, /CI validation/);
-    for (const name of ['SpecScore', 'GitHub Spec Kit', 'OpenSpec', 'Kiro', 'Tessl', 'Task Master AI', 'Markdown']) {
+    for (const name of ['SpecsCore', 'GitHub Spec Kit', 'OpenSpec', 'Kiro', 'Tessl', 'Task Master AI', 'Markdown']) {
       assert.match(DESCRIPTION, new RegExp(name));
     }
   });
@@ -56,7 +56,7 @@ describe('BMAD Method alternatives English SEO', () => {
     for (const q of [
       'What is BMAD Method?',
       'What are the alternatives to BMAD Method?',
-      'BMAD Method vs SpecScore: which should I choose?',
+      'BMAD Method vs SpecsCore: which should I choose?',
       'What is the best BMAD Method alternative?',
       'Is the BMAD Method free, and what is its licence?',
       'Does BMAD validate specs in CI?',
@@ -87,6 +87,6 @@ describe('BMAD Method alternatives English SEO', () => {
     assert.match(component, /bmadEnSourcesNote/);
     assert.match(component, /faq-item__q/);
     assert.match(component, /faq-item__a/);
-    assert.match(component, /Аналоги \$\{target\.name\} в 2026: SpecScore и другие/);
+    assert.match(component, /Аналоги \$\{target\.name\} в 2026: SpecsCore и другие/);
   });
 });

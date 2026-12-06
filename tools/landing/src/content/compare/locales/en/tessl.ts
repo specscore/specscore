@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Tessl alternative: SpecScore vs spec as source.',
+  metaTitle: 'Tessl alternative: SpecsCore vs spec as source.',
   metaDescription:
-    'SpecScore vs Tessl. Tessl is an agent-skills platform; its tile and 2025 essay treat the spec as source. SpecScore lints a portable format in CI. Checked 30 October 2026.',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore vs Tessl. Tessl is an agent-skills platform; its tile and 2025 essay treat the spec as source. SpecsCore lints a portable format in CI. Checked 30 October 2026.',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: 'Spec-driven development', href: '/spec-driven-development/' },
     ' (SDD) means the specification of intended behavior is written before the code. ',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     ' (Tessl AI Ltd) is, as of 30 October 2026, an agent enablement platform: a registry and control plane for the skills, rules, and plugins that coding agents load. “Spec as source” is the stronger claim in Tessl’s ',
     { a: 'June 2025 essay', href: essay, kind: 'them' },
     ': the specification is the long-lived artifact, and code is derived from it. ',
-    { a: 'SpecScore', href: '/' },
+    { a: 'SpecsCore', href: '/' },
     ' is an ',
     { a: 'open-source', href: repo, kind: 'us' },
     ' file format for that specification, checked by a ',
@@ -78,8 +78,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '“Spec as source” is Tessl’s essay. The tile is a skill pack on top of today’s platform. SpecScore is a format with a versioned linter.',
-  tableLabel: 'SpecScore vs Tessl feature comparison',
+  tableNote: '“Spec as source” is Tessl’s essay. The tile is a skill pack on top of today’s platform. SpecsCore is a format with a versioned linter.',
+  tableLabel: 'SpecsCore vs Tessl feature comparison',
   rows: [
     {
       cap: 'Primary role',
@@ -107,7 +107,7 @@ export const tessl: ComparePage = {
       them: ['Shell scripts shipped with the tile, for that tile’s frontmatter and links'],
       us: [
         { s: 'specscore spec lint' },
-        ' on the SpecScore format, in this repo’s CI. ',
+        ' on the SpecsCore format, in this repo’s CI. ',
         { c: '/score' },
         ' is a manual AI grade.',
       ],
@@ -143,7 +143,7 @@ export const tessl: ComparePage = {
       body: [
         'The tile’s shell scripts check ',
         { c: '.spec.md' },
-        ' files that tile asked the agent to write. SpecScore checks a format documented on this site. ',
+        ' files that tile asked the agent to write. SpecsCore checks a format documented on this site. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' installs a pinned ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -157,7 +157,7 @@ export const tessl: ComparePage = {
     {
       title: 'You keep the code either way — the essay goes further',
       body: [
-        'The 2025 essay says code should be regenerated from the spec. The tile, on the page read 30 October 2026, has the agent implement against an approved spec and does not describe a compiler that replaces your source tree. SpecScore never takes the code away. The spec is the reviewed contract; the code stays yours.',
+        'The 2025 essay says code should be regenerated from the spec. The tile, on the page read 30 October 2026, has the agent implement against an approved spec and does not describe a compiler that replaces your source tree. SpecsCore never takes the code away. The spec is the reviewed contract; the code stays yours.',
       ],
     },
     {
@@ -167,7 +167,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' and ',
         { c: '[@test]' },
-        '. SpecScore names the requirement ',
+        '. SpecsCore names the requirement ',
         { c: 'REQ: slug' },
         ' so a plan, a task, and a commit trailer can cite it after the files move.',
       ],
@@ -187,10 +187,10 @@ export const tessl: ComparePage = {
   bridgeTitle: 'Spec as source, and a spec you can lint.',
   bridge: [
     [
-      'Tessl’s essay is right that a stale PRD loses to the code. A format check is how the spec stays the thing you trust. SpecScore does not generate your application from the spec. It makes the spec fail CI when the structure, the links, or the status are wrong.',
+      'Tessl’s essay is right that a stale PRD loses to the code. A format check is how the spec stays the thing you trust. SpecsCore does not generate your application from the spec. It makes the spec fail CI when the structure, the links, or the status are wrong.',
     ],
     [
-      'Use Tessl if you want the platform and the tile. Use SpecScore if the artifact in git is what the pull request must prove.',
+      'Use Tessl if you want the platform and the tile. Use SpecsCore if the artifact in git is what the pull request must prove.',
     ],
   ],
   sources: [

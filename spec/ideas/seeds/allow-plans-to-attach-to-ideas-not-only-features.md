@@ -32,7 +32,7 @@ Idea. Preserves artifact identities: Idea = pre-spec one-pager, Plan
 - How often does this come up inside spec-managed repos vs flat-file
   marketing-style repos?
 - Does the bypass erode the Feature discipline that differentiates
-  SpecScore from Linear/Jira?
+  SpecsCore from Linear/Jira?
 - Should Idea get a terminal "executed" status when its Plan
   completes, distinct from "promoted-to-Feature"?
 

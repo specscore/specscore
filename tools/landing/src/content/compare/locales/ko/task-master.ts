@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Task Master AI 대안: SpecScore와 Task Master.',
+  metaTitle: 'Task Master AI 대안: SpecsCore와 Task Master.',
   metaDescription:
-    'SpecScore와 Task Master AI. Task Master는 제품 요구사항 문서를 코딩 에이전트를 위한 작업으로 나눕니다. SpecScore는 CI가 검사할 수 있는 명세 형식입니다. 2026년 10월 30일에 확인.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore와 Task Master AI. Task Master는 제품 요구사항 문서를 코딩 에이전트를 위한 작업으로 나눕니다. SpecsCore는 CI가 검사할 수 있는 명세 형식입니다. 2026년 10월 30일에 확인.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     '(',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     '에 두고 작업으로 분해하라고 말합니다. ',
     { a: '명세 기반 개발', href: '/ko/spec-driven-development/' },
     '(SDD)은 코드보다 먼저 동작을 지정하는 실천입니다. ',
-    { a: 'SpecScore', href: '/ko/' },
+    { a: 'SpecsCore', href: '/ko/' },
     '는 그 명세를 위한 ',
     { a: '오픈 소스', href: repo, kind: 'us' },
     ' 형식이며, 그것을 검사하는 ',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master는 작업을 관리합니다. SpecScore는 그 작업이 인용할 수 있는 명세입니다. 표는 그 역할을 비교합니다.',
-  tableLabel: 'SpecScore와 Task Master AI 기능 비교',
+  tableNote: 'Task Master는 작업을 관리합니다. SpecsCore는 그 작업이 인용할 수 있는 명세입니다. 표는 그 역할을 비교합니다.',
+  tableLabel: 'SpecsCore와 Task Master AI 기능 비교',
   rows: [
     {
       cap: '주요 역할',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'PRD는 검사할 수 있는 명세가 아니다',
       terminal: true,
       body: [
-        'Task Master의 품질은 PRD가 얼마나 자세한지에 달려 있습니다. README가 그렇게 말합니다. 그 README 안에는 모델이 분해하기 전에 PRD의 구조를 검사하는 것이 없습니다. SpecScore는 필수 절이 빠진 기능을 거부합니다. ',
+        'Task Master의 품질은 PRD가 얼마나 자세한지에 달려 있습니다. README가 그렇게 말합니다. 그 README 안에는 모델이 분해하기 전에 PRD의 구조를 검사하는 것이 없습니다. SpecsCore는 필수 절이 빠진 기능을 거부합니다. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         '는 모든 풀 리퀘스트에서 ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: '작업은 요구사항을 인용할 수 있다',
       body: [
-        'Task Master는 작업에 숫자 ID와 의존성을 줍니다. SpecScore는 요구사항에 안정된 ID(',
+        'Task Master는 작업에 숫자 ID와 의존성을 줍니다. SpecsCore는 요구사항에 안정된 ID(',
         { c: 'REQ: slug' },
         ')를 줍니다. 계획의 작업은 그것이 만족시키는 기준을 이름 붙일 수 있고, 커밋 트레일러는 그것을 다시 이름 붙일 수 있습니다. 작업 목록과 명세는 서로 무관한 두 문서이기를 멈춥니다.',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Lint에는 API 키가 필요 없다',
       body: [
-        'Task Master에서 PRD를 분해하면 모델을 호출합니다. SpecScore 트리를 검사하는 것은 호출하지 않습니다. CLI는 ',
+        'Task Master에서 PRD를 분해하면 모델을 호출합니다. SpecsCore 트리를 검사하는 것은 호출하지 않습니다. CLI는 ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         '의 Go 바이너리이므로, 제공자 계정 없이 CI가 실행할 수 있습니다.',
       ],
@@ -169,14 +169,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: '이미 검사를 통과한 명세에서 작업을 분해한다.',
   bridge: [
     [
-      'Task Master는 강한 작업 보드입니다. 명세 언어는 아닙니다. 동작을 SpecScore로 쓰고, CI가 검사하게 한 다음, 작업 목록을 ',
+      'Task Master는 강한 작업 보드입니다. 명세 언어는 아닙니다. 동작을 SpecsCore로 쓰고, CI가 검사하게 한 다음, 작업 목록을 ',
       { c: 'REQ: slug' },
       ' ID로 향하게 하세요. 그래도 Task Master의 편집기 도구를 원하면, 이미 ',
       { c: 'specscore spec lint' },
       '를 통과한 명세에서 만든 PRD를 넘기세요.',
     ],
     [
-      '일의 순서를 정하려면 Task Master AI를. 일에 계약을 두려면 SpecScore를.',
+      '일의 순서를 정하려면 Task Master AI를. 일에 계약을 두려면 SpecsCore를.',
     ],
   ],
   sources: [

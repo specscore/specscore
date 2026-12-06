@@ -1,6 +1,6 @@
-# Les technologies de SpecScore
+# Les technologies de SpecsCore
 
-Une pile technologique réunit les outils qui servent à construire et exploiter un produit. SpecScore est un format ouvert Markdown et YAML pour les spécifications logicielles ; ce site les rend accessibles aux personnes et aux outils.
+Une pile technologique réunit les outils qui servent à construire et exploiter un produit. SpecsCore est un format ouvert Markdown et YAML pour les spécifications logicielles ; ce site les rend accessibles aux personnes et aux outils.
 
 ## Ce site web
 
@@ -8,11 +8,11 @@ Un petit générateur Node.js produit la documentation en HTML et une version Ma
 
 ## Le produit
 
-Le [format SpecScore](https://github.com/specscore/specscore) conserve fonctions, exigences, plans et critères d’acceptation dans des fichiers versionnés ; sa spécification et sa documentation sont sous [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI de référence](https://github.com/specscore/specscore-cli), distincte, vérifie et parcourt ces fichiers sous [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+Le [format SpecsCore](https://github.com/specscore/specscore) conserve fonctions, exigences, plans et critères d’acceptation dans des fichiers versionnés ; sa spécification et sa documentation sont sous [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI de référence](https://github.com/specscore/specscore-cli), distincte, vérifie et parcourt ces fichiers sous [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Nos outils ici
 
-Nous utilisons la CLI SpecScore pour vérifier l’arbre de spécifications de ce dépôt. Le générateur du site sert les mêmes sources Markdown en HTML et en fichiers bruts, pour les lecteurs comme pour les agents.
+Nous utilisons la CLI SpecsCore pour vérifier l’arbre de spécifications de ce dépôt. Le générateur du site sert les mêmes sources Markdown en HTML et en fichiers bruts, pour les lecteurs comme pour les agents.
 
 ## Projets liés
 

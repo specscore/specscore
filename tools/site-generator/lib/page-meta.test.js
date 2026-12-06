@@ -54,7 +54,7 @@ format: https://specscore.md/feature-specification
 
 ## Summary
 
-A feature is the atomic unit of product specification in SpecScore. It describes a capability.
+A feature is the atomic unit of product specification in SpecsCore. It describes a capability.
 
 ## Problem
 
@@ -67,13 +67,13 @@ Something else.
   });
 
   it('falls back to the first prose paragraph and strips markdown', () => {
-    const markdown = `# SpecScore for Developers
+    const markdown = `# SpecsCore for Developers
 
-SpecScore gives developers [clear specs](/feature-specification) to build against — \`specscore.yaml\` included.
+SpecsCore gives developers [clear specs](/feature-specification) to build against — \`specscore.yaml\` included.
 `;
     assert.equal(
       descriptionFromMarkdown(markdown),
-      'SpecScore gives developers clear specs to build against — specscore.yaml included.',
+      'SpecsCore gives developers clear specs to build against — specscore.yaml included.',
     );
   });
 });
@@ -105,8 +105,8 @@ describe('head tags', () => {
   it('marks the localized tech stack page as AboutPage', () => {
     const script = jsonLdScript({
       slug: 'ru/about/tech-stack',
-      title: 'Технологии SpecScore',
-      content: '<h1>Технологии SpecScore</h1>',
+      title: 'Технологии SpecsCore',
+      content: '<h1>Технологии SpecsCore</h1>',
       canonical: 'https://specscore.md/ru/about/tech-stack/',
     });
     assert.match(script, /"@type":"AboutPage"/);
@@ -126,7 +126,7 @@ describe('head tags', () => {
     assert.match(script, /"headline":"Feature: Feature"/);
     assert.match(script, /"description":"A feature is the atomic unit\."/);
     assert.match(script, /"@type":"BreadcrumbList"/);
-    assert.match(script, /"name":"SpecScore\.md"/);
+    assert.match(script, /"name":"SpecsCore\.md"/);
     assert.ok(!script.includes('aggregateRating'));
   });
 

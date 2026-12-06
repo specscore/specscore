@@ -1,5 +1,5 @@
 ---
-// /it/vs/codespeak/ — Confronto tra SpecScore e CodeSpeak.
+// /it/vs/codespeak/ — Confronto tra SpecsCore e CodeSpeak.
 // Onesto, basato sui fatti, fianco a fianco. Riconosce l'audace tesi di CodeSpeak,
 // poi inquadra la differenza fondamentale: scommettere su un compilatore vs scommettere su un formato.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="it"
-  title="SpecScore vs CodeSpeak — Confronto onesto."
-  description="Un confronto oggettivo e affiancato di SpecScore e CodeSpeak: specifica come sorgente vs specifica come contratto, generazione del codice, portabilità, linting e tracciabilità."
+  title="SpecsCore vs CodeSpeak — Confronto onesto."
+  description="Un confronto oggettivo e affiancato di SpecsCore e CodeSpeak: specifica come sorgente vs specifica come contratto, generazione del codice, portabilità, linting e tracciabilità."
   canonical="https://specscore.md/it/vs/codespeak/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/it/vs/" class="xref">Confronti</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           Due risposte a "a cosa dovrebbero servire le specifiche". CodeSpeak tratta la specifica come
           <strong>codice sorgente</strong> — un LLM la compila, e tu mantieni la specifica
-          anziché il codice. SpecScore tratta la specifica come un <strong>contratto aperto e
+          anziché il codice. SpecsCore tratta la specifica come un <strong>contratto aperto e
           durevole</strong> — mantieni il tuo codice, e qualsiasi agente (o nessuno) può leggerla,
           verificarla tramite lint e tracciarla.
         </p>
@@ -96,12 +96,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Confronto delle funzionalità SpecScore vs CodeSpeak">
+          <table class="compare-table" aria-label="Confronto delle funzionalità SpecsCore vs CodeSpeak">
             <thead>
               <tr>
                 <th scope="col">Funzionalità</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -166,17 +166,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">In cosa differisce SpecScore.</h2>
+        <h2 id="further-title" class="section-title">In cosa differisce SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Mantieni il tuo codice</h3>
             <p class="diff-card__desc">
               CodeSpeak genera e rigenera l'implementazione; il codice è un
-              output, non una risorsa durevole. SpecScore lascia il codice dove deve stare — nelle
+              output, non una risorsa durevole. SpecsCore lascia il codice dove deve stare — nelle
               tue mani, nel tuo linguaggio, revisionabile riga per riga. La specifica aggiunge
               chiarezza e tracciabilità senza toglierti il codice.
             </p>
@@ -185,9 +185,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Le tue specifiche sono portabili</h3>
             <p class="diff-card__desc">
-              Una specifica CodeSpeak è utile perché CodeSpeak la compila. Una specifica SpecScore
+              Una specifica CodeSpeak è utile perché CodeSpeak la compila. Una specifica SpecsCore
               è utile di per sé — è Markdown ben strutturato che qualsiasi
-              agente può leggere, e rimane utile senza alcun tooling SpecScore installato.
+              agente può leggere, e rimane utile senza alcun tooling SpecsCore installato.
               Adottala con qualsiasi strumento, o nessuno. Cambia quando vuoi.
             </p>
           </div>
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">L'ambiguità viene rilevata prima che costi</h3>
             <p class="diff-card__desc">
               Con un compilatore LLM, una specifica ambigua diventa codice errato in fase di build.
-              Il comando <code>lint</code> di SpecScore evidenzia verbi vaghi, criteri di accettazione
+              Il comando <code>lint</code> di SpecsCore evidenzia verbi vaghi, criteri di accettazione
               mancanti e riferimenti orfani <em>prima</em> che un agente agisca su di essi.
             </p>
             <div class="diff-card__example">
@@ -210,7 +210,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Determinismo e tracciabilità</h3>
             <p class="diff-card__desc">
               La risposta di CodeSpeak a "quale codice implementa questo?" è "tutto,
-              rigenerato." La risposta di SpecScore è un file e una riga precisi, tramite
+              rigenerato." La risposta di SpecsCore è un file e una riga precisi, tramite
               <code>specscore code refs</code> e trailer di commit <code>Verifies:</code>
               — deterministico, verificabile, tracciabile nei diff.
             </p>
@@ -219,7 +219,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Un grafo di artefatti strutturato</h3>
             <p class="diff-card__desc">
-              L'unità di CodeSpeak è un file di specifica in prosa. SpecScore ha una
+              L'unità di CodeSpeak è un file di specifica in prosa. SpecsCore ha una
               gerarchia tipizzata — le Idee vengono promosse a Feature, le Feature contengono Requisiti e
               Criteri di Accettazione con ID univoci, i Plan referenziano AC, i Task referenziano Plan —
               tutto navigabile via software.
@@ -229,7 +229,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Nessun fornitore nel percorso di build</h3>
             <p class="diff-card__desc">
-              SpecScore è un singolo binario Go. Il lint viene eseguito in CI e negli hook di pre-commit
+              SpecsCore è un singolo binario Go. Il lint viene eseguito in CI e negli hook di pre-commit
               senza bisogno di account, chiamate di rete o roundtrip verso un LLM durante la build.
             </p>
           </div>
@@ -253,7 +253,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Usa SpecScore se…</h3>
+            <h3 class="when-card__title">Usa SpecsCore se…</h3>
             <ul class="when-card__list">
               <li>Vuoi specifiche che sopravvivano a qualsiasi singolo strumento — portabili per progettazione.</li>
               <li>Vuoi mantenere il tuo codice, nel tuo linguaggio, revisionabile e di tua proprietà.</li>
@@ -272,7 +272,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">Due scommesse diverse.</h2>
         <p class="prose-p">
           CodeSpeak scommette su un compilatore: affida a lui la specifica e confida che produrrà
-          e riprodurrà il codice. SpecScore scommette su un formato: mantieni la specifica aperta
+          e riprodurrà il codice. SpecsCore scommette su un formato: mantieni la specifica aperta
           e portabile, mantieni la piena proprietà del codice e lascia che qualsiasi agente ci lavori sopra.
         </p>
         <p class="prose-p">

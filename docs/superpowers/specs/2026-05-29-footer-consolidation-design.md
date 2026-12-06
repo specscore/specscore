@@ -20,8 +20,8 @@ each other:
   · Learn · Community (GitHub/Contributing/License).
 - **Inline `<footer class="page-footer">`** — hand-copied into **65** page files
   (`/ai/*`, `/cli/*`, `/vs/*`, `/validators/`, all locales). Columns vary:
-  `/cli/` heads "SpecScore CLI" (Install/GitHub/Releases) + Ecosystem; `/vs/` uses
-  "Product" (CLI/Install/GitHub) + Ecosystem; `/validators/` uses "SpecScore CLI"
+  `/cli/` heads "SpecsCore CLI" (Install/GitHub/Releases) + Ecosystem; `/vs/` uses
+  "Product" (CLI/Install/GitHub) + Ecosystem; `/validators/` uses "SpecsCore CLI"
   (Overview/Install/GitHub) + Ecosystem. Each carries its own `.page-footer*` CSS
   (DESIGN-PRINCIPLES "Known debt").
 
@@ -36,8 +36,8 @@ each other:
   `/learn/*` guides.
 - **Community:** GitHub · Contributing · License.
 - **Dropped** (per the "drop Ecosystem" decision): standalone SpecStudio Skills
-  (reached via AI Skills), **SpecScore Studio**, Releases, Install, and the redundant
-  "SpecScore — the open standard" (wordmark already links home).
+  (reached via AI Skills), **SpecsCore Studio**, Releases, Install, and the redundant
+  "SpecsCore — the open standard" (wordmark already links home).
 
 ### Architecture
 

@@ -5,14 +5,14 @@ status: Draft
 
 # Feature: Repo Config
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
 
 ## Summary
 
-Defines `specscore.yaml`, the single mandatory repository-level config file for SpecScore projects. Specifies the file name, the mandatory schema-pointer header comment, the optional `project` identity block, related-project navigation hints, explicit Plan-repository routing, top-level dir-name overrides, modules with code roots, studio configuration, publication policy, and inference defaults.
+Defines `specscore.yaml`, the single mandatory repository-level config file for SpecsCore projects. Specifies the file name, the mandatory schema-pointer header comment, the optional `project` identity block, related-project navigation hints, explicit Plan-repository routing, top-level dir-name overrides, modules with code roots, studio configuration, publication policy, and inference defaults.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Defines `specscore.yaml`, the single mandatory repository-level config file for 
 
 ## Problem
 
-SpecScore needs a single, predictable, repo-level config file. The legacy `specscore-spec-repo.yaml` carried Synchestra-flavored naming (the spec-repo / state-repo / code-repo split) that does not apply to SpecScore proper, and its schema did not support modular layouts (e.g., a frontend and a backend module sharing one repo). Tools that render the studio toolbar in artifact documents (the four canonical verbs: Explore, Edit, Ask question, Request change) need a name-agnostic place to read studio settings; the legacy `viewer:` block (with its single-link "View in …" model) is out of date and is superseded by `studio:`.
+SpecsCore needs a single, predictable, repo-level config file. The legacy `specscore-spec-repo.yaml` carried Synchestra-flavored naming (the spec-repo / state-repo / code-repo split) that does not apply to SpecsCore proper, and its schema did not support modular layouts (e.g., a frontend and a backend module sharing one repo). Tools that render the studio toolbar in artifact documents (the four canonical verbs: Explore, Edit, Ask question, Request change) need a name-agnostic place to read studio settings; the legacy `viewer:` block (with its single-link "View in …" model) is out of date and is superseded by `studio:`.
 
 This feature replaces `project-definition` with a simpler, more flexible schema.
 
@@ -40,7 +40,7 @@ The config file is `specscore.yaml` and lives at the repository root.
 
 #### REQ: file-name
 
-Every SpecScore project MUST have a file named exactly `specscore.yaml` at the repository root. Any other name (including `specscore-project.yaml`, `specscore-spec-repo.yaml`, `.specscore.yaml`) is invalid.
+Every SpecsCore project MUST have a file named exactly `specscore.yaml` at the repository root. Any other name (including `specscore-project.yaml`, `specscore-spec-repo.yaml`, `.specscore.yaml`) is invalid.
 
 ### Schema-pointer header comment
 
@@ -51,7 +51,7 @@ Every `specscore.yaml` is self-identifying. Line 1 of the file is a fixed commen
 Line 1 of `specscore.yaml` MUST be exactly:
 
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 ```
 
 A file whose line 1 is anything else — including a blank line, a different comment, a YAML document marker (`---`), or a leading BOM followed by other content — is invalid. Lint MUST emit a hard error.
@@ -86,7 +86,7 @@ When `project.title` is omitted, the effective title is the basename of the repo
 
 #### REQ: project-repositories
 
-`project.repositories` is an OPTIONAL list of repositories associated with this project. The list MUST round-trip on read/write. SpecScore validates the structural shape (entry shape, role enum, required `url` and non-empty `roles`) but does not act on the role values — interpretation is left to downstream orchestration tools (e.g., Synchestra). Every entry MUST be a role-tagged object per `repositories-entry-shape`; flat URL strings are not accepted.
+`project.repositories` is an OPTIONAL list of repositories associated with this project. The list MUST round-trip on read/write. SpecsCore validates the structural shape (entry shape, role enum, required `url` and non-empty `roles`) but does not act on the role values — interpretation is left to downstream orchestration tools (e.g., Synchestra). Every entry MUST be a role-tagged object per `repositories-entry-shape`; flat URL strings are not accepted.
 
 #### REQ: repositories-entry-shape
 
@@ -112,16 +112,16 @@ Each value in a `roles` list MUST be drawn from the canonical role enum:
 | Role | Meaning |
 |------|---------|
 | `code` | Source-code repository — scanned by code tooling for `specscore:` annotations |
-| `specification` | SpecScore-managed spec repository — has its own `specscore.yaml` and `spec/` tree |
+| `specification` | SpecsCore-managed spec repository — has its own `specscore.yaml` and `spec/` tree |
 | `state` | Orchestrator state repository — managed by tools like Synchestra; not specscore-managed |
 | `docs` | Documentation-only repository |
 | `runner` | Remote runner / executor repository — referenced by orchestrator runner features |
 
-A repository entry MAY combine multiple roles (e.g., `roles: [specification, code]`) — a single repo often plays several roles. Unknown role values are a hard error. The enum is closed in v1; future additions require a SpecScore Feature revision.
+A repository entry MAY combine multiple roles (e.g., `roles: [specification, code]`) — a single repo often plays several roles. Unknown role values are a hard error. The enum is closed in v1; future additions require a SpecsCore Feature revision.
 
 ### Related projects
 
-The optional root-level `projects:` field is a list of related SpecScore projects worth navigating to from this one. The relationship direction (parent, child, sibling, dependency) is unspecified; entries are navigation aids.
+The optional root-level `projects:` field is a list of related SpecsCore projects worth navigating to from this one. The relationship direction (parent, child, sibling, dependency) is unspecified; entries are navigation aids.
 
 ```yaml
 projects:
@@ -142,7 +142,7 @@ When a `projects:` entry is a local path, that path MUST resolve to a directory 
 
 ### Plan repository routing
 
-Plan storage is resolved by SpecScore itself. It does not depend on WB or another orchestrator. Routing uses portable repository identities, while checkout paths are kept in machine-local configuration.
+Plan storage is resolved by SpecsCore itself. It does not depend on WB or another orchestrator. Routing uses portable repository identities, while checkout paths are kept in machine-local configuration.
 
 Repository identities use either `owner/repo` shorthand (the source repository's host is implied) or the full `host/owner/repo` form. Normalization MUST preserve all three logical components and MUST reject absolute paths, `.` or `..` segments, and malformed identities.
 
@@ -262,11 +262,11 @@ Two modules with explicit `path:` values MUST NOT have an ancestor-descendant re
 
 ### Studio
 
-The optional `studio:` block names the upstream studio (Spec Studio web app) that renders SpecScore artifacts in a browser and serves the toolbar. Tools that emit the toolbar line in artifact documents (e.g., feature READMEs) read this block.
+The optional `studio:` block names the upstream studio (Spec Studio web app) that renders SpecsCore artifacts in a browser and serves the toolbar. Tools that emit the toolbar line in artifact documents (e.g., feature READMEs) read this block.
 
 ```yaml
 studio:
-  name: SpecScore.Studio
+  name: SpecsCore.Studio
   url: https://specscore.studio/
 ```
 
@@ -277,7 +277,7 @@ studio:
 
 #### REQ: studio-default-when-omitted
 
-When `studio:` is omitted entirely, tools MUST use the defaults `name: SpecScore.Studio` and `url: https://specscore.studio/`. The studio toolbar MUST be rendered in artifact documents with these defaults.
+When `studio:` is omitted entirely, tools MUST use the defaults `name: SpecsCore.Studio` and `url: https://specscore.studio/`. The studio toolbar MUST be rendered in artifact documents with these defaults.
 
 #### REQ: studio-explicit-values
 
@@ -308,7 +308,7 @@ grade:
 
 ### Publication policy
 
-The optional `publication:` block declares project-level publication policy for SpecScore producers. It is consumed by SpecStudio skills and by `specscore` CLI helpers that need durable defaults for whether artifact changes are left unstaged, staged, committed, or pushed.
+The optional `publication:` block declares project-level publication policy for SpecsCore producers. It is consumed by SpecStudio skills and by `specscore` CLI helpers that need durable defaults for whether artifact changes are left unstaged, staged, committed, or pushed.
 
 ```yaml
 publication:
@@ -337,7 +337,7 @@ When `publication:` is present, its durable shape and validation rules are owned
 
 ### Recaps and journal storage targets
 
-The optional `recaps:` and `journal:` blocks declare where machine-generated recap/verify artifacts and the activity journal are stored. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), storage **always targets the hub repo** — a configured location, default a dedicated repo, that **may be configured to equal the current code repo** (covering the case before the Hub backend exists and repos that are not SpecScore-managed). The drift recap, verify report, and session recap all resolve their storage target through these blocks.
+The optional `recaps:` and `journal:` blocks declare where machine-generated recap/verify artifacts and the activity journal are stored. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), storage **always targets the hub repo** — a configured location, default a dedicated repo, that **may be configured to equal the current code repo** (covering the case before the Hub backend exists and repos that are not SpecsCore-managed). The drift recap, verify report, and session recap all resolve their storage target through these blocks.
 
 ```yaml
 recaps:
@@ -362,7 +362,7 @@ Because `recaps.repo`, `recaps.user`, and `journal.repo` are per-user/per-machin
 
 ### Unknown fields
 
-Orchestration tools (e.g., Synchestra) MAY extend `specscore.yaml` with additional fields at any level. SpecScore tooling preserves them.
+Orchestration tools (e.g., Synchestra) MAY extend `specscore.yaml` with additional fields at any level. SpecsCore tooling preserves them.
 
 ```yaml
 # Example: orchestrator extension
@@ -373,14 +373,14 @@ planning:
 
 #### REQ: unknown-fields-preserved
 
-SpecScore MUST ignore unknown fields at the root, inside `project:`, inside any `project.repositories` entry, and inside any module entry. Unknown fields MUST round-trip unchanged on read/write. They MUST NOT cause a validation warning or error. Unknown fields under `publication:` MUST also round-trip unchanged per [Publication Policy Config](../publication-policy-config/README.md).
+SpecsCore MUST ignore unknown fields at the root, inside `project:`, inside any `project.repositories` entry, and inside any module entry. Unknown fields MUST round-trip unchanged on read/write. They MUST NOT cause a validation warning or error. Unknown fields under `publication:` MUST also round-trip unchanged per [Publication Policy Config](../publication-policy-config/README.md).
 
 ### Example
 
 A maximal `specscore.yaml` exercising every documented field:
 
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 
 project:
   title: Acme Service
@@ -396,7 +396,7 @@ project:
       roles: [code]
     - url: https://github.com/acme/service-spec
       title: Service Spec
-      comment: SpecScore-managed spec repo for the service
+      comment: SpecsCore-managed spec repo for the service
       roles: [specification, code]
     - url: https://github.com/acme/service-state
       title: Service State
@@ -410,7 +410,7 @@ specs_dir_name: specs
 docs_dir_name: docs
 
 studio:
-  name: SpecScore.Studio
+  name: SpecsCore.Studio
   url: https://specscore.studio/
 
 grade:
@@ -461,13 +461,13 @@ modules:
 
 **Requirements:** repo-config#req:file-name, repo-config#req:schema-header-comment, repo-config#req:empty-config-valid
 
-A file named `specscore.yaml` at the repository root with the exact schema-header comment on line 1 is recognized as a SpecScore repo config. A file with any other name, or with a missing or misplaced header comment, is not.
+A file named `specscore.yaml` at the repository root with the exact schema-header comment on line 1 is recognized as a SpecsCore repo config. A file with any other name, or with a missing or misplaced header comment, is not.
 
 ### AC: identity-inferred
 
 **Requirements:** repo-config#req:project-block-optional, repo-config#req:project-title-default, repo-config#req:source-reference-overrides, repo-config#req:project-repositories
 
-Project identity (title, host, org, repo) is inferred from the working directory and git remote when fields are omitted. Explicit values override inference. `project.repositories` round-trips without being interpreted by SpecScore tooling.
+Project identity (title, host, org, repo) is inferred from the working directory and git remote when fields are omitted. Explicit values override inference. `project.repositories` round-trips without being interpreted by SpecsCore tooling.
 
 ### AC: repositories-role-tagged
 
@@ -515,20 +515,20 @@ Modules resolve their specs, docs, and code paths relative to `module.path`. Mod
 
 **Given** a `specscore.yaml` with any of the following `studio:` configurations — the block omitted entirely, the block present as a mapping with both `name` and `url`, the block present as a partial mapping (only `name` or only `url`), the block set to `null` / `~` / empty, or the block present with a `studio.url` lacking or doubling its trailing slash
 **When** tools load the config and render artifact documents
-**Then** an omitted `studio:` block applies defaults (`name: SpecScore.Studio`, `url: https://specscore.studio/`) and the studio toolbar is rendered; a full mapping uses its explicit values and the toolbar is rendered; a partial mapping is a hard error and no defaults are applied; `studio: null` suppresses the studio toolbar entirely; and a `studio.url` without a single trailing `/` is a hard error. The studio toolbar is mandatory in artifact documents unless explicitly opted out via `studio: null`.
+**Then** an omitted `studio:` block applies defaults (`name: SpecsCore.Studio`, `url: https://specscore.studio/`) and the studio toolbar is rendered; a full mapping uses its explicit values and the toolbar is rendered; a partial mapping is a hard error and no defaults are applied; `studio: null` suppresses the studio toolbar entirely; and a `studio.url` without a single trailing `/` is a hard error. The studio toolbar is mandatory in artifact documents unless explicitly opted out via `studio: null`.
 
 ### AC: extensions-preserved
 
 **Requirements:** repo-config#req:unknown-fields-preserved
 
-Unknown fields at any level survive read/write without warnings. Orchestrators can extend the config without breaking SpecScore validation.
+Unknown fields at any level survive read/write without warnings. Orchestrators can extend the config without breaking SpecsCore validation.
 
 ### AC: publication-block-delegated
 
 **Requirements:** repo-config#req:publication-block-optional, repo-config#req:publication-schema-delegated
 
 **Given** a `specscore.yaml` with a top-level `publication:` block containing event policy, command policy, push branch rules, and an unknown future field
-**When** SpecScore tooling reads and writes an unrelated config key
+**When** SpecsCore tooling reads and writes an unrelated config key
 **Then** the `publication:` block remains a top-level project config block, its known fields are available to consumers under the Publication Policy Config schema, and the unknown future field round-trips unchanged.
 
 ### AC: recaps-journal-storage-target-gated
@@ -551,7 +551,7 @@ Unknown fields at any level survive read/write without warnings. Orchestrators c
 
 - The schema-pointer URL `https://specscore.md/repo-config` does not follow the registry convention `https://specscore.md/{type}-specification` used by other Document-Kind features. Should it be renamed to `https://specscore.md/repo-config-specification` for consistency, or is the shorter form preferred for human typing in YAML headers?
 - Should `code:` entries support glob patterns (e.g., `pkg/**/*.go`), or must they be literal file/directory paths? Defer until lint actually consumes them.
-- Should an explicit `studio.name` be allowed to differ from the host implied by `studio.url` (e.g., `name: MyCompanyDocs` with a SpecScore.Studio-hosted URL)? Spec currently allows it freely.
+- Should an explicit `studio.name` be allowed to differ from the host implied by `studio.url` (e.g., `name: MyCompanyDocs` with a SpecsCore.Studio-hosted URL)? Spec currently allows it freely.
 - How should tooling handle a repository that has no `specscore.yaml` at all — refuse to operate, or assume defaults?
 - Should organization configuration eventually have an explicit discovery registry instead of being anchored inside the organization directory containing the canonical source clone? Current behavior uses the canonical-clone anchor so worktrees agree.
 

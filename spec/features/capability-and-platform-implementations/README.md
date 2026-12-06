@@ -5,7 +5,7 @@ status: Implementing
 
 # Feature: Capability and Platform Implementations
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-and-platform-implementations?op=request-change) |
 **Status:** Implementing
 **Date:** 2026-06-03
 **Owner:** alexander.trakhimenok
@@ -15,11 +15,11 @@ status: Implementing
 
 ## Summary
 
-Defines two roles on the existing SpecScore Feature: a **Capability** (a platform-agnostic feature definition) and an **Implementation** (one platform's realization of it). An Implementation links upward with an `**Implements:**` reference reusing the [source-references](../source-references/README.md) notation, so the link works across repositories. The Capability owns a single author-declared **Implementation Matrix** that records each platform's parity level and a one-line brief — making cross-surface feature drift visible at the spec layer instead of silent.
+Defines two roles on the existing SpecsCore Feature: a **Capability** (a platform-agnostic feature definition) and an **Implementation** (one platform's realization of it). An Implementation links upward with an `**Implements:**` reference reusing the [source-references](../source-references/README.md) notation, so the link works across repositories. The Capability owns a single author-declared **Implementation Matrix** that records each platform's parity level and a one-line brief — making cross-surface feature drift visible at the spec layer instead of silent.
 
 ## Problem
 
-A product that ships the same feature on multiple surfaces (the motivating case: datatug, with a CLI and a Web UI, often in separate repositories like `datatug-cli` and `datatug-web`) drifts: one surface gets a feature first, or a richer version, because of technical limits or uneven dev resources. SpecScore today has no first-class way to say "Dashboards is *one* feature; Web ships the rich-graph version, CLI ships a data-only subset, here is the status of each." A reader of the CLI spec gets no structured pointer to the Web equivalent, and nothing flags that the two diverged. The drift is real but invisible at the spec layer, and any naive fix (a parity table copied into each platform's README) re-creates the same drift across N repos.
+A product that ships the same feature on multiple surfaces (the motivating case: datatug, with a CLI and a Web UI, often in separate repositories like `datatug-cli` and `datatug-web`) drifts: one surface gets a feature first, or a richer version, because of technical limits or uneven dev resources. SpecsCore today has no first-class way to say "Dashboards is *one* feature; Web ships the rich-graph version, CLI ships a data-only subset, here is the status of each." A reader of the CLI spec gets no structured pointer to the Web equivalent, and nothing flags that the two diverged. The drift is real but invisible at the spec layer, and any naive fix (a parity table copied into each platform's README) re-creates the same drift across N repos.
 
 ## Behavior
 
@@ -157,7 +157,7 @@ Rehearse decision: every AC has a concrete `specscore spec lint` / `lint --fix` 
 
 ## Not Doing / Out of Scope
 
-- Verifying actual feature parity from source code — SpecScore tracks *declared* parity and limitations, not whether the CLI's code truly matches the Web's.
+- Verifying actual feature parity from source code — SpecsCore tracks *declared* parity and limitations, not whether the CLI's code truly matches the Web's.
 - Mandatory cross-repo status fetch/reconciliation at lint time — the matrix is author-declared in this version; automated cross-repo liveness is deferred (Open Questions).
 - New `capability` / `implementation` Document Kinds — modeled as roles on the existing Feature Kind.
 - A dedicated `specscore capability` CLI command group — `specscore feature` navigation suffices once `Implements:` is a known reference type.

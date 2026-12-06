@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Lesson
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/lesson?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —
@@ -147,7 +147,7 @@ Every occurrence MUST conform to the published [Occurrence JSON Schema](/new/les
 }
 ```
 
-`id` MUST equal its filename without `.json`; the filename and `id` are UUID v4 values. This filename relationship is an external-file invariant and every SpecScore writer/validator MUST check it in addition to JSON Schema validation. `occurred_at` is an RFC 3339 UTC instant. Validators MUST enable Draft 2020-12 `date-time` format assertion and parse the value as RFC 3339; the schema also enforces a bounded UTC lexical form so format-annotation-only validators reject obvious non-dates. `summary` is at most 500 Unicode code points; every string in `context`, `evidence.ref`, and `redactions` is at most 500 and contains no newline; arrays and objects contain at most 20 entries. Unavailable context is omitted or `null`.
+`id` MUST equal its filename without `.json`; the filename and `id` are UUID v4 values. This filename relationship is an external-file invariant and every SpecsCore writer/validator MUST check it in addition to JSON Schema validation. `occurred_at` is an RFC 3339 UTC instant. Validators MUST enable Draft 2020-12 `date-time` format assertion and parse the value as RFC 3339; the schema also enforces a bounded UTC lexical form so format-annotation-only validators reject obvious non-dates. `summary` is at most 500 Unicode code points; every string in `context`, `evidence.ref`, and `redactions` is at most 500 and contains no newline; arrays and objects contain at most 20 entries. Unavailable context is omitted or `null`.
 
 `context` is an opaque, extensible JSON object. `repository`, `git`, `worktree`, and `execution` are optional recognized members with their documented semantic constraints; unknown members and nested JSON values are accepted and preserved. Unknown context values may be null, booleans, numbers, bounded strings, arrays, or objects, subject to the same recursive bounds and content policy. Top-level occurrence fields remain closed, as do the recognized `git`, `worktree`, and `execution` objects.
 

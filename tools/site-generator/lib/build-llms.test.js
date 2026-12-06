@@ -27,10 +27,10 @@ describe('buildLlmsIndex', () => {
     ],
   };
 
-  it('starts with a # SpecScore heading and a blockquote summary', () => {
+  it('starts with a # SpecsCore heading and a blockquote summary', () => {
     const out = buildLlmsIndex(config);
-    assert.match(out, /^# SpecScore\n/);
-    assert.match(out, /\n> SpecScore is a Markdown-based specification language/);
+    assert.match(out, /^# SpecsCore\n/);
+    assert.match(out, /\n> SpecsCore is a Markdown-based specification language/);
   });
 
   it('includes only pages with an llmsDescription', () => {

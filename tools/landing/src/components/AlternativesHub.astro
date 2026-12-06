@@ -36,8 +36,8 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
     <section class="hero" aria-labelledby="hero-title"><div class="hero__inner">
       <h1 id="hero-title" class="hero__headline">{ru ? 'Аналоги инструментов разработки по спецификациям' : 'Spec-driven development tool alternatives'}</h1>
       {ru
-        ? <p class="hero__sub"><a href="/ru/spec-driven-development/" class="xref">Разработка по спецификациям</a> (spec-driven development, SDD) означает: сначала записать, что должна делать программа, а затем по этой спецификации писать и проверять код. Статья об аналогах объясняет, что делает один инструмент SDD и какие другие инструменты решают ту же задачу иначе. SpecScore — формат спецификаций на Markdown и YAML с интерфейсом командной строки (CLI), который <a href="/ru/articles/lint-specs-in-ci/" class="xref">проверяет спецификации в непрерывной интеграции (CI)</a>.</p>
-        : <p class="hero__sub"><a href="/spec-driven-development/" class="xref">Spec-driven development</a> (SDD) means writing down what software should do before coding, then using that specification to guide and check the work. An alternatives guide explains what one SDD tool does and which other tools solve the same problem differently. SpecScore is a Markdown and YAML spec format with a command-line interface (CLI) that can <a href="/articles/lint-specs-in-ci/" class="xref">lint specs in continuous integration (CI)</a>.</p>}
+        ? <p class="hero__sub"><a href="/ru/spec-driven-development/" class="xref">Разработка по спецификациям</a> (spec-driven development, SDD) означает: сначала записать, что должна делать программа, а затем по этой спецификации писать и проверять код. Статья об аналогах объясняет, что делает один инструмент SDD и какие другие инструменты решают ту же задачу иначе. SpecsCore — формат спецификаций на Markdown и YAML с интерфейсом командной строки (CLI), который <a href="/ru/articles/lint-specs-in-ci/" class="xref">проверяет спецификации в непрерывной интеграции (CI)</a>.</p>
+        : <p class="hero__sub"><a href="/spec-driven-development/" class="xref">Spec-driven development</a> (SDD) means writing down what software should do before coding, then using that specification to guide and check the work. An alternatives guide explains what one SDD tool does and which other tools solve the same problem differently. SpecsCore is a Markdown and YAML spec format with a command-line interface (CLI) that can <a href="/articles/lint-specs-in-ci/" class="xref">lint specs in continuous integration (CI)</a>.</p>}
     </div></section>
 
     <section class="section table-section" aria-labelledby="guides-title"><div class="section-inner">
@@ -50,14 +50,14 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
             <th scope="row">{name}</th>
             <td>{summary}</td>
             <td><a href={`${prefix}/alternatives/${id}/`} class="xref">{ru ? `Аналоги ${name}` : `${name} alternatives`}</a></td>
-            <td><a href={`${prefix}/vs/${id}/`} class="xref">SpecScore vs {name}</a></td>
+            <td><a href={`${prefix}/vs/${id}/`} class="xref">SpecsCore vs {name}</a></td>
           </tr>;
         })}</tbody>
       </table></div>
     </div></section>
 
     <section class="section"><div class="section-inner section-inner--prose">
-      <p class="prose-p">{ru ? 'Подробнее: ' : 'Read more: '}<a href={`${prefix}/spec-driven-development/tools/`} class="xref">{ru ? 'все инструменты разработки по спецификациям' : 'spec-driven development tools'}</a>, <a href={`${prefix}/vs/`} class="xref">{ru ? 'все сравнения' : 'all comparisons'}</a>, <a href={`${prefix}/#what-is-title`} class="xref">{ru ? 'что такое SpecScore' : 'what SpecScore is'}</a>.</p>
+      <p class="prose-p">{ru ? 'Подробнее: ' : 'Read more: '}<a href={`${prefix}/spec-driven-development/tools/`} class="xref">{ru ? 'все инструменты разработки по спецификациям' : 'spec-driven development tools'}</a>, <a href={`${prefix}/vs/`} class="xref">{ru ? 'все сравнения' : 'all comparisons'}</a>, <a href={`${prefix}/#what-is-title`} class="xref">{ru ? 'что такое SpecsCore' : 'what SpecsCore is'}</a>.</p>
     </div></section>
   </main>
   <Footer />

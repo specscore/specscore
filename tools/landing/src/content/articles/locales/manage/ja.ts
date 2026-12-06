@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'gitでの仕様管理 | SpecScore',
+  metaTitle: 'gitでの仕様管理 | SpecsCore',
   metaDescription:
     '仕様管理とは何か、gitで仕様をどう管理するか、どのツールが仕様を保存し、版を追い、検査するか。',
   h1: 'gitでの仕様管理',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       ' (EARS) とは、要求のための文の型です。',
       t('コマンドラインインタフェース', manageHref.cli),
       ' (CLI, command-line interface) とは、端末で実行するプログラムです。',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' は、それらの仕様のための開かれたファイル形式です。',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('継続的インテグレーション', manageHref.validators),
     '（CI、continuous integration）は、提案された変更のたびに走る自動検査です。製品要求文書（PRD、product requirements document）は、問題と範囲を述べる散文です。',
     t('MarkdownのPRDテンプレート', manageHref.templateArticle),
-    ' は、その形をした SpecScore の機能ファイルの一つです。',
+    ' は、その形をした SpecsCore の機能ファイルの一つです。',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     '（EARS）は、要件の文型です。',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ' では、要件（REQ）は機能の中の名前付き規則であり、',
     t('受け入れ基準', manageHref.acceptanceArticle),
     '（AC、acceptance criterion）は、それらの規則の一つ以上を指す任意の抽象的な条件です。検査は',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       '仕様管理とは、仕様を書き、チームが見つけられる場所に保存し、各変更の版を追い、その変更をレビューし、文書を最新に保つ実践です。仕様が複数でも同じ仕事です。',
     ],
     [
-      'git リポジトリでは、仕様はファイルであり、版はコミットであり、レビューはプルリクエストであり、継続的インテグレーションはファイルがまだ形式に合うかを検査できます。SpecScore はその検査を ', { c: 'specscore spec lint' }, ' で行います。下の手順はその設定です。',
+      'git リポジトリでは、仕様はファイルであり、版はコミットであり、レビューはプルリクエストであり、継続的インテグレーションはファイルがまだ形式に合うかを検査できます。SpecsCore はその検査を ', { c: 'specscore spec lint' }, ' で行います。下の手順はその設定です。',
     ],
   ],
-  howTitle: 'SpecScore でリポジトリの仕様を管理する手順',
+  howTitle: 'SpecsCore でリポジトリの仕様を管理する手順',
   how: [
     [
       'これらの手順は ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: [{ c: 'proposal.md' }, '、', { c: 'specs/' }, ' ディレクトリ、', { c: 'design.md' }, '、', { c: 'tasks.md' }, ' を持つ ', { c: 'openspec/changes/' }, ' の下のディレクトリ。2026年10月30日に読んだ README は ', { c: 'openspec/changes/add-dark-mode/' }, ' を示します。'],
       version: ['それらのファイルをコミットした場合。'],
       review: ['ファイルがリポジトリにあるならプルリクエスト。'],
-      check: [{ c: 'openspec validate' }, ' は変更と spec の構造上の問題を検査し、ゼロ以外のコードで終われます。CI のスクリプトからもです。その検査は OpenSpec の形であり、SpecScore の ', { c: '### AC:' }, ' 見出しではありません。'],
+      check: [{ c: 'openspec validate' }, ' は変更と spec の構造上の問題を検査し、ゼロ以外のコードで終われます。CI のスクリプトからもです。その検査は OpenSpec の形であり、SpecsCore の ', { c: '### AC:' }, ' 見出しではありません。'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('代替', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['サイトは、それらの要求を変更のたびに、製品の中で強制すると述べます。'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('形式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('形式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: [{ c: 'spec/' }, ' の下の Markdown と ', { c: 'specscore.yaml' }, '。'],
-      version: ['git のコミットと、文書の状態の行。SpecScore は機能に第二の版番号を足しません。'],
+      version: ['git のコミットと、文書の状態の行。SpecsCore は機能に第二の版番号を足しません。'],
       review: ['プルリクエストの diff。リンターは、人が散文に同意したことを記録しません。'],
       check: [{ c: 'dogfood.yml' }, ' は、プルリクエストと main への push で ', { c: 'specscore spec lint' }, ' を実行します。'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: '仕様のバージョン管理',
   version: [
     [
-      'git にコミットされたファイルについての仕様のバージョン管理は、それらのファイルのコミット履歴です。SpecScore は機能に第二のバージョン番号を加えません。レビューアが見るリビジョンは、ブランチ上のコミットです。文書の状態の行は、その機能がライフサイクルのどこにあるかを述べます。それは git のハッシュとは別の事実です。',
+      'git にコミットされたファイルについての仕様のバージョン管理は、それらのファイルのコミット履歴です。SpecsCore は機能に第二のバージョン番号を加えません。レビューアが見るリビジョンは、ブランチ上のコミットです。文書の状態の行は、その機能がライフサイクルのどこにあるかを述べます。それは git のハッシュとは別の事実です。',
     ],
     [
       'リポジトリの ',
@@ -417,7 +417,7 @@ export const manage: ManageArticleCopy = {
       { c: 'plan.md' },
       '、',
       { c: 'tasks.md' },
-      ' にわたる読み取り専用の検査として説明します。衝突、欠落、曖昧さを報告し、ファイルを編集することはなく、実装の前にエージェントの中で実行します。同じページのコマンド一覧は、SpecScore のツリーに対して ',
+      ' にわたる読み取り専用の検査として説明します。衝突、欠落、曖昧さを報告し、ファイルを編集することはなく、実装の前にエージェントの中で実行します。同じページのコマンド一覧は、SpecsCore のツリーに対して ',
       { c: 'specscore spec lint' },
       ' を実行する CI ジョブを説明していません。',
     ],
@@ -427,7 +427,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       ' の直下のディレクトリとして保存します。',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ' は、変更と仕様の構造上の問題を検査します。リファレンスは、終了コード 0 は検証した項目がすべて通ったことを意味し、終了コード 1 は、項目が失敗したか、報告の要求が無効か、設定を読めないか、実行が失敗したことを意味する、と述べています。その検査は OpenSpec の形であり、要件のブロックとシナリオのブロックを含み、SpecScore の ',
+      ' は、変更と仕様の構造上の問題を検査します。リファレンスは、終了コード 0 は検証した項目がすべて通ったことを意味し、終了コード 1 は、項目が失敗したか、報告の要求が無効か、設定を読めないか、実行が失敗したことを意味する、と述べています。その検査は OpenSpec の形であり、要件のブロックとシナリオのブロックを含み、SpecsCore の ',
       { c: '### AC:' },
       ' 見出しではありません。別のコマンド ',
       { c: 'openspec status' },
@@ -443,7 +443,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '仕様管理とは何ですか。',
       a: [
-        '仕様管理とは、ソフトウェアの仕様を保存し、各変更を記録し、その変更をレビューし、仕様を最新に保つことです。SpecScore では、ファイルは git リポジトリの Markdown であり、',
+        '仕様管理とは、ソフトウェアの仕様を保存し、各変更を記録し、その変更をレビューし、仕様を最新に保つことです。SpecsCore では、ファイルは git リポジトリの Markdown であり、',
         { c: 'specscore spec lint' },
         ' は、CI ジョブが失敗させられる構造の検査です。',
       ],
@@ -497,7 +497,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '仕様管理にはどのツールを使いますか',
       a: [
-        '文書とウィキ、要求管理ツール、仕様駆動開発のツールが使われます。このサイトが公開ページを読んだツールのうち、GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI、CodeSpeak は、表が述べるとおりに仕様を保存し、または下書きします。SpecScore はそれらを git リポジトリの Markdown として保存し、',
+        '文書とウィキ、要求管理ツール、仕様駆動開発のツールが使われます。このサイトが公開ページを読んだツールのうち、GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI、CodeSpeak は、表が述べるとおりに仕様を保存し、または下書きします。SpecsCore はそれらを git リポジトリの Markdown として保存し、',
         { c: 'specscore spec lint' },
         ' で検査します。表は上にあります。',
         t('ツール一覧', manageHref.tools),
@@ -521,7 +521,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint 規則カタログ',
     lintRules55: 'specscore-cli v0.55.1 — lint 規則カタログ',
     dogfood: 'specscore/specscore — dogfood.yml（CLI v0.39.1）',
-    validators: 'SpecScore が検証するもの',
+    validators: 'SpecsCore が検証するもの',
     lintArticle: 'CIで仕様リンターを使って仕様をリントする',
     earsArticle: 'EARS記法とは：要件の書き方と例',
     acceptanceArticle: 'AIエージェントが検証できる受け入れ基準の書き方',
@@ -553,7 +553,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: '機能仕様' },
     { href: manageHref.plan, label: 'プラン仕様' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'SpecScore が検証するもの' },
+    { href: manageHref.validators, label: 'SpecsCore が検証するもの' },
   ],
   ctaTitle: '仕様をリポジトリに置いたままにする。',
   ctaInstall: 'CLI をインストール',

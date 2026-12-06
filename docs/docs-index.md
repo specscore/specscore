@@ -2,7 +2,7 @@
 
 ## Specification
 
-The SpecScore format — how to write specs that lint clean.
+The SpecsCore format — how to write specs that lint clean.
 
 - [Overview](/specifications) — index of all specifications
 - [Feature](/feature-specification) — the atomic unit of product specification
@@ -22,8 +22,8 @@ The SpecScore format — how to write specs that lint clean.
 Craft guidance for turning requirements into clean specs.
 
 - [Asking Good Questions for Good Specs](/asking-good-questions) — how to question a fuzzy request into complete, unambiguous, verifiable acceptance criteria
-- [What is SpecScore? What a spec score means](/what-is-specscore/) — what the name means, and how the linter and CI check a specification
-- [EARS requirements syntax](/articles/ears-requirements/) — the Easy Approach to Requirements Syntax sentence patterns, and a SpecScore requirement that passes the linter
+- [What is SpecsCore? What a spec score means](/what-is-specscore/) — what the name means, and how the linter and CI check a specification
+- [EARS requirements syntax](/articles/ears-requirements/) — the Easy Approach to Requirements Syntax sentence patterns, and a SpecsCore requirement that passes the linter
 - [PRD template in Markdown](/articles/feature-spec-template/) — a feature spec template with requirements, acceptance criteria, a scenario, a plan, and tasks, checked with `specscore spec lint`
 - [Explained by example: a login feature](/example-login) — one feature through the whole model, from Idea to Rehearse proof
 
@@ -34,13 +34,13 @@ Craft guidance for turning requirements into clean specs.
 
 ## AI plugins
 
-- [AI plugins overview](/ai/) — all SpecScore-compatible plugins
+- [AI plugins overview](/ai/) — all SpecsCore-compatible plugins
 - [SpecStudio Skills](/ai/specstudio-skills/) — opinionated SDD workflow for Claude Code
 - [CLI Skills](/ai/cli-skills/) — thin CLI wrapper for Claude Code
 
-## SpecScore for…
+## SpecsCore for…
 
-Role-specific guides for adopting SpecScore in your team.
+Role-specific guides for adopting SpecsCore in your team.
 
 - [Developers](/for/developers)
 - [Product Owners](/for/product-owners)
@@ -52,7 +52,7 @@ Role-specific guides for adopting SpecScore in your team.
 
 ## More
 
-- [Ecosystem](/ecosystem) — SpecScore Studio, Rehearse, Synchestra
+- [Ecosystem](/ecosystem) — SpecsCore Studio, Rehearse, Synchestra
 - [Rehearse — in plain language](/rehearse) — the acceptance-evidence layer: what it does, how, and why
 - [Rehearse vs. Established Testing Frameworks](/rehearse-vs-testing-frameworks) — why not just use pytest or Cucumber?
 - [Blog](/blog/) — articles on spec-driven development

@@ -1,5 +1,5 @@
 ---
-// /ru/vs/datarim/ — SpecScore vs Datarim comparison (ru).
+// /ru/vs/datarim/ — SpecsCore vs Datarim comparison (ru).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterRu from '../../../../components/SiteFooterRu.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ru"
-  title="SpecScore vs Datarim — Честное сравнение."
-  description="Фактологическое сравнение SpecScore и Datarim: набор рабочих процессов для Claude Code против открытого переносимого формата спецификаций. Разные уровни — и они могут дополнять друг друга."
+  title="SpecsCore vs Datarim — Честное сравнение."
+  description="Фактологическое сравнение SpecsCore и Datarim: набор рабочих процессов для Claude Code против открытого переносимого формата спецификаций. Разные уровни — и они могут дополнять друг друга."
   canonical="https://specscore.md/ru/vs/datarim/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ru/vs/" class="xref">Сравнения</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Разные уровни. Datarim — это мнениеориентированный <strong>набор рабочих
           процессов</strong> для Claude Code: слэш-команды, которые ведут проект от
-          требований до завершения. SpecScore — это <strong>открытый формат</strong>,
+          требований до завершения. SpecsCore — это <strong>открытый формат</strong>,
           в котором написаны спецификации, плюс CLI для их линтинга, запросов и
           трассировки. Рабочий процесс может нацелиться на него.
         </p>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Оба привносят структурированную методологию в разработку с помощью ИИ.</li>
           <li>Оба с открытым исходным кодом.</li>
-          <li>Оба работают внутри Claude Code — Datarim как команды, SpecScore через SpecStudio Skills.</li>
+          <li>Оба работают внутри Claude Code — Datarim как команды, SpecsCore через SpecStudio Skills.</li>
           <li>Оба хранят своё состояние как Markdown в репозитории, с контролем версий.</li>
         </ul>
       </div>
@@ -96,12 +96,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение возможностей SpecScore и Datarim">
+          <table class="compare-table" aria-label="Сравнение возможностей SpecsCore и Datarim">
             <thead>
               <tr>
                 <th scope="col">Возможность</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -166,26 +166,26 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Что добавляет SpecScore.</h2>
+        <h2 id="further-title" class="section-title">Что добавляет SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Вывод переживает рабочий процесс</h3>
             <p class="diff-card__desc">
               Состояние Datarim живёт в его собственном бэклоге и форме <code>CLAUDE.md</code> —
-              ценно, пока вы запускаете Datarim. Спецификации SpecScore — это переносимый формат,
+              ценно, пока вы запускаете Datarim. Спецификации SpecsCore — это переносимый формат,
               который остаётся читаемым, линтуемым и запрашиваемым вообще без установленного
-              инструментария SpecScore. Рабочий процесс может смениться; спецификации остаются с вами.
+              инструментария SpecsCore. Рабочий процесс может смениться; спецификации остаются с вами.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Спецификации можно линтовать</h3>
             <p class="diff-card__desc">
-              Рабочий процесс направляет авторство, но не контролирует результат. <code>spec lint</code> в SpecScore проверяет обязательные секции, форму заголовков, перекрёстные ссылки и индексы, а также согласованность статусов.
+              Рабочий процесс направляет авторство, но не контролирует результат. <code>spec lint</code> в SpecsCore проверяет обязательные секции, форму заголовков, перекрёстные ссылки и индексы, а также согласованность статусов.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -201,7 +201,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Код прослеживается до спецификаций</h3>
             <p class="diff-card__desc">
-              SpecScore добавляет аннотации <code>specscore:</code> в исходниках и трейлеры
+              SpecsCore добавляет аннотации <code>specscore:</code> в исходниках и трейлеры
               <code>Verifies:</code> в коммитах — <code>specscore code refs</code> отвечает
               на вопрос «какой код реализует это требование?» детерминированно, независимо
               от рабочего процесса, который произвёл спецификацию.
@@ -211,7 +211,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Не привязан к одному агенту</h3>
             <p class="diff-card__desc">
-              Datarim создан для Claude Code. SpecScore — это формат, который может прочитать
+              Datarim создан для Claude Code. SpecsCore — это формат, который может прочитать
               любой агент, и единый бинарный файл на Go, который может запустить любой CI —
               без Claude Code, без установки в <code>~/.claude/</code>.
             </p>
@@ -236,7 +236,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Используйте SpecScore, когда…</h3>
+            <h3 class="when-card__title">Используйте SpecsCore, когда…</h3>
             <ul class="when-card__list">
               <li>Вам нужны спецификации, которые переживут любой отдельный рабочий процесс или инструмент.</li>
               <li>Вам нужны линт, ID, жизненный цикл и трассируемость кода к спецификациям.</li>
@@ -255,13 +255,13 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bridge-title" class="section-title">Два набора рабочих процессов, один открытый формат.</h2>
         <p class="prose-p">
           Datarim и SpecStudio Skills — оба мнениеориентированные рабочие процессы поверх
-          Claude Code. SpecScore — это открытый формат под ними: артефакт, который рабочий
+          Claude Code. SpecsCore — это открытый формат под ними: артефакт, который рабочий
           процесс может произвести, чтобы спецификации оставались переносимыми, линтуемыми
-          и прослеживаемыми после завершения пайплайна. Datarim, выдающий SpecScore, сохранил
+          и прослеживаемыми после завершения пайплайна. Datarim, выдающий SpecsCore, сохранил
           бы свой UX и получил бы долговечный вывод.
         </p>
         <p class="prose-p">
-          Выбирайте Datarim для пайплайна. Используйте SpecScore для артефакта, который он оставляет.
+          Выбирайте Datarim для пайплайна. Используйте SpecsCore для артефакта, который он оставляет.
         </p>
       </div>
     </section>

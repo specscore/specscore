@@ -3,7 +3,7 @@ export const copy: DeliveryCopy = {
   title: 'Your project is specified. What will you finish this week?',
   description: 'Turn a software specification into one weekly commitment: choose a user outcome, protect capacity, review evidence, and make the next decision.',
   promoTitle: 'Define success. Then make room for it.',
-  promoBody: 'SpecScore gives your project a definition of done. A weekly commitment gives you a reason to choose what happens next. Connect the two with a short evidence review.',
+  promoBody: 'SpecsCore gives your project a definition of done. A weekly commitment gives you a reason to choose what happens next. Connect the two with a short evidence review.',
   readArticle: 'Choose your next finished outcome',
   explore: 'Explore CommittedMe',
   breadcrumb: 'Articles',
@@ -13,7 +13,7 @@ export const copy: DeliveryCopy = {
   sections: [
     { title: 'Choose a user outcome, not a pile of tasks', paragraphs: [
       'Start with one acceptance criterion and turn it into a short demonstration. For a CSV import, “implement parsing” describes work. “A user imports a valid file, sees the records, and gets a useful error for an invalid row” describes something you can inspect. Keep the error path in the commitment: removing it to meet a date changes what you promised.',
-      'SpecScore organizes requirements and acceptance criteria in files your team and agents can read. Use those references in the weekly note. The spec remains the definition of correct behavior; the note selects a manageable part of it. You do not need another copy of the specification or a new project-management system.'
+      'SpecsCore organizes requirements and acceptance criteria in files your team and agents can read. Use those references in the weekly note. The spec remains the definition of correct behavior; the note selects a manageable part of it. You do not need another copy of the specification or a new project-management system.'
     ] },
     { title: 'Budget for your actual calendar', paragraphs: [
       'Write down the focused work periods you really have, including review and integration. Two evenings are not five working days. Reserve time for testing the complete journey and handling one unexpected problem. If the outcome cannot fit, choose a smaller coherent journey before work starts.',
@@ -44,5 +44,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Use this note with someone who will ask what happened and help you examine the next choice. CommittedMe focuses on human mentorship and accountability. Its page for developers and founders introduces that approach. Keep your specification in your repository and bring a goal you can discuss without exposing confidential work.',
   mentorBody: "Already teaching developers on YouTube, TikTok, Instagram, or a blog? Explaining tradeoffs and tests to another person can expose your own assumptions; their questions can help you keep learning while they make progress. If that kind of conversation appeals to you, read about becoming a mentor.",
   mentorLink: "Read about becoming a mentor",
-  disclosure: 'CommittedMe is another product in our ecosystem. This article describes a review practice; it does not imply an integration with SpecScore.'
+  disclosure: 'CommittedMe is another product in our ecosystem. This article describes a review practice; it does not imply an integration with SpecsCore.'
 };

@@ -1,9 +1,9 @@
 ---
-// Ukrainian variant of WhatSpecScoreIs.astro.
+// Ukrainian variant of WhatSpecsCoreIs.astro.
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
 // Tab labels translate (ідея / фіча / план); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 //
 // JS for the tab strip queries `.wi-tab` and `.wi-track` — same class
@@ -20,13 +20,13 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore — це формат на основі Markdown + YAML</strong> для
+          <strong>SpecsCore — це формат на основі Markdown + YAML</strong> для
           фіч, вимог і критеріїв приймання. Він задає структуру, зрозумілу
           і вашій команді, і вашим ШІ-агентам — і це просто файли у вашому
           репозиторії.
         </p>
         <p class="what-is__intro">
-          Проєкт SpecScore складається з трьох типів артефактів в єдиному
+          Проєкт SpecsCore складається з трьох типів артефактів в єдиному
           життєвому циклі: <strong>Ідея</strong> фіксує напівсформований
           напрямок; <strong>Фіча</strong> заморожує узгоджену поведінку;
           <strong>План</strong> розкладає фічу на впорядковані завдання,
@@ -45,7 +45,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="Ієрархія SpecScore. Фіча містить вимоги (R1, R2, R3). Кожна вимога містить критерії приймання (AC). Сценарії — нижче."
+          aria-label="Ієрархія SpecsCore. Фіча містить вимоги (R1, R2, R3). Кожна вимога містить критерії приймання (AC). Сценарії — нижче."
         >
           <svg
             viewBox="0 0 760 320"
@@ -96,7 +96,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="Життєвий цикл артефактів SpecScore">
+        <div class="wi-tabs" role="tablist" aria-label="Життєвий цикл артефактів SpecsCore">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">ідея</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">фіча</button>

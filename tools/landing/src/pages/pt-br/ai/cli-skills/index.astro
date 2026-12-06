@@ -1,7 +1,7 @@
 ---
 // ai-plugin-specscore (CLI Skills) — Brazilian Portuguese translation.
 // Canonical URL: specscore.md/pt-br/ai/cli-skills/
-// Product names (SpecScore, Claude Code, SpecStudio Skills, ai-plugin-specscore) stay English.
+// Product names (SpecsCore, Claude Code, SpecStudio Skills, ai-plugin-specscore) stay English.
 // Slash-command names and terminal content stay English.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
@@ -11,8 +11,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
 
 <BaseLayout
   lang="pt-BR"
-  title="CLI Skills — SpecScore CLI dentro do Claude Code"
-  description="Plugin leve do Claude Code que envolve o SpecScore CLI. Expõe specscore lint, feature, task e change-status como comandos nativos do plugin."
+  title="CLI Skills — SpecsCore CLI dentro do Claude Code"
+  description="Plugin leve do Claude Code que envolve o SpecsCore CLI. Expõe specscore lint, feature, task e change-status como comandos nativos do plugin."
   canonical="https://specscore.md/pt-br/ai/cli-skills/"
 >
   <SiteHeader />
@@ -22,12 +22,12 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
         <h1 id="hero-title" class="hero__headline">
-          O SpecScore CLI, dentro do Claude Code.
+          O SpecsCore CLI, dentro do Claude Code.
         </h1>
         <p class="hero__sub">
           <code>ai-plugin-specscore</code> é um plugin leve do Claude Code que
           envolve o
-          <a class="xref" href="/pt-br/cli/">SpecScore CLI</a> open-source.
+          <a class="xref" href="/pt-br/cli/">SpecsCore CLI</a> open-source.
           Expõe <code>specscore lint</code>, <code>specscore feature</code>,
           <code>specscore task</code> e <code>specscore change-status</code>
           como comandos nativos do plugin — sem escape de shell, sem troca de
@@ -50,8 +50,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
               Escreve o arquivo de instruções certo para o seu agente —
               <code>claude</code>, <code>copilot</code>, <code>cursor</code>, <code>codex</code>,
               <code>antigravity.google</code>, <code>pi.dev</code> ou <code>opencode</code>.
-              Execute dentro de um projeto gerenciado pelo SpecScore. Requer a
-              <a class="xref" href="/pt-br/cli/">SpecScore CLI</a>.
+              Execute dentro de um projeto gerenciado pelo SpecsCore. Requer a
+              <a class="xref" href="/pt-br/cli/">SpecsCore CLI</a>.
             </p>
           </div>
           <div id="qs-panel-manual" role="tabpanel" aria-labelledby="qs-tab-manual" class="qs-panel" data-panel="manual" hidden>
@@ -69,7 +69,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
     <section class="section">
       <div class="section-inner section-inner--prose">
         <p class="prose-p">
-          Isto é um <strong>wrapper fino</strong> sobre o SpecScore CLI
+          Isto é um <strong>wrapper fino</strong> sobre o SpecsCore CLI
           para uso dentro do seu agente de IA — nada mais. Sem opiniões
           sobre workflow, sem orquestração de ciclo de vida, sem pipeline
           de slash commands.
@@ -79,7 +79,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
           <code>/ideate</code>, <code>/specify</code>, <code>/plan</code>,
           <code>/implement</code> — instale o
           <a class="xref" href="/pt-br/ai/specstudio-skills/">SpecStudio Skills</a>.
-          Ambos são construídos sobre o mesmo SpecScore CLI.
+          Ambos são construídos sobre o mesmo SpecsCore CLI.
         </p>
 
         
@@ -89,8 +89,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
         <div class="callout">
           <strong>Quando usar qual:</strong>
           <ul class="callout-list">
-            <li><strong>CLI Skills</strong> — você já conhece o SpecScore e quer o CLI cru no seu loop de agente.</li>
-            <li><strong>SpecStudio Skills</strong> — você é novo no SpecScore e quer um workflow guiado.</li>
+            <li><strong>CLI Skills</strong> — você já conhece o SpecsCore e quer o CLI cru no seu loop de agente.</li>
+            <li><strong>SpecStudio Skills</strong> — você é novo no SpecsCore e quer um workflow guiado.</li>
           </ul>
         </div>
       </div>
@@ -113,7 +113,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
 
         <div class="cmd-block">
           <h3 class="cmd-name">/specscore-feature</h3>
-          <p class="cmd-desc">Lista, inspeciona ou cria o esqueleto de features do SpecScore.</p>
+          <p class="cmd-desc">Lista, inspeciona ou cria o esqueleto de features do SpecsCore.</p>
         </div>
 
         <div class="cmd-block">
@@ -134,7 +134,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
         <h2 id="builders-title" class="section-title">Para construtores de ferramentas</h2>
         <p class="prose-p">
           <code>ai-plugin-specscore</code> existe para que qualquer pessoa
-          construindo seu próprio plugin de workflow sobre o SpecScore possa
+          construindo seu próprio plugin de workflow sobre o SpecsCore possa
           depender da superfície do CLI sem reimplementá-la. Se você está
           escrevendo uma alternativa comunitária ao SpecStudio Skills, esse é
           o seu substrato.

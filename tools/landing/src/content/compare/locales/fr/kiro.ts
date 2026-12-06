@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Alternative à Kiro : SpecScore face aux Kiro specs.',
+  metaTitle: 'Alternative à Kiro : SpecsCore face aux Kiro specs.',
   metaDescription:
-    'SpecScore face à Kiro. Kiro est l’IDE agentique d’AWS qui écrit des exigences EARS. SpecScore est un format de spécification ouvert que votre CI peut linter. Vérifié le 30 octobre 2026.',
-  h1: 'SpecScore vs Kiro',
+    'SpecsCore face à Kiro. Kiro est l’IDE agentique d’AWS qui écrit des exigences EARS. SpecsCore est un format de spécification ouvert que votre CI peut linter. Vérifié le 30 octobre 2026.',
+  h1: 'SpecsCore vs Kiro',
   hero: [
     { a: 'Développement piloté par les spécifications', href: '/fr/spec-driven-development/' },
     ' (SDD) signifie écrire ce que le logiciel doit faire avant qu’un agent d’IA n’écrive le code. ',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     ' (CLI) et une application web — qui transforme un prompt en Kiro specs : exigences, une conception et des tâches. Ces exigences utilisent ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     ' (Easy Approach to Requirements Syntax), des phrases de la forme « WHEN quelque chose se produit, THE SYSTEM SHALL faire quelque chose ». ',
-    { a: 'SpecScore', href: '/fr/' },
+    { a: 'SpecsCore', href: '/fr/' },
     ' est un format ',
     { a: 'à code source ouvert', href: repo, kind: 'us' },
     ' pour la spécification elle-même, plus un CLI qui vérifie les fichiers. L’',
     { a: 'intégration continue', href: '/fr/validators/' },
-    ' (CI) — une vérification automatique à chaque changement proposé — peut rejeter une spécification SpecScore qui rompt le format.',
+    ' (CI) — une vérification automatique à chaque changement proposé — peut rejeter une spécification SpecsCore qui rompt le format.',
   ],
   shared: [
     ['Les deux traitent une spécification écrite comme ce à partir de quoi un agent doit construire, et non comme la transcription d’une conversation.'],
     ['Les deux conservent cette spécification en Markdown dans le projet, afin qu’elle se relise comme du code.'],
-    ['Les deux découpent le travail en exigences, une conception et des tâches. Kiro génère ces trois fichiers. SpecScore est un format qu’une équipe peut garder après la fin de la session.'],
+    ['Les deux découpent le travail en exigences, une conception et des tâches. Kiro génère ces trois fichiers. SpecsCore est un format qu’une équipe peut garder après la fin de la session.'],
   ],
   creditTitle: 'Ce que Kiro fait bien.',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro est un produit qui rédige des spécifications. SpecScore est le format qu’un dépôt peut vérifier. Le tableau compare ces rôles.',
-  tableLabel: 'Comparaison des fonctionnalités SpecScore vs Kiro',
+  tableNote: 'Kiro est un produit qui rédige des spécifications. SpecsCore est le format qu’un dépôt peut vérifier. Le tableau compare ces rôles.',
+  tableLabel: 'Comparaison des fonctionnalités SpecsCore vs Kiro',
   rows: [
     {
       cap: 'Rôle principal',
@@ -136,7 +136,7 @@ export const kiro: ComparePage = {
       title: 'Le format fait échouer la CI de lui-même',
       terminal: true,
       body: [
-        'L’analyse de Kiro s’exécute dans Kiro. La vérification de SpecScore est une commande. Le ',
+        'L’analyse de Kiro s’exécute dans Kiro. La vérification de SpecsCore est une commande. Le ',
         { a: 'flux dogfood', href: dogfood, kind: 'us' },
         ' de ce dépôt exécute ',
         { c: 'specscore spec lint' },
@@ -148,13 +148,13 @@ export const kiro: ComparePage = {
     {
       title: 'La spécification n’est pas liée à un seul IDE',
       body: [
-        'Les Kiro specs sont du Markdown, vous pouvez donc les lire sans le produit. Le flux qui les crée et les exécute est celui de Kiro. Une arborescence SpecScore, ce sont les mêmes fichiers pour Claude Code, Cursor, Copilot ou aucun agent — le CLI n’appelle pas de modèle pour linter.',
+        'Les Kiro specs sont du Markdown, vous pouvez donc les lire sans le produit. Le flux qui les crée et les exécute est celui de Kiro. Une arborescence SpecsCore, ce sont les mêmes fichiers pour Claude Code, Cursor, Copilot ou aucun agent — le CLI n’appelle pas de modèle pour linter.',
       ],
     },
     {
       title: 'Les exigences gardent un identifiant',
       body: [
-        'La documentation de Kiro décrit la traçabilité comme le suivi d’une exigence à travers l’implémentation. Elle ne décrit pas d’identifiant stable qui survive à une réécriture. SpecScore désigne une exigence par ',
+        'La documentation de Kiro décrit la traçabilité comme le suivi d’une exigence à travers l’implémentation. Elle ne décrit pas d’identifiant stable qui survive à une réécriture. SpecsCore désigne une exigence par ',
         { c: 'REQ: slug' },
         ' et un critère d’acceptation par son propre identifiant.',
       ],
@@ -162,7 +162,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS et Étant donné/Quand/Alors répondent à des questions différentes',
       body: [
-        'EARS, tel que Kiro le documente, est une phrase de comportement du système. Les critères d’acceptation SpecScore sont des scénarios Étant donné/Quand/Alors liés à un identifiant d’exigence. Vous pouvez écrire une ligne EARS dans la prose et garder quand même le scénario dans le fichier SpecScore que le linter vérifie.',
+        'EARS, tel que Kiro le documente, est une phrase de comportement du système. Les critères d’acceptation SpecsCore sont des scénarios Étant donné/Quand/Alors liés à un identifiant d’exigence. Vous pouvez écrire une ligne EARS dans la prose et garder quand même le scénario dans le fichier SpecsCore que le linter vérifie.',
         ' Les patrons de phrase sont dans ',
         { a: 'la syntaxe des exigences EARS', href: '/articles/ears-requirements/' },
         '.',
@@ -180,15 +180,15 @@ export const kiro: ComparePage = {
     ['Vous avez besoin d’identifiants d’exigences, d’un statut de cycle de vie et d’un résultat de lint déterministe.'],
     ['Vous voulez le format ', { a: 'à code source ouvert', href: repo, kind: 'us' }, ' et un vérificateur qui soit un seul binaire.'],
   ],
-  bridgeTitle: 'Kiro peut rédiger. SpecScore peut servir de barrière.',
+  bridgeTitle: 'Kiro peut rédiger. SpecsCore peut servir de barrière.',
   bridge: [
     [
-      'Rien ici ne remplace l’éditeur de Kiro. Si Kiro est l’endroit où l’équipe écrit le prompt, laissez-le rédiger. Si la spécification doit survivre comme fichier relu, écrivez ce contrat dans SpecScore et laissez ',
+      'Rien ici ne remplace l’éditeur de Kiro. Si Kiro est l’endroit où l’équipe écrit le prompt, laissez-le rédiger. Si la spécification doit survivre comme fichier relu, écrivez ce contrat dans SpecsCore et laissez ',
       { c: 'specscore spec lint' },
       ' faire échouer la pull request quand la structure casse. Les deux fichiers peuvent cohabiter dans le même dépôt.',
     ],
     [
-      'Choisissez Kiro pour la session. Choisissez SpecScore pour l’artefact qu’une exécution de CI peut refuser.',
+      'Choisissez Kiro pour la session. Choisissez SpecsCore pour l’artefact qu’une exécution de CI peut refuser.',
     ],
   ],
   sources: [

@@ -8,8 +8,8 @@ import ComparisonFeedback from '../../../components/ComparisonFeedback.astro';
 
 <BaseLayout
   lang="zh-CN"
-  title="SpecScore 对比 — SpecScore 与其他工具的比较"
-  description="SpecScore 与其他规范驱动开发工具之间客观、详细的对比。功能对照表、架构差异，以及各自的适用场景。"
+  title="SpecsCore 对比 — SpecsCore 与其他工具的比较"
+  description="SpecsCore 与其他规范驱动开发工具之间客观、详细的对比。功能对照表、架构差异，以及各自的适用场景。"
   canonical="https://specscore.md/zh-cn/vs/"
   markdownHref="/zh-cn/vs.md"
 >
@@ -19,7 +19,7 @@ import ComparisonFeedback from '../../../components/ComparisonFeedback.astro';
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
         <h1 id="hero-title" class="hero__headline">
-          SpecScore 与其他工具的比较
+          SpecsCore 与其他工具的比较
         </h1>
         <p class="hero__sub">
           规范驱动开发是一个快速发展的领域。以下对比基于事实、逐项并列，并坦诚地指出每个工具的优势所在。
@@ -36,46 +36,46 @@ import ComparisonFeedback from '../../../components/ComparisonFeedback.astro';
         <h2 id="comparisons-title" class="sr-only">对比列表</h2>
 
         <p class="minis__lead">
-          <span class="minis__brand">SpecScore</span>
+          <span class="minis__brand">SpecsCore</span>
           <span class="minis__vs">vs</span>
         </p>
 
         <div class="minis">
           <a href="/zh-cn/vs/plain-markdown/" class="mini">
             <span class="mini__name">Plain Markdown</span>
-            <span class="mini__line">默认选择。SpecScore 是你的 Markdown 进阶后的样子。</span>
+            <span class="mini__line">默认选择。SpecsCore 是你的 Markdown 进阶后的样子。</span>
           </a>
           <a href="/zh-cn/vs/openspec/" class="mini">
             <span class="mini__name">OpenSpec</span>
-            <span class="mini__line">一个可靠的入门通道。SpecScore 是质量护栏。</span>
+            <span class="mini__line">一个可靠的入门通道。SpecsCore 是质量护栏。</span>
           </a>
           <a href="/zh-cn/vs/spec-kit/" class="mini">
             <span class="mini__name">Spec Kit</span>
-            <span class="mini__line">Spec Kit 是工作流。SpecScore 是工件。</span>
+            <span class="mini__line">Spec Kit 是工作流。SpecsCore 是工件。</span>
           </a>
           <a href="/zh-cn/vs/datarim/" class="mini">
             <span class="mini__name">Datarim</span>
-            <span class="mini__line">Datarim 运行流水线。SpecScore 是它留下的成果。</span>
+            <span class="mini__line">Datarim 运行流水线。SpecsCore 是它留下的成果。</span>
           </a>
           <a href="/zh-cn/vs/codespeak/" class="mini">
             <span class="mini__name">CodeSpeak</span>
-            <span class="mini__line">CodeSpeak 押注于编译器。SpecScore 押注于格式。</span>
+            <span class="mini__line">CodeSpeak 押注于编译器。SpecsCore 押注于格式。</span>
           </a>
           <a href="/zh-cn/vs/kiro/" class="mini">
             <span class="mini__name">Kiro</span>
-            <span class="mini__line">Kiro 在 IDE 里起草规格。SpecScore 是 CI 可以检查的格式。</span>
+            <span class="mini__line">Kiro 在 IDE 里起草规格。SpecsCore 是 CI 可以检查的格式。</span>
           </a>
           <a href="/zh-cn/vs/tessl/" class="mini">
             <span class="mini__name">Tessl</span>
-            <span class="mini__line">Tessl 主张规格即源头。SpecScore 检查放在代码旁边的规格。</span>
+            <span class="mini__line">Tessl 主张规格即源头。SpecsCore 检查放在代码旁边的规格。</span>
           </a>
           <a href="/zh-cn/vs/bmad-method/" class="mini">
             <span class="mini__name">BMAD Method</span>
-            <span class="mini__line">BMAD 跑敏捷循环。SpecScore 是拉取请求可以检查的产物。</span>
+            <span class="mini__line">BMAD 跑敏捷循环。SpecsCore 是拉取请求可以检查的产物。</span>
           </a>
           <a href="/zh-cn/vs/task-master-ai/" class="mini">
             <span class="mini__name">Task Master AI</span>
-            <span class="mini__line">Task Master 把 PRD 拆成任务。SpecScore 是这些任务可以引用的规格。</span>
+            <span class="mini__line">Task Master 把 PRD 拆成任务。SpecsCore 是这些任务可以引用的规格。</span>
           </a>
         </div>
       </div>
@@ -84,18 +84,18 @@ import ComparisonFeedback from '../../../components/ComparisonFeedback.astro';
     {/* ── Cross-comparison matrix ── */}
     <section class="section table-section" aria-labelledby="matrix-title">
       <div class="section-inner">
-        <h2 id="matrix-title" class="section-title">SpecScore 一览。</h2>
+        <h2 id="matrix-title" class="section-title">SpecsCore 一览。</h2>
         <p class="section-note">
           与最接近的几款工具的高层对照视图。每款工具都有真正的优势 —
           点击上方的对比，查看坦诚而详细的版本。
         </p>
 
         <div class="table-wrap">
-          <table class="matrix-table" aria-label="SpecScore 与 Plain Markdown、OpenSpec、Spec Kit、Datarim 和 CodeSpeak 的对比, Kiro, Tessl, BMAD Method, Task Master AI">
+          <table class="matrix-table" aria-label="SpecsCore 与 Plain Markdown、OpenSpec、Spec Kit、Datarim 和 CodeSpeak 的对比, Kiro, Tessl, BMAD Method, Task Master AI">
             <thead>
               <tr>
                 <th scope="col">能力</th>
-                <th scope="col" class="matrix-table__own">SpecScore</th>
+                <th scope="col" class="matrix-table__own">SpecsCore</th>
                 <th scope="col"><a href="/zh-cn/vs/plain-markdown/" class="matrix-table__link">Plain Markdown</a></th>
                 <th scope="col"><a href="/zh-cn/vs/openspec/" class="matrix-table__link">OpenSpec</a></th>
                 <th scope="col"><a href="/zh-cn/vs/spec-kit/" class="matrix-table__link">Spec Kit</a></th>
@@ -410,7 +410,7 @@ import ComparisonFeedback from '../../../components/ComparisonFeedback.astro';
   .matrix-table th {
     min-width: 130px;
   }
-  /* Highlight the SpecScore column */
+  /* Highlight the SpecsCore column */
   .matrix-table__own {
     background: var(--surface);
     font-weight: 600;

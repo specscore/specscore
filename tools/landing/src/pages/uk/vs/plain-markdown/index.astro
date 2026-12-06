@@ -1,5 +1,5 @@
 ---
-// /uk/vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (uk).
+// /uk/vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (uk).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterUk from '../../../../components/SiteFooterUk.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="uk"
-  title="SpecScore vs Plain Markdown — Чесне порівняння."
-  description="Фактичне порівняння SpecScore та стандарту за замовчуванням: довільний Markdown, Notion і Jira-тикети. Той самий Markdown, плюс структура, яку агенти можуть лінтувати, запитувати та простежувати."
+  title="SpecsCore vs Plain Markdown — Чесне порівняння."
+  description="Фактичне порівняння SpecsCore та стандарту за замовчуванням: довільний Markdown, Notion і Jira-тикети. Той самий Markdown, плюс структура, яку агенти можуть лінтувати, запитувати та простежувати."
   canonical="https://specscore.md/uk/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/uk/vs/" class="xref">Порівняння</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           У більшості команд уже є «специфікації» — як довільний Markdown у теці
           з документами, сторінки в Notion або тикети в Jira. Це безкоштовно, воно
-          вже є, і воно працює. SpecScore — це <strong>той самий Markdown</strong>,
+          вже є, і воно працює. SpecsCore — це <strong>той самий Markdown</strong>,
           плюс структура, яку ШІ-агент може лінтувати, запитувати та простежувати
           до коду.
         </p>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>У будь-якому разі це Markdown — звичайний текст, зрозумілий людині, зручний для diff.</li>
           <li>Специфікації можуть жити в репозиторії — з контролем версій та рев'ю через PR.</li>
           <li>Жодного пропрієтарного формату, жодної прив'язки — ви можете читати їх у будь-якому редакторі.</li>
-          <li>Ви продовжуєте писати прозою; SpecScore додає структуру навколо неї, а не замість неї.</li>
+          <li>Ви продовжуєте писати прозою; SpecsCore додає структуру навколо неї, а не замість неї.</li>
         </ul>
       </div>
     </section>
@@ -76,7 +76,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <h3 class="credit-card__title">Універсально портативний</h3>
           <p class="credit-card__desc">
             Plain Markdown відкривається будь-де й переживає будь-який інструмент.
-            SpecScore побудований саме на цій властивості — тому SpecScore теж
+            SpecsCore побудований саме на цій властивості — тому SpecsCore теж
             Markdown, а не база даних.
           </p>
         </div>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Порівняння функцій SpecScore та Plain Markdown">
+          <table class="compare-table" aria-label="Порівняння функцій SpecsCore та Plain Markdown">
             <thead>
               <tr>
                 <th scope="col">Можливість</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,10 +162,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Де SpecScore йде далі.</h2>
+        <h2 id="further-title" class="section-title">Де SpecsCore йде далі.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -173,7 +173,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               З довільними специфікаціями кожна взаємодія з агентом починається з
               інтерпретації — «логін має працювати» — це підкидання монетки між
-              правильним і правдоподібним-але-хибним. <code>lint</code> у SpecScore
+              правильним і правдоподібним-але-хибним. <code>lint</code> у SpecsCore
               позначає нечітке дієслово та відсутній критерій приймання до того, як
               агент почне діяти на їх основі.
             </p>
@@ -197,7 +197,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Код простежується назад до специфікації</h3>
             <p class="diff-card__desc">
-              Звичайні документи не мають зв'язку з кодом, що їх реалізує. SpecScore
+              Звичайні документи не мають зв'язку з кодом, що їх реалізує. SpecsCore
               додає джерельні анотації <code>specscore:</code> та трейлери комітів
               <code>Verifies:</code> — <code>specscore code refs</code> детерміновано
               відповідає «який код реалізує цю вимогу?»
@@ -217,7 +217,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Агенти запитують, замість перечитувати</h3>
             <p class="diff-card__desc">
               У теці з документами знайти «що в роботі?» означає відкривати файли.
-              У SpecScore це <code>specscore feature list</code> — граф специфікацій
+              У SpecsCore це <code>specscore feature list</code> — граф специфікацій
               відповідає з CLI, тож агенти не палять контекст, перечитуючи репозиторій.
             </p>
           </div>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Беріть SpecScore, коли…</h3>
+            <h3 class="when-card__title">Беріть SpecsCore, коли…</h3>
             <ul class="when-card__list">
               <li>ШІ-агент будує зі специфікації — неоднозначність стає хибним кодом.</li>
               <li>Кілька агентів чи людей залежать від тих самих вимог.</li>
@@ -269,13 +269,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Виростіть специфікації, які у вас уже є.</h2>
         <p class="prose-p">
           Ви не конвертуєте свій беклог і не змінюєте інструменти. Виберіть наступну
-          функцію, напишіть для неї специфікацію SpecScore та виконайте
+          функцію, напишіть для неї специфікацію SpecsCore та виконайте
           <code>specscore lint</code> — подивіться, чи зловить вона те, що пропустив
           ваш тикет. Додайте анотації <code>specscore:</code>, коли реалізовуватимете.
           Розширюйтеся на наступний спринт лише якщо це допомогло.
         </p>
         <p class="prose-p">
-          Plain Markdown — це з'їзд на дорогу. SpecScore — те, до чого він доростає.
+          Plain Markdown — це з'їзд на дорогу. SpecsCore — те, до чого він доростає.
         </p>
       </div>
     </section>

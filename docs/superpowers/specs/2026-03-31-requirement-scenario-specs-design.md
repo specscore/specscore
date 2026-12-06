@@ -2,11 +2,11 @@
 
 ## Goal
 
-Introduce two new SpecScore spec features — **Requirement** and **Scenario** — that formalize the layers between Feature and execution. Validate the concepts by creating a demo CLI todo-app with full four-layer specifications (Feature → Requirements → ACs → Scenarios).
+Introduce two new SpecsCore spec features — **Requirement** and **Scenario** — that formalize the layers between Feature and execution. Validate the concepts by creating a demo CLI todo-app with full four-layer specifications (Feature → Requirements → ACs → Scenarios).
 
 ## Background
 
-SpecScore currently has Feature and Acceptance Criteria as spec concepts. Analysis of OpenSpec.dev and internal discussion identified two gaps:
+SpecsCore currently has Feature and Acceptance Criteria as spec concepts. Analysis of OpenSpec.dev and internal discussion identified two gaps:
 
 1. **Requirements** — Features embed behavioral rules in prose Behavior sections, but individual rules are not addressable. ACs cannot trace back to specific obligations.
 2. **Scenarios** — ACs blur the line between abstract success conditions and concrete testable flows. Separating them improves clarity and enables Rehearse automation.
@@ -130,7 +130,7 @@ New feature spec defining:
 
 Location: `examples/todo-app/`
 
-A simple CLI todo application specified using all four SpecScore layers. No implementation code — specs only.
+A simple CLI todo application specified using all four SpecsCore layers. No implementation code — specs only.
 
 ### Features
 

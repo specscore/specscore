@@ -120,7 +120,7 @@ export function injectIntoTemplate(template, { title, content, slug, sidebarGrou
     ? `<link rel="alternate" type="text/markdown" href="${mdUrl}">`
     : '';
   const mermaidScriptHtml = hasMermaid ? MERMAID_SCRIPT : '';
-  const socialTitle = `${title} - SpecScore`;
+  const socialTitle = `${title} - SpecsCore`;
 
   return template
     .replace(/\{\{title\}\}/g, title)

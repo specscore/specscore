@@ -12,7 +12,7 @@ export const bmadSlug = 'bmad-method';
 /** English only: the BMAD Method explainer has no locale copies yet. */
 export const bmadArticleHref = '/articles/bmad-method/';
 export const bmadArticleMdHref = '/articles/bmad-method.md';
-/** English only: SpecScore as a specification kit, at /articles/spec-kit/. */
+/** English only: SpecsCore as a specification kit, at /articles/spec-kit/. */
 export const specKitSlug = 'spec-kit';
 export const specKitArticleHref = '/articles/spec-kit/';
 export const specKitArticleMdHref = '/articles/spec-kit.md';
@@ -97,7 +97,7 @@ status: Draft
 
 # Feature: Checkout validation
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=explore) | [Edit](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=edit) | [Ask question](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=ask) | [Request change](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=explore) | [Edit](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=edit) | [Ask question](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=ask) | [Request change](https://specscore.studio/app/github.com/example/checkout/spec/features/checkout?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
@@ -165,7 +165,7 @@ export const specReadme = `# Checkout specification
 None at this time.
 `;
 
-export const repoConfig = `# SpecScore Repo Config Schema: https://specscore.md/repo-config
+export const repoConfig = `# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 
 project:
   title: Checkout sample
@@ -234,7 +234,7 @@ export const localizedPrefixes = [
 
 /**
  * Gherkin illustration. Keywords follow Cucumber's English reference.
- * This is not a SpecScore file.
+ * This is not a SpecsCore file.
  */
 export const gwtExample = `Scenario: Reject an email that is not a valid address
   Given the shopper is on the checkout form

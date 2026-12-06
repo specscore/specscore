@@ -1,5 +1,5 @@
 ---
-// /zh-cn/vs/datarim/ — SpecScore vs Datarim comparison (zh-cn).
+// /zh-cn/vs/datarim/ — SpecsCore vs Datarim comparison (zh-cn).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterZhCn from '../../../../components/SiteFooterZhCn.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="zh-CN"
-  title="SpecScore vs Datarim — 客观对比"
-  description="SpecScore 与 Datarim 基于事实的对比：一个 Claude Code 工作流套件 vs 一种开放、可移植的规范格式。处于不同层面——而且它们可以组合。"
+  title="SpecsCore vs Datarim — 客观对比"
+  description="SpecsCore 与 Datarim 基于事实的对比：一个 Claude Code 工作流套件 vs 一种开放、可移植的规范格式。处于不同层面——而且它们可以组合。"
   canonical="https://specscore.md/zh-cn/vs/datarim/"
 >
   <SiteHeader />
@@ -21,11 +21,11 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/zh-cn/vs/" class="xref">对比列表</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           不同的层面。Datarim 是一套面向 Claude Code 的、有主见的<strong>工作流套件</strong>——
-          一组斜杠命令，把项目从需求一路运行到完成。SpecScore 是规范书写所用的<strong>开放格式</strong>，
+          一组斜杠命令，把项目从需求一路运行到完成。SpecsCore 是规范书写所用的<strong>开放格式</strong>，
           外加一个用于 lint、查询和追溯它们的 CLI。一个工作流可以以它为目标。
         </p>
       </div>
@@ -38,7 +38,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>两者都为 AI 辅助开发带来结构化的方法论。</li>
           <li>两者均基于 MIT 许可证开源。</li>
-          <li>两者都在 Claude Code 内运行——Datarim 以命令形式，SpecScore 通过 SpecStudio Skills。</li>
+          <li>两者都在 Claude Code 内运行——Datarim 以命令形式，SpecsCore 通过 SpecStudio Skills。</li>
           <li>两者都将其状态以 Markdown 形式保存在仓库中，受版本控制。</li>
         </ul>
       </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore 与 Datarim 功能对比">
+          <table class="compare-table" aria-label="SpecsCore 与 Datarim 功能对比">
             <thead>
               <tr>
                 <th scope="col">能力</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,18 +161,18 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore 增添了什么。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore 增添了什么。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">产出比工作流更长久</h3>
             <p class="diff-card__desc">
               Datarim 的状态存在于它自己的 backlog 和 <code>CLAUDE.md</code> 形态中——
-              当你运行 Datarim 时它很有价值。SpecScore 的规范是一种可移植的格式，
-              即便完全没有安装任何 SpecScore 工具，也依然可读、可 lint、可查询。
+              当你运行 Datarim 时它很有价值。SpecsCore 的规范是一种可移植的格式，
+              即便完全没有安装任何 SpecsCore 工具，也依然可读、可 lint、可查询。
               工作流可以更换；规范跟着你走。
             </p>
           </div>
@@ -180,7 +180,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">规范是可 lint 的</h3>
             <p class="diff-card__desc">
-              工作流引导编写，但并不为结果设门禁。SpecScore 的
+              工作流引导编写，但并不为结果设门禁。SpecsCore 的
               <code>lint</code> 校验每个需求都有验收标准、
               交叉引用可解析、状态转换合法。
             </p>
@@ -194,7 +194,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">代码可追溯回规范</h3>
             <p class="diff-card__desc">
-              SpecScore 添加了 <code>specscore:</code> 源注解和
+              SpecsCore 添加了 <code>specscore:</code> 源注解和
               <code>Verifies:</code> 提交尾注——<code>specscore code refs</code>
               能确定性地回答"哪些代码实现了这个需求？"，
               与产出该规范的工作流无关。
@@ -204,7 +204,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">不绑定单一代理</h3>
             <p class="diff-card__desc">
-              Datarim 为 Claude Code 而生。SpecScore 是任何代理都能读取的格式，
+              Datarim 为 Claude Code 而生。SpecsCore 是任何代理都能读取的格式，
               也是任何 CI 都能运行的单个 Go 二进制文件——无需 Claude Code，无需
               <code>~/.claude/</code> 安装。
             </p>
@@ -229,7 +229,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">以下场景适合使用 SpecScore……</h3>
+            <h3 class="when-card__title">以下场景适合使用 SpecsCore……</h3>
             <ul class="when-card__list">
               <li>你想要比任何单一工作流或工具都更长久的规范。</li>
               <li>你需要 lint、ID、生命周期，以及代码到规范的可追溯性。</li>
@@ -248,12 +248,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">两个工作流套件，一种开放格式。</h2>
         <p class="prose-p">
           Datarim 和 SpecStudio Skills 都是构建在 Claude
-          Code 之上、有主见的工作流。SpecScore 是底层的开放格式——一个工作流可以
+          Code 之上、有主见的工作流。SpecsCore 是底层的开放格式——一个工作流可以
           产出的工件，让规范在流水线结束之后依然可移植、可 lint、可追溯。一个能输出
-          SpecScore 的 Datarim 既能保留它的体验，又能获得持久的产出。
+          SpecsCore 的 Datarim 既能保留它的体验，又能获得持久的产出。
         </p>
         <p class="prose-p">
-          为流水线选择 Datarim。为它留下的工件使用 SpecScore。
+          为流水线选择 Datarim。为它留下的工件使用 SpecsCore。
         </p>
       </div>
     </section>

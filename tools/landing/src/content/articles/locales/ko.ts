@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS 요구사항 구문을 예와 함께 설명 | SpecScore',
+    metaTitle: 'EARS 요구사항 구문을 예와 함께 설명 | SpecsCore',
     metaDescription:
-      'EARS 요구사항 표기법(Easy Approach to Requirements Syntax): 문장 패턴, 예, 흔한 실수, Kiro의 EARS 사용, 린터를 통과하는 SpecScore REQ.',
+      'EARS 요구사항 표기법(Easy Approach to Requirements Syntax): 문장 패턴, 예, 흔한 실수, Kiro의 EARS 사용, 린터를 통과하는 SpecsCore REQ.',
     h1: 'EARS 요구사항 구문을 예와 함께 설명',
     updated: '마지막 업데이트: 2026년 11월 2일',
     breadcrumb: '글',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       '(Easy Approach to Requirements Syntax)는 요구사항 표기법입니다. 조건, 트리거, 시스템 응답을 고정된 순서로 두는 영어 문장 패턴의 작은 집합이며, EARS 구문이라고도 합니다. 요구사항은 시스템이 충족해야 하는 검증 가능한 의무 하나입니다. ',
       t('명세 주도 개발', earsHref.sdd),
       '(SDD, spec-driven development)은 그 의무를 코드보다 먼저 명세에 적고, 명세를 진실의 원천으로 다루는 방식입니다. 제품 요구사항 문서(PRD, product requirements document)는 일을 과제로 나누기 전에 문제와 범위를 적는 산문입니다. ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       '에서 요구사항(REQ)은 기능 안의 이름이 있는 규칙이고, 인수 기준(AC, acceptance criterion)은 그 규칙 하나 이상을 가리키는 선택적 추상 조건입니다. ',
       t('지속적 통합', earsHref.validators),
       '(CI, continuous integration)은 제안된 변경마다 도는 자동 검사입니다. 그 검사는 ',
@@ -112,7 +112,7 @@ const ears: EarsArticleCopy = {
         title: '한 문장에 여러 의무',
         body: [
           '논문은 복합문을 복잡함의 문제로 보고 나눕니다. ',
-          t('SpecScore 요구사항 명세', earsHref.requirement),
+          t('SpecsCore 요구사항 명세', earsHref.requirement),
           '도 같은 말을 자기 용어로 합니다. 각 ',
           { c: 'REQ' },
           '는 검증 가능한 의무를 정확히 하나 표현해야 합니다.',
@@ -189,14 +189,14 @@ const ears: EarsArticleCopy = {
         '그 분석은 Kiro 안의 단계입니다. 기능 명세 페이지는 이를 자신의 CI에 넣는 형식 린터로 설명하지 않습니다. 다른 도구가 명세를 어떻게 검사하는지는 ',
         t('도구 안내', earsHref.tools),
         '에 있습니다. 두 제품의 비교는 ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '입니다.',
       ],
     ],
-    mapTitle: '같은 요구사항을 SpecScore로',
+    mapTitle: '같은 요구사항을 SpecsCore로',
     map: [
       [
-        'SpecScore는 문장이 EARS 틀에 맞는지는 검사하지 않습니다. ',
+        'SpecsCore는 문장이 EARS 틀에 맞는지는 검사하지 않습니다. ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
         ' 저장소의 ',
         { c: 'specscore spec lint' },
@@ -283,11 +283,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScore가 EARS 구문을 검증합니까?',
+        q: 'SpecsCore가 EARS 구문을 검증합니까?',
         a: [
           '아닙니다. ',
           { c: 'specscore spec lint' },
-          '는 SpecScore 파일 구조를 검증합니다. EARS 문장은 ',
+          '는 SpecsCore 파일 구조를 검증합니다. EARS 문장은 ',
           { c: 'REQ' },
           '의 산문이 될 수 있습니다. 린터는 영어를 채점하지 않습니다.',
         ],
@@ -321,7 +321,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "AI 에이전트가 검증할 수 있는 인수 기준을 쓰는 법" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: '명세 주도 개발 도구' },
       { href: earsHref.sdd, label: '명세 주도 개발' },
       { href: earsHref.requirement, label: '요구사항 명세' },
@@ -352,9 +352,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('스펙 주도 개발', acceptanceHref.sdd),
       '(SDD, spec-driven development)은 그 산문만을 정본으로 두지 않고, 구조화된 명세를 구현을 대조하는 정본으로 둡니다. ',
       t('EARS', acceptanceHref.ears, 'them'),
-      '(Easy Approach to Requirements Syntax)는 요구사항 문장을 제약해 절이 고정된 순서로 있게 하는 방법입니다. 지속적 통합(CI, continuous integration)은 제안된 변경마다 도는 자동 검사입니다. 이 사이트는 SpecScore의 두 검사를 ',
+      '(Easy Approach to Requirements Syntax)는 요구사항 문장을 제약해 절이 고정된 순서로 있게 하는 방법입니다. 지속적 통합(CI, continuous integration)은 제안된 변경마다 도는 자동 검사입니다. 이 사이트는 SpecsCore의 두 검사를 ',
       t('검증기 페이지', acceptanceHref.validators),
-      '에서 설명합니다. 이 페이지는 인공지능(AI) 코딩 에이전트가 검증할 수 있는 인수 기준을 쓰는 방법과 인수 기준 예시, 그리고 SpecScore 명령줄 인터페이스(CLI, command-line interface)가 실제로 검사하는 것을 보여 줍니다.',
+      '에서 설명합니다. 이 페이지는 인공지능(AI) 코딩 에이전트가 검증할 수 있는 인수 기준을 쓰는 방법과 인수 기준 예시, 그리고 SpecsCore 명령줄 인터페이스(CLI, command-line interface)가 실제로 검사하는 것을 보여 줍니다.',
     ],
     whatTitle: '인수 기준이란',
     what: [
@@ -362,7 +362,7 @@ const acceptance: AcceptanceArticleCopy = {
         '인수 기준은 「무엇이 참이어야 하는가」에 답합니다. 리뷰어, 테스트, 또는 에이전트가 받아들이거나 거절할 수 있는 조건을 이름 붙입니다. 호출할 함수나 고칠 파일은 이름 붙이지 않습니다. 그 선택은 구현에 속합니다.',
       ],
       [
-        '요구사항은 규칙입니다. SpecScore ',
+        '요구사항은 규칙입니다. SpecsCore ',
         t('요구사항 명세', acceptanceHref.requirementRepo, 'us'),
         '에서 요구사항은 기능 안의 ',
         { c: '#### REQ:' },
@@ -420,7 +420,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber의 ',
         t('Gherkin 레퍼런스', acceptanceHref.gherkin, 'them'),
-        '는 단계에 Given, When, Then, And, But이라는 키워드를 줍니다. 레퍼런스는 영어를 씁니다. Gherkin에는 그 키워드의 번역도 있습니다. 키워드 뒤의 말은 Cucumber가 파일을 실행할 때 step definition이라는 코드에 맞춰집니다. SpecScore는 그 step definition 층을 쓰지 않습니다. 아래 예는 Gherkin이며, 형태가 익숙해 보이도록 둔 것입니다. SpecScore 파일이 아닙니다.',
+        '는 단계에 Given, When, Then, And, But이라는 키워드를 줍니다. 레퍼런스는 영어를 씁니다. Gherkin에는 그 키워드의 번역도 있습니다. 키워드 뒤의 말은 Cucumber가 파일을 실행할 때 step definition이라는 코드에 맞춰집니다. SpecsCore는 그 step definition 층을 쓰지 않습니다. 아래 예는 Gherkin이며, 형태가 익숙해 보이도록 둔 것입니다. SpecsCore 파일이 아닙니다.',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -448,7 +448,7 @@ const acceptance: AcceptanceArticleCopy = {
         '그 문장은 의무입니다. 시스템이 지켜야 하는 규칙입니다. 인수 기준은 그 의무가 충족된 것으로 치려면 참이어야 하는 조건입니다. Given/When/Then 시나리오는 그 조건의 구체적인 사례 하나입니다. 요구사항을 EARS 문장으로 쓰고도, 기준에는 예시 입력을 넣지 않은 채로 둘 수 있습니다.',
       ],
       [
-        'SpecScore 기능에서 요구사항은 ',
+        'SpecsCore 기능에서 요구사항은 ',
         { c: '#### REQ:' },
         ' 제목 아래의 EARS풍 문장일 수 있습니다. 기준은 추상적인 조건으로 남습니다. 시나리오가 예시를 가집니다. EARS는 둘 중 어느 것도 대체하지 않습니다. 요구사항 문장만 제약합니다.',
       ],
@@ -482,10 +482,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'SpecScore는 이것을 어떻게 저장하고, CI는 무엇을 검사하는가',
+    specscoreTitle: 'SpecsCore는 이것을 어떻게 저장하고, CI는 무엇을 검사하는가',
     specscore: [
       [
-        'SpecScore는 형식을 ',
+        'SpecsCore는 형식을 ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' 저장소에, CLI를 ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -642,13 +642,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '인수 기준이란 무엇입니까?',
         a: [
-          '인수 기준(AC)은 변경이 완료로 치려면 참이어야 하는 조건입니다. SpecScore의 인수 기준 명세에서 그것은 추상적입니다. 무엇이 참이어야 하는지를 말하고, 구체적인 단계는 시나리오에 남깁니다.',
+          '인수 기준(AC)은 변경이 완료로 치려면 참이어야 하는 조건입니다. SpecsCore의 인수 기준 명세에서 그것은 추상적입니다. 무엇이 참이어야 하는지를 말하고, 구체적인 단계는 시나리오에 남깁니다.',
         ],
       },
       {
         q: 'Given/When/Then이란 무엇입니까?',
         a: [
-          'Given/When/Then은 Gherkin의 단계 형태입니다. Given은 시작 상태, When은 동작이 하나 일어나는 것, Then은 그에 이어 관찰할 수 있는 결과입니다. Cucumber는 Gherkin 레퍼런스에서 키워드를 문서화합니다. SpecScore의 시나리오 명세는 대문자 키워드 GIVEN, WHEN, THEN, AND를 쓰며, 시나리오 파일마다 WHEN은 정확히 하나입니다.',
+          'Given/When/Then은 Gherkin의 단계 형태입니다. Given은 시작 상태, When은 동작이 하나 일어나는 것, Then은 그에 이어 관찰할 수 있는 결과입니다. Cucumber는 Gherkin 레퍼런스에서 키워드를 문서화합니다. SpecsCore의 시나리오 명세는 대문자 키워드 GIVEN, WHEN, THEN, AND를 쓰며, 시나리오 파일마다 WHEN은 정확히 하나입니다.',
         ],
       },
       {
@@ -660,7 +660,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '인수 기준은 테스트 케이스와 같습니까?',
         a: [
-          '아닙니다. 기준은 조건을 말합니다. 테스트 케이스, 또는 SpecScore 시나리오는 구체적인 입력으로 한 번 실행해 조건이 성립하거나 실패함을 보여 줍니다. 여러 시나리오가 기준 하나를 받칠 수 있습니다.',
+          '아닙니다. 기준은 조건을 말합니다. 테스트 케이스, 또는 SpecsCore 시나리오는 구체적인 입력으로 한 번 실행해 조건이 성립하거나 실패함을 보여 줍니다. 여러 시나리오가 기준 하나를 받칠 수 있습니다.',
         ],
       },
       {
@@ -672,7 +672,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Given/When/Then 단계는 SpecScore에서 어디에 둡니까?',
+        q: 'Given/When/Then 단계는 SpecsCore에서 어디에 둡니까?',
         a: [
           '시나리오에 두고, 인수 기준 안에는 두지 않습니다. 인수 기준 명세는 기준 안의 Given/When/Then 단계를 금합니다. 시나리오 명세는 그것을 _tests/ 아래 ## Steps에 둡니다. Rehearse는 관련된 형태를 실행합니다. _tests/ 아래의 제목과 펜스로 감싼 명령이며, Rehearse 가이드에 문서화되어 있습니다. 린터는 단계 키워드를 강제하지 않습니다.',
         ],
@@ -685,14 +685,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — 행위 주도 개발',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS 요구사항 구문을 예와 함께 설명",
-      acceptance: 'SpecScore — 인수 기준 명세',
+      acceptance: 'SpecsCore — 인수 기준 명세',
       acceptanceRepo: 'specscore/specscore — 인수 기준 기능',
       scenarioRepo: 'specscore/specscore — 시나리오 기능',
       requirementRepo: 'specscore/specscore — 요구사항 기능',
-      feature: 'SpecScore — 기능 명세',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — 로그인 예',
-      questions: 'SpecScore — 좋은 질문 하기',
+      feature: 'SpecsCore — 기능 명세',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — 로그인 예',
+      questions: 'SpecsCore — 좋은 질문 하기',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'dogfood 워크플로 (CLI v0.39.1)',
@@ -710,7 +710,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: '좋은 질문 하기' },
       { href: acceptanceHref.example, label: '로그인 기능을 예시로' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'SpecScore가 검증하는 것' },
+      { href: acceptanceHref.validators, label: 'SpecsCore가 검증하는 것' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: '가진 명세를 린트하세요.',
@@ -727,15 +727,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: '글 | SpecScore',
-    metaDescription: "요구사항 표기법과 명세 주도 개발에 관한 글. EARS 요구사항 구문과 SpecScore로 적는 방법을 포함합니다. 인수 기준을 쓰는 법, Given/When/Then, AI 코딩 에이전트를 위한 검증 가능한 인수 기준에 대한 SpecScore 글입니다.",
+    metaTitle: '글 | SpecsCore',
+    metaDescription: "요구사항 표기법과 명세 주도 개발에 관한 글. EARS 요구사항 구문과 SpecsCore로 적는 방법을 포함합니다. 인수 기준을 쓰는 법, Given/When/Then, AI 코딩 에이전트를 위한 검증 가능한 인수 기준에 대한 SpecsCore 글입니다.",
     h1: '글',
     hero: [
 '여기 글은 요구사항 표기법이나 명세 주도 개발(SDD, spec-driven development) 방식을 설명한 뒤, 같은 생각을 ',
       { c: 'specscore spec lint' },
-      '가 지속적 통합(CI, continuous integration)에서 검사할 수 있는 SpecScore 요구사항(REQ)으로 보여 줍니다.',
+      '가 지속적 통합(CI, continuous integration)에서 검사할 수 있는 SpecsCore 요구사항(REQ)으로 보여 줍니다.',
       ' ',
-'SpecScore 글은 명세를 평이한 말로 설명합니다. ',
+'SpecsCore 글은 명세를 평이한 말로 설명합니다. ',
       t('인수 기준', acceptanceHref.acceptance),
       '(AC, acceptance criteria)은 변경이 완료로 치려면 참이어야 하는 조건입니다. ',
       t('스펙 주도 개발', acceptanceHref.sdd),
@@ -754,7 +754,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS 요구사항 구문을 예와 함께 설명',
-        summary: 'EARS(Easy Approach to Requirements Syntax)가 무엇인지, 문장 패턴, Kiro가 EARS 표기법을 쓰는 방식, 린터를 통과하는 SpecScore 요구사항.',
+        summary: 'EARS(Easy Approach to Requirements Syntax)가 무엇인지, 문장 패턴, Kiro가 EARS 표기법을 쓰는 방식, 린터를 통과하는 SpecsCore 요구사항.',
       },
     ],
   },

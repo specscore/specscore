@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'Синтаксис вимог EARS з поясненням і прикладами | SpecScore',
+    metaTitle: 'Синтаксис вимог EARS з поясненням і прикладами | SpecsCore',
     metaDescription:
-      'Нотація вимог EARS (Easy Approach to Requirements Syntax): шаблони речень, приклади, типові помилки, як Kiro використовує EARS і REQ SpecScore, який проходить лінтер.',
+      'Нотація вимог EARS (Easy Approach to Requirements Syntax): шаблони речень, приклади, типові помилки, як Kiro використовує EARS і REQ SpecsCore, який проходить лінтер.',
     h1: 'Синтаксис вимог EARS з поясненням і прикладами',
     updated: 'Оновлено: 2 листопада 2026',
     breadcrumb: 'Статті',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       ' (Easy Approach to Requirements Syntax) — це нотація вимог: невеликий набір англійських шаблонів речення, його ж називають синтаксисом EARS. Шаблон тримає умову, тригер і відповідь системи у фіксованому порядку. Вимога — одне перевірюване зобов’язання, яке система мусить виконати. ',
       t('Розробка за специфікаціями', earsHref.sdd),
       ' (SDD, spec-driven development) — практика записати це зобов’язання в специфікацію до коду і вважати специфікацію джерелом правди. Документ вимог до продукту (PRD, product requirements document) — проза, яка називає проблему і межі до того, як роботу ріжуть на завдання. У ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ' вимога (REQ) — іменоване правило всередині функції, а критерій приймання (AC, acceptance criterion) — необов’язкова абстрактна умова, яка вказує на одне або кілька таких правил. ',
       t('Безперервна інтеграція', earsHref.validators),
       ' (CI, continuous integration) — автоматична перевірка кожної запропонованої зміни. Перевірка — команда ',
@@ -112,7 +112,7 @@ const ears: EarsArticleCopy = {
         title: 'Кілька зобов’язань в одному реченні',
         body: [
           'Стаття вважає складене речення проблемою складності і ділить його. ',
-          t('Специфікація вимоги SpecScore', earsHref.requirement),
+          t('Специфікація вимоги SpecsCore', earsHref.requirement),
           ' каже те саме своїми словами: кожен ',
           { c: 'REQ' },
           ' мусить виражати рівно одне перевірюване зобов’язання.',
@@ -189,14 +189,14 @@ const ears: EarsArticleCopy = {
         'Цей розбір — крок усередині Kiro. Сторінка не описує його як лінтер формату, який додають у власний CI. Як інші інструменти перевіряють специфікацію, написано в ',
         t('огляді інструментів', earsHref.tools),
         '. Порівняння двох продуктів — ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
     ],
-    mapTitle: 'Та сама вимога в SpecScore',
+    mapTitle: 'Та сама вимога в SpecsCore',
     map: [
       [
-        'SpecScore не перевіряє, що речення збігається з шаблоном EARS. ',
+        'SpecsCore не перевіряє, що речення збігається з шаблоном EARS. ',
         { c: 'specscore spec lint' },
         ' із репозиторію ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
@@ -283,11 +283,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'Чи перевіряє SpecScore синтаксис EARS?',
+        q: 'Чи перевіряє SpecsCore синтаксис EARS?',
         a: [
           'Ні. ',
           { c: 'specscore spec lint' },
-          ' перевіряє структуру файлів SpecScore. Речення EARS може бути прозою ',
+          ' перевіряє структуру файлів SpecsCore. Речення EARS може бути прозою ',
           { c: 'REQ' },
           '. Лінтер не оцінює англійську.',
         ],
@@ -321,7 +321,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "Як писати критерії приймання, які перевірить ШІ-агент" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: 'Інструменти розробки за специфікаціями' },
       { href: earsHref.sdd, label: 'Розробка за специфікаціями' },
       { href: earsHref.requirement, label: 'Специфікація вимоги' },
@@ -352,9 +352,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('Розробка за специфікаціями', acceptanceHref.sdd),
       ' (SDD, spec-driven development) трактує структуровану специфікацію, а не саму лише цю прозу, як джерело, щодо якого перевіряють реалізацію. ',
       t('EARS', acceptanceHref.ears, 'them'),
-      ' (Easy Approach to Requirements Syntax) — це спосіб так обмежити речення вимоги, щоб його клаузи стояли у фіксованому порядку. Безперервна інтеграція (CI, continuous integration) — це автоматична перевірка кожної запропонованої зміни; цей сайт описує дві перевірки SpecScore на ',
+      ' (Easy Approach to Requirements Syntax) — це спосіб так обмежити речення вимоги, щоб його клаузи стояли у фіксованому порядку. Безперервна інтеграція (CI, continuous integration) — це автоматична перевірка кожної запропонованої зміни; цей сайт описує дві перевірки SpecsCore на ',
       t('сторінці валідаторів', acceptanceHref.validators),
-      '. Ця сторінка показує, як писати перевірювані критерії приймання, які може перевірити агент для написання коду на основі штучного інтелекту (ШІ, artificial intelligence), з прикладами критеріїв приймання, і що насправді перевіряє інтерфейс командного рядка (CLI, command-line interface) SpecScore.',
+      '. Ця сторінка показує, як писати перевірювані критерії приймання, які може перевірити агент для написання коду на основі штучного інтелекту (ШІ, artificial intelligence), з прикладами критеріїв приймання, і що насправді перевіряє інтерфейс командного рядка (CLI, command-line interface) SpecsCore.',
     ],
     whatTitle: 'Що таке критерії приймання',
     what: [
@@ -364,7 +364,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Вимога — це правило. У ',
         t('специфікації вимог', acceptanceHref.requirementRepo, 'us'),
-        ' SpecScore вимога — це заголовок ',
+        ' SpecsCore вимога — це заголовок ',
         { c: '#### REQ:' },
         ' усередині функції: одне зобов’язання, зі своїм ідентифікатором. Критерій приймання збирає пов’язані вимоги в одну умову. Сценарій — це один конкретний випадок, який показує, що умова виконується. ',
         t('Специфікація критеріїв приймання', acceptanceHref.acceptance),
@@ -419,7 +419,7 @@ const acceptance: AcceptanceArticleCopy = {
       ],
       [
         t('Довідник Gherkin', acceptanceHref.gherkin, 'them'),
-        ' від Cucumber дає крокам ключові слова Given, When, Then, And і But. Довідник використовує англійську; Gherkin має і переклади цих слів. Текст після ключового слова зіставляється з кодом, який називається step definition, коли Cucumber виконує файл. SpecScore не використовує цей шар step definition. Приклад нижче — Gherkin, щоб форма була знайомою. Це не файл SpecScore.',
+        ' від Cucumber дає крокам ключові слова Given, When, Then, And і But. Довідник використовує англійську; Gherkin має і переклади цих слів. Текст після ключового слова зіставляється з кодом, який називається step definition, коли Cucumber виконує файл. SpecsCore не використовує цей шар step definition. Приклад нижче — Gherkin, щоб форма була знайомою. Це не файл SpecsCore.',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -447,7 +447,7 @@ const acceptance: AcceptanceArticleCopy = {
         'Це речення — зобов’язання: правило, яке система має виконати. Критерій приймання — умова, яка має бути істинною, щоб зобов’язання вважалося виконаним. Сценарій Given/When/Then — один конкретний випадок цієї умови. Можна написати вимогу реченням EARS і все одно тримати критерій вільним від зразків введення.',
       ],
       [
-        'У функції SpecScore вимога може бути реченням у стилі EARS під заголовком ',
+        'У функції SpecsCore вимога може бути реченням у стилі EARS під заголовком ',
         { c: '#### REQ:' },
         '. Критерій лишається абстрактною умовою. Сценарій несе приклад. EARS не замінює ні того, ні іншого. Він лише обмежує речення вимоги.',
       ],
@@ -481,10 +481,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'Як SpecScore їх зберігає і що перевіряє CI',
+    specscoreTitle: 'Як SpecsCore їх зберігає і що перевіряє CI',
     specscore: [
       [
-        'SpecScore публікує формат у репозиторії ',
+        'SpecsCore публікує формат у репозиторії ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ', а CLI — у ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -640,13 +640,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Що таке критерії приймання?',
         a: [
-          'Критерії приймання (AC) — це умови, які мають бути істинними, перш ніж зміна вважається готовою. У специфікації критеріїв приймання SpecScore вони абстрактні: вони кажуть, що має бути істинним, і лишають конкретні кроки сценарієві.',
+          'Критерії приймання (AC) — це умови, які мають бути істинними, перш ніж зміна вважається готовою. У специфікації критеріїв приймання SpecsCore вони абстрактні: вони кажуть, що має бути істинним, і лишають конкретні кроки сценарієві.',
         ],
       },
       {
         q: 'Що таке Given/When/Then?',
         a: [
-          'Given/When/Then — це форма кроків у Gherkin: Given — початковий стан, When — стається одна дія, Then — настає спостережуваний результат. Cucumber документує ключові слова в довіднику Gherkin. Специфікація сценаріїв SpecScore використовує великі ключові слова GIVEN, WHEN, THEN і AND, з рівно одним WHEN на файл сценарію.',
+          'Given/When/Then — це форма кроків у Gherkin: Given — початковий стан, When — стається одна дія, Then — настає спостережуваний результат. Cucumber документує ключові слова в довіднику Gherkin. Специфікація сценаріїв SpecsCore використовує великі ключові слова GIVEN, WHEN, THEN і AND, з рівно одним WHEN на файл сценарію.',
         ],
       },
       {
@@ -658,7 +658,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Чи критерії приймання — те саме, що тестові випадки?',
         a: [
-          'Ні. Критерій називає умову. Тестовий випадок, або сценарій SpecScore, — це один запуск із конкретними введеннями, який показує, що умова виконується або не виконується. Кілька сценаріїв можуть підтримувати один критерій.',
+          'Ні. Критерій називає умову. Тестовий випадок, або сценарій SpecsCore, — це один запуск із конкретними введеннями, який показує, що умова виконується або не виконується. Кілька сценаріїв можуть підтримувати один критерій.',
         ],
       },
       {
@@ -670,7 +670,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Куди в SpecScore класти кроки Given/When/Then?',
+        q: 'Куди в SpecsCore класти кроки Given/When/Then?',
         a: [
           'У сценарій, а не в критерій приймання. Специфікація критеріїв приймання забороняє кроки Given/When/Then усередині критерію. Специфікація сценаріїв кладе їх у _tests/, під ## Steps. Rehearse виконує споріднену форму: заголовки і команди в блоках коду під _tests/, описану в посібнику Rehearse. Лінтер не примушує до ключових слів кроків.',
         ],
@@ -684,14 +684,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — розробка, керована поведінкою',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "Синтаксис вимог EARS з поясненням і прикладами",
-      acceptance: 'SpecScore — специфікація критеріїв приймання',
+      acceptance: 'SpecsCore — специфікація критеріїв приймання',
       acceptanceRepo: 'specscore/specscore — функція критеріїв приймання',
       scenarioRepo: 'specscore/specscore — функція сценарію',
       requirementRepo: 'specscore/specscore — функція вимоги',
-      feature: 'SpecScore — специфікація функції',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — приклад входу',
-      questions: 'SpecScore — Як ставити добрі питання',
+      feature: 'SpecsCore — специфікація функції',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — приклад входу',
+      questions: 'SpecsCore — Як ставити добрі питання',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'Воркфлоу dogfood (CLI v0.39.1)',
@@ -709,7 +709,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: 'Як ставити добрі питання' },
       { href: acceptanceHref.example, label: 'Функція входу на прикладі' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'Що перевіряє SpecScore' },
+      { href: acceptanceHref.validators, label: 'Що перевіряє SpecsCore' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: 'Перевірте специфікацію, яка у вас є.',
@@ -726,15 +726,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: 'Статті | SpecScore',
-    metaDescription: "Статті про нотацію вимог і розробку за специфікаціями, зокрема синтаксис вимог EARS і запис вимоги в SpecScore. Статті SpecScore про те, як писати критерії приймання, про Given/When/Then і про перевірювані критерії приймання для ШІ-агентів програмування.",
+    metaTitle: 'Статті | SpecsCore',
+    metaDescription: "Статті про нотацію вимог і розробку за специфікаціями, зокрема синтаксис вимог EARS і запис вимоги в SpecsCore. Статті SpecsCore про те, як писати критерії приймання, про Given/When/Then і про перевірювані критерії приймання для ШІ-агентів програмування.",
     h1: 'Статті',
     hero: [
-'Статті тут пояснюють нотацію вимог або практику розробки за специфікаціями (SDD, spec-driven development), а потім показують ту саму ідею як вимогу SpecScore (REQ), яку ',
+'Статті тут пояснюють нотацію вимог або практику розробки за специфікаціями (SDD, spec-driven development), а потім показують ту саму ідею як вимогу SpecsCore (REQ), яку ',
       { c: 'specscore spec lint' },
       ' може перевірити в безперервній інтеграції (CI, continuous integration).',
       ' ',
-'Статті SpecScore пояснюють специфікацію простою мовою. ',
+'Статті SpecsCore пояснюють специфікацію простою мовою. ',
       t('Критерії приймання', acceptanceHref.acceptance),
       ' (AC, acceptance criteria) — це умови, які мають бути істинними, перш ніж зміна вважається готовою. ',
       t('Розробка за специфікаціями', acceptanceHref.sdd),
@@ -753,7 +753,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'Синтаксис вимог EARS з поясненням і прикладами',
-        summary: 'Що таке EARS (Easy Approach to Requirements Syntax), шаблони речень, як Kiro використовує нотацію EARS і вимога SpecScore, яка проходить лінтер.',
+        summary: 'Що таке EARS (Easy Approach to Requirements Syntax), шаблони речень, як Kiro використовує нотацію EARS і вимога SpecsCore, яка проходить лінтер.',
       },
     ],
   },

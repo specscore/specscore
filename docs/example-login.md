@@ -1,6 +1,6 @@
 # Explained by example: a login feature
 
-SpecScore has a lot of artifact kinds — Ideas, Features, Decisions, Change Requests, Acceptance Criteria, and the Rehearse evidence that proves them. Read about each on its own and it can be hard to see how they *connect*. So this page follows one coherent feature — a login page — from a rough idea all the way to shipped, verified software, and shows every artifact kind it passes through along the way.
+SpecsCore has a lot of artifact kinds — Ideas, Features, Decisions, Change Requests, Acceptance Criteria, and the Rehearse evidence that proves them. Read about each on its own and it can be hard to see how they *connect*. So this page follows one coherent feature — a login page — from a rough idea all the way to shipped, verified software, and shows every artifact kind it passes through along the way.
 
 The story is simple. A product needs a login page: users should sign in with email and password, or with a third-party account (Google, Facebook). We'll watch that idea become a nested feature tree, get a hard call pinned down as a decision, receive a proposed change, sprout thin acceptance criteria, and finally get proven for real by Rehearse.
 
@@ -72,7 +72,7 @@ The point: **ideas can be companions in different lifecycle states.** `auth-sign
 
 ## 2. It promotes into a nested Features tree
 
-Once approved, the idea is promoted into a [Feature](/feature-specification). The enforceable rules inside that feature are [requirements](/requirement-specification). If you are writing those rules in the EARS sentence patterns, [EARS requirements syntax](/articles/ears-requirements/) shows each pattern and a SpecScore file that passes `specscore spec lint`. [Lint specs in CI](/articles/lint-specs-in-ci/) shows that command in a GitHub Actions job. A filled feature README — requirements, acceptance criteria, a scenario, a plan, and tasks — is the [PRD template in Markdown](/articles/feature-spec-template/). A Feature isn't a single file — it's a **directory with a `README.md`**, and features **nest**: sub-features are sub-directories, each with their own `README.md`. The login feature has an email/password sub-feature and an OAuth sub-feature, and OAuth itself nests one level deeper into Google and Facebook:
+Once approved, the idea is promoted into a [Feature](/feature-specification). The enforceable rules inside that feature are [requirements](/requirement-specification). If you are writing those rules in the EARS sentence patterns, [EARS requirements syntax](/articles/ears-requirements/) shows each pattern and a SpecsCore file that passes `specscore spec lint`. [Lint specs in CI](/articles/lint-specs-in-ci/) shows that command in a GitHub Actions job. A filled feature README — requirements, acceptance criteria, a scenario, a plan, and tasks — is the [PRD template in Markdown](/articles/feature-spec-template/). A Feature isn't a single file — it's a **directory with a `README.md`**, and features **nest**: sub-features are sub-directories, each with their own `README.md`. The login feature has an email/password sub-feature and an OAuth sub-feature, and OAuth itself nests one level deeper into Google and Facebook:
 
 ```
 spec/features/auth/login/
@@ -133,7 +133,7 @@ A Decision is durable and immutable once accepted — if the call changes later,
 
 ## 4. A change arrives as a Change Request
 
-Time passes, the login feature reaches `Stable`, and someone proposes an improvement: session cookies should add `SameSite=Lax` to blunt CSRF. In SpecScore, a change to a stable feature doesn't get scribbled inline — a stable feature must not carry speculative content. Instead the change is a **proposal**, expressed as a change-request *Idea* and surfaced from the feature's `## Proposals` index.
+Time passes, the login feature reaches `Stable`, and someone proposes an improvement: session cookies should add `SameSite=Lax` to blunt CSRF. In SpecsCore, a change to a stable feature doesn't get scribbled inline — a stable feature must not carry speculative content. Instead the change is a **proposal**, expressed as a change-request *Idea* and surfaced from the feature's `## Proposals` index.
 
 First, the change-request idea (still `Draft` — it's a proposal, not yet accepted):
 
@@ -209,4 +209,4 @@ One feature, the whole model, nothing hand-wavy:
 - **Thin ACs state what must be true** — `session-hardened` as a one-file criterion, its summary generated, not hand-maintained.
 - **Rehearse proves them for real** — the same criterion, run as an executable check across every sign-in method.
 
-Idea → Features → Decision → Change Request → Acceptance Criteria → Rehearse. That's the full SpecScore artifact model, following one login feature the whole way.
+Idea → Features → Decision → Change Request → Acceptance Criteria → Rehearse. That's the full SpecsCore artifact model, following one login feature the whole way.

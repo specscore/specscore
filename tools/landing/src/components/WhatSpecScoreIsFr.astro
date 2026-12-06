@@ -1,10 +1,10 @@
 ---
-// French variant of WhatSpecScoreIs.astro.
+// French variant of WhatSpecsCoreIs.astro.
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
 // Tab labels translate (idea / feature / plan stay
-// because they ARE the SpecScore artifact type names); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// because they ARE the SpecsCore artifact type names); the artifact example
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 //
 // JS for the tab strip queries `.wi-tab` and `.wi-track` — same class
@@ -19,13 +19,13 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore est un format Markdown + YAML</strong> pour les features,
+          <strong>SpecsCore est un format Markdown + YAML</strong> pour les features,
           les exigences et les critères d'acceptation. Il définit une structure que votre
           équipe et vos agents d'IA comprennent tous deux — et ce sont simplement des fichiers
           dans votre dépôt.
         </p>
         <p class="what-is__intro">
-          Un projet SpecScore s'articule autour de trois types d'artefacts au long d'un cycle de vie :
+          Un projet SpecsCore s'articule autour de trois types d'artefacts au long d'un cycle de vie :
           une <strong>Idea</strong> capture une orientation encore en gestation ; une
           spécification de <strong>Feature</strong> fige le comportement convenu ; un
           <strong>Plan</strong> décompose la feature en tâches ordonnées, chacune citant
@@ -42,7 +42,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="Hiérarchie SpecScore. Une Feature contient des Exigences (R1, R2, R3). Chaque Exigence contient des Critères d'Acceptation (AC). Les scénarios se trouvent en dessous."
+          aria-label="Hiérarchie SpecsCore. Une Feature contient des Exigences (R1, R2, R3). Chaque Exigence contient des Critères d'Acceptation (AC). Les scénarios se trouvent en dessous."
         >
           <svg
             viewBox="0 0 760 320"
@@ -93,7 +93,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="Cycle de vie des artefacts SpecScore">
+        <div class="wi-tabs" role="tablist" aria-label="Cycle de vie des artefacts SpecsCore">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">idea</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">feature</button>

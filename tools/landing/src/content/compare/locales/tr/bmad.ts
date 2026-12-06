@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'BMAD Method alternatifi: SpecScore ve BMAD.',
+  metaTitle: 'BMAD Method alternatifi: SpecsCore ve BMAD.',
   metaDescription:
-    'SpecScore ve BMAD Method (Çevik Yapay Zeka Güdümlü Geliştirme için Atılım Yöntemi): çevik bir ajan iş akışı ile CI’da lint edilen bir spesifikasyon biçiminin karşılaştırması. 30 Ekim 2026’da kontrol edildi.',
-  h1: 'SpecScore vs BMAD Method',
+    'SpecsCore ve BMAD Method (Çevik Yapay Zeka Güdümlü Geliştirme için Atılım Yöntemi): çevik bir ajan iş akışı ile CI’da lint edilen bir spesifikasyon biçiminin karşılaştırması. 30 Ekim 2026’da kontrol edildi.',
+  h1: 'SpecsCore vs BMAD Method',
   hero: [
     { a: 'BMAD Method', href: bmad, kind: 'them' },
     ' (Çevik Yapay Zeka Güdümlü Geliştirme için Atılım Yöntemi), çevik teslimatı yapay zeka ajanlarıyla yürütmenin ',
@@ -23,14 +23,14 @@ export const bmadMethod: ComparePage = {
     ' bir yoludur: işi netleştirir, planlar, inşa eder ve denetler; kararlar yazıya dökülür. Bir ürün gereksinimleri belgesi (PRD), neyin kimin için yapılacağının düz yazı açıklamasıdır. Yöntemin iş akışı haritası önce bir PRD, sonra mimari ve hikâyeler üretir. ',
     { a: 'Spesifikasyon odaklı geliştirme', href: '/tr/spec-driven-development/' },
     ' (SDD), ikisinin de içinde durduğu daha geniş fikirdir — davranış koddan önce belirtilir. ',
-    { a: 'SpecScore', href: '/tr/' },
+    { a: 'SpecsCore', href: '/tr/' },
     ', bu spesifikasyon için ',
     { a: 'açık kaynak', href: repo, kind: 'us' },
     ' bir biçimdir ve bir ',
     { a: 'komut satırı arayüzü', href: '/tr/cli/' },
     ' (CLI) ile gelir. ',
     { a: 'Sürekli entegrasyon', href: '/tr/validators/' },
-    ' (CI) — önerilen her değişiklikte çalışan otomatik bir denetim — bir SpecScore dosyası yapısal olarak yanlış olduğunda düşebilir.',
+    ' (CI) — önerilen her değişiklikte çalışan otomatik bir denetim — bir SpecsCore dosyası yapısal olarak yanlış olduğunda düşebilir.',
   ],
   shared: [
     ['İkisi de, ajanın kodu yazarken ürünü icat etmesine izin vermez.'],
@@ -75,8 +75,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'BMAD süreçtir. SpecScore, bir sürecin hedefleyebildiği eser biçimidir. Tablo bu rolleri karşılaştırır.',
-  tableLabel: 'SpecScore ve BMAD Method özellik karşılaştırması',
+  tableNote: 'BMAD süreçtir. SpecsCore, bir sürecin hedefleyebildiği eser biçimidir. Tablo bu rolleri karşılaştırır.',
+  tableLabel: 'SpecsCore ve BMAD Method özellik karşılaştırması',
   rows: [
     {
       cap: 'Birincil rol',
@@ -101,7 +101,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: 'Gereksinim kimlikleri',
-      them: ['PRD ve epik dosyalarının içindeki hikâyeler ve işlevsel gereksinimler. SpecScore REQ: slug değildir.'],
+      them: ['PRD ve epik dosyalarının içindeki hikâyeler ve işlevsel gereksinimler. SpecsCore REQ: slug değildir.'],
       us: [{ s: 'REQ: slug' }, ' ve kabul kriteri kimlikleri'],
     },
     {
@@ -129,7 +129,7 @@ export const bmadMethod: ComparePage = {
       title: 'Denetim bir komuttur, yöntemin içindeki bir adım değil',
       terminal: true,
       body: [
-        'BMAD’ın hazırlık sonucu, kendi iş akışının içindeki bir karardır. SpecScore’un sonucu bir süreç çıkış kodudur. ',
+        'BMAD’ın hazırlık sonucu, kendi iş akışının içindeki bir karardır. SpecsCore’un sonucu bir süreç çıkış kodudur. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' her pull request’te ',
         { c: 'specscore spec lint' },
@@ -141,13 +141,13 @@ export const bmadMethod: ComparePage = {
     {
       title: 'Biçim, başka bir yöntemi de aşar',
       body: [
-        'BMAD’ın belgeleri kendi iş akışlarının biçimini taşır. BMAD’ı çalıştırmayı bırakırsanız Markdown durur, ama yöntemin dışında biçimi zorlayan bir şey kalmaz. Bir SpecScore ağacı sözleşmedir. BMAD dahil başka bir iş akışı onu yazabilir ve linter yine uygulanır.',
+        'BMAD’ın belgeleri kendi iş akışlarının biçimini taşır. BMAD’ı çalıştırmayı bırakırsanız Markdown durur, ama yöntemin dışında biçimi zorlayan bir şey kalmaz. Bir SpecsCore ağacı sözleşmedir. BMAD dahil başka bir iş akışı onu yazabilir ve linter yine uygulanır.',
       ],
     },
     {
       title: 'Hikâyeler ve gereksinimler kimlikle bağlı kalır',
       body: [
-        'BMAD hikâyeleri bağlamı ileri taşır; ajan ürünü yeniden kararlaştırmaz. SpecScore bağı mekanik kılar: bir plan görevi ',
+        'BMAD hikâyeleri bağlamı ileri taşır; ajan ürünü yeniden kararlaştırmaz. SpecsCore bağı mekanik kılar: bir plan görevi ',
         { c: 'REQ: slug' },
         ' anar, ',
         { c: 'specscore:' },
@@ -171,10 +171,10 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: 'Yöntem, biçimi yazabilir.',
   bridge: [
     [
-      'BMAD “işi nasıl yürütürüz” sorusuna yanıt verir. SpecScore “sözleşme hangi dosyadır ve CI onun bozulmadığını nasıl bilir” sorusuna yanıt verir. Bir ekip konuşma için BMAD’ın PRD’sini ve hikâyelerini, lint edilmesi gereken gereksinimler için bir SpecScore özelliğini tutabilir.',
+      'BMAD “işi nasıl yürütürüz” sorusuna yanıt verir. SpecsCore “sözleşme hangi dosyadır ve CI onun bozulmadığını nasıl bilir” sorusuna yanıt verir. Bir ekip konuşma için BMAD’ın PRD’sini ve hikâyelerini, lint edilmesi gereken gereksinimler için bir SpecsCore özelliğini tutabilir.',
     ],
     [
-      'Döngü için BMAD Method’u kullanın. Pull request’in denetlediği eser için SpecScore’u kullanın.',
+      'Döngü için BMAD Method’u kullanın. Pull request’in denetlediği eser için SpecsCore’u kullanın.',
     ],
   ],
   sources: [

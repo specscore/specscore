@@ -1,16 +1,16 @@
 ---
 format: https://specscore.md/plan-specification
-status: draft
+status: Draft
 ---
 
 # Plan: Studio Toolbar — Spec Migration
 
-**Status:** draft
+**Status:** Draft
 **Features:**
   - [studio-toolbar](../../features/studio-toolbar/README.md)
   - [repo-config](../../features/repo-config/README.md)
 **Source type:** feature
-**Source:** [studio-toolbar](../../features/studio-toolbar/README.md)
+**Source:** none
 **Author:** alexander.trakhimenok
 **Created:** 2026-05-19
 **Effort:** S
@@ -20,7 +20,7 @@ status: draft
 
 The [studio-toolbar Feature](../../features/studio-toolbar/README.md) is `Approved`. It specifies a four-item toolbar replacing the legacy `> [View in SpecStudio](url) — graph, discussions, approvals` line at file position 3 of every feature README, renames the `viewer:` yaml block to `studio:`, and migrates the default URL from `https://specstudio.synchestra.io/` to `https://specscore.studio/` with a new path-style grammar `{studio.url}/app/p/{host}/{org}/{repo}/{artifact_path}?op={verb}`. The Feature is pre-v1; the rename is a hard break with no backward compatibility.
 
-This plan covers the spec-repo side of the migration: revising the [repo-config Feature](../../features/repo-config/README.md) to own the `studio:` block schema (it currently owns `viewer:`), updating SpecScore documentation references, hand-editing `specscore.yaml`, and running the new `--fix` autofix against every feature README in this repo to migrate the toolbar lines. The CLI implementation lives in a sibling plan in [`specscore-cli`](https://github.com/specscore/specscore-cli/blob/main/spec/plans/studio-toolbar/README.md); per [AGENTS.md](../../../AGENTS.md), no CLI code lives here.
+This plan covers the spec-repo side of the migration: revising the [repo-config Feature](../../features/repo-config/README.md) to own the `studio:` block schema (it currently owns `viewer:`), updating SpecsCore documentation references, hand-editing `specscore.yaml`, and running the new `--fix` autofix against every feature README in this repo to migrate the toolbar lines. The CLI implementation lives in a sibling plan in [`specscore-cli`](https://github.com/specscore/specscore-cli/blob/main/spec/plans/studio-toolbar/README.md); per [AGENTS.md](../../../AGENTS.md), no CLI code lives here.
 
 Tasks split into two phases:
 
@@ -31,7 +31,7 @@ The studio web app at `specscore.studio/app/p/` must accept `?op=explore|edit|as
 
 ## Acceptance criteria
 
-- The [repo-config Feature](../../features/repo-config/README.md) defines a `studio:` block (with `name` and `url` fields, defaults `name = "SpecScore.Studio"` and `url = "https://specscore.studio/"`) and contains REQs `studio-default-when-omitted`, `studio-explicit-values`, `studio-null-opts-out`, and `studio-url-trailing-slash`. The legacy `viewer:` section, its four REQs (`viewer-*`), its example, and its AC (`viewer-rules`) are removed. The `repo-config` Feature's Outstanding Question about `viewer.name` differing from `viewer.url` host is either re-scoped to `studio.*` or removed.
+- The [repo-config Feature](../../features/repo-config/README.md) defines a `studio:` block (with `name` and `url` fields, defaults `name = "SpecsCore.Studio"` and `url = "https://specscore.studio/"`) and contains REQs `studio-default-when-omitted`, `studio-explicit-values`, `studio-null-opts-out`, and `studio-url-trailing-slash`. The legacy `viewer:` section, its four REQs (`viewer-*`), its example, and its AC (`viewer-rules`) are removed. The `repo-config` Feature's Outstanding Question about `viewer.name` differing from `viewer.url` host is either re-scoped to `studio.*` or removed.
 - The `repo-config` Feature's Interaction-with-Other-Features table replaces the `Feature` row's mention of "View in …" links with a reference to the new `studio-toolbar` toolbar.
 - `specscore.yaml` at the repository root uses `studio:` (not `viewer:`); explicit values match the new defaults (or are omitted to inherit defaults). The schema-pointer comment on line 1 is unchanged.
 - Every feature README under `spec/features/*/README.md` has the canonical toolbar line at file position 3, byte-exact against the resolved `studio` config per the `studio-toolbar` lint rule. No README still carries the legacy `> [View in SpecStudio](...)` line.
@@ -62,8 +62,8 @@ Edit `spec/features/repo-config/README.md` to remove the `viewer:` ownership and
 - **Summary:** swap "viewer configuration" for "studio configuration" in the one-line description.
 - **Problem:** update the paragraph that mentions `viewer:` and "View in …" hardcoding to instead describe the studio toolbar with the four canonical verbs and the legacy `viewer:` block as out-of-date.
 - **`### Viewer` section:** rename to `### Studio` and rewrite. The fields table becomes `name` and `url` for the `studio:` block. The narrative refers to "the studio toolbar rendered in artifact documents (e.g., feature READMEs)" instead of "View in …" links.
-- **REQs:** rename `viewer-default-when-omitted` → `studio-default-when-omitted` (defaults: `name: SpecScore.Studio`, `url: https://specscore.studio/`); `viewer-explicit-values` → `studio-explicit-values` (same partial-mapping-is-error semantics); `viewer-null-opts-out` → `studio-null-opts-out` (semantics unchanged: studio: null suppresses the toolbar); `viewer-link-mandatory-unless-opted-out` → `studio-toolbar-mandatory-unless-opted-out` (now defers to the `studio-toolbar` Feature's lint rule for the actual toolbar shape). Add a NEW REQ `studio-url-trailing-slash` requiring `studio.url` to end with exactly one trailing `/` (a hard error otherwise), since the studio-toolbar Feature's `url-grammar-trailing-slash` REQ explicitly defers the schema-level validation here.
-- **Example block (around line 268):** swap `viewer: { name: SpecStudio, url: https://specstudio.synchestra.io/ }` for `studio: { name: SpecScore.Studio, url: https://specscore.studio/ }`.
+- **REQs:** rename `viewer-default-when-omitted` → `studio-default-when-omitted` (defaults: `name: SpecsCore.Studio`, `url: https://specscore.studio/`); `viewer-explicit-values` → `studio-explicit-values` (same partial-mapping-is-error semantics); `viewer-null-opts-out` → `studio-null-opts-out` (semantics unchanged: studio: null suppresses the toolbar); `viewer-link-mandatory-unless-opted-out` → `studio-toolbar-mandatory-unless-opted-out` (now defers to the `studio-toolbar` Feature's lint rule for the actual toolbar shape). Add a NEW REQ `studio-url-trailing-slash` requiring `studio.url` to end with exactly one trailing `/` (a hard error otherwise), since the studio-toolbar Feature's `url-grammar-trailing-slash` REQ explicitly defers the schema-level validation here.
+- **Example block (around line 268):** swap `viewer: { name: SpecStudio, url: https://specstudio.synchestra.io/ }` for `studio: { name: SpecsCore.Studio, url: https://specscore.studio/ }`.
 - **AC: viewer-rules:** rename to `AC: studio-rules` with the four renamed REQs cited; update the `Given / When / Then` text to use `studio:` and `studio: null`.
 - **Interaction-with-Other-Features table:** the `Feature` row's interaction reference to "View in …" links becomes a reference to the studio toolbar (and cites the new `studio-toolbar` Feature instead of the rendering convention).
 - **Outstanding Questions:** the question about `viewer.name` differing from `viewer.url` host (around line 354) is re-scoped to `studio.name` differing from `studio.url` host — answer remains "spec currently allows it freely". Keep or remove at the author's discretion; either is fine.
@@ -99,10 +99,10 @@ Watch for the release tag. No work in this repo proceeds past this point until t
 Edit `specscore.yaml` at the repository root. The file currently contains:
 
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 
 project:
-  title: SpecScore
+  title: SpecsCore
 
 viewer:
   name: SpecStudio
@@ -112,13 +112,13 @@ viewer:
 Replace the `viewer:` block with the default `studio:` (or omit the block entirely to inherit defaults — both are equivalent per `studio-default-when-omitted`). The minimal post-migration form is:
 
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 
 project:
-  title: SpecScore
+  title: SpecsCore
 ```
 
-(Defaults: `name: SpecScore.Studio`, `url: https://specscore.studio/` — both inherited.)
+(Defaults: `name: SpecsCore.Studio`, `url: https://specscore.studio/` — both inherited.)
 
 Verify the schema-pointer comment on line 1 is unchanged. Verify with the new CLI build: `specscore spec lint` MUST emit `0 violations found` for the yaml file's structural shape. Stage and commit.
 
@@ -135,7 +135,7 @@ The `studio-toolbar` autofix rewrites every feature README's line at file positi
 Inspect the diff carefully:
 
 - Every `spec/features/*/README.md` should have exactly one modified line: file position 3.
-- The new line should match the canonical form: `> [SpecScore.**Studio**](https://specscore.studio): | [Explore](.../?op=explore) | [Edit](.../?op=edit) | [Ask question](.../?op=ask) | [Request change](.../?op=request-change) |`.
+- The new line should match the canonical form: `> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](.../?op=explore) | [Edit](.../?op=edit) | [Ask question](.../?op=ask) | [Request change](.../?op=request-change) |`.
 - The URL host should be `specscore.studio` for every link.
 - The path prefix should be `/app/p/github.com/specscore/specscore/spec/features/<slug>` (note: `host` is whatever the new CLI infers from the git remote — `github.com` for this repo).
 - `?op={verb}` is present on every link.

@@ -1,12 +1,12 @@
-# Maestria — SpecScore Skills Brand Name
+# Maestria — SpecsCore Skills Brand Name
 
-**Status:** Archived — superseded by [Impresario](impresario-skills-architecture.md). SpecScore skills don't need a separate brand.
+**Status:** Archived — superseded by [Impresario](impresario-skills-architecture.md). SpecsCore skills don't need a separate brand.
 **Date:** 2026-04-09
 **Author:** Alexander Trakhimenok (with Claude)
 
 ## Decision
 
-SpecScore's skills collection is named **Maestria**.
+SpecsCore's skills collection is named **Maestria**.
 
 ## Name Origin
 
@@ -27,7 +27,7 @@ Hidden layer: **-ia** is **AI** reversed. Mastery for AI, encoded in the name it
 
 ## Why Archived
 
-The three-layer architecture in [impresario-skills-architecture.md](impresario-skills-architecture.md) made it clear that SpecScore skills don't need a separate brand. Impresario is the branded lifecycle producer; SpecScore and Synchestra skills are just "SpecScore skills" and "Synchestra skills" — plain, functional, no extra naming needed.
+The three-layer architecture in [impresario-skills-architecture.md](impresario-skills-architecture.md) made it clear that SpecsCore skills don't need a separate brand. Impresario is the branded lifecycle producer; SpecsCore and Synchestra skills are just "SpecsCore skills" and "Synchestra skills" — plain, functional, no extra naming needed.
 
 ## What Survived
 

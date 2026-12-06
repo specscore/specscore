@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Task Master AI 對照 SpecScore：任務清單與契約',
+  metaTitle: 'Task Master AI 對照 SpecsCore：任務清單與契約',
   metaDescription:
-    '把 SpecScore 和 Task Master AI 放在一起看。Task Master 會把產品需求文件解析成編碼代理的任務。SpecScore 是 CI 可以檢查的規範格式。核對日期：2026年10月30日。',
-  h1: 'SpecScore 對照 Task Master AI',
+    '把 SpecsCore 和 Task Master AI 放在一起看。Task Master 會把產品需求文件解析成編碼代理的任務。SpecsCore 是 CI 可以檢查的規範格式。核對日期：2026年10月30日。',
+  h1: 'SpecsCore 對照 Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     '（',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     '，再解析成任務。',
     { a: '規範驅動開發', href: '/zh-tw/spec-driven-development/' },
     '（SDD）講的是先把行為訂死，再去寫程式碼。',
-    { a: 'SpecScore', href: '/zh-tw/' },
+    { a: 'SpecsCore', href: '/zh-tw/' },
     ' 是這種規範的',
     { a: '開源', href: repo, kind: 'us' },
     '格式，再加上一支用來檢查它的',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: '任務是 Task Master 在管的。那些任務要引用的規範，才是 SpecScore。下面對照的是這兩種角色。',
-  tableLabel: 'SpecScore 對 Task Master AI 的功能對照',
+  tableNote: '任務是 Task Master 在管的。那些任務要引用的規範，才是 SpecsCore。下面對照的是這兩種角色。',
+  tableLabel: 'SpecsCore 對 Task Master AI 的功能對照',
   rows: [
     {
       cap: '主要角色',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'PRD 不是可以檢查的規範',
       terminal: true,
       body: [
-        'README 自己寫了：Task Master 好不好用，看 PRD 細不細。同一份 README 沒有任何步驟，會在模型動手解析之前先看 PRD 的結構對不對。SpecScore 則會把缺了必填章節的功能擋下來。',
+        'README 自己寫了：Task Master 好不好用，看 PRD 細不細。同一份 README 沒有任何步驟，會在模型動手解析之前先看 PRD 的結構對不對。SpecsCore 則會把缺了必填章節的功能擋下來。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' 在每一則拉取請求上執行 ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: '任務可以點名一條需求',
       body: [
-        '任務在 Task Master 裡用的是數字識別碼，另外還有相依關係。需求在 SpecScore 裡用的是穩定識別碼（',
+        '任務在 Task Master 裡用的是數字識別碼，另外還有相依關係。需求在 SpecsCore 裡用的是穩定識別碼（',
         { c: 'REQ: slug' },
         '）。計畫裡的一項任務可以寫出它對上的那條標準，提交結尾註記可以再寫一次。於是任務清單和規範不再是兩份各寫各的文件。',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: '檢查不需要 API 金鑰',
       body: [
-        'Task Master 解析 PRD 時會去呼叫模型。檢查 SpecScore 那棵目錄樹則不必。這支 CLI 來自 ',
+        'Task Master 解析 PRD 時會去呼叫模型。檢查 SpecsCore 那棵目錄樹則不必。這支 CLI 來自 ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ' 的 Go 二進位檔，所以 CI 不用供應商帳戶也能跑。',
       ],
@@ -169,13 +169,13 @@ export const taskMaster: ComparePage = {
   bridgeTitle: '任務要從已經檢查過的規範裡拆出來。',
   bridge: [
     [
-      'Task Master 當任務板很強。它並不是一套規範語言。行為寫進 SpecScore，交給 CI 檢查，再讓任務清單指向 ',
+      'Task Master 當任務板很強。它並不是一套規範語言。行為寫進 SpecsCore，交給 CI 檢查，再讓任務清單指向 ',
       { c: 'REQ: slug' },
       ' 這些識別碼。若編輯器裡仍想用 Task Master 的工具，餵進去的 PRD 應該來自已經通過 ',
       { c: 'specscore spec lint' },
       ' 的規範。',
     ],
-    ['工作的先後交給 Task Master AI。讓這份工作有契約的，是 SpecScore。'],
+    ['工作的先後交給 Task Master AI。讓這份工作有契約的，是 SpecsCore。'],
   ],
   sources: [
     { href: tm, label: 'eyaltoledano/claude-task-master' },

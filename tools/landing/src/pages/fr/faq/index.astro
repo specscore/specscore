@@ -11,8 +11,8 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
 
 <BaseLayout
   lang="fr"
-  title="FAQ — SpecScore"
-  description="Des réponses franches aux questions que les réviseurs posent réellement : en quoi SpecScore diffère de spec-kit, pourquoi un CLI existe aux côtés des skills, que signifie « Score » et d'où proviendront les chiffres d'économie de tokens."
+  title="FAQ — SpecsCore"
+  description="Des réponses franches aux questions que les réviseurs posent réellement : en quoi SpecsCore diffère de spec-kit, pourquoi un CLI existe aux côtés des skills, que signifie « Score » et d'où proviendront les chiffres d'économie de tokens."
   canonical="https://specscore.md/fr/faq/"
 >
   <SiteHeader />
@@ -36,19 +36,19 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
 
         <article class="faq-item">
           <h2 id="vs-spec-kit" class="faq-item__q">
-            En quoi SpecScore diffère-t-il de spec-kit ?
+            En quoi SpecsCore diffère-t-il de spec-kit ?
           </h2>
           <div class="faq-item__a">
             <p>
               <strong>spec-kit est une méthodologie — un processus pour rédiger des spécifications.</strong>
-              SpecScore est un <strong>format de stockage</strong> pour les
+              SpecsCore est un <strong>format de stockage</strong> pour les
               spécifications que vous écrivez, assorti d'un CLI pour les interroger et les modifier. Les
-              deux se complètent : spec-kit peut produire des fichiers SpecScore, et une
-              extension spec-kit écrivant au format SpecScore est déjà
+              deux se complètent : spec-kit peut produire des fichiers SpecsCore, et une
+              extension spec-kit écrivant au format SpecsCore est déjà
               en préparation.
             </p>
             <p>
-              Choisissez spec-kit quand vous avez besoin d'un processus. Choisissez SpecScore quand
+              Choisissez spec-kit quand vous avez besoin d'un processus. Choisissez SpecsCore quand
               vous avez besoin de spécifications que les agents d'IA peuvent linter, interroger et
               faire évoluer sans lire chaque fichier du dépôt. Utilisez les deux quand
               vous voulez les deux.
@@ -68,7 +68,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
             </p>
             <p>
               <strong>SpecStudio Skills écrit ses artefacts au format
-              SpecScore</strong> (une structure définie en Markdown + YAML)
+              SpecsCore</strong> (une structure définie en Markdown + YAML)
               et fait appel au CLI <code>specscore</code> pour les requêtes, le linting
               et les transitions d'état. Superpowers et agent-skills, pour la plupart,
               lisent et écrivent directement des fichiers depuis la prose de la skill.
@@ -108,7 +108,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
 
         <article class="faq-item">
           <h2 id="naming" class="faq-item__q">
-            Pourquoi s'appelle-t-il « SpecScore » — qu'est-ce qui est noté ?
+            Pourquoi s'appelle-t-il « SpecsCore » — qu'est-ce qui est noté ?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -117,7 +117,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
             <p>
               <strong>Partition.</strong> Une partition structurée d'exigences —
               tout comme une partition musicale organise les parties, les voix et les mesures.
-              Ouvrez un arbre SpecScore et vous devriez pouvoir le lire comme un chef d'orchestre
+              Ouvrez un arbre SpecsCore et vous devriez pouvoir le lire comme un chef d'orchestre
               lit une partition : hiérarchie, sections, références, tout visible
               en même temps.
             </p>
@@ -146,7 +146,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
               avant l'article sur Habr — la même tâche (« sur quoi devrais-je
               travailler ensuite ? »), exécutée deux fois : une fois avec un
               agent sans CLI lisant des documents, une autre avec le même agent
-              appelant le CLI de SpecScore. Comptage des tokens et délai de
+              appelant le CLI de SpecsCore. Comptage des tokens et délai de
               réponse pour les deux cas.
             </p>
             <p>
@@ -162,7 +162,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
 
                 <article class="faq-item">
           <h2 id="licence" class="faq-item__q">
-            Quelle est la licence de SpecScore ?
+            Quelle est la licence de SpecsCore ?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -173,7 +173,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
 
         <article class="faq-item">
           <h2 id="ai-vendor" class="faq-item__q">
-            SpecScore impose-t-il un outil d'IA précis ?
+            SpecsCore impose-t-il un outil d'IA précis ?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -188,7 +188,7 @@ import SiteFooter from '../../../components/SiteFooterFr.astro';
           </h2>
           <div class="faq-item__a">
             <p>
-              Le développement piloté par les spécifications (SDD) consiste à écrire une spécification testable — exigences et critères d'acceptation — avant le code, puis à vérifier le résultat contre cette spécification. SpecScore est un format de fichier pour ces spécifications.
+              Le développement piloté par les spécifications (SDD) consiste à écrire une spécification testable — exigences et critères d'acceptation — avant le code, puis à vérifier le résultat contre cette spécification. SpecsCore est un format de fichier pour ces spécifications.
             </p>
           </div>
         </article>

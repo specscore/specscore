@@ -3,7 +3,7 @@ type: sidekick-seed
 captured_by: specstudio:ideate
 status: queued
 ---
-# Add optional Input/Output sections to SpecScore Feature schema — prose or YAML — to force explicit thinking about Feature contracts and give retrofit an interface-mapping target
+# Add optional Input/Output sections to SpecsCore Feature schema — prose or YAML — to force explicit thinking about Feature contracts and give retrofit an interface-mapping target
 
 ## Where this came up
 
@@ -13,7 +13,7 @@ Surfaced during `specstudio:ideate` work on the `retrofit-skill` family (in `spe
 
 - Two new optional H2 sections in the Feature schema: `## Input` and `## Output`.
 - Content may be **prose** (e.g. "Accepts a user email and password") or a **fenced code block** in YAML/JSON describing structured shape — author's choice.
-- Lint suggests (does not require) the sections when the Feature has ACs mentioning request/response/param/return/payload/input/output. Mandatory would over-formalize; SpecScore is meant to stay lightweight.
+- Lint suggests (does not require) the sections when the Feature has ACs mentioning request/response/param/return/payload/input/output. Mandatory would over-formalize; SpecsCore is meant to stay lightweight.
 - Connects to retrofit: researchers' `derived-from: [interface]` provenance naturally populates these sections.
 - Connects to `verify` (future): can check that runtime I/O matches declared shape.
 - Connects to parent/child Feature composition: child Feature's I/O must be consistent with parent's.
@@ -22,8 +22,8 @@ Surfaced during `specstudio:ideate` work on the `retrofit-skill` family (in `spe
 
 - Not all Features have clean I/O (UX polish, performance, refactoring) — optional, not mandatory.
 - Risks redundancy with Given/When/Then ACs which already express inputs and outputs implicitly.
-- Risk of drift toward IDL-style API specs, which is a different (heavier) genre than what SpecScore is for.
+- Risk of drift toward IDL-style API specs, which is a different (heavier) genre than what SpecsCore is for.
 
 ## Decision deferred to consilium
 
-Whether to ship as part of SpecScore core schema (lint-aware) vs. as a documented author convention only.
+Whether to ship as part of SpecsCore core schema (lint-aware) vs. as a documented author convention only.

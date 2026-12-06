@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Kiro alternative: SpecScore vs Kiro specs.',
+  metaTitle: 'Kiro alternative: SpecsCore vs Kiro specs.',
   metaDescription:
-    'SpecScore vs Kiro. Kiro is AWS’s agentic IDE that writes EARS requirements. SpecScore is an open spec format your CI can lint. Checked 30 October 2026.',
-  h1: 'SpecScore vs Kiro',
+    'SpecsCore vs Kiro. Kiro is AWS’s agentic IDE that writes EARS requirements. SpecsCore is an open spec format your CI can lint. Checked 30 October 2026.',
+  h1: 'SpecsCore vs Kiro',
   hero: [
     { a: 'Spec-driven development', href: '/spec-driven-development/' },
     ' (SDD) means writing down what the software should do before an AI agent writes the code. ',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     ' (CLI), and a web app — that turns a prompt into Kiro specs: requirements, a design, and tasks. Those requirements use ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     ' (Easy Approach to Requirements Syntax), sentences shaped as “WHEN something happens, THE SYSTEM SHALL do something.” ',
-    { a: 'SpecScore', href: '/' },
+    { a: 'SpecsCore', href: '/' },
     ' is an ',
     { a: 'open-source', href: repo, kind: 'us' },
     ' format for the specification itself, plus a CLI that checks the files. ',
     { a: 'Continuous integration', href: '/validators/' },
-    ' (CI) — an automatic check on every proposed change — can reject a SpecScore spec that breaks the format.',
+    ' (CI) — an automatic check on every proposed change — can reject a SpecsCore spec that breaks the format.',
   ],
   shared: [
     ['Both treat a written specification as the thing an agent should build from, not a chat transcript.'],
     ['Both keep that specification as Markdown in the project, so it can be reviewed like code.'],
-    ['Both break work into requirements, a design, and tasks. Kiro generates those three files. SpecScore is a format a team can keep after the session ends.'],
+    ['Both break work into requirements, a design, and tasks. Kiro generates those three files. SpecsCore is a format a team can keep after the session ends.'],
   ],
   creditTitle: 'What Kiro does well.',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro is a product that drafts specs. SpecScore is the format a repository can check. The table compares those roles.',
-  tableLabel: 'SpecScore vs Kiro feature comparison',
+  tableNote: 'Kiro is a product that drafts specs. SpecsCore is the format a repository can check. The table compares those roles.',
+  tableLabel: 'SpecsCore vs Kiro feature comparison',
   rows: [
     {
       cap: 'Primary role',
@@ -137,7 +137,7 @@ export const kiro: ComparePage = {
       title: 'The format fails CI on its own',
       terminal: true,
       body: [
-        'Kiro’s analysis runs inside Kiro. SpecScore’s check is a command. This repository’s ',
+        'Kiro’s analysis runs inside Kiro. SpecsCore’s check is a command. This repository’s ',
         { a: 'dogfood workflow', href: dogfood, kind: 'us' },
         ' runs ',
         { c: 'specscore spec lint' },
@@ -149,13 +149,13 @@ export const kiro: ComparePage = {
     {
       title: 'The spec is not tied to one IDE',
       body: [
-        'Kiro specs are Markdown, so you can read them without the product. The workflow that creates and executes them is Kiro’s. A SpecScore tree is the same files for Claude Code, Cursor, Copilot, or no agent at all — the CLI does not call a model to lint.',
+        'Kiro specs are Markdown, so you can read them without the product. The workflow that creates and executes them is Kiro’s. A SpecsCore tree is the same files for Claude Code, Cursor, Copilot, or no agent at all — the CLI does not call a model to lint.',
       ],
     },
     {
       title: 'Requirements keep an id',
       body: [
-        'Kiro’s docs describe traceability as following a requirement through implementation. They do not describe a stable id that survives a rewrite. SpecScore addresses a requirement as ',
+        'Kiro’s docs describe traceability as following a requirement through implementation. They do not describe a stable id that survives a rewrite. SpecsCore addresses a requirement as ',
         { c: 'REQ: slug' },
         ' and an acceptance criterion by its own id.',
       ],
@@ -163,7 +163,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS and Given/When/Then answer different questions',
       body: [
-        'EARS, as Kiro documents it, is one sentence of system behavior. SpecScore acceptance criteria are Given/When/Then scenarios tied to a requirement id. You can write an EARS line in prose and still keep the scenario in the SpecScore file the linter checks.',
+        'EARS, as Kiro documents it, is one sentence of system behavior. SpecsCore acceptance criteria are Given/When/Then scenarios tied to a requirement id. You can write an EARS line in prose and still keep the scenario in the SpecsCore file the linter checks.',
         ' The sentence patterns are in ',
         { a: 'EARS requirements syntax', href: '/articles/ears-requirements/' },
         '.',
@@ -181,15 +181,15 @@ export const kiro: ComparePage = {
     ['You need requirement ids, lifecycle status, and a deterministic lint result.'],
     ['You want the format ', { a: 'open-source', href: repo, kind: 'us' }, ' and the checker to be a single binary.'],
   ],
-  bridgeTitle: 'Kiro can draft. SpecScore can gate.',
+  bridgeTitle: 'Kiro can draft. SpecsCore can gate.',
   bridge: [
     [
-      'Nothing here replaces Kiro’s editor. If Kiro is where the team prompts, let it draft. If the specification has to survive as a reviewed file, write that contract in SpecScore and let ',
+      'Nothing here replaces Kiro’s editor. If Kiro is where the team prompts, let it draft. If the specification has to survive as a reviewed file, write that contract in SpecsCore and let ',
       { c: 'specscore spec lint' },
       ' fail the pull request when the structure breaks. The two files can sit in the same repository.',
     ],
     [
-      'Pick Kiro for the session. Pick SpecScore for the artifact a CI job can refuse.',
+      'Pick Kiro for the session. Pick SpecsCore for the artifact a CI job can refuse.',
     ],
   ],
   sources: [

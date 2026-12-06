@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'PRD template in Markdown for AI coding | SpecScore',
+  metaTitle: 'PRD template in Markdown for AI coding | SpecsCore',
   metaDescription:
-    'Feature spec template in Markdown for AI coding. A PRD template Claude Code can read: SpecScore REQ ids, acceptance criteria, scenarios, plans, tasks, and specscore spec lint in CI.',
+    'Feature spec template in Markdown for AI coding. A PRD template Claude Code can read: SpecsCore REQ ids, acceptance criteria, scenarios, plans, tasks, and specscore spec lint in CI.',
   h1: 'PRD template in Markdown for AI coding',
   updated: 'Last updated: 5 November 2026',
   breadcrumb: 'Articles',
   hero: [
     'A product requirements document (PRD) is the prose that states the problem and the scope before the work is split into tasks. A ',
     t('feature specification', templateHref.feature),
-    ' is SpecScore’s file for one product capability: what it does, why it exists, and how it behaves. Markdown is the plain-text format of that file. ',
+    ' is SpecsCore’s file for one product capability: what it does, why it exists, and how it behaves. Markdown is the plain-text format of that file. ',
     t('Spec-driven development', templateHref.sdd),
     ' (SDD) is the practice of writing the specification before the code and treating the specification as the source of truth. In ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ', a requirement (REQ) is a named rule inside a feature, an ',
     t('acceptance criterion', templateHref.acceptance),
     ' (AC) is an optional abstract condition that points at one or more of those rules, and a scenario is a concrete example written as Given, When, and Then steps. A ',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: 'What this feature spec template is',
   what: [
     [
-      'A PRD is often one prose file a person reads. SpecScore keeps the same brief as files a linter can check. The ',
+      'A PRD is often one prose file a person reads. SpecsCore keeps the same brief as files a linter can check. The ',
       t('feature specification', templateHref.feature),
       ' calls a feature the atomic unit of product specification: a directory under ',
       { c: 'spec/features/' },
@@ -362,9 +362,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       ' in its ',
       t('CLI reference', templateHref.openSpecCli, 'them'),
-      '. That command checks OpenSpec’s change and spec structure and exits non-zero when validation fails. It does not check a SpecScore ',
+      '. That command checks OpenSpec’s change and spec structure and exits non-zero when validation fails. It does not check a SpecsCore ',
       { c: '### AC:' },
-      ' heading or a SpecScore index.',
+      ' heading or a SpecsCore index.',
     ],
     [
       'The ',
@@ -377,7 +377,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' describes an agent workflow whose phases write Markdown artifacts. That documentation home does not describe a command that lints a SpecScore feature README in CI. The comparison of those tools is the ',
+      ' describes an agent workflow whose phases write Markdown artifacts. That documentation home does not describe a command that lints a SpecsCore feature README in CI. The comparison of those tools is the ',
       t('tools roundup', templateHref.tools),
       '.',
     ],
@@ -422,7 +422,7 @@ export const template: TemplateArticleCopy = {
       { c: 'pi.dev' },
       ', or ',
       { c: 'opencode' },
-      ', run inside a SpecScore-managed project. ',
+      ', run inside a SpecsCore-managed project. ',
       t('SpecStudio Skills', templateHref.specStudio),
       ' is the guided workflow (',
       { c: '/ideate' },
@@ -440,7 +440,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'What is a PRD template in Markdown?',
       a: [
-        'It is a product requirements document written as Markdown files with a fixed shape. In SpecScore that shape is a feature README: title, status, summary, problem, behavior with ',
+        'It is a product requirements document written as Markdown files with a fixed shape. In SpecsCore that shape is a feature README: title, status, summary, problem, behavior with ',
         { c: '#### REQ:' },
         ' rules, acceptance criteria, and open questions. The checkout file on this page is one that ',
         { c: 'specscore spec lint' },
@@ -539,10 +539,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'Lint specs in CI with a spec linter',
     acceptanceArticle: 'How to write acceptance criteria AI agents can verify',
     earsArticle: 'EARS requirements syntax explained, with examples',
-    cliSkills: 'CLI Skills — SpecScore CLI inside Claude Code',
+    cliSkills: 'CLI Skills — SpecsCore CLI inside Claude Code',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'What SpecScore validates',
+    validators: 'What SpecsCore validates',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec CLI reference — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

@@ -11,8 +11,8 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
 
 <BaseLayout
   lang="ja"
-  title="FAQ — SpecScore"
-  description="レビュアーが実際に尋ねた質問への正直な回答：SpecScoreはspec-kitとどう違うのか、なぜスキルと並んでCLIがあるのか、「Score」は何を意味するのか、トークン節約の数値はどこから来るのか。"
+  title="FAQ — SpecsCore"
+  description="レビュアーが実際に尋ねた質問への正直な回答：SpecsCoreはspec-kitとどう違うのか、なぜスキルと並んでCLIがあるのか、「Score」は何を意味するのか、トークン節約の数値はどこから来るのか。"
   canonical="https://specscore.md/ja/faq/"
 >
   <SiteHeader />
@@ -36,20 +36,20 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
 
         <article class="faq-item">
           <h2 id="vs-spec-kit" class="faq-item__q">
-            SpecScoreはspec-kitと何が違うのですか？
+            SpecsCoreはspec-kitと何が違うのですか？
           </h2>
           <div class="faq-item__a">
             <p>
               <strong>spec-kitはメソドロジー — 仕様を書くためのプロセスです。</strong>
-              SpecScoreはあなたが書く仕様の<strong>ストレージ形式</strong>であり、
+              SpecsCoreはあなたが書く仕様の<strong>ストレージ形式</strong>であり、
               それを問い合わせ・編集するCLIです。両者は組み合わさります：
-              spec-kitはSpecScoreファイルを生成でき、SpecScore形式を書き出す
+              spec-kitはSpecsCoreファイルを生成でき、SpecsCore形式を書き出す
               spec-kit拡張も進行中です。
             </p>
             <p>
               プロセスが欲しいときはspec-kitを。リポジトリの全ファイルを
               読まずにAIエージェントがリント・問い合わせ・変更できる仕様が
-              欲しいときはSpecScoreを。両方欲しいなら両方使えばいいのです。
+              欲しいときはSpecsCoreを。両方欲しいなら両方使えばいいのです。
             </p>
           </div>
         </article>
@@ -65,7 +65,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
               哲学ではなく、メカニックにあります。
             </p>
             <p>
-              <strong>SpecStudio Skillsは成果物をSpecScore形式で書き</strong>
+              <strong>SpecStudio Skillsは成果物をSpecsCore形式で書き</strong>
               （Markdown + YAMLの定義された構造）、クエリ、リント、
               ステータス変更には<code>specscore</code> CLIをディスパッチします。
               Superpowersとagent-skillsは主にスキルのプロンプトを通じて
@@ -106,7 +106,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
 
         <article class="faq-item">
           <h2 id="naming" class="faq-item__q">
-            なぜ「SpecScore」 — 何をスコアリングするのですか？
+            なぜ「SpecsCore」 — 何をスコアリングするのですか？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -115,7 +115,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
             <p>
               <strong>パルティトゥーラ。</strong>要件の構造化された総譜 —
               楽譜がパート、声部、タイミングを構造化するのと同じ仕方です。
-              SpecScoreツリーを開いたとき、指揮者が総譜を読むように
+              SpecsCoreツリーを開いたとき、指揮者が総譜を読むように
               読めるべきです：階層、パート、参照、すべてが一度に見える状態で。
             </p>
             <p>
@@ -141,7 +141,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
               実測の横並び比較はHabr投稿前に公開予定です — 同じタスク
               （「次は何をすべきか？」）を2回走らせます：1回は素の
               エージェントがドキュメントを読み、もう1回は同じエージェントが
-              SpecScore CLIを呼び出します。両方のトークン数と回答までの
+              SpecsCore CLIを呼び出します。両方のトークン数と回答までの
               時間を出します。
             </p>
             <p>
@@ -156,7 +156,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
 
                 <article class="faq-item">
           <h2 id="licence" class="faq-item__q">
-            SpecScoreのライセンスは何ですか？
+            SpecsCoreのライセンスは何ですか？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -167,7 +167,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
 
         <article class="faq-item">
           <h2 id="ai-vendor" class="faq-item__q">
-            SpecScoreは特定のAIツールを必要としますか？
+            SpecsCoreは特定のAIツールを必要としますか？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -182,7 +182,7 @@ import SiteFooter from '../../../components/SiteFooterJa.astro';
           </h2>
           <div class="faq-item__a">
             <p>
-              仕様駆動開発（SDD）とは、コードの前にテスト可能な仕様（要件と受け入れ基準）を書き、その仕様に照らして結果を確認するやり方です。SpecScoreはその仕様のためのファイル形式の一つです。
+              仕様駆動開発（SDD）とは、コードの前にテスト可能な仕様（要件と受け入れ基準）を書き、その仕様に照らして結果を確認するやり方です。SpecsCoreはその仕様のためのファイル形式の一つです。
             </p>
           </div>
         </article>

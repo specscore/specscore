@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS Requirements Syntax Explained, with Examples | SpecScore',
+    metaTitle: 'EARS Requirements Syntax Explained, with Examples | SpecsCore',
     metaDescription:
-      'EARS requirements notation (Easy Approach to Requirements Syntax): sentence patterns, examples, common mistakes, how Kiro uses EARS, and a SpecScore REQ that passes the linter.',
+      'EARS requirements notation (Easy Approach to Requirements Syntax): sentence patterns, examples, common mistakes, how Kiro uses EARS, and a SpecsCore REQ that passes the linter.',
     h1: 'EARS requirements syntax explained, with examples',
     updated: 'Last updated: 2 November 2026',
     breadcrumb: 'Articles',
@@ -19,7 +19,7 @@ const ears: EarsArticleCopy = {
       ' (Easy Approach to Requirements Syntax) is a requirements notation: a small set of English sentence patterns, also called EARS syntax, that keep a condition, a trigger, and a system response in a fixed order. A requirement is one testable obligation a system must meet. ',
       t('Spec-driven development', earsHref.sdd),
       ' (SDD) is the practice of writing that obligation into a specification before code, and treating the specification as the source of truth. A product requirements document (PRD) is the prose that states the problem and the scope before the work is split into tasks. In ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ', a requirement (REQ) is a named rule inside a feature, and an acceptance criterion (AC) is an optional abstract condition that points at one or more of those rules. ',
       t('Continuous integration', earsHref.validators),
       ' (CI) is an automatic check on every proposed change. The check itself is a ',
@@ -111,7 +111,7 @@ const ears: EarsArticleCopy = {
         title: 'Several obligations in one sentence',
         body: [
           'The paper treats a compound sentence as the complexity problem and splits it. The ',
-          t('SpecScore requirement specification', earsHref.requirement),
+          t('SpecsCore requirement specification', earsHref.requirement),
           ' says the same thing in its own terms: each ',
           { c: 'REQ' },
           ' must express exactly one testable obligation.',
@@ -189,14 +189,14 @@ const ears: EarsArticleCopy = {
         'That analysis is a step inside Kiro. The feature-spec page does not describe it as a format linter you add to your own CI. How other spec-driven tools check a specification is on the ',
         t('tools guide', earsHref.tools),
         '. The comparison of the two products is ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
     ],
-    mapTitle: 'The same requirement in SpecScore',
+    mapTitle: 'The same requirement in SpecsCore',
     map: [
       [
-        'SpecScore does not check that a sentence matches an EARS template. ',
+        'SpecsCore does not check that a sentence matches an EARS template. ',
         { c: 'specscore spec lint' },
         ', from the ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
@@ -285,11 +285,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'Does SpecScore validate EARS syntax?',
+        q: 'Does SpecsCore validate EARS syntax?',
         a: [
           'No. ',
           { c: 'specscore spec lint' },
-          ' validates SpecScore file structure. An EARS sentence can be the prose of a ',
+          ' validates SpecsCore file structure. An EARS sentence can be the prose of a ',
           { c: 'REQ' },
           '. The linter does not score the English.',
         ],
@@ -323,7 +323,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: 'Lint specs in CI with a spec linter' },
       { href: earsHref.acceptanceArticle, label: "How to write acceptance criteria AI agents can verify" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: 'Spec-driven development tools' },
       { href: earsHref.sdd, label: 'Spec-driven development' },
       { href: earsHref.requirement, label: 'Requirement specification' },
@@ -354,9 +354,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('Spec-driven development', acceptanceHref.sdd),
       ' (SDD) treats a structured specification, not that prose alone, as the source the implementation is checked against. ',
       t('EARS', acceptanceHref.ears, 'them'),
-      ' (Easy Approach to Requirements Syntax) is a way to constrain a requirement sentence so its clauses stay in a fixed order. Continuous integration (CI) is an automatic check on every proposed change; this site describes the two SpecScore checks on ',
+      ' (Easy Approach to Requirements Syntax) is a way to constrain a requirement sentence so its clauses stay in a fixed order. Continuous integration (CI) is an automatic check on every proposed change; this site describes the two SpecsCore checks on ',
       t('the validators page', acceptanceHref.validators),
-      '. This page shows how to write testable acceptance criteria an artificial intelligence (AI) coding agent can verify, with acceptance criteria examples, and what the SpecScore command-line interface (CLI) actually checks.',
+      '. This page shows how to write testable acceptance criteria an artificial intelligence (AI) coding agent can verify, with acceptance criteria examples, and what the SpecsCore command-line interface (CLI) actually checks.',
     ],
     whatTitle: 'What acceptance criteria are',
     what: [
@@ -364,7 +364,7 @@ const acceptance: AcceptanceArticleCopy = {
         'An acceptance criterion answers "what must be true?" It names a condition a reviewer, a test, or an agent can accept or reject. It does not name the function to call or the file to edit. Those choices belong to the implementation.',
       ],
       [
-        'A requirement is the rule. In the SpecScore ',
+        'A requirement is the rule. In the SpecsCore ',
         t('requirement specification', acceptanceHref.requirementRepo, 'us'),
         ', a requirement is a ',
         { c: '#### REQ:' },
@@ -422,7 +422,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber\'s ',
         t('Gherkin reference', acceptanceHref.gherkin, 'them'),
-        ' gives steps the keywords Given, When, Then, And, and But. The reference uses English; Gherkin also has translations of those keywords. The words after the keyword are matched to code, called a step definition, when Cucumber runs the file. SpecScore does not use that step-definition layer. The example below is Gherkin, shown so the shape is familiar. It is not a SpecScore file.',
+        ' gives steps the keywords Given, When, Then, And, and But. The reference uses English; Gherkin also has translations of those keywords. The words after the keyword are matched to code, called a step definition, when Cucumber runs the file. SpecsCore does not use that step-definition layer. The example below is Gherkin, shown so the shape is familiar. It is not a SpecsCore file.',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -450,7 +450,7 @@ const acceptance: AcceptanceArticleCopy = {
         'That sentence is the obligation: the rule the system shall meet. An acceptance criterion is the condition that must be true for the obligation to count as met. A Given/When/Then scenario is one concrete case of that condition. You can write the requirement in an EARS sentence and still keep the criterion free of sample inputs.',
       ],
       [
-        'In a SpecScore feature, the requirement can be an EARS-style sentence under a ',
+        'In a SpecsCore feature, the requirement can be an EARS-style sentence under a ',
         { c: '#### REQ:' },
         ' heading. The criterion stays the abstract condition. The scenario carries the example. EARS does not replace either of those. It only constrains the requirement sentence.',
       ],
@@ -484,10 +484,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'How SpecScore stores them, and what CI checks',
+    specscoreTitle: 'How SpecsCore stores them, and what CI checks',
     specscore: [
       [
-        'SpecScore publishes the format in the ',
+        'SpecsCore publishes the format in the ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' repository and the CLI in ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -644,13 +644,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'What are acceptance criteria?',
         a: [
-          'Acceptance criteria (AC) are the conditions that must be true before a change counts as done. In SpecScore\'s acceptance criteria specification they are abstract: they say what must be true, and they leave the concrete steps to a scenario.',
+          'Acceptance criteria (AC) are the conditions that must be true before a change counts as done. In SpecsCore\'s acceptance criteria specification they are abstract: they say what must be true, and they leave the concrete steps to a scenario.',
         ],
       },
       {
         q: 'What is Given/When/Then?',
         a: [
-          'Given/When/Then is the step shape in Gherkin: Given a starting state, When one action happens, Then an observable result follows. Cucumber documents the keywords in the Gherkin reference. SpecScore\'s scenario specification uses the uppercase keywords GIVEN, WHEN, THEN, and AND, with exactly one WHEN per scenario file.',
+          'Given/When/Then is the step shape in Gherkin: Given a starting state, When one action happens, Then an observable result follows. Cucumber documents the keywords in the Gherkin reference. SpecsCore\'s scenario specification uses the uppercase keywords GIVEN, WHEN, THEN, and AND, with exactly one WHEN per scenario file.',
         ],
       },
       {
@@ -662,7 +662,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Are acceptance criteria the same as test cases?',
         a: [
-          'No. A criterion states the condition. A test case, or a SpecScore scenario, is one run with concrete inputs that shows the condition holding or failing. Several scenarios can support one criterion.',
+          'No. A criterion states the condition. A test case, or a SpecsCore scenario, is one run with concrete inputs that shows the condition holding or failing. Several scenarios can support one criterion.',
         ],
       },
       {
@@ -674,7 +674,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Where do Given/When/Then steps go in SpecScore?',
+        q: 'Where do Given/When/Then steps go in SpecsCore?',
         a: [
           'In a scenario, not in the acceptance criterion. The acceptance criteria specification forbids Given/When/Then steps inside the criterion. The scenario specification puts them in _tests/, under ## Steps. Rehearse runs a related shape: headings and fenced commands under _tests/, documented in the Rehearse guide. The linter does not enforce the step keywords.',
         ],
@@ -687,14 +687,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — Behaviour-driven development',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS requirements syntax explained, with examples",
-      acceptance: 'SpecScore — Acceptance criteria specification',
+      acceptance: 'SpecsCore — Acceptance criteria specification',
       acceptanceRepo: 'specscore/specscore — acceptance criteria feature',
       scenarioRepo: 'specscore/specscore — scenario feature',
       requirementRepo: 'specscore/specscore — requirement feature',
-      feature: 'SpecScore — Feature specification',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — Login example',
-      questions: 'SpecScore — Asking good questions',
+      feature: 'SpecsCore — Feature specification',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — Login example',
+      questions: 'SpecsCore — Asking good questions',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'Dogfood workflow (CLI v0.39.1)',
@@ -712,7 +712,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: 'Asking good questions' },
       { href: acceptanceHref.example, label: 'A login feature, by example' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'What SpecScore validates' },
+      { href: acceptanceHref.validators, label: 'What SpecsCore validates' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: 'Lint the spec you have.',
@@ -722,9 +722,9 @@ const acceptance: AcceptanceArticleCopy = {
     };
 
 const lint: LintArticleCopy = {
-  metaTitle: 'Lint specs in CI with a spec linter | SpecScore',
+  metaTitle: 'Lint specs in CI with a spec linter | SpecsCore',
   metaDescription:
-    'Lint specs in CI with SpecScore’s spec linter: the requirements quality checks specscore spec lint actually runs, a GitHub Actions example and its text output, and how that compares with tools that do not validate specifications in CI/CD.',
+    'Lint specs in CI with SpecsCore’s spec linter: the requirements quality checks specscore spec lint actually runs, a GitHub Actions example and its text output, and how that compares with tools that do not validate specifications in CI/CD.',
   h1: 'Lint specs in CI with a spec linter',
   updated: 'Last updated: 4 November 2026',
   breadcrumb: 'Articles',
@@ -734,7 +734,7 @@ const lint: LintArticleCopy = {
     ' (CI) is an automatic check on every proposed change. Continuous integration and continuous delivery (CI/CD) is the pipeline that runs that check and keeps a passing change releasable. ',
     t('Spec-driven development', lintHref.sdd),
     ' (SDD) is the practice of writing the specification before the code and treating the specification as the source of truth. A product requirements document (PRD) is the prose that states the problem and the scope. In ',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     ', a requirement (REQ) is a named rule inside a feature, and an acceptance criterion (AC) is an optional abstract condition that points at one or more of those rules. The check is a ',
     t('command-line interface', lintHref.cli),
     ' (CLI) command, ',
@@ -963,7 +963,7 @@ const lint: LintArticleCopy = {
       t('agentic SDD reference', lintHref.specKitSdd, 'them'),
       ' describes ',
       { c: '/speckit.analyze' },
-      ' as a report of inconsistencies across the spec, the plan, and the tasks, without editing the files. You run it in the agent. The documentation home also names community extensions, including one called CI Guard, that add compliance gates. That is not a command that lints a SpecScore feature README.',
+      ' as a report of inconsistencies across the spec, the plan, and the tasks, without editing the files. You run it in the agent. The documentation home also names community extensions, including one called CI Guard, that add compliance gates. That is not a command that lints a SpecsCore feature README.',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -973,7 +973,7 @@ const lint: LintArticleCopy = {
       t('CLI reference', lintHref.openSpecCli, 'them'),
       ', checks OpenSpec’s change and spec structure, exits non-zero when validation fails, and the reference includes a shell snippet a CI job can run. That check is OpenSpec’s shape, not ',
       { c: '### AC:' },
-      ' headings or a SpecScore index.',
+      ' headings or a SpecsCore index.',
     ],
     [
       t('Kiro’s feature-spec page', lintHref.kiroSpecs, 'them'),
@@ -990,7 +990,7 @@ const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' README describes parsing a PRD into tasks with ',
       { c: 'task-master parse-prd' },
-      '. It does not describe a linter for that PRD. A PRD can still be the input to a SpecScore feature, and ',
+      '. It does not describe a linter for that PRD. A PRD can still be the input to a SpecsCore feature, and ',
       { c: 'specscore spec lint' },
       ' is what then checks the feature file.',
     ],
@@ -1002,7 +1002,7 @@ const lint: LintArticleCopy = {
       a: [
         'A spec linter reads specification files and reports structural violations. ',
         { c: 'specscore spec lint' },
-        ' is that command for a SpecScore tree. It exits 0 when it finds nothing at the chosen severity, and 1 when it finds violations.',
+        ' is that command for a SpecsCore tree. It exits 0 when it finds nothing at the chosen severity, and 1 when it finds violations.',
       ],
     },
     {
@@ -1048,9 +1048,9 @@ const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' can fail a CI job, and it checks OpenSpec’s own change structure. Spec Kit’s ',
         { c: '/speckit.analyze' },
-        ' runs in the agent session. Kiro’s Analyze Requirements runs inside Kiro. The BMAD Method and Task Master READMEs do not document a format linter for CI. SpecScore’s dogfood workflow runs ',
+        ' runs in the agent session. Kiro’s Analyze Requirements runs inside Kiro. The BMAD Method and Task Master READMEs do not document a format linter for CI. SpecsCore’s dogfood workflow runs ',
         { c: 'specscore spec lint' },
-        ' on the SpecScore tree.',
+        ' on the SpecsCore tree.',
       ],
     },
   ],
@@ -1069,7 +1069,7 @@ const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'What SpecScore validates',
+    validators: 'What SpecsCore validates',
     acceptanceArticle: 'How to write acceptance criteria AI agents can verify',
     earsArticle: 'EARS requirements syntax explained, with examples',
     specKitDocs: 'GitHub Spec Kit documentation (page date 28 September 2026)',
@@ -1089,7 +1089,7 @@ const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: 'How to write acceptance criteria AI agents can verify' },
     { href: lintHref.earsArticle, label: 'EARS requirements syntax explained, with examples' },
-    { href: lintHref.validators, label: 'What SpecScore validates' },
+    { href: lintHref.validators, label: 'What SpecsCore validates' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: 'Install the CLI' },
     { href: lintHref.sdd, label: 'Spec-driven development' },
@@ -1111,16 +1111,16 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: 'Articles | SpecScore',
+    metaTitle: 'Articles | SpecsCore',
     metaDescription:
-      'SpecScore articles: what CodeSpeak is, what Tessl is, spec drift, spec management and specification management, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
+      'SpecsCore articles: what CodeSpeak is, what Tessl is, spec drift, spec management and specification management, Claude Code spec-driven development and Cursor specs, a PRD template in Markdown, EARS requirements syntax, how to write acceptance criteria, and how to lint specs in CI.',
     h1: 'Articles',
     hero: [
-'Articles here explain a requirements notation or a spec-driven development (SDD) practice, then show the same idea as a SpecScore requirement (REQ) that ',
+'Articles here explain a requirements notation or a spec-driven development (SDD) practice, then show the same idea as a SpecsCore requirement (REQ) that ',
       { c: 'specscore spec lint' },
       ' can check in continuous integration (CI).',
       ' ',
-'SpecScore articles explain the specification in plain language. ',
+'SpecsCore articles explain the specification in plain language. ',
       t('Acceptance criteria', acceptanceHref.acceptance),
       ' (AC) are the conditions that must be true before a change counts as done. ',
       t('Spec-driven development', acceptanceHref.sdd),
@@ -1132,13 +1132,13 @@ export const locale: ArticleLocale = {
         href: '/articles/codespeak/',
         title: 'What is CodeSpeak? Spec-as-source explained',
         summary:
-          'What CodeSpeak is, how its homepage, July 2026 announcement, and takeover post describe specs and intent recovery, and how a CI-validated spec format like SpecScore differs.',
+          'What CodeSpeak is, how its homepage, July 2026 announcement, and takeover post describe specs and intent recovery, and how a CI-validated spec format like SpecsCore differs.',
       },
       {
         href: '/articles/tessl/',
         title: 'What is Tessl? Spec-driven development with Tessl explained',
         summary:
-          'What Tessl is, where its docs and GitHub live, how its spec-driven development tile and 2025 essay treat specs, and how a CI-validated spec format like SpecScore differs or can complement it.',
+          'What Tessl is, where its docs and GitHub live, how its spec-driven development tile and 2025 essay treat specs, and how a CI-validated spec format like SpecsCore differs or can complement it.',
       },
       {
         href: '/articles/spec-drift/',
@@ -1150,13 +1150,13 @@ export const locale: ArticleLocale = {
         href: '/articles/task-master-ai/',
         title: 'What is Task Master AI? The task-based approach to AI coding explained',
         summary:
-          'What Task Master AI (the task-master-ai package) is, how it turns a product requirements document into tasks, how it runs as an MCP server in Cursor and with Claude, and how a CI-validated spec format like SpecScore differs or can complement it.',
+          'What Task Master AI (the task-master-ai package) is, how it turns a product requirements document into tasks, how it runs as an MCP server in Cursor and with Claude, and how a CI-validated spec format like SpecsCore differs or can complement it.',
       },
       {
         href: '/articles/spec-kit/',
         title: 'A spec kit for specifications: format, linter, and CLI',
         summary:
-          'Why a specification format is not enough, and how a linter and CLI helpers make specs efficient and safe to use with AI agents. SpecScore is that kit. A short disambiguation of GitHub Spec Kit is included.',
+          'Why a specification format is not enough, and how a linter and CLI helpers make specs efficient and safe to use with AI agents. SpecsCore is that kit. A short disambiguation of GitHub Spec Kit is included.',
       },
       {
         href: '/articles/bmad-method/',
@@ -1180,7 +1180,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS requirements syntax explained, with examples',
-        summary: 'What EARS (Easy Approach to Requirements Syntax) is, the sentence patterns, how Kiro uses EARS notation, and a SpecScore requirement that passes the linter.',
+        summary: 'What EARS (Easy Approach to Requirements Syntax) is, the sentence patterns, how Kiro uses EARS notation, and a SpecsCore requirement that passes the linter.',
       },
     ],
   },

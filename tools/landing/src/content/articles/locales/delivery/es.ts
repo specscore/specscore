@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Tu proyecto ya tiene especificaciones. ¿Qué terminarás esta semana?',
   description: 'Convierte una especificación en un compromiso semanal: elige un resultado para el usuario, reserva tiempo y revisa pruebas antes de decidir.',
   promoTitle: 'Define el éxito. Luego hazle sitio.',
-  promoBody: 'SpecScore define cuándo está terminado tu proyecto. Un compromiso semanal te ayuda a elegir el siguiente paso. Une ambas cosas con una breve revisión de pruebas.',
+  promoBody: 'SpecsCore define cuándo está terminado tu proyecto. Un compromiso semanal te ayuda a elegir el siguiente paso. Une ambas cosas con una breve revisión de pruebas.',
   readArticle: 'Elige tu próximo resultado terminado', explore: 'Conoce CommittedMe (en inglés)', breadcrumb: 'Artículos',
   relatedTitle: 'Haz que el resultado se pueda comprobar', relatedLink: 'Cómo escribir criterios de aceptación verificables',
   intro: 'Una especificación puede estar completa mientras el proyecto sigue parado. Los requisitos están claros, el agente tiene un plan y la lista de pendientes crece. Quizá falte una decisión más pequeña: ¿qué resultado útil terminarás esta semana y qué dejarás de hacer para conseguirlo? Esta revisión se puede hacer con un colega, un mentor o un cuaderno.',
   sections: [
     { title: 'Elige un resultado para el usuario, no una lista de tareas', paragraphs: [
       'Parte de un criterio de aceptación y conviértelo en una demostración breve. Para importar CSV, «implementar el analizador» describe trabajo. «El usuario importa un archivo válido, ve los registros y recibe un error útil si una fila no es válida» describe algo comprobable. Mantén el caso de error: quitarlo para cumplir una fecha cambia lo prometido.',
-      'SpecScore organiza requisitos y criterios de aceptación en archivos que pueden leer tu equipo y tus agentes. Incluye esas referencias en la nota semanal. La especificación sigue definiendo el comportamiento correcto; la nota elige una parte manejable. No necesitas copiar la especificación ni añadir otro sistema de gestión.'
+      'SpecsCore organiza requisitos y criterios de aceptación en archivos que pueden leer tu equipo y tus agentes. Incluye esas referencias en la nota semanal. La especificación sigue definiendo el comportamiento correcto; la nota elige una parte manejable. No necesitas copiar la especificación ni añadir otro sistema de gestión.'
     ] },
     { title: 'Planifica según tu calendario real', paragraphs: [
       'Anota los bloques de trabajo concentrado que de verdad tienes, incluidos revisión e integración. Dos tardes no son cinco días laborables. Reserva tiempo para probar el recorrido completo y resolver un imprevisto. Si no cabe, elige un recorrido coherente más pequeño antes de empezar.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Usa esta nota con alguien que pregunte qué ocurrió y te ayude a examinar la siguiente decisión. CommittedMe se centra en mentoría humana y rendición de cuentas. Su página para desarrolladores y fundadores presenta ese enfoque. Conserva la especificación en tu repositorio y lleva un objetivo que puedas comentar sin revelar trabajo confidencial.',
   mentorBody: "¿Ya enseñas a desarrolladores en YouTube, TikTok, Instagram o un blog? Explicar decisiones y pruebas a otra persona puede revelar tus propias suposiciones; sus preguntas pueden ayudarte a seguir aprendiendo mientras progresa. Si te interesa ese diálogo, lee cómo ser mentor.",
   mentorLink: "Lee cómo ser mentor (en inglés)",
-  disclosure: 'CommittedMe es otro producto de nuestro ecosistema. El artículo describe una práctica de revisión; no implica una integración con SpecScore.'
+  disclosure: 'CommittedMe es otro producto de nuestro ecosistema. El artículo describe una práctica de revisión; no implica una integración con SpecsCore.'
 };

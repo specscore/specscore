@@ -1,7 +1,7 @@
 ---
 // Ukrainian variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
-// Product names (SpecStudio, SpecScore, Claude Code, GitHub) stay English.
+// Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
 import { Image } from 'astro:assets';
 import heroImage from '../assets/hero.webp';
 import HeroGitHubLink from './HeroGitHubLink.astro';
@@ -18,7 +18,7 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
       
       
       <p class="hero__sub">
-        SpecScore — відкритий, лінтовний файловий формат для специфікацій, записаний у Markdown і YAML (YAML Ain't Markup Language), як JSON (JavaScript Object Notation) для даних, з інтерфейсом командного рядка (CLI), через який ваші агенти запитують і редагують їх — як <code>jq</code> для JSON. Spec score — це перевірка цих файлів: лінтер приймає або відхиляє специфікацію, якщо обов'язкові розділи, посилання або статус життєвого циклу хибні, і цю перевірку можна запускати в CI (continuous integration, безперервна інтеграція) — автоматичній збірці на кожну зміну. SDD (<a href="/uk/spec-driven-development/">spec-driven development, розробка на основі специфікацій</a>) означає написати специфікацію до коду й звіряти код із нею. <a href="/what-is-specscore/">Що означає spec score</a> пояснює назву; <a href="/uk/articles/lint-specs-in-ci/">як лінтувати специфікації в CI</a> показує перевірку в збірці.
+        SpecsCore — відкритий, лінтовний файловий формат для специфікацій, записаний у Markdown і YAML (YAML Ain't Markup Language), як JSON (JavaScript Object Notation) для даних, з інтерфейсом командного рядка (CLI), через який ваші агенти запитують і редагують їх — як <code>jq</code> для JSON. Spec score — це перевірка цих файлів: лінтер приймає або відхиляє специфікацію, якщо обов'язкові розділи, посилання або статус життєвого циклу хибні, і цю перевірку можна запускати в CI (continuous integration, безперервна інтеграція) — автоматичній збірці на кожну зміну. SDD (<a href="/uk/spec-driven-development/">spec-driven development, розробка на основі специфікацій</a>) означає написати специфікацію до коду й звіряти код із нею. <a href="/what-is-specscore/">Що означає spec score</a> пояснює назву; <a href="/uk/articles/lint-specs-in-ci/">як лінтувати специфікації в CI</a> показує перевірку в збірці.
       </p>
       <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.uk}</time></p>
       <p class="hero__stakes">
@@ -34,7 +34,7 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 
     <figure
       class="hero__art"
-      aria-label="Специфікація SpecScore на кремовому папері: дві вимоги проходять лінтер (зелені галочки), одна не проходить (червона позначка)."
+      aria-label="Специфікація SpecsCore на кремовому папері: дві вимоги проходять лінтер (зелені галочки), одна не проходить (червона позначка)."
     >
       <Image
         src={heroImage}

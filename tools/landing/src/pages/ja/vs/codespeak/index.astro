@@ -1,5 +1,5 @@
 ---
-// /ja/vs/codespeak/ — SpecScore vs CodeSpeak comparison (ja).
+// /ja/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (ja).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterJa from '../../../../components/SiteFooterJa.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ja"
-  title="SpecScore vs CodeSpeak — 誠実な比較"
-  description="SpecScore と CodeSpeak の事実に基づいた並列比較：スペック・アズ・ソース vs スペック・アズ・コントラクト、コード生成、可搬性、linting、トレーサビリティ。"
+  title="SpecsCore vs CodeSpeak — 誠実な比較"
+  description="SpecsCore と CodeSpeak の事実に基づいた並列比較：スペック・アズ・ソース vs スペック・アズ・コントラクト、コード生成、可搬性、linting、トレーサビリティ。"
   canonical="https://specscore.md/ja/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ja/vs/" class="xref">比較一覧</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           「スペックは何のためにあるべきか」への2つの答え。CodeSpeak はスペックを
           <strong>ソースコード</strong> として扱います — LLM がそれをコンパイルし、あなたは
-          コードの代わりにスペックを保守します。SpecScore はスペックを <strong>永続的で
+          コードの代わりにスペックを保守します。SpecsCore はスペックを <strong>永続的で
           オープンな契約</strong> として扱います — あなたはコードを保ち、どんなエージェント
           （あるいはなし）でも、それを読み・lint し・トレースできます。
         </p>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs CodeSpeak 機能比較">
+          <table class="compare-table" aria-label="SpecsCore vs CodeSpeak 機能比較">
             <thead>
               <tr>
                 <th scope="col">機能</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,17 +162,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore が異なる点。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore が異なる点。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">コードはあなたのもの</h3>
             <p class="diff-card__desc">
               CodeSpeak は実装を生成・再生成します。コードは出力であって、資産ではありません。
-              SpecScore はコードをあるべき場所に残します — あなたの手の中、あなたの言語で、
+              SpecsCore はコードをあるべき場所に残します — あなたの手の中、あなたの言語で、
               一行ずつレビュー可能に。スペックはコードを奪うことなく、明瞭さとトレーサビリティを
               加えます。
             </p>
@@ -181,9 +181,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">スペックは可搬</h3>
             <p class="diff-card__desc">
-              CodeSpeak のスペックは、CodeSpeak がコンパイルするからこそ価値があります。SpecScore の
+              CodeSpeak のスペックは、CodeSpeak がコンパイルするからこそ価値があります。SpecsCore の
               スペックはそれ自体で価値があります — どんなエージェントも読める、よく構造化された
-              Markdown であり、SpecScore のツールを一切インストールしなくても有用であり続けます。
+              Markdown であり、SpecsCore のツールを一切インストールしなくても有用であり続けます。
               どんなツールでも、あるいはなしでも導入できます。いつでも離れられます。
             </p>
           </div>
@@ -192,7 +192,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">曖昧さはコストになる前に検出される</h3>
             <p class="diff-card__desc">
               LLM コンパイラでは、曖昧なスペックはビルド時に誤ったコードになります。
-              SpecScore の <code>lint</code> は、曖昧な動詞、欠落した受け入れ基準、未解決の参照を、
+              SpecsCore の <code>lint</code> は、曖昧な動詞、欠落した受け入れ基準、未解決の参照を、
               エージェントが行動する <em>前に</em> 表面化させます。
             </p>
             <div class="diff-card__example">
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">決定論性とトレーサビリティ</h3>
             <p class="diff-card__desc">
               「これを実装しているコードはどれか？」への CodeSpeak の答えは「すべて、再生成される」です。
-              SpecScore の答えは特定のファイルと行です — <code>specscore code refs</code> と
+              SpecsCore の答えは特定のファイルと行です — <code>specscore code refs</code> と
               <code>Verifies:</code> コミットトレーラーを介して — 決定論的、監査可能、diff 可能です。
             </p>
           </div>
@@ -214,7 +214,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">構造化されたアーティファクトグラフ</h3>
             <p class="diff-card__desc">
-              CodeSpeak の単位は散文のスペックファイルです。SpecScore は型付けされた階層を持ちます —
+              CodeSpeak の単位は散文のスペックファイルです。SpecsCore は型付けされた階層を持ちます —
               アイデアはフィーチャーに昇格し、フィーチャーは ID 付きの要件と受け入れ基準を含み、
               プランは AC を参照し、タスクはプランを参照します — すべて機械的にナビゲート可能です。
             </p>
@@ -223,7 +223,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">ビルドパスにベンダーなし</h3>
             <p class="diff-card__desc">
-              SpecScore は単一の Go バイナリです。Lint は CI や pre-commit フックで実行され、
+              SpecsCore は単一の Go バイナリです。Lint は CI や pre-commit フックで実行され、
               アカウントも、サービス呼び出しも、ビルド中の LLM ラウンドトリップもありません。
             </p>
           </div>
@@ -247,7 +247,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore を使うべきなのは…</h3>
+            <h3 class="when-card__title">SpecsCore を使うべきなのは…</h3>
             <ul class="when-card__list">
               <li>単一のツールより長生きするスペックが欲しい場合 — 構造上、可搬。</li>
               <li>コードをあなたの言語で、レビュー可能・所有可能なまま保ちたい場合。</li>
@@ -266,7 +266,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">2つの異なる賭け。</h2>
         <p class="prose-p">
           CodeSpeak はコンパイラへの賭けです：スペックを渡し、コードを生成・再現することを信頼します。
-          SpecScore はフォーマットへの賭けです：スペックをオープンで可搬に保ち、コードをあなたのものに保ち、
+          SpecsCore はフォーマットへの賭けです：スペックをオープンで可搬に保ち、コードをあなたのものに保ち、
           どんなエージェントもそれに対して作業できるようにします。
         </p>
         <p class="prose-p">

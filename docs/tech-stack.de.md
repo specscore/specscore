@@ -1,6 +1,6 @@
-# Die Technik hinter SpecScore
+# Die Technik hinter SpecsCore
 
-Ein Tech-Stack ist die Sammlung von Werkzeugen, mit denen ein Produkt gebaut und betrieben wird. SpecScore ist ein offenes Markdown- und YAML-Format für Software-Spezifikationen; diese Website macht sie für Menschen und Werkzeuge zugänglich.
+Ein Tech-Stack ist die Sammlung von Werkzeugen, mit denen ein Produkt gebaut und betrieben wird. SpecsCore ist ein offenes Markdown- und YAML-Format für Software-Spezifikationen; diese Website macht sie für Menschen und Werkzeuge zugänglich.
 
 ## Diese Website
 
@@ -8,11 +8,11 @@ Ein kleiner Node.js-Generator erstellt aus der Dokumentation HTML und eine byteg
 
 ## Das Produkt
 
-Das [SpecScore-Format](https://github.com/specscore/specscore) speichert Features, Anforderungen, Pläne und Akzeptanzkriterien als versionierte Dateien; Spezifikation und Dokumentation stehen unter [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). Die separate [Referenz-CLI](https://github.com/specscore/specscore-cli) prüft und durchsucht diese Dateien unter [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+Das [SpecsCore-Format](https://github.com/specscore/specscore) speichert Features, Anforderungen, Pläne und Akzeptanzkriterien als versionierte Dateien; Spezifikation und Dokumentation stehen unter [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). Die separate [Referenz-CLI](https://github.com/specscore/specscore-cli) prüft und durchsucht diese Dateien unter [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Unsere Werkzeuge hier
 
-Wir prüfen den Spezifikationsbaum dieses Repositorys mit der SpecScore-CLI. Der Website-Generator stellt dieselben Markdown-Quellen als HTML und als Rohdateien bereit, damit sowohl Leser als auch Agenten damit arbeiten können.
+Wir prüfen den Spezifikationsbaum dieses Repositorys mit der SpecsCore-CLI. Der Website-Generator stellt dieselben Markdown-Quellen als HTML und als Rohdateien bereit, damit sowohl Leser als auch Agenten damit arbeiten können.
 
 ## Verwandte Projekte
 

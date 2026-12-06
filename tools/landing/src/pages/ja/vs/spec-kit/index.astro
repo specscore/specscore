@@ -1,5 +1,5 @@
 ---
-// /ja/vs/spec-kit/ — SpecScore vs GitHub Spec Kit comparison (ja).
+// /ja/vs/spec-kit/ — SpecsCore vs GitHub Spec Kit comparison (ja).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterJa from '../../../../components/SiteFooterJa.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ja"
-  title="SpecScore vs Spec Kit — 誠実な比較"
-  description="SpecScore と GitHub Spec Kit の事実に基づいた並列比較：ワークフロー vs フォーマット、linting、ライフサイクル、トレーサビリティ、CLI。両者は組み合わせられます — その方法をご紹介します。"
+  title="SpecsCore vs Spec Kit — 誠実な比較"
+  description="SpecsCore と GitHub Spec Kit の事実に基づいた並列比較：ワークフロー vs フォーマット、linting、ライフサイクル、トレーサビリティ、CLI。両者は組み合わせられます — その方法をご紹介します。"
   canonical="https://specscore.md/ja/vs/spec-kit/"
 >
   <SiteHeader />
@@ -21,13 +21,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ja/vs/" class="xref">比較一覧</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           両者は異なるレイヤーで動作します。Spec Kit は <strong>ワークフロー</strong> —
           エージェントをアイデアから実装まで導くガイド付きプロセスです。
-          SpecScore はスペックを書く <strong>フォーマット</strong> であり、それを lint・クエリ・
-          トレースする CLI です。Spec Kit は SpecScore ファイルを生成できます。
+          SpecsCore はスペックを書く <strong>フォーマット</strong> であり、それを lint・クエリ・
+          トレースする CLI です。Spec Kit は SpecsCore ファイルを生成できます。
         </p>
       </div>
     </section>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Spec Kit 機能比較">
+          <table class="compare-table" aria-label="SpecsCore vs Spec Kit 機能比較">
             <thead>
               <tr>
                 <th scope="col">機能</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +147,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>関係性</td>
-                <td colspan="2"><strong>組み合わせられる</strong> — Spec Kit は SpecScore ファイルを生成できる</td>
+                <td colspan="2"><strong>組み合わせられる</strong> — Spec Kit は SpecsCore ファイルを生成できる</td>
               </tr>
               <tr>
                 <td>ライセンス</td>
@@ -160,17 +160,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore が加えるもの。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore が加えるもの。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">出力が lint 可能</h3>
             <p class="diff-card__desc">
               Spec Kit は自由形式の Markdown を生成します — 良くても悪くても、それがリリースされます。
-              SpecScore は結果を2つの層で検査します：<code>lint</code> は、すべての要件に
+              SpecsCore は結果を2つの層で検査します：<code>lint</code> は、すべての要件に
               受け入れ基準があるか、相互参照が解決するか、ステータス遷移が妥当かを決定論的に検証し —
               AI レビュー（<code>/review</code>、<code>/score</code>）が曖昧な基準や漠然とした動詞を
               捉えます。
@@ -185,7 +185,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">出力がクエリ可能</h3>
             <p class="diff-card__desc">
-              Spec Kit はファイルを書きます。それを読み返すには開く必要があります。SpecScore の
+              Spec Kit はファイルを書きます。それを読み返すには開く必要があります。SpecsCore の
               スペックは CLI から問いに答えます：<code>specscore feature list</code>、
               <code>feature deps</code>、<code>code refs</code> — エージェントはリポジトリの全ファイルを
               読むことなくスペックグラフをナビゲートします。
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">すべての要件に ID</h3>
             <p class="diff-card__desc">
-              Spec Kit は散文で要件を参照します。SpecScore はスラッグベースの ID
+              Spec Kit は散文で要件を参照します。SpecsCore はスラッグベースの ID
               （<code>REQ: slug-format</code>）と、名前変更、リファクタリング、エージェント間の
               引き継ぎにも耐える AC ID を割り当てます。
             </p>
@@ -205,7 +205,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">ライフサイクルが強制される</h3>
             <p class="diff-card__desc">
               Spec Kit では、スペックの段階はワークフロー上の位置によって決まります。
-              SpecScore では、ライフサイクルは強制されるステータスフィールドです — Draft → Approved
+              SpecsCore では、ライフサイクルは強制されるステータスフィールドです — Draft → Approved
               → Implementing → Stable → Deprecated — lint で検証され、git フックや CI から
               <code>specscore change-status</code> で遷移します。
             </p>
@@ -214,7 +214,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">コードがスペックまでトレースできる</h3>
             <p class="diff-card__desc">
-              Spec Kit にはトレーサビリティの仕組みがありません。SpecScore には
+              Spec Kit にはトレーサビリティの仕組みがありません。SpecsCore には
               <code>specscore:</code> ソースアノテーションと <code>Verifies:</code>
               コミットトレーラーがあります — <code>specscore code refs</code> を実行すれば
               「この要件を実装しているコードはどれか？」に確定的な答えが得られます。
@@ -224,7 +224,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">ランタイム依存なし</h3>
             <p class="diff-card__desc">
-              SpecScore は単一の Go バイナリです — インストールするランタイムはありません。
+              SpecsCore は単一の Go バイナリです — インストールするランタイムはありません。
               Go、Rust、Python、Java、JavaScript のプロジェクトで、ツールチェーンに何も追加することなく
               動作します。
             </p>
@@ -249,7 +249,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore を使うべきなのは…</h3>
+            <h3 class="when-card__title">SpecsCore を使うべきなのは…</h3>
             <ul class="when-card__list">
               <li>全ファイルを読まずにエージェントが lint・クエリ・変更できるスペックが必要な場合。</li>
               <li>確定的な答えを返すコードからスペックへのトレーサビリティが必要な場合。</li>
@@ -265,14 +265,14 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore は Spec Kit を拡張します — 置き換えではありません。</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore は Spec Kit を拡張します — 置き換えではありません。</h2>
         <p class="prose-p">
-          Spec Kit はスペックを生み出すプロセスであり、SpecScore はそのスペックを書くフォーマットです。
-          SpecScore フォーマットを出力する Spec Kit 拡張が進行中です — Spec Kit ワークフローを実行すれば、
+          Spec Kit はスペックを生み出すプロセスであり、SpecsCore はそのスペックを書くフォーマットです。
+          SpecsCore フォーマットを出力する Spec Kit 拡張が進行中です — Spec Kit ワークフローを実行すれば、
           その先で lint・クエリ・トレースできるスペックが得られます。
         </p>
         <p class="prose-p">
-          プロセスには Spec Kit を。アーティファクトには SpecScore を。両方が欲しいときは両方を実行してください。
+          プロセスには Spec Kit を。アーティファクトには SpecsCore を。両方が欲しいときは両方を実行してください。
         </p>
       </div>
     </section>

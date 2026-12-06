@@ -13,7 +13,7 @@ const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmadEnTitle = 'BMAD Method alternatives compared in 2026';
 export const bmadEnDescription =
-  'Compare BMAD alternatives by spec format, agent workflow and CI validation: SpecScore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI and Markdown.';
+  'Compare BMAD alternatives by spec format, agent workflow and CI validation: SpecsCore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI and Markdown.';
 
 export const bmadEnHero: Block = [
   'The BMAD Method (Breakthrough Method for Agile Ai Driven Development, the name on its ',
@@ -45,19 +45,19 @@ export const bmadEnFaqs: { q: string; a: Block }[] = [
   {
     q: 'What are the alternatives to BMAD Method?',
     a: [
-      'SpecScore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI, CodeSpeak, Datarim and plain Markdown cover different parts of spec-driven development. The table above compares format, agent integration and licence.',
+      'SpecsCore, GitHub Spec Kit, OpenSpec, Kiro, Tessl, Task Master AI, CodeSpeak, Datarim and plain Markdown cover different parts of spec-driven development. The table above compares format, agent integration and licence.',
     ],
   },
   {
-    q: 'BMAD Method vs SpecScore: which should I choose?',
+    q: 'BMAD Method vs SpecsCore: which should I choose?',
     a: [
-      'BMAD helps agents produce planning artifacts and can feed another workflow. SpecScore defines the spec artifact and runs deterministic structure, reference and status checks. Choose SpecScore when a pull request must prove that its specification still passes those checks.',
+      'BMAD helps agents produce planning artifacts and can feed another workflow. SpecsCore defines the spec artifact and runs deterministic structure, reference and status checks. Choose SpecsCore when a pull request must prove that its specification still passes those checks.',
     ],
   },
   {
     q: 'What is the best BMAD Method alternative?',
     a: [
-      'There is no single best BMAD Method alternative; it depends on the work you want the tool to do. Compare GitHub Spec Kit or OpenSpec for a narrower agent workflow, Kiro if the work lives in its development environment, Tessl for an agent-skills platform, Task Master AI to decompose a PRD into tasks, plain Markdown if the team will keep the structure itself, or SpecScore when the specification has to pass structure, reference and status checks in CI. The table above compares format, agent integration and licence.',
+      'There is no single best BMAD Method alternative; it depends on the work you want the tool to do. Compare GitHub Spec Kit or OpenSpec for a narrower agent workflow, Kiro if the work lives in its development environment, Tessl for an agent-skills platform, Task Master AI to decompose a PRD into tasks, plain Markdown if the team will keep the structure itself, or SpecsCore when the specification has to pass structure, reference and status checks in CI. The table above compares format, agent integration and licence.',
     ],
   },
   {
@@ -81,7 +81,7 @@ export const bmadEnFaqs: { q: string; a: Block }[] = [
       them('agents run', validate),
       ' on tickets, dependencies and closure before approval or execution. The method’s own repository has a ',
       them('Quality & Validation GitHub Actions workflow', quality),
-      ' that lints and tests the BMAD project, not a user’s specs. SpecScore’s ',
+      ' that lints and tests the BMAD project, not a user’s specs. SpecsCore’s ',
       { c: 'specscore spec lint' },
       ' is the command this site uses for that CI check; see ',
       page('lint specs in CI', '/articles/lint-specs-in-ci/'),
@@ -110,8 +110,8 @@ export const bmadEnSources: { href: string; label: string }[] = [
   { href: validate, label: 'BMad Product Owner skill: Validating tickets' },
   { href: validateChecks, label: 'BMad Product Owner skill: Validation checks' },
   { href: quality, label: 'BMAD-METHOD Quality & Validation workflow' },
-  { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
-  { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
+  { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
+  { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
   { href: 'https://github.com/github/spec-kit', label: 'GitHub Spec Kit repository' },
   { href: 'https://github.com/Fission-AI/OpenSpec', label: 'OpenSpec repository' },
   { href: 'https://kiro.dev/docs/specs/feature-specs/', label: 'Kiro feature specs documentation' },

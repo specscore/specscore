@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Spec management: specification management in git | SpecScore',
+  metaTitle: 'Spec management: specification management in git | SpecsCore',
   metaDescription:
     'Spec management (specification management): what it is, how to manage specifications in git, and which tools store, version, and check them.',
   h1: 'Spec management: specification management in git',
@@ -25,13 +25,13 @@ export const manage: ManageArticleCopy = {
       ' (CLI) is a program you run in a terminal. ',
       t('Spec drift', manageHref.drift),
       ' is a specification that no longer describes the code. ',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' is an open file format for those specifications.',
     ],
     [
       'Managing specs as code means those documents are files in the version-control system, so a change to a specification is a commit a reviewer can diff. Spec versioning is the history of those commits, together with the status written on each document. Keeping specs in sync with code means a proposed change that breaks the specification’s structure fails the same automatic check the code change goes through. The ',
       t('PRD template in Markdown', manageHref.templateArticle),
-      ' is one SpecScore feature file in that shape. In SpecScore, a requirement (REQ) is a named rule inside a feature, and an ',
+      ' is one SpecsCore feature file in that shape. In SpecsCore, a requirement (REQ) is a named rule inside a feature, and an ',
       t('acceptance criterion', manageHref.acceptanceArticle),
       ' (AC) is an optional abstract condition that points at one or more of those rules. The check is the CLI command ',
       { c: 'specscore spec lint' },
@@ -54,12 +54,12 @@ export const manage: ManageArticleCopy = {
       'Specification management is the practice of writing a specification, storing it where the team can find it, versioning each change, reviewing that change, and keeping the document current. Spec management is the same practice. Specifications management is that work for more than one specification.',
     ],
     [
-      'In a git repository the specification is a file, the version is the commit, the review is the pull request, and continuous integration can check that the file still matches its format. SpecScore does that check with ',
+      'In a git repository the specification is a file, the version is the commit, the review is the pull request, and continuous integration can check that the file still matches its format. SpecsCore does that check with ',
       { c: 'specscore spec lint' },
       '. The steps below are how to set that up. The sections after them are where the files live, how versioning and review work in this format, and how other tools handle the same four jobs.',
     ],
   ],
-  howTitle: 'How to manage specs in a repository with SpecScore',
+  howTitle: 'How to manage specs in a repository with SpecsCore',
   how: [
     [
       'These steps use commands from the ',
@@ -211,7 +211,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: 'Spec versioning',
   version: [
     [
-      'Spec versioning, for files committed in git, is the commit history of those files. SpecScore does not add a second version number on a feature. The revision a reviewer looks at is the commit on the branch. The status line on the document says where that feature sits in its lifecycle, which is a different fact from the git hash.',
+      'Spec versioning, for files committed in git, is the commit history of those files. SpecsCore does not add a second version number on a feature. The revision a reviewer looks at is the commit on the branch. The status line on the document says where that feature sits in its lifecycle, which is a different fact from the git hash.',
     ],
     [
       'The ',
@@ -450,7 +450,7 @@ export const manage: ManageArticleCopy = {
       review: ['A pull request, if the files are in the repository.'],
       check: [
         t('openspec validate', manageHref.openSpecCli, 'them'),
-        ' checks changes and specs for structural issues. The CLI reference documents a non-zero exit when validation fails, including from a continuous integration script. That check is OpenSpec’s shape, not a SpecScore ',
+        ' checks changes and specs for structural issues. The CLI reference documents a non-zero exit when validation fails, including from a continuous integration script. That check is OpenSpec’s shape, not a SpecsCore ',
         { c: '### AC:' },
         ' heading.',
       ],
@@ -552,7 +552,7 @@ export const manage: ManageArticleCopy = {
     },
     {
       name: [
-        t('SpecScore', manageHref.whatIs),
+        t('SpecsCore', manageHref.whatIs),
         '. ',
         t('Format', manageHref.formatRepo, 'us'),
         '. ',
@@ -566,7 +566,7 @@ export const manage: ManageArticleCopy = {
         { c: 'specscore.yaml' },
         '.',
       ],
-      version: ['The git commit, plus the status line on the document. SpecScore does not add a second version number on a feature.'],
+      version: ['The git commit, plus the status line on the document. SpecsCore does not add a second version number on a feature.'],
       review: ['The pull request diff. The linter does not record that a person agreed with the prose.'],
       check: [
         t('dogfood.yml', manageHref.dogfood, 'us'),
@@ -607,7 +607,7 @@ export const manage: ManageArticleCopy = {
       { c: 'tasks.md' },
       '. It reports conflicts, gaps, and ambiguities, it never edits files, and you run it in the agent before implementation. The same page’s command list does not describe a CI job that runs ',
       { c: 'specscore spec lint' },
-      ' against a SpecScore tree.',
+      ' against a SpecsCore tree.',
     ],
     [
       t('OpenSpec', manageHref.openSpecRepo, 'them'),
@@ -615,7 +615,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       '. ',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ' checks changes and specs for structural issues. The reference says exit code 0 means every validated item passed, and exit code 1 means an item failed, the report request is invalid, the config cannot be read, or the run failed. That check is OpenSpec’s shape, including its requirement and scenario blocks, not a SpecScore ',
+      ' checks changes and specs for structural issues. The reference says exit code 0 means every validated item passed, and exit code 1 means an item failed, the report request is invalid, the config cannot be read, or the run failed. That check is OpenSpec’s shape, including its requirement and scenario blocks, not a SpecsCore ',
       { c: '### AC:' },
       ' heading. On a different command, ',
       { c: 'openspec status' },
@@ -631,7 +631,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'What is spec management?',
       a: [
-        'Spec management is the practice of writing, storing, versioning, reviewing, and keeping specifications current. Specification management is the same practice. In SpecScore the files are Markdown in the git repository, and ',
+        'Spec management is the practice of writing, storing, versioning, reviewing, and keeping specifications current. Specification management is the same practice. In SpecsCore the files are Markdown in the git repository, and ',
         { c: 'specscore spec lint' },
         ' is the structural check a continuous integration (CI) job can fail.',
       ],
@@ -687,7 +687,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'What tools are used for specification management?',
       a: [
-        'Documents and wikis, requirements management tools, and spec-driven development tools are all used. Among the spec-driven tools whose public pages this site has read, GitHub Spec Kit, OpenSpec, Kiro, Tessl, the BMAD Method, Task Master AI, and CodeSpeak store or draft specifications in the ways the comparison table describes. SpecScore stores them as Markdown in the git repository and checks them with ',
+        'Documents and wikis, requirements management tools, and spec-driven development tools are all used. Among the spec-driven tools whose public pages this site has read, GitHub Spec Kit, OpenSpec, Kiro, Tessl, the BMAD Method, Task Master AI, and CodeSpeak store or draft specifications in the ways the comparison table describes. SpecsCore stores them as Markdown in the git repository and checks them with ',
         { c: 'specscore spec lint' },
         '. The table is above. The ',
         t('tools roundup', manageHref.tools),
@@ -713,7 +713,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint rule catalog',
     lintRules55: 'specscore-cli v0.55.1 — lint rule catalog',
     dogfood: 'specscore/specscore — dogfood.yml (CLI v0.39.1)',
-    validators: 'What SpecScore validates',
+    validators: 'What SpecsCore validates',
     lintArticle: 'Lint specs in CI with a spec linter',
     earsArticle: 'EARS requirements syntax explained, with examples',
     acceptanceArticle: 'How to write acceptance criteria AI agents can verify',
@@ -735,8 +735,8 @@ export const manage: ManageArticleCopy = {
   relatedTitle: 'Related',
   related: [
     { href: '/articles/spec-drift/', label: 'Spec drift: how to keep specs and code in sync' },
-    { href: manageHref.whatIs, label: 'What is SpecScore? What a spec score means' },
-    { href: manageHref.vs, label: 'SpecScore comparisons' },
+    { href: manageHref.whatIs, label: 'What is SpecsCore? What a spec score means' },
+    { href: manageHref.vs, label: 'SpecsCore comparisons' },
     { href: manageHref.alternatives, label: 'Alternatives guides' },
     { href: manageHref.lintArticle, label: 'Lint specs in CI with a spec linter' },
     { href: manageHref.templateArticle, label: 'PRD template in Markdown for AI coding' },
@@ -747,7 +747,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: 'Feature specification' },
     { href: manageHref.plan, label: 'Plan specification' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'What SpecScore validates' },
+    { href: manageHref.validators, label: 'What SpecsCore validates' },
   ],
   ctaTitle: 'Keep the specification in the repository.',
   ctaInstall: 'Install the CLI',

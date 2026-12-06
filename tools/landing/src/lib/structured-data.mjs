@@ -138,7 +138,7 @@ export function injectHtml(html) {
     const org = {
       '@type': 'Organization',
       '@id': `${ORIGIN}/#organization`,
-      name: 'SpecScore',
+      name: 'SpecsCore',
       url: `${ORIGIN}/`,
     };
     // Raster logo rendered from favicon.svg: search engines need a PNG of
@@ -155,7 +155,7 @@ export function injectHtml(html) {
     graph.push({
       '@type': 'WebSite',
       '@id': `${ORIGIN}/#website`,
-      name: 'SpecScore',
+      name: 'SpecsCore',
       url: `${ORIGIN}/`,
       inLanguage: lang,
       publisher: { '@id': `${ORIGIN}/#organization` },
@@ -165,7 +165,7 @@ export function injectHtml(html) {
   if (isHome && heroSub) {
     const app = {
       '@type': 'SoftwareApplication',
-      name: 'SpecScore',
+      name: 'SpecsCore',
       applicationCategory: 'DeveloperApplication',
       description: heroSub,
       url,
@@ -178,7 +178,7 @@ export function injectHtml(html) {
     if (html.includes('https://github.com/specscore/specscore')) {
       const format = {
         '@type': 'SoftwareSourceCode',
-        name: 'SpecScore',
+        name: 'SpecsCore',
         description: heroSub,
         url,
         codeRepository: 'https://github.com/specscore/specscore',
@@ -203,10 +203,10 @@ export function injectHtml(html) {
     graph.push({
       '@type': 'SoftwareApplication',
       '@id': `${STUDIO_URL}#software`,
-      name: 'SpecScore Studio',
+      name: 'SpecsCore Studio',
       url: STUDIO_URL,
       applicationCategory: 'DeveloperApplication',
-      description: 'SpecScore Studio connects the open SpecScore format, agent skills for writing specifications, and a browser workspace for browsing specs in GitHub repositories.',
+      description: 'SpecsCore Studio connects the open SpecsCore format, agent skills for writing specifications, and a browser workspace for browsing specs in GitHub repositories.',
       author: { '@id': `${ORIGIN}/#organization` },
       publisher: { '@id': `${ORIGIN}/#organization` },
     });
@@ -235,14 +235,14 @@ export function injectHtml(html) {
       inLanguage: lang,
       url,
       mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: 'SpecScore', url: `${ORIGIN}/` },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: `${ORIGIN}/` },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: `${ORIGIN}/` },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: `${ORIGIN}/` },
       ...contentDates(html),
     });
   }
 
   if (!isHome && h1) {
-    const crumbs = [{ name: 'SpecScore.md', url: wordmarkUrl(html) }];
+    const crumbs = [{ name: 'SpecsCore.md', url: wordmarkUrl(html) }];
     const middle = breadcrumbLink(html);
     if (middle) crumbs.push(middle);
     crumbs.push({ name: h1, url });

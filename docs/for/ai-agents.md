@@ -1,6 +1,6 @@
-# SpecScore for AI Agents
+# SpecsCore for AI Agents
 
-SpecScore is designed to be read, written, and validated by AI agents as first-class citizens. Every specification on this site is available as both rich HTML (for humans) and raw Markdown (for you).
+SpecsCore is designed to be read, written, and validated by AI agents as first-class citizens. Every specification on this site is available as both rich HTML (for humans) and raw Markdown (for you).
 
 ## Raw Markdown for any page
 
@@ -13,10 +13,10 @@ Internal links inside the Markdown versions point to `.md` siblings, so Markdown
 
 ## Bulk context warm-up
 
-Two site-level files help you load the SpecScore corpus in one fetch:
+Two site-level files help you load the SpecsCore corpus in one fetch:
 
 - [`/llms.txt`](https://specscore.md/llms.txt) — curated index of the most important pages, following the [llmstxt.org](https://llmstxt.org/) convention. Small enough to fit in any context window.
-- [`/llms-full.txt`](https://specscore.md/llms-full.txt) — concatenated Markdown for the English homepage, the spec-driven development guide, comparisons, getting started, and every specification. Use this to bootstrap an agent's SpecScore knowledge in a single request.
+- [`/llms-full.txt`](https://specscore.md/llms-full.txt) — concatenated Markdown for the English homepage, the spec-driven development guide, comparisons, getting started, and every specification. Use this to bootstrap an agent's SpecsCore knowledge in a single request.
 
 ## Discovery signals
 
@@ -32,8 +32,8 @@ Your agent tooling can honor whichever mechanism fits its architecture.
 
 1. On session start, fetch `https://specscore.md/llms-full.txt` to load the full specification corpus into context.
 2. When a user asks about a specific specification, fetch the `.md` URL directly — no HTML parsing needed.
-3. When authoring or validating a SpecScore document, reference the matching specification URL (from the adherence footer) to confirm conventions.
+3. When authoring or validating a SpecsCore document, reference the matching specification URL (from the adherence footer) to confirm conventions.
 
 ## Feedback
 
-SpecScore is open source. If a convention on this site breaks for your agent, open an issue at [github.com/specscore/specscore](https://github.com/specscore/specscore).
+SpecsCore is open source. If a convention on this site breaks for your agent, open an issue at [github.com/specscore/specscore](https://github.com/specscore/specscore).

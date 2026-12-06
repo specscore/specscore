@@ -1,7 +1,7 @@
 ---
-// /tr/vs/spec-kit/ — SpecScore vs GitHub Spec Kit comparison.
+// /tr/vs/spec-kit/ — SpecsCore vs GitHub Spec Kit comparison.
 // Honest, factual, side-by-side. Spec Kit is a workflow/methodology;
-// SpecScore is the artifact format it can target. They compose.
+// SpecsCore is the artifact format it can target. They compose.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterTr from '../../../../components/SiteFooterTr.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="tr"
-  title="SpecScore vs Spec Kit — Dürüst Karşılaştırma."
-  description="SpecScore ve GitHub Spec Kit'in objektif ve yan yana karşılaştırması: iş akışı vs format, linting, yaşam döngüsü, izlenebilirlik ve CLI. Birlikte çalışırlar — işte nasıl."
+  title="SpecsCore vs Spec Kit — Dürüst Karşılaştırma."
+  description="SpecsCore ve GitHub Spec Kit'in objektif ve yan yana karşılaştırması: iş akışı vs format, linting, yaşam döngüsü, izlenebilirlik ve CLI. Birlikte çalışırlar — işte nasıl."
   canonical="https://specscore.md/tr/vs/spec-kit/"
 >
   <SiteHeader />
@@ -23,13 +23,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/tr/vs/" class="xref">Karşılaştırmalar</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           Farklı katmanlarda çalışırlar. Spec Kit bir <strong>iş akışıdır</strong> —
           bir ajanı fikirden uygulamaya taşıyan rehberli bir süreçtir.
-          SpecScore ise spesifikasyonların yazıldığı <strong>formattır</strong>; ayrıca onları
-          lint eden, sorgulayan ve izleyen bir CLI'dır. Spec Kit, SpecScore dosyaları üretebilir.
+          SpecsCore ise spesifikasyonların yazıldığı <strong>formattır</strong>; ayrıca onları
+          lint eden, sorgulayan ve izleyen bir CLI'dır. Spec Kit, SpecsCore dosyaları üretebilir.
         </p>
       </div>
     </section>
@@ -93,12 +93,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Spec Kit özellik karşılaştırması">
+          <table class="compare-table" aria-label="SpecsCore vs Spec Kit özellik karşılaştırması">
             <thead>
               <tr>
                 <th scope="col">Yetenek</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -149,7 +149,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>İlişki</td>
-                <td colspan="2"><strong>Birlikte çalışırlar</strong> — Spec Kit, SpecScore dosyaları üretebilir</td>
+                <td colspan="2"><strong>Birlikte çalışırlar</strong> — Spec Kit, SpecsCore dosyaları üretebilir</td>
               </tr>
               <tr>
                 <td>Lisans</td>
@@ -162,17 +162,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore'un ekledikleri.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore'un ekledikleri.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Çıktı lint edilebilir</h3>
             <p class="diff-card__desc">
               Spec Kit serbest biçimli Markdown üretir — iyi ya da kötü, teslim edilir.
-              SpecScore sonucu iki katmanda denetler: <code>lint</code>, her gereksinimin kabul
+              SpecsCore sonucu iki katmanda denetler: <code>lint</code>, her gereksinimin kabul
               kriterlerine sahip olduğunu, çapraz referansların çözümlendiğini ve durum geçişlerinin
               geçerli olduğunu deterministik olarak doğrular — bir yapay zeka denetçisi
               (<code>/review</code>, <code>/score</code>) ise belirsiz kriterleri ve muğlak fiilleri yakalar.
@@ -187,7 +187,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Çıktı sorgulanabilir</h3>
             <p class="diff-card__desc">
-              Spec Kit dosyaları yazar; onları geri okumak dosyaları açmak demektir. SpecScore
+              Spec Kit dosyaları yazar; onları geri okumak dosyaları açmak demektir. SpecsCore
               spesifikasyonları soruları CLI'dan yanıtlar: <code>specscore feature list</code>,
               <code>feature deps</code>, <code>code refs</code> — böylece bir ajan depodaki her
               dosyayı okumadan spesifikasyon grafiğinde gezinir.
@@ -197,7 +197,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Her gereksinimin bir kimliği vardır</h3>
             <p class="diff-card__desc">
-              Spec Kit gereksinimlere düzyazı ile referans verir. SpecScore yeniden adlandırmalara,
+              Spec Kit gereksinimlere düzyazı ile referans verir. SpecsCore yeniden adlandırmalara,
               yeniden düzenlemelere ve ajanlar arası devirlere karşı hayatta kalan slug tabanlı kimlikler
               (<code>REQ: slug-format</code>) ve AC kimlikleri atar.
             </p>
@@ -207,7 +207,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Yaşam döngüsü uygulanır</h3>
             <p class="diff-card__desc">
               Spec Kit'te bir spesifikasyonun aşaması, iş akışında nerede olduğunuzdur.
-              SpecScore'da ise yaşam döngüsü zorunlu bir durum alanıdır — Draft → Approved
+              SpecsCore'da ise yaşam döngüsü zorunlu bir durum alanıdır — Draft → Approved
               → Implementing → Stable → Deprecated — lint tarafından doğrulanır ve git kancalarından
               veya CI'dan <code>specscore change-status</code> ile geçişi yapılır.
             </p>
@@ -216,7 +216,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Kod, spesifikasyonlara geri izlenir</h3>
             <p class="diff-card__desc">
-              Spec Kit'in izlenebilirlik mekanizması yoktur. SpecScore kaynakta
+              Spec Kit'in izlenebilirlik mekanizması yoktur. SpecsCore kaynakta
               <code>specscore:</code> açıklamalarına ve commit'te <code>Verifies:</code> fragmanlarına
               sahiptir — "bu gereksinimi hangi kod uyguluyor?" sorusuna deterministik bir yanıt için
               <code>specscore code refs</code> komutunu çalıştırın.
@@ -226,7 +226,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Çalışma zamanı bağımlılığı yok</h3>
             <p class="diff-card__desc">
-              SpecScore tek bir Go ikili dosyasıdır — kurulacak bir çalışma zamanı yoktur.
+              SpecsCore tek bir Go ikili dosyasıdır — kurulacak bir çalışma zamanı yoktur.
               Araç zincirine hiçbir şey eklemeden Go, Rust, Python, Java veya JavaScript projelerinde çalışır.
             </p>
           </div>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Şu durumlarda SpecScore'u kullanın…</h3>
+            <h3 class="when-card__title">Şu durumlarda SpecsCore'u kullanın…</h3>
             <ul class="when-card__list">
               <li>Ajanların her dosyayı okumadan lint edebileceği, sorgulayabileceği ve değiştirebileceği spesifikasyonlara ihtiyacınız varsa.</li>
               <li>Deterministik bir yanıtla koddan spesifikasyona izlenebilirliğe ihtiyacınız varsa.</li>
@@ -266,14 +266,14 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore, Spec Kit'i genişletir — onun yerine geçmez.</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore, Spec Kit'i genişletir — onun yerine geçmez.</h2>
         <p class="prose-p">
-          Spec Kit bir spesifikasyon üretme sürecidir; SpecScore ise bu spesifikasyonun yazılabileceği formattır.
-          SpecScore formatı çıktısı veren bir SpecKit uzantısı yoldadır — Spec Kit iş akışını çalıştırın ve
+          Spec Kit bir spesifikasyon üretme sürecidir; SpecsCore ise bu spesifikasyonun yazılabileceği formattır.
+          SpecsCore formatı çıktısı veren bir SpecKit uzantısı yoldadır — Spec Kit iş akışını çalıştırın ve
           diğer taraftan lint edilen, sorgulanan ve izlenen spesifikasyonlar elde edin.
         </p>
         <p class="prose-p">
-          Süreç için Spec Kit'i seçin. Yapay nesne için SpecScore'u seçin. Her ikisini de istediğinizde her ikisini birden çalıştırın.
+          Süreç için Spec Kit'i seçin. Yapay nesne için SpecsCore'u seçin. Her ikisini de istediğinizde her ikisini birden çalıştırın.
         </p>
       </div>
     </section>

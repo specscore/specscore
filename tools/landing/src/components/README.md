@@ -8,12 +8,12 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `Hero.astro` | 1 | Hero — headline, subhead, CTAs, score illustration. |
 | `FilmEmbed.astro` | — | Click-to-load product film, shown in the hero's right column under a smaller hero illustration on the English and Russian pages (other locales show the full-size illustration only). Copy lives in `Hero.astro` / `HeroRu.astro`; styles in `global.css`. |
 | `Problem.astro` | 2 | The Problem — only section in technical-but-warm voice. |
-| `WhatSpecScoreIs.astro` | 3 | Format definition + hierarchy SVG + example spec block. |
+| `WhatSpecsCoreIs.astro` | 3 | Format definition + hierarchy SVG + example spec block. |
 | `LinterDemo.astro` | 4 | Terminal block. Green/red marks match the hero illustration. |
 | `WhatShips.astro` | 5 | Two cards: format + linter, with wireframe icons. |
 | `ToolAgnostic.astro` | 6 | Short pivot. No logos. |
 | `Quickstart.astro` | 7 | Tabbed install (auto-detect Win/macOS-Linux) + lint demo. |
-| `Ecosystem.astro` | 8 | Three quiet cards: Rehearse, SpecScore Studio, Synchestra (alphabetical). |
+| `Ecosystem.astro` | 8 | Three quiet cards: Rehearse, SpecsCore Studio, Synchestra (alphabetical). |
 | `FinalCta.astro` | 9 | "Specs that pass." headline + Star + Read the docs. |
 | `SiteFooter.astro` | — | Four-column footer. |
 | `CompareArticle.astro` | — | Shared structure for a `/vs/` article. Copy comes from `src/content/compare/`. |

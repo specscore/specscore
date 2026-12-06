@@ -1,6 +1,6 @@
 # Superpowers Docs
 
-Documentation related to Superpowers integration with SpecScore.
+Documentation related to Superpowers integration with SpecsCore.
 
 ## Contents
 

@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Claude Code の仕様駆動開発と Cursor の仕様 | SpecScore',
+  metaTitle: 'Claude Code の仕様駆動開発と Cursor の仕様 | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development：Cursor specs を SpecScore の機能に保ち、エージェントのループと継続的インテグレーション（CI）で specscore spec lint を実行する。',
+    'Claude Code spec-driven development：Cursor specs を SpecsCore の機能に保ち、エージェントのループと継続的インテグレーション（CI）で specscore spec lint を実行する。',
   h1: 'Claude Code と Cursor による仕様駆動開発',
   updated: '最終更新: 2026年11月6日',
   breadcrumb: '記事',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     ' ファイルとして置かれるエディタです。',
     t('仕様駆動開発', agentsHref.sdd),
     '（SDD、spec-driven development）は、コードより前に仕様を書き、仕様を真実の源として扱うやり方です。製品要求文書（PRD、product requirements document）は、作業をタスクに分ける前に、問題と範囲を述べる散文です。',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     ' では、',
     t('機能仕様', agentsHref.feature),
     'は製品の1つの能力のためのファイルであり、',
@@ -80,7 +80,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI の README', agentsHref.cliReadme, 'us'),
       ' は、',
       { c: 'specscore agent setup' },
-      ' が各エージェントの指示ファイルを書き、そのエージェントにスキルのディレクトリがある場合は SpecScore のスキルバンドルをそこへコピーする、と言います。コマンドは、',
+      ' が各エージェントの指示ファイルを書き、そのエージェントにスキルのディレクトリがある場合は SpecsCore のスキルバンドルをそこへコピーする、と言います。コマンドは、',
       { c: '--force' },
       ' を渡さない限り、既存のファイルをスキップします。契約は ',
       t('agent-setup 機能', agentsHref.agentSetup, 'us'),
@@ -319,7 +319,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       ' と ',
       { c: 'specstudio:specify' },
-      ' を詳しく文書化しています。それらのスキルは SpecScore の成果物を書きます。',
+      ' を詳しく文書化しています。それらのスキルは SpecsCore の成果物を書きます。',
       { c: 'specscore spec lint' },
       ' を置き換えません。',
     ],
@@ -362,7 +362,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'openspec validate' },
       ' を、その ',
       t('CLI リファレンス', agentsHref.openSpecCli, 'them'),
-      ' で文書化しています。そのコマンドは OpenSpec の変更と仕様の構造を検査します。SpecScore の ',
+      ' で文書化しています。そのコマンドは OpenSpec の変更と仕様の構造を検査します。SpecsCore の ',
       { c: '### AC:' },
       ' 見出しは検査しません。',
     ],
@@ -374,7 +374,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      ' は、段階が Markdown の成果物を書くエージェントのワークフローを述べています。その文書のホームは、CI で SpecScore の機能 README をリントするコマンドを述べていません。',
+      ' は、段階が Markdown の成果物を書くエージェントのワークフローを述べています。その文書のホームは、CI で SpecsCore の機能 README をリントするコマンドを述べていません。',
     ],
   ],
   faqTitle: 'よくある質問',
@@ -382,7 +382,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: 'Claude Code の仕様駆動開発とは何ですか？',
       a: [
-        'Claude Code がコードを書く前に SpecScore の機能を書き、それから ',
+        'Claude Code がコードを書く前に SpecsCore の機能を書き、それから ',
         { c: 'CLAUDE.md' },
         ' を、その機能を指す指示ファイルとして保つことです。機能は要件（REQ）と受け入れ基準（AC）を持ちます。',
         { c: 'specscore spec lint' },
@@ -515,7 +515,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: 'Claude Code と Cursor による仕様駆動開発',
   summary:
-    'Claude Code spec-driven development と Cursor の仕様。SpecScore の機能に属するもの、specscore agent setup が書くもの、そして specscore spec lint がループと継続的インテグレーション（CI）でどう実行されるか。',
+    'Claude Code spec-driven development と Cursor の仕様。SpecsCore の機能に属するもの、specscore agent setup が書くもの、そして specscore spec lint がループと継続的インテグレーション（CI）でどう実行されるか。',
 };
 
 export const relatedLabel = 'Claude Code と Cursor による仕様駆動開発';

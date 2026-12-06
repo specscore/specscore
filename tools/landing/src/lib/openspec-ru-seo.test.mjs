@@ -9,13 +9,13 @@ const landingSrc = join(here, '..');
 
 const ALT_TITLE = 'Аналоги OpenSpec: 7 инструментов SDD в сравнении';
 const ALT_DESCRIPTION =
-  'Аналоги OpenSpec: сравнение SpecScore, Spec Kit, Kiro, BMAD, Tessl, Task Master AI и Markdown по формату, проверке спецификаций в CI и лицензии.';
-const VS_TITLE = 'SpecScore vs OpenSpec: что такое OpenSpec';
+  'Аналоги OpenSpec: сравнение SpecsCore, Spec Kit, Kiro, BMAD, Tessl, Task Master AI и Markdown по формату, проверке спецификаций в CI и лицензии.';
+const VS_TITLE = 'SpecsCore vs OpenSpec: что такое OpenSpec';
 const VS_DESCRIPTION =
-  'Что такое OpenSpec? Сравнение SpecScore и OpenSpec на русском: формат, проверка спецификаций, жизненный цикл и агенты.';
+  'Что такое OpenSpec? Сравнение SpecsCore и OpenSpec на русском: формат, проверка спецификаций, жизненный цикл и агенты.';
 const HUB_DESCRIPTION =
   'Статьи об аналогах инструментов разработки по спецификациям: OpenSpec, Spec Kit, Kiro, Tessl, BMAD Method, Task Master AI, Datarim и CodeSpeak.';
-const GENERIC_RU_TITLE = 'Аналоги ${target.name} в 2026: SpecScore и другие';
+const GENERIC_RU_TITLE = 'Аналоги ${target.name} в 2026: SpecsCore и другие';
 
 function read(path) {
   return readFileSync(path, 'utf8');
@@ -38,7 +38,7 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(alt, new RegExp(`h1: '${ALT_TITLE}'`));
     assert.match(alt, new RegExp(`description: '${ALT_DESCRIPTION}'`));
     // English copy is unchanged.
-    assert.match(alt, /title: 'OpenSpec Alternatives in 2026: SpecScore, Spec Kit, Kiro and more'/);
+    assert.match(alt, /title: 'OpenSpec Alternatives in 2026: SpecsCore, Spec Kit, Kiro and more'/);
     assert.match(alt, /h1: 'OpenSpec alternatives in 2026'/);
   });
 
@@ -57,7 +57,7 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(alt, /q: 'OpenSpec vs Spec Kit: в чём разница\?'/);
     assert.match(alt, /q: 'Что такое OpenSpec\?'/);
     assert.match(alt, /q: 'Какие есть аналоги OpenSpec\?'/);
-    assert.match(alt, /q: 'Чем SpecScore отличается от OpenSpec\?'/);
+    assert.match(alt, /q: 'Чем SpecsCore отличается от OpenSpec\?'/);
     assert.match(alt, /q: 'Бесплатен ли OpenSpec, и какая у него лицензия\?'/);
     assert.match(alt, /href\.openSpecRepo/);
     assert.match(alt, /href\.openSpecLicense/);
@@ -73,7 +73,7 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(vs, new RegExp(`description="${escape(VS_DESCRIPTION)}"`));
     assert.doesNotMatch(vs, /title="[^"]*аналог/i);
     assert.doesNotMatch(vs, /description="[^"]*альтернатив/i);
-    assert.match(vs, /SpecScore vs OpenSpec: что такое OpenSpec/);
+    assert.match(vs, /SpecsCore vs OpenSpec: что такое OpenSpec/);
     assert.match(vs, /href="\/ru\/alternatives\/openspec\/"/);
     assert.match(vs, /Полный список аналогов OpenSpec/);
   });
@@ -83,8 +83,8 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(hub, new RegExp(`'${HUB_DESCRIPTION}'`));
     assert.match(hub, /title = ru\s*\? 'Аналоги инструментов разработки по спецификациям \(2026\)'/);
     assert.doesNotMatch(hub, /'Аналоги OpenSpec, Spec Kit/);
-    assert.match(competitors, /Аналоги \$\{target\.name\} в 2026: SpecScore и другие/);
-    assert.doesNotMatch(competitors, /Аналоги \$\{target\.name\} в 2026: SpecScore, OpenSpec и другие/);
+    assert.match(competitors, /Аналоги \$\{target\.name\} в 2026: SpecsCore и другие/);
+    assert.doesNotMatch(competitors, /Аналоги \$\{target\.name\} в 2026: SpecsCore, OpenSpec и другие/);
     assert.match(competitors, /!\(ru && id === 'openspec'\)/);
     assert.match(competitors, /slug === 'bmad-method' && ru/);
     assert.match(competitors, /href="\/ru\/alternatives\/openspec\/"/);

@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Spezifikationsgetriebene Entwicklung mit Claude Code und Cursor | SpecScore',
+  metaTitle: 'Spezifikationsgetriebene Entwicklung mit Claude Code und Cursor | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development: halte Cursor specs in einem SpecScore-Feature, und führe specscore spec lint in der Agentenschleife und in der kontinuierlichen Integration (CI) aus.',
+    'Claude Code spec-driven development: halte Cursor specs in einem SpecsCore-Feature, und führe specscore spec lint in der Agentenschleife und in der kontinuierlichen Integration (CI) aus.',
   h1: 'Spezifikationsgetriebene Entwicklung mit Claude Code und Cursor',
   updated: 'Zuletzt aktualisiert: 6. November 2026',
   breadcrumb: 'Artikel',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     '-Dateien liegen. ',
     t('Spezifikationsgetriebene Entwicklung', agentsHref.sdd),
     ' (SDD) ist die Praxis, die Spezifikation vor dem Code zu schreiben und die Spezifikation als Quelle der Wahrheit zu behandeln. Ein Produktanforderungsdokument (PRD) ist die Prosa, die das Problem und den Umfang nennt, bevor die Arbeit in Aufgaben zerlegt wird. In ',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     ' ist eine ',
     t('Feature-Spezifikation', agentsHref.feature),
     ' die Datei für eine Produktfähigkeit, eine ',
@@ -81,7 +81,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI-README', agentsHref.cliReadme, 'us'),
       ' sagt, dass ',
       { c: 'specscore agent setup' },
-      ' die Instruktionsdatei jedes Agenten schreibt und, wo dieser Agent ein Skills-Verzeichnis hat, SpecScore-Skill-Bündel dorthin kopiert. Der Befehl überspringt eine vorhandene Datei, außer du übergibst ',
+      ' die Instruktionsdatei jedes Agenten schreibt und, wo dieser Agent ein Skills-Verzeichnis hat, SpecsCore-Skill-Bündel dorthin kopiert. Der Befehl überspringt eine vorhandene Datei, außer du übergibst ',
       { c: '--force' },
       '. Der Vertrag ist das ',
       t('Feature agent-setup', agentsHref.agentSetup, 'us'),
@@ -321,7 +321,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       ' und ',
       { c: 'specstudio:specify' },
-      ' im Detail. Diese Skills schreiben SpecScore-Artefakte. Sie ersetzen ',
+      ' im Detail. Diese Skills schreiben SpecsCore-Artefakte. Sie ersetzen ',
       { c: 'specscore spec lint' },
       ' nicht.',
     ],
@@ -366,7 +366,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI-Referenz', agentsHref.openSpecCli, 'them'),
       '. Dieser Befehl prüft die Struktur der Änderungen und Spezifikationen von OpenSpec. Er prüft keine Überschrift ',
       { c: '### AC:' },
-      ' von SpecScore.',
+      ' von SpecsCore.',
     ],
     [
       'Das README von ',
@@ -377,7 +377,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      ' beschreibt einen Agenten-Workflow, dessen Phasen Markdown-Artefakte schreiben. Diese Dokumentationsstartseite beschreibt keinen Befehl, der ein SpecScore-Feature-README in CI lintet.',
+      ' beschreibt einen Agenten-Workflow, dessen Phasen Markdown-Artefakte schreiben. Diese Dokumentationsstartseite beschreibt keinen Befehl, der ein SpecsCore-Feature-README in CI lintet.',
     ],
   ],
   faqTitle: 'FAQ',
@@ -385,7 +385,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: 'Was ist Claude Code spec-driven development?',
       a: [
-        'Es ist, das SpecScore-Feature zu schreiben, bevor Claude Code den Code schreibt, und danach ',
+        'Es ist, das SpecsCore-Feature zu schreiben, bevor Claude Code den Code schreibt, und danach ',
         { c: 'CLAUDE.md' },
         ' als die Instruktionsdatei zu behalten, die auf dieses Feature zeigt. Das Feature enthält die Anforderungen (REQ) und die Akzeptanzkriterien (AC). ',
         { c: 'specscore spec lint' },
@@ -518,7 +518,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: 'Spezifikationsgetriebene Entwicklung mit Claude Code und Cursor',
   summary:
-    'Claude Code spec-driven development und Cursor specs: was in ein SpecScore-Feature gehört, was specscore agent setup schreibt, und wie specscore spec lint in der Schleife und in der kontinuierlichen Integration (continuous integration, CI) läuft.',
+    'Claude Code spec-driven development und Cursor specs: was in ein SpecsCore-Feature gehört, was specscore agent setup schreibt, und wie specscore spec lint in der Schleife und in der kontinuierlichen Integration (continuous integration, CI) läuft.',
 };
 
 export const relatedLabel = 'Spezifikationsgetriebene Entwicklung mit Claude Code und Cursor';

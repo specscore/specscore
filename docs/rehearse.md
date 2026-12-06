@@ -1,6 +1,6 @@
 # Rehearse — in plain language
 
-> The mental model for Rehearse, SpecScore's acceptance-evidence layer. See also [Rehearse vs. Established Testing Frameworks](/rehearse-vs-testing-frameworks) and where Rehearse sits in the [ecosystem](/ecosystem). The runnable spec and code live in the [`specscore-cli`](https://github.com/specscore/specscore-cli) repository.
+> The mental model for Rehearse, SpecsCore's acceptance-evidence layer. See also [Rehearse vs. Established Testing Frameworks](/rehearse-vs-testing-frameworks) and where Rehearse sits in the [ecosystem](/ecosystem). The runnable spec and code live in the [`specscore-cli`](https://github.com/specscore/specscore-cli) repository.
 
 ## What it is
 
@@ -8,7 +8,7 @@
 
 Think of a play. Before opening night, actors do a *dress rehearsal* — they run through the whole thing for real to check it works, not just read the script and assume. Rehearse is that dress rehearsal, but for a command-line program: it takes the promises written about a feature and actually *runs* them to see if they hold.
 
-It's the "prove it" half of SpecScore: don't just *write down* what your software should do — *prove* it does.
+It's the "prove it" half of SpecsCore: don't just *write down* what your software should do — *prove* it does.
 
 Everything on this page is shipped and working today in `specscore-cli` — real executable scenarios, reusable checks, thin acceptance criteria, and a self-hosted CI corpus. Rehearse is still in active **pre-v1** development, so expect the format to keep firming up before a stable release.
 
@@ -138,7 +138,7 @@ A few touches under the hood:
 - **Negative tests are first-class.** Some scenarios exist to prove the tool *rejects* bad input — like the "user denies consent" branch. Marking one `**Expect:** fail` tells Rehearse "this is supposed to fail," so it counts as a pass when it correctly fails.
 - **It's self-hosting.** Rehearse's own features are tested by Rehearse scenarios. It eats its own cooking.
 
-Results can be exported (`--report-out`) and fed back into SpecScore as "verified-behavior" facts — so the spec system *knows*, with evidence, which promises are currently proven.
+Results can be exported (`--report-out`) and fed back into SpecsCore as "verified-behavior" facts — so the spec system *knows*, with evidence, which promises are currently proven.
 
 ## What it does *not* do — and why
 

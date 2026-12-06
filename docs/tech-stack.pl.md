@@ -1,6 +1,6 @@
-# Technologie stojące za SpecScore
+# Technologie stojące za SpecsCore
 
-Stos technologiczny to zestaw narzędzi używanych do budowy i działania produktu. SpecScore jest otwartym formatem Markdown i YAML dla specyfikacji oprogramowania; ta witryna udostępnia je ludziom i narzędziom.
+Stos technologiczny to zestaw narzędzi używanych do budowy i działania produktu. SpecsCore jest otwartym formatem Markdown i YAML dla specyfikacji oprogramowania; ta witryna udostępnia je ludziom i narzędziom.
 
 ## Ta witryna
 
@@ -8,11 +8,11 @@ Mały generator w Node.js tworzy dokumentację HTML i stabilną bajtowo kopię M
 
 ## Produkt
 
-[Format SpecScore](https://github.com/specscore/specscore) przechowuje funkcje, wymagania, plany i kryteria akceptacji jako wersjonowane pliki; specyfikacja i dokumentacja używają licencji [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). Osobne [referencyjne CLI](https://github.com/specscore/specscore-cli) sprawdza i przegląda te pliki na licencji [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+[Format SpecsCore](https://github.com/specscore/specscore) przechowuje funkcje, wymagania, plany i kryteria akceptacji jako wersjonowane pliki; specyfikacja i dokumentacja używają licencji [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). Osobne [referencyjne CLI](https://github.com/specscore/specscore-cli) sprawdza i przegląda te pliki na licencji [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Nasze narzędzia tutaj
 
-Używamy CLI SpecScore do sprawdzania drzewa specyfikacji w tym repozytorium. Generator witryny udostępnia te same źródła Markdown jako HTML i surowe pliki, przydatne czytelnikom i agentom.
+Używamy CLI SpecsCore do sprawdzania drzewa specyfikacji w tym repozytorium. Generator witryny udostępnia te same źródła Markdown jako HTML i surowe pliki, przydatne czytelnikom i agentom.
 
 ## Powiązane projekty
 

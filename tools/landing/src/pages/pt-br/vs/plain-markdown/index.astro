@@ -1,5 +1,5 @@
 ---
-// /pt-br/vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (pt-br).
+// /pt-br/vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (pt-br).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterPtBr from '../../../../components/SiteFooterPtBr.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="pt-BR"
-  title="SpecScore vs Plain Markdown — Comparação honesta."
-  description="Uma comparação factual entre o SpecScore e o padrão: Markdown ad-hoc, Notion e tickets do Jira. O mesmo Markdown, mais estrutura que agentes podem fazer lint, consultar e rastrear."
+  title="SpecsCore vs Plain Markdown — Comparação honesta."
+  description="Uma comparação factual entre o SpecsCore e o padrão: Markdown ad-hoc, Notion e tickets do Jira. O mesmo Markdown, mais estrutura que agentes podem fazer lint, consultar e rastrear."
   canonical="https://specscore.md/pt-br/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/pt-br/vs/" class="xref">Comparações</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           A maioria dos times já tem "especificações" — como Markdown ad-hoc numa
           pasta de docs, páginas do Notion ou tickets do Jira. É gratuito, já está
-          lá e funciona. O SpecScore é o <strong>mesmo Markdown</strong>, mais a
+          lá e funciona. O SpecsCore é o <strong>mesmo Markdown</strong>, mais a
           estrutura que um agente de IA pode fazer lint, consultar e rastrear de
           volta ao código.
         </p>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>É Markdown nos dois casos — texto puro, legível por humanos, amigável a diffs.</li>
           <li>As especificações podem viver no repositório, versionadas e revisadas em PRs.</li>
           <li>Sem formato proprietário, sem lock-in — você pode ler em qualquer editor.</li>
-          <li>Você continua escrevendo prosa; o SpecScore adiciona estrutura ao redor dela, não no lugar dela.</li>
+          <li>Você continua escrevendo prosa; o SpecsCore adiciona estrutura ao redor dela, não no lugar dela.</li>
         </ul>
       </div>
     </section>
@@ -75,8 +75,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <div class="credit-card">
           <h3 class="credit-card__title">Universalmente portável</h3>
           <p class="credit-card__desc">
-            Plain Markdown abre em qualquer lugar e sobrevive a qualquer ferramenta. O SpecScore é construído sobre
-            exatamente essa propriedade — é por isso que o SpecScore também é Markdown, não um banco de dados.
+            Plain Markdown abre em qualquer lugar e sobrevive a qualquer ferramenta. O SpecsCore é construído sobre
+            exatamente essa propriedade — é por isso que o SpecsCore também é Markdown, não um banco de dados.
           </p>
         </div>
       </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Comparação de funcionalidades SpecScore vs Plain Markdown">
+          <table class="compare-table" aria-label="Comparação de funcionalidades SpecsCore vs Plain Markdown">
             <thead>
               <tr>
                 <th scope="col">Capacidade</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,10 +161,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Onde o SpecScore vai além.</h2>
+        <h2 id="further-title" class="section-title">Onde o SpecsCore vai além.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -172,7 +172,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               Com especificações em formato livre, toda interação com o agente começa com interpretação —
               "o login deveria funcionar" é um cara ou coroa entre o certo e o plausível-mas-errado.
-              O <code>lint</code> do SpecScore sinaliza o verbo vago e o critério de aceitação
+              O <code>lint</code> do SpecsCore sinaliza o verbo vago e o critério de aceitação
               ausente antes que um agente aja sobre ele.
             </p>
             <div class="diff-card__example">
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">O código rastreia de volta à especificação</h3>
             <p class="diff-card__desc">
-              Documentos simples não têm vínculo com o código que os implementa. O SpecScore adiciona
+              Documentos simples não têm vínculo com o código que os implementa. O SpecsCore adiciona
               anotações de origem <code>specscore:</code> e trailers de commit <code>Verifies:</code> —
               o <code>specscore code refs</code> responde "qual código
               implementa este requisito?" de forma determinística.
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Agentes consultam, em vez de reler</h3>
             <p class="diff-card__desc">
               Numa pasta de docs, achar "o que está em andamento?" significa abrir arquivos.
-              No SpecScore, é <code>specscore feature list</code> — o grafo de especificações
+              No SpecsCore, é <code>specscore feature list</code> — o grafo de especificações
               responde pelo CLI, então agentes não queimam contexto relendo o repositório.
             </p>
           </div>
@@ -248,7 +248,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Use o SpecScore quando…</h3>
+            <h3 class="when-card__title">Use o SpecsCore quando…</h3>
             <ul class="when-card__list">
               <li>Um agente de IA constrói a partir da especificação — ambiguidade vira código errado.</li>
               <li>Múltiplos agentes ou pessoas dependem dos mesmos requisitos.</li>
@@ -267,12 +267,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Promova as especificações que você já tem.</h2>
         <p class="prose-p">
           Você não converte o seu backlog nem muda as suas ferramentas. Escolha a sua próxima feature,
-          escreva uma especificação SpecScore para ela e rode <code>specscore lint</code> — veja se ela
+          escreva uma especificação SpecsCore para ela e rode <code>specscore lint</code> — veja se ela
           pega algo que o seu ticket deixou passar. Adicione anotações <code>specscore:</code>
           quando implementá-la. Expanda para o próximo sprint só se ajudou.
         </p>
         <p class="prose-p">
-          Plain Markdown é a rampa de entrada. O SpecScore é para onde ele cresce.
+          Plain Markdown é a rampa de entrada. O SpecsCore é para onde ele cresce.
         </p>
       </div>
     </section>

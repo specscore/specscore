@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Alternativa a Tessl: SpecScore e lo spec as source.',
+  metaTitle: 'Alternativa a Tessl: SpecsCore e lo spec as source.',
   metaDescription:
-    'SpecScore rispetto a Tessl. Tessl è una piattaforma di skill per agenti; il suo tile e il saggio del 2025 trattano la specifica come fonte. SpecScore fa il lint di un formato portabile nella CI. Verificato il 30 ottobre 2026.',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore rispetto a Tessl. Tessl è una piattaforma di skill per agenti; il suo tile e il saggio del 2025 trattano la specifica come fonte. SpecsCore fa il lint di un formato portabile nella CI. Verificato il 30 ottobre 2026.',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: 'Sviluppo guidato dalle specifiche', href: '/it/spec-driven-development/' },
     ' (SDD) significa che la specifica del comportamento previsto si scrive prima del codice. ',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     ' (Tessl AI Ltd) è, al 30 ottobre 2026, una piattaforma di abilitazione degli agenti: un registro e un piano di controllo per le skill, le regole e i plugin che gli agenti di programmazione caricano. «Spec as source» è l’affermazione più forte del ',
     { a: 'saggio del giugno 2025', href: essay, kind: 'them' },
     ' di Tessl: la specifica è l’artefatto che dura, e il codice ne deriva. ',
-    { a: 'SpecScore', href: '/it/' },
+    { a: 'SpecsCore', href: '/it/' },
     ' è un formato di file ',
     { a: 'a codice aperto', href: repo, kind: 'us' },
     ' per quella specifica, controllato da un’',
@@ -76,8 +76,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '«Spec as source» è il saggio di Tessl. Il tile è un pacchetto di skill sopra la piattaforma di oggi. SpecScore è un formato con un linter versionato.',
-  tableLabel: 'Confronto delle funzionalità SpecScore vs Tessl',
+  tableNote: '«Spec as source» è il saggio di Tessl. Il tile è un pacchetto di skill sopra la piattaforma di oggi. SpecsCore è un formato con un linter versionato.',
+  tableLabel: 'Confronto delle funzionalità SpecsCore vs Tessl',
   rows: [
     {
       cap: 'Ruolo principale',
@@ -105,7 +105,7 @@ export const tessl: ComparePage = {
       them: ['Script shell distribuiti con il tile, per il frontmatter e i link di quel tile'],
       us: [
         { s: 'specscore spec lint' },
-        ' sul formato SpecScore, nella CI di questo repository. ',
+        ' sul formato SpecsCore, nella CI di questo repository. ',
         { c: '/score' },
         ' è una valutazione IA manuale.',
       ],
@@ -141,7 +141,7 @@ export const tessl: ComparePage = {
       body: [
         'Gli script shell del tile controllano i file ',
         { c: '.spec.md' },
-        ' che quel tile ha chiesto all’agente di scrivere. SpecScore controlla un formato documentato su questo sito. ',
+        ' che quel tile ha chiesto all’agente di scrivere. SpecsCore controlla un formato documentato su questo sito. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' installa una release fissata di ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -155,7 +155,7 @@ export const tessl: ComparePage = {
     {
       title: 'Tieni il codice in entrambi i casi — il saggio va oltre',
       body: [
-        'Il saggio del 2025 dice che il codice andrebbe rigenerato dalla specifica. Il tile, sulla pagina letta il 30 ottobre 2026, fa implementare l’agente rispetto a una specifica approvata e non descrive un compilatore che sostituisca il tuo albero dei sorgenti. SpecScore non ti toglie mai il codice. La specifica è il contratto revisionato; il codice resta tuo.',
+        'Il saggio del 2025 dice che il codice andrebbe rigenerato dalla specifica. Il tile, sulla pagina letta il 30 ottobre 2026, fa implementare l’agente rispetto a una specifica approvata e non descrive un compilatore che sostituisca il tuo albero dei sorgenti. SpecsCore non ti toglie mai il codice. La specifica è il contratto revisionato; il codice resta tuo.',
       ],
     },
     {
@@ -165,7 +165,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' e ',
         { c: '[@test]' },
-        '. SpecScore nomina il requisito ',
+        '. SpecsCore nomina il requisito ',
         { c: 'REQ: slug' },
         ' così un piano, un’attività e un trailer di commit possono citarlo dopo che i file si sono spostati.',
       ],
@@ -185,10 +185,10 @@ export const tessl: ComparePage = {
   bridgeTitle: 'Spec as source, e una specifica che si può sottoporre a lint.',
   bridge: [
     [
-      'Il saggio di Tessl ha ragione: un PRD invecchiato perde rispetto al codice. Un controllo di formato è il modo in cui la specifica resta ciò di cui ti fidi. SpecScore non genera la tua applicazione dalla specifica. Fa fallire la specifica nella CI quando la struttura, i link o lo stato sono sbagliati.',
+      'Il saggio di Tessl ha ragione: un PRD invecchiato perde rispetto al codice. Un controllo di formato è il modo in cui la specifica resta ciò di cui ti fidi. SpecsCore non genera la tua applicazione dalla specifica. Fa fallire la specifica nella CI quando la struttura, i link o lo stato sono sbagliati.',
     ],
     [
-      'Usa Tessl se vuoi la piattaforma e il tile. Usa SpecScore se l’artefatto in git è ciò che la pull request deve dimostrare.',
+      'Usa Tessl se vuoi la piattaforma e il tile. Usa SpecsCore se l’artefatto in git è ciò che la pull request deve dimostrare.',
     ],
   ],
   sources: [

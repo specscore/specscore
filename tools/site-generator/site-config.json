@@ -3,7 +3,7 @@
     {
       "source": "spec/README.md",
       "slug": "index",
-      "title": "SpecScore",
+      "title": "SpecsCore",
       "nav": false,
       "navLabel": "Home",
       "navOrder": 0
@@ -17,7 +17,7 @@
       "navGroup": "Specification",
       "navOrder": 1,
       "llmsGroup": "Overview",
-      "llmsDescription": "Navigable index of all SpecScore specifications with status and one-line descriptions.",
+      "llmsDescription": "Navigable index of all SpecsCore specifications with status and one-line descriptions.",
       "llmsFull": true
     },
     {
@@ -88,7 +88,7 @@
       "navGroup": "Specification",
       "navOrder": 5.7,
       "llmsGroup": "Guides",
-      "llmsDescription": "One login feature walked through SpecScore's full artifact model — Idea (and a draft sibling), nested Features tree, Decision, Change Request/proposal, thin ACs, and Rehearse proof."
+      "llmsDescription": "One login feature walked through SpecsCore's full artifact model — Idea (and a draft sibling), nested Features tree, Decision, Change Request/proposal, thin ACs, and Rehearse proof."
     },
     {
       "source": "docs/lessons.md",
@@ -110,7 +110,7 @@
       "navGroup": "Specification",
       "navOrder": 6,
       "llmsGroup": "Specifications",
-      "llmsDescription": "Repo-level SpecScore configuration in `specscore.yaml` — project identity, modules, studio settings, publication policy, related projects.",
+      "llmsDescription": "Repo-level SpecsCore configuration in `specscore.yaml` — project identity, modules, studio settings, publication policy, related projects.",
       "llmsFull": true
     },
     {
@@ -134,7 +134,7 @@
       "navGroup": "Specification",
       "navOrder": 8,
       "llmsGroup": "Specifications",
-      "llmsDescription": "Architecture Decision Records (ADRs) adapted to SpecScore conventions. Durable, lintable records of choices made between options — immutable once accepted, superseded never rewritten.",
+      "llmsDescription": "Architecture Decision Records (ADRs) adapted to SpecsCore conventions. Durable, lintable records of choices made between options — immutable once accepted, superseded never rewritten.",
       "llmsFull": true
     },
     {
@@ -221,64 +221,64 @@
     {
       "source": "docs/for/developers.md",
       "slug": "for/developers",
-      "title": "SpecScore for Developers",
+      "title": "SpecsCore for Developers",
       "nav": true,
       "navLabel": "Developers",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 10
     },
     {
       "source": "docs/for/product-owners.md",
       "slug": "for/product-owners",
-      "title": "SpecScore for Product Owners",
+      "title": "SpecsCore for Product Owners",
       "nav": true,
       "navLabel": "Product Owners",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 11
     },
     {
       "source": "docs/for/business-analysts.md",
       "slug": "for/business-analysts",
-      "title": "SpecScore for Business Analysts",
+      "title": "SpecsCore for Business Analysts",
       "nav": true,
       "navLabel": "Business Analysts",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 12
     },
     {
       "source": "docs/for/qas.md",
       "slug": "for/qas",
-      "title": "SpecScore for QAs",
+      "title": "SpecsCore for QAs",
       "nav": true,
       "navLabel": "QAs",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 13
     },
     {
       "source": "docs/for/project-managers.md",
       "slug": "for/project-managers",
-      "title": "SpecScore for Project Managers",
+      "title": "SpecsCore for Project Managers",
       "nav": true,
       "navLabel": "Project Managers",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 14
     },
     {
       "source": "docs/for/architects.md",
       "slug": "for/architects",
-      "title": "SpecScore for Architects",
+      "title": "SpecsCore for Architects",
       "nav": true,
       "navLabel": "Architects",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 15
     },
     {
       "source": "docs/for/ai-agents.md",
       "slug": "for/ai-agents",
-      "title": "SpecScore for AI Agents",
+      "title": "SpecsCore for AI Agents",
       "nav": true,
       "navLabel": "AI Agents",
-      "navGroup": "SpecScore for",
+      "navGroup": "SpecsCore for",
       "navOrder": 16
     },
     {
@@ -308,7 +308,7 @@
       "navGroup": "Resources",
       "navOrder": 20.3,
       "llmsGroup": "Guides",
-      "llmsDescription": "Plain-language explanation of Rehearse, SpecScore's acceptance-evidence layer: what it does, how scenarios run, what it deliberately does not do, and why."
+      "llmsDescription": "Plain-language explanation of Rehearse, SpecsCore's acceptance-evidence layer: what it does, how scenarios run, what it deliberately does not do, and why."
     },
     {
       "source": "docs/rehearse-vs-testing-frameworks.md",
@@ -324,28 +324,28 @@
     {
       "source": "docs/tech-stack.en.md",
       "slug": "about/tech-stack",
-      "title": "SpecScore tech stack",
+      "title": "SpecsCore tech stack",
       "locale": "en",
       "nav": true,
       "navLabel": "Tech stack",
       "navGroup": "Resources",
       "navOrder": 22,
       "llmsGroup": "About",
-      "llmsDescription": "How the SpecScore website, Markdown format, CLI, and related projects fit together."
+      "llmsDescription": "How the SpecsCore website, Markdown format, CLI, and related projects fit together."
     },
-    { "source": "docs/tech-stack.es.md", "slug": "es/about/tech-stack", "title": "Tecnologías de SpecScore", "locale": "es", "nav": false },
-    { "source": "docs/tech-stack.de.md", "slug": "de/about/tech-stack", "title": "Technologie von SpecScore", "locale": "de", "nav": false },
-    { "source": "docs/tech-stack.fr.md", "slug": "fr/about/tech-stack", "title": "Technologies de SpecScore", "locale": "fr", "nav": false },
-    { "source": "docs/tech-stack.it.md", "slug": "it/about/tech-stack", "title": "Tecnologie di SpecScore", "locale": "it", "nav": false },
-    { "source": "docs/tech-stack.pl.md", "slug": "pl/about/tech-stack", "title": "Technologie SpecScore", "locale": "pl", "nav": false },
-    { "source": "docs/tech-stack.pt-br.md", "slug": "pt-br/about/tech-stack", "title": "Tecnologias do SpecScore", "locale": "pt-br", "nav": false },
-    { "source": "docs/tech-stack.ru.md", "slug": "ru/about/tech-stack", "title": "Технологии SpecScore", "locale": "ru", "nav": false },
-    { "source": "docs/tech-stack.tr.md", "slug": "tr/about/tech-stack", "title": "SpecScore teknolojileri", "locale": "tr", "nav": false },
-    { "source": "docs/tech-stack.uk.md", "slug": "uk/about/tech-stack", "title": "Технології SpecScore", "locale": "uk", "nav": false },
-    { "source": "docs/tech-stack.ja.md", "slug": "ja/about/tech-stack", "title": "SpecScore の技術構成", "locale": "ja", "nav": false },
-    { "source": "docs/tech-stack.zh-cn.md", "slug": "zh-cn/about/tech-stack", "title": "SpecScore 技术栈", "locale": "zh-cn", "nav": false },
-    { "source": "docs/tech-stack.zh-tw.md", "slug": "zh-tw/about/tech-stack", "title": "SpecScore 技術架構", "locale": "zh-tw", "nav": false },
-    { "source": "docs/tech-stack.ko.md", "slug": "ko/about/tech-stack", "title": "SpecScore 기술 스택", "locale": "ko", "nav": false },
+    { "source": "docs/tech-stack.es.md", "slug": "es/about/tech-stack", "title": "Tecnologías de SpecsCore", "locale": "es", "nav": false },
+    { "source": "docs/tech-stack.de.md", "slug": "de/about/tech-stack", "title": "Technologie von SpecsCore", "locale": "de", "nav": false },
+    { "source": "docs/tech-stack.fr.md", "slug": "fr/about/tech-stack", "title": "Technologies de SpecsCore", "locale": "fr", "nav": false },
+    { "source": "docs/tech-stack.it.md", "slug": "it/about/tech-stack", "title": "Tecnologie di SpecsCore", "locale": "it", "nav": false },
+    { "source": "docs/tech-stack.pl.md", "slug": "pl/about/tech-stack", "title": "Technologie SpecsCore", "locale": "pl", "nav": false },
+    { "source": "docs/tech-stack.pt-br.md", "slug": "pt-br/about/tech-stack", "title": "Tecnologias do SpecsCore", "locale": "pt-br", "nav": false },
+    { "source": "docs/tech-stack.ru.md", "slug": "ru/about/tech-stack", "title": "Технологии SpecsCore", "locale": "ru", "nav": false },
+    { "source": "docs/tech-stack.tr.md", "slug": "tr/about/tech-stack", "title": "SpecsCore teknolojileri", "locale": "tr", "nav": false },
+    { "source": "docs/tech-stack.uk.md", "slug": "uk/about/tech-stack", "title": "Технології SpecsCore", "locale": "uk", "nav": false },
+    { "source": "docs/tech-stack.ja.md", "slug": "ja/about/tech-stack", "title": "SpecsCore の技術構成", "locale": "ja", "nav": false },
+    { "source": "docs/tech-stack.zh-cn.md", "slug": "zh-cn/about/tech-stack", "title": "SpecsCore 技术栈", "locale": "zh-cn", "nav": false },
+    { "source": "docs/tech-stack.zh-tw.md", "slug": "zh-tw/about/tech-stack", "title": "SpecsCore 技術架構", "locale": "zh-tw", "nav": false },
+    { "source": "docs/tech-stack.ko.md", "slug": "ko/about/tech-stack", "title": "SpecsCore 기술 스택", "locale": "ko", "nav": false },
     {
       "source": "docs/entities-and-properties.md",
       "slug": "entities-and-properties",

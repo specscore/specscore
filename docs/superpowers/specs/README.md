@@ -1,6 +1,6 @@
 # Superpowers Specs
 
-Specifications for Superpowers integration with SpecScore.
+Specifications for Superpowers integration with SpecsCore.
 
 ## Outstanding Questions
 

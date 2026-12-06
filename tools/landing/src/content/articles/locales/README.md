@@ -23,7 +23,7 @@ One TypeScript module per locale for `/articles/`, `/articles/acceptance-criteri
 | [`agents/`](agents/) | Translations of `/articles/claude-code-specs/`, including English. |
 | [`manage/`](manage/) | Translations of `/articles/spec-management/`, including English. |
 
-EARS keywords, example sentences, and the linted SpecScore samples stay in English.
+EARS keywords, example sentences, and the linted SpecsCore samples stay in English.
 
 [`delivery/`](delivery/) contains complete weekly delivery translations, including English, plus the homepage copy and optional mentor invitation.
 

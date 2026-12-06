@@ -1,5 +1,5 @@
 ---
-// /pl/vs/spec-kit/ — Porównanie SpecScore i GitHub Spec Kit.
+// /pl/vs/spec-kit/ — Porównanie SpecsCore i GitHub Spec Kit.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterPl from '../../../../components/SiteFooterPl.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="pl"
-  title="SpecScore vs Spec Kit — Uczciwe porównanie."
-  description="Rzetelne i bezpośrednie porównanie SpecScore i GitHub Spec Kit: przepływ pracy kontra format, linting, cykl życia, identyfikowalność i CLI. Uzupełniają się — oto jak."
+  title="SpecsCore vs Spec Kit — Uczciwe porównanie."
+  description="Rzetelne i bezpośrednie porównanie SpecsCore i GitHub Spec Kit: przepływ pracy kontra format, linting, cykl życia, identyfikowalność i CLI. Uzupełniają się — oto jak."
   canonical="https://specscore.md/pl/vs/spec-kit/"
 >
   <SiteHeader />
@@ -21,13 +21,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/pl/vs/" class="xref">Porównania</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           Działają na różnych warstwach. Spec Kit to <strong>przepływ pracy (workflow)</strong> —
           proces z przewodnikiem, który prowadzi agenta od pomysłu do implementacji.
-          SpecScore to <strong>format</strong>, w którym zapisywane są specyfikacje, oraz CLI,
-          które je lintuje, odpytuje i śledzi. Spec Kit może generować pliki SpecScore.
+          SpecsCore to <strong>format</strong>, w którym zapisywane są specyfikacje, oraz CLI,
+          które je lintuje, odpytuje i śledzi. Spec Kit może generować pliki SpecsCore.
         </p>
       </div>
     </section>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Porównanie możliwości SpecScore vs Spec Kit">
+          <table class="compare-table" aria-label="Porównanie możliwości SpecsCore vs Spec Kit">
             <thead>
               <tr>
                 <th scope="col">Możliwość</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -148,7 +148,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>Wzajemna relacja</td>
-                <td colspan="2"><strong>Uzupełniają się</strong> — Spec Kit może generować pliki SpecScore</td>
+                <td colspan="2"><strong>Uzupełniają się</strong> — Spec Kit może generować pliki SpecsCore</td>
               </tr>
               <tr>
                 <td>Licencja</td>
@@ -161,17 +161,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Co dodaje SpecScore.</h2>
+        <h2 id="further-title" class="section-title">Co dodaje SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Wynik pracy podlega lintowaniu</h3>
             <p class="diff-card__desc">
               Spec Kit generuje swobodny Markdown — dobry lub zły, po prostu trafia do repozytorium.
-              SpecScore weryfikuje wynik na dwóch poziomach: <code>lint</code> sprawdza deterministycznie,
+              SpecsCore weryfikuje wynik na dwóch poziomach: <code>lint</code> sprawdza deterministycznie,
               że każde wymaganie ma kryteria akceptacji, że referencje się rozwiązują i że transycje
               stanów są poprawne — a recenzent AI (<code>/review</code>, <code>/score</code>) wykrywa
               wieloznaczne kryteria i nieprecyzyjne czasowniki.
@@ -186,7 +186,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Wynik pracy jest odpytywalny</h3>
             <p class="diff-card__desc">
-              Spec Kit zapisuje pliki; ich odczytanie oznacza konieczność ich otwarcia. Specyfikacje SpecScore
+              Spec Kit zapisuje pliki; ich odczytanie oznacza konieczność ich otwarcia. Specyfikacje SpecsCore
               odpowiadają na pytania z poziomu CLI: <code>specscore feature list</code>,
               <code>feature deps</code>, <code>code refs</code> — dzięki czemu agent nawiguje
               po grafie specyfikacji bez czytania każdego pliku w repozytorium.
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Każde wymaganie ma swoje ID</h3>
             <p class="diff-card__desc">
-              Spec Kit odwołuje się do wymagań tekstem. SpecScore przypisuje ID oparte na slugach
+              Spec Kit odwołuje się do wymagań tekstem. SpecsCore przypisuje ID oparte na slugach
               (<code>REQ: slug-format</code>) oraz identyfikatory AC, które przetrwają zmiany nazw,
               refaktoryzację i przekazywanie zadań między agentami.
             </p>
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Cykl życia jest egzekwowany</h3>
             <p class="diff-card__desc">
               W Spec Kit etap specyfikacji to po prostu bieżący krok w workflow.
-              W SpecScore cykl życia jest egzekwowanym polem statusu — Draft → Approved
+              W SpecsCore cykl życia jest egzekwowanym polem statusu — Draft → Approved
               → Implementing → Stable → Deprecated — weryfikowanym przez linter i zmienianym
               poleceniem <code>specscore change-status</code> z hooków git lub CI.
             </p>
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Kod odsyła bezpośrednio do specyfikacji</h3>
             <p class="diff-card__desc">
-              Spec Kit nie ma mechanizmu śledzenia. SpecScore posiada
+              Spec Kit nie ma mechanizmu śledzenia. SpecsCore posiada
               adnotacje <code>specscore:</code> w kodzie i trailery <code>Verifies:</code>
               w commitach — uruchom <code>specscore code refs</code>, aby uzyskać deterministyczną odpowiedź
               na pytanie „jaki kod implementuje to wymaganie?”.
@@ -225,7 +225,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Brak zależności runtime</h3>
             <p class="diff-card__desc">
-              SpecScore to pojedynczy plik binarny w Go — nie wymaga instalowania środowiska
+              SpecsCore to pojedynczy plik binarny w Go — nie wymaga instalowania środowiska
               uruchomieniowego. Działa w projektach w Go, Rust, Pythonie, Javie czy
               JavaScript bez dodawania czegokolwiek do toolchaina.
             </p>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Wybierz SpecScore, gdy…</h3>
+            <h3 class="when-card__title">Wybierz SpecsCore, gdy…</h3>
             <ul class="when-card__list">
               <li>Potrzebujesz specyfikacji, które agenci mogą lintować, odpytywać i modyfikować bez konieczności czytania każdego pliku.</li>
               <li>Wymagasz powiązania kod-do-specyfikacji z deterministyczną odpowiedzią.</li>
@@ -266,15 +266,15 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore rozszerza Spec Kit — nie zastępuje go.</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore rozszerza Spec Kit — nie zastępuje go.</h2>
         <p class="prose-p">
-          Spec Kit to proces tworzenia specyfikacji; SpecScore to format, w którym ta specyfikacja
-          może zostać zapisana. Rozszerzenie Spec Kit generujące format SpecScore jest w drodze —
+          Spec Kit to proces tworzenia specyfikacji; SpecsCore to format, w którym ta specyfikacja
+          może zostać zapisana. Rozszerzenie Spec Kit generujące format SpecsCore jest w drodze —
           uruchom workflow Spec Kit i uzyskaj specyfikacje, które można lintować, odpytywać
           i śledzić na kolejnych etapach.
         </p>
         <p class="prose-p">
-          Wybierz Spec Kit dla procesu. Wybierz SpecScore dla trwałego artefaktu. Używaj obu,
+          Wybierz Spec Kit dla procesu. Wybierz SpecsCore dla trwałego artefaktu. Używaj obu,
           gdy potrzebujesz obu.
         </p>
       </div>

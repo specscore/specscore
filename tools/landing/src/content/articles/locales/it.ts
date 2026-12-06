@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'Sintassi dei requisiti EARS spiegata, con esempi | SpecScore',
+    metaTitle: 'Sintassi dei requisiti EARS spiegata, con esempi | SpecsCore',
     metaDescription:
-      'Notazione dei requisiti EARS (Easy Approach to Requirements Syntax): modelli di frase, esempi, errori comuni, come Kiro usa EARS e un REQ SpecScore che passa il linter.',
+      'Notazione dei requisiti EARS (Easy Approach to Requirements Syntax): modelli di frase, esempi, errori comuni, come Kiro usa EARS e un REQ SpecsCore che passa il linter.',
     h1: 'Sintassi dei requisiti EARS spiegata, con esempi',
     updated: 'Ultimo aggiornamento: 2 novembre 2026',
     breadcrumb: 'Articoli',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       ' (Easy Approach to Requirements Syntax) è una notazione dei requisiti: un piccolo insieme di modelli di frase in inglese, detto anche sintassi EARS, che tiene una condizione, un innesco e una risposta del sistema in un ordine fisso. Un requisito è un obbligo verificabile che un sistema deve soddisfare. Lo ',
       t('sviluppo guidato dalle specifiche', earsHref.sdd),
       ' (SDD, spec-driven development) è la pratica di scrivere quell’obbligo in una specifica prima del codice e di trattare la specifica come fonte di verità. Un documento dei requisiti di prodotto (PRD, product requirements document) è la prosa che enuncia il problema e l’ambito prima di spezzare il lavoro in attività. In ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ', un requisito (REQ) è una regola con nome dentro una funzionalità, e un criterio di accettazione (AC, acceptance criterion) è una condizione astratta facoltativa che punta a una o più di quelle regole. L’',
       t('integrazione continua', earsHref.validators),
       ' (CI, continuous integration) è un controllo automatico su ogni modifica proposta. Il controllo è un comando dell’',
@@ -113,7 +113,7 @@ const ears: EarsArticleCopy = {
         title: 'Più obblighi in una frase',
         body: [
           'L’articolo tratta una frase composta come il problema della complessità e la divide. La ',
-          t('specifica dei requisiti SpecScore', earsHref.requirement),
+          t('specifica dei requisiti SpecsCore', earsHref.requirement),
           ' dice la stessa cosa nei suoi termini: ogni ',
           { c: 'REQ' },
           ' deve esprimere esattamente un obbligo verificabile.',
@@ -192,14 +192,14 @@ const ears: EarsArticleCopy = {
         'Quell’analisi è un passo dentro Kiro. La pagina non la descrive come un linter di formato da aggiungere alla propria CI. Come gli altri strumenti controllano una specifica è nella ',
         t('guida degli strumenti', earsHref.tools),
         '. Il confronto dei due prodotti è ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
     ],
-    mapTitle: 'Lo stesso requisito in SpecScore',
+    mapTitle: 'Lo stesso requisito in SpecsCore',
     map: [
       [
-        'SpecScore non controlla che una frase corrisponda a un modello EARS. ',
+        'SpecsCore non controlla che una frase corrisponda a un modello EARS. ',
         { c: 'specscore spec lint' },
         ', dal repository ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
@@ -288,11 +288,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScore valida la sintassi EARS?',
+        q: 'SpecsCore valida la sintassi EARS?',
         a: [
           'No. ',
           { c: 'specscore spec lint' },
-          ' valida la struttura dei file SpecScore. Una frase EARS può essere la prosa di un ',
+          ' valida la struttura dei file SpecsCore. Una frase EARS può essere la prosa di un ',
           { c: 'REQ' },
           '. Il linter non valuta l’inglese.',
         ],
@@ -326,7 +326,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "Come scrivere criteri di accettazione che un agente IA possa verificare" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: 'Strumenti di sviluppo guidato dalle specifiche' },
       { href: earsHref.sdd, label: 'Sviluppo guidato dalle specifiche' },
       { href: earsHref.requirement, label: 'Specifica dei requisiti' },
@@ -358,9 +358,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('sviluppo guidato dalle specifiche', acceptanceHref.sdd),
       " (SDD, spec-driven development) tratta una specifica strutturata, non solo quella prosa, come la fonte rispetto alla quale si controlla l'implementazione. ",
       t('EARS', acceptanceHref.ears, 'them'),
-      " (Easy Approach to Requirements Syntax) è un modo per vincolare una frase di requisito così che le sue clausole restino in un ordine fisso. L'integrazione continua (CI, continuous integration) è un controllo automatico su ogni cambiamento proposto; questo sito descrive i due controlli SpecScore nella ",
+      " (Easy Approach to Requirements Syntax) è un modo per vincolare una frase di requisito così che le sue clausole restino in un ordine fisso. L'integrazione continua (CI, continuous integration) è un controllo automatico su ogni cambiamento proposto; questo sito descrive i due controlli SpecsCore nella ",
       t('pagina dei validatori', acceptanceHref.validators),
-      ". Questa pagina mostra come scrivere criteri di accettazione testabili che un agente di intelligenza artificiale (IA, artificial intelligence) possa verificare, con esempi di criteri di accettazione, e che cosa controlla davvero l'interfaccia a riga di comando (CLI, command-line interface) di SpecScore.",
+      ". Questa pagina mostra come scrivere criteri di accettazione testabili che un agente di intelligenza artificiale (IA, artificial intelligence) possa verificare, con esempi di criteri di accettazione, e che cosa controlla davvero l'interfaccia a riga di comando (CLI, command-line interface) di SpecsCore.",
     ],
     whatTitle: 'Che cosa sono i criteri di accettazione',
     what: [
@@ -370,7 +370,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Un requisito è la regola. Nella ',
         t('specifica dei requisiti', acceptanceHref.requirementRepo, 'us'),
-        ' di SpecScore, un requisito è un titolo ',
+        ' di SpecsCore, un requisito è un titolo ',
         { c: '#### REQ:' },
         " dentro una funzionalità: un obbligo, con il proprio identificatore. Un criterio di accettazione riunisce requisiti collegati in una condizione. Uno scenario è un caso concreto che mostra che la condizione vale. La ",
         t('specifica dei criteri di accettazione', acceptanceHref.acceptance),
@@ -426,7 +426,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Il ',
         t('riferimento Gherkin', acceptanceHref.gherkin, 'them'),
-        " di Cucumber assegna ai passi le parole chiave Given, When, Then, And e But. Il riferimento usa l'inglese; Gherkin ha anche traduzioni di quelle parole. Il testo dopo la parola chiave viene abbinato a codice, chiamato step definition, quando Cucumber esegue il file. SpecScore non usa quello strato di step definition. L'esempio sotto è Gherkin, mostrato perché la forma sia familiare. Non è un file SpecScore.",
+        " di Cucumber assegna ai passi le parole chiave Given, When, Then, And e But. Il riferimento usa l'inglese; Gherkin ha anche traduzioni di quelle parole. Il testo dopo la parola chiave viene abbinato a codice, chiamato step definition, quando Cucumber esegue il file. SpecsCore non usa quello strato di step definition. L'esempio sotto è Gherkin, mostrato perché la forma sia familiare. Non è un file SpecsCore.",
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -455,7 +455,7 @@ const acceptance: AcceptanceArticleCopy = {
         "Quella frase è l'obbligo: la regola che il sistema deve soddisfare. Un criterio di accettazione è la condizione che deve essere vera perché l'obbligo conti come soddisfatto. Uno scenario Given/When/Then è un caso concreto di quella condizione. Puoi scrivere il requisito in una frase EARS e tenere comunque il criterio libero da input di esempio.",
       ],
       [
-        'In una funzionalità SpecScore, il requisito può essere una frase in stile EARS sotto un titolo ',
+        'In una funzionalità SpecsCore, il requisito può essere una frase in stile EARS sotto un titolo ',
         { c: '#### REQ:' },
         ". Il criterio resta la condizione astratta. Lo scenario porta l'esempio. EARS non sostituisce né l'uno né l'altro. Vincola solo la frase del requisito.",
       ],
@@ -489,10 +489,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'Come SpecScore li conserva, e che cosa controlla la CI',
+    specscoreTitle: 'Come SpecsCore li conserva, e che cosa controlla la CI',
     specscore: [
       [
-        'SpecScore pubblica il formato nel repository ',
+        'SpecsCore pubblica il formato nel repository ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' e la CLI in ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -649,13 +649,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'Che cosa sono i criteri di accettazione?',
         a: [
-          'I criteri di accettazione (AC) sono le condizioni che devono essere vere perché un cambiamento conti come completato. Nella specifica dei criteri di accettazione di SpecScore sono astratti: dicono che cosa deve essere vero, e lasciano i passi concreti a uno scenario.',
+          'I criteri di accettazione (AC) sono le condizioni che devono essere vere perché un cambiamento conti come completato. Nella specifica dei criteri di accettazione di SpecsCore sono astratti: dicono che cosa deve essere vero, e lasciano i passi concreti a uno scenario.',
         ],
       },
       {
         q: "Che cos'è Given/When/Then?",
         a: [
-          "Given/When/Then è la forma dei passi in Gherkin: Given uno stato di partenza, When avviene un'azione, Then segue un risultato osservabile. Cucumber documenta le parole chiave nel riferimento Gherkin. La specifica di scenario di SpecScore usa le parole chiave maiuscole GIVEN, WHEN, THEN e AND, con esattamente un WHEN per file di scenario.",
+          "Given/When/Then è la forma dei passi in Gherkin: Given uno stato di partenza, When avviene un'azione, Then segue un risultato osservabile. Cucumber documenta le parole chiave nel riferimento Gherkin. La specifica di scenario di SpecsCore usa le parole chiave maiuscole GIVEN, WHEN, THEN e AND, con esattamente un WHEN per file di scenario.",
         ],
       },
       {
@@ -667,7 +667,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: 'I criteri di accettazione sono la stessa cosa dei casi di test?',
         a: [
-          "No. Un criterio enuncia la condizione. Un caso di test, o uno scenario SpecScore, è un'esecuzione con input concreti che mostra la condizione valida o fallita. Diversi scenari possono sostenere un criterio.",
+          "No. Un criterio enuncia la condizione. Un caso di test, o uno scenario SpecsCore, è un'esecuzione con input concreti che mostra la condizione valida o fallita. Diversi scenari possono sostenere un criterio.",
         ],
       },
       {
@@ -679,7 +679,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Dove vanno i passi Given/When/Then in SpecScore?',
+        q: 'Dove vanno i passi Given/When/Then in SpecsCore?',
         a: [
           "In uno scenario, non nel criterio di accettazione. La specifica dei criteri di accettazione vieta i passi Given/When/Then dentro il criterio. La specifica di scenario li mette in _tests/, sotto ## Steps. Rehearse esegue una forma affine: titoli e comandi in blocchi sotto _tests/, documentata nella guida di Rehearse. Il linter non impone le parole chiave dei passi.",
         ],
@@ -693,14 +693,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — sviluppo guidato dal comportamento',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "Sintassi dei requisiti EARS spiegata, con esempi",
-      acceptance: 'SpecScore — specifica dei criteri di accettazione',
+      acceptance: 'SpecsCore — specifica dei criteri di accettazione',
       acceptanceRepo: 'specscore/specscore — funzionalità dei criteri di accettazione',
       scenarioRepo: 'specscore/specscore — funzionalità di scenario',
       requirementRepo: 'specscore/specscore — funzionalità di requisito',
-      feature: 'SpecScore — specifica di funzionalità',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — esempio di accesso',
-      questions: 'SpecScore — Fare buone domande',
+      feature: 'SpecsCore — specifica di funzionalità',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — esempio di accesso',
+      questions: 'SpecsCore — Fare buone domande',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'Workflow dogfood (CLI v0.39.1)',
@@ -718,7 +718,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: 'Fare buone domande' },
       { href: acceptanceHref.example, label: 'Una funzionalità di accesso, con esempio' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'Che cosa valida SpecScore' },
+      { href: acceptanceHref.validators, label: 'Che cosa valida SpecsCore' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: 'Controlla la specifica che hai.',
@@ -735,15 +735,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: 'Articoli | SpecScore',
-    metaDescription: "Articoli sulla notazione dei requisiti e sullo sviluppo guidato dalle specifiche, inclusa la sintassi dei requisiti EARS e la sua forma in SpecScore. Articoli SpecScore su come scrivere criteri di accettazione, Given/When/Then e criteri di accettazione testabili per agenti di programmazione con IA.",
+    metaTitle: 'Articoli | SpecsCore',
+    metaDescription: "Articoli sulla notazione dei requisiti e sullo sviluppo guidato dalle specifiche, inclusa la sintassi dei requisiti EARS e la sua forma in SpecsCore. Articoli SpecsCore su come scrivere criteri di accettazione, Given/When/Then e criteri di accettazione testabili per agenti di programmazione con IA.",
     h1: 'Articoli',
     hero: [
-'Gli articoli qui spiegano una notazione dei requisiti o una pratica di sviluppo guidato dalle specifiche (SDD, spec-driven development), poi mostrano la stessa idea come requisito SpecScore (REQ) che ',
+'Gli articoli qui spiegano una notazione dei requisiti o una pratica di sviluppo guidato dalle specifiche (SDD, spec-driven development), poi mostrano la stessa idea come requisito SpecsCore (REQ) che ',
       { c: 'specscore spec lint' },
       ' può controllare in integrazione continua (CI, continuous integration).',
       ' ',
-'Gli articoli SpecScore spiegano la specifica in linguaggio semplice. I ',
+'Gli articoli SpecsCore spiegano la specifica in linguaggio semplice. I ',
       t('criteri di accettazione', acceptanceHref.acceptance),
       ' (AC, acceptance criteria) sono le condizioni che devono essere vere perché un cambiamento conti come completato. Lo ',
       t('sviluppo guidato dalle specifiche', acceptanceHref.sdd),
@@ -762,7 +762,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'Sintassi dei requisiti EARS spiegata, con esempi',
-        summary: 'Che cos’è EARS (Easy Approach to Requirements Syntax), i modelli di frase, come Kiro usa la notazione EARS e un requisito SpecScore che passa il linter.',
+        summary: 'Che cos’è EARS (Easy Approach to Requirements Syntax), i modelli di frase, come Kiro usa la notazione EARS e un requisito SpecsCore che passa il linter.',
       },
     ],
   },

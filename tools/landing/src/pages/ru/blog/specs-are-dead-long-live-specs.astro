@@ -6,8 +6,8 @@ import SiteFooterRu from '../../../components/SiteFooterRu.astro';
 
 <BaseLayout
   lang="ru"
-  title="Спецификации были мертвы. Да здравствуют спецификации! — SpecScore"
-  description="Как AI-агенты заставили одного ленивого разработчика полюбить спецификации. Экономика интерпретации, Intent-Driven Development и SpecScore."
+  title="Спецификации были мертвы. Да здравствуют спецификации! — SpecsCore"
+  description="Как AI-агенты заставили одного ленивого разработчика полюбить спецификации. Экономика интерпретации, Intent-Driven Development и SpecsCore."
   canonical="https://specscore.md/ru/blog/specs-are-dead-long-live-specs/"
 >
   <SiteHeader />
@@ -22,7 +22,7 @@ import SiteFooterRu from '../../../components/SiteFooterRu.astro';
           <blockquote class="post__tldr">
             <strong>TL;DR:</strong> Я ненавидел писать спеки. AI-агенты всё изменили. Теперь спеки —
             самый эффективный способ экономить токены и получать качественный код.
-            Я написал <a href="#что-такое-specscore">SpecScore</a> — открытый стандарт и CLI для него.
+            Я написал <a href="#что-такое-specscore">SpecsCore</a> — открытый стандарт и CLI для него.
           </blockquote>
         </header>
 
@@ -184,11 +184,11 @@ import SiteFooterRu from '../../../components/SiteFooterRu.astro';
             <li>Нет иерархии — спецификации плоские по доменам, без подфич и зависимостей между спеками.</li>
           </ul>
 
-          <p>Изначально я просто начал писать AI-скил и спецификацию для формата «фич». Но каюсь — увлёкся. И вот получился <strong>SpecScore</strong>, а я пишу эту статью на Хабр.</p>
+          <p>Изначально я просто начал писать AI-скил и спецификацию для формата «фич». Но каюсь — увлёкся. И вот получился <strong>SpecsCore</strong>, а я пишу эту статью на Хабр.</p>
 
-          <h3 id="что-такое-specscore">Что такое SpecScore</h3>
+          <h3 id="что-такое-specscore">Что такое SpecsCore</h3>
 
-          <p><a href="https://specscore.md"><strong>SpecScore.md</strong></a> — это открытый стандарт markdown и YAML документов для описания систем и управления изменениями. MIT-лицензия, git-native, никакого SaaS. Ваши спецификации живут в вашем репозитории рядом с кодом (<em>или в специально выделенном репозитории</em>).</p>
+          <p><a href="https://specscore.md"><strong>SpecsCore.md</strong></a> — это открытый стандарт markdown и YAML документов для описания систем и управления изменениями. MIT-лицензия, git-native, никакого SaaS. Ваши спецификации живут в вашем репозитории рядом с кодом (<em>или в специально выделенном репозитории</em>).</p>
 
           <p>Формат определяет типизированные документы с чётким жизненным циклом:</p>
           <ul>
@@ -267,8 +267,8 @@ spec/features/payments/README.md:
 
           <p>Кроме стандарта и CLI существуют 2 набора скилов для specification-driven development:</p>
           <ol>
-            <li><a href="https://github.com/specscore/ai-plugin-specscore"><strong>ai-plugin-specscore</strong></a> — тонкая обёртка вокруг команд CLI. Детерминированные, предсказуемые. Для тех кто хочет интегрировать SpecScore в свой собственный рабочий процесс.</li>
-            <li><a href="https://github.com/specscore/specstudio-skills"><strong>SpecStudio Skills</strong></a> — полноценный цикл разработки: ideate → specify → plan → implement → verify → recap. Опинионированный рабочий процесс поверх SpecScore для тех кто хочет получить готовое решение «из коробки».</li>
+            <li><a href="https://github.com/specscore/ai-plugin-specscore"><strong>ai-plugin-specscore</strong></a> — тонкая обёртка вокруг команд CLI. Детерминированные, предсказуемые. Для тех кто хочет интегрировать SpecsCore в свой собственный рабочий процесс.</li>
+            <li><a href="https://github.com/specscore/specstudio-skills"><strong>SpecStudio Skills</strong></a> — полноценный цикл разработки: ideate → specify → plan → implement → verify → recap. Опинионированный рабочий процесс поверх SpecsCore для тех кто хочет получить готовое решение «из коробки».</li>
           </ol>
 
           <p>Оба бесплатные и открытые.</p>
@@ -288,11 +288,11 @@ The feature is ready for planning. What would you like to do?
  4. Something else</code></pre>
           </figure>
 
-          <p>SpecStudio Skills — не конкурент <a href="https://github.com/punkpeye/superpowers">Superpowers</a>, <a href="https://github.com/obra/agent-skills">agent-skills</a> или <a href="https://github.com/github/spec-kit">GitHub Spec Kit</a>, а коллега. Скилы описывают <em>как</em> агент работает. Спеки описывают <em>что</em> он должен построить. Разные слои — и SpecStudio может использовать Superpowers и agent-skills внутри, а сам внедряться как расширение в Spec Kit. Можно (и нужно) использовать SpecStudio Skills и сами по себе — они заточены под SpecScore.</p>
+          <p>SpecStudio Skills — не конкурент <a href="https://github.com/punkpeye/superpowers">Superpowers</a>, <a href="https://github.com/obra/agent-skills">agent-skills</a> или <a href="https://github.com/github/spec-kit">GitHub Spec Kit</a>, а коллега. Скилы описывают <em>как</em> агент работает. Спеки описывают <em>что</em> он должен построить. Разные слои — и SpecStudio может использовать Superpowers и agent-skills внутри, а сам внедряться как расширение в Spec Kit. Можно (и нужно) использовать SpecStudio Skills и сами по себе — они заточены под SpecsCore.</p>
 
           <h3>Проверено на себе</h3>
 
-          <p>SpecScore специфицирован в SpecScore — спек-дерево описывает само себя и <a href="https://github.com/specscore/specscore-cli">specscore-cli</a>. Я также использую SpecScore для своих других открытых проектов — <a href="https://github.com/ingitdb/ingitdb">inGitDB</a>, <a href="https://github.com/dal-go/dalgo">DALgo</a>, и других.</p>
+          <p>SpecsCore специфицирован в SpecsCore — спек-дерево описывает само себя и <a href="https://github.com/specscore/specscore-cli">specscore-cli</a>. Я также использую SpecsCore для своих других открытых проектов — <a href="https://github.com/ingitdb/ingitdb">inGitDB</a>, <a href="https://github.com/dal-go/dalgo">DALgo</a>, и других.</p>
 
           <p>CLI имеет 100% покрытие тестами. Не потому что я такой дисциплинированный — а потому что со структурированными спеками и AI-агентами у вас просто нет оправданий этого не делать. Это реально экономит время и повышает качество.</p>
 
@@ -325,7 +325,7 @@ The feature is ready for planning. What would you like to do?
 
           <section class="post__author">
             <h4>Об авторе</h4>
-            <p><a href="https://www.linkedin.com/in/alexandertrakhimenok/">Alexander Trakhimenok</a> — разработчик с 30-летним стажем. Работал в Dell, SentryOne, AMCS Group, Bank of America. Писал код, руководил командами, строил продукты. Сейчас строит <a href="https://specscore.md">SpecScore</a> — открытый стандарт спецификаций для эпохи AI-агентов. Живёт в Ирландии. Автор open source проектов <a href="https://github.com/dal-go/dalgo">DALgo</a>, <a href="https://github.com/ingitdb/ingitdb">inGitDB</a> и других.</p>
+            <p><a href="https://www.linkedin.com/in/alexandertrakhimenok/">Alexander Trakhimenok</a> — разработчик с 30-летним стажем. Работал в Dell, SentryOne, AMCS Group, Bank of America. Писал код, руководил командами, строил продукты. Сейчас строит <a href="https://specscore.md">SpecsCore</a> — открытый стандарт спецификаций для эпохи AI-агентов. Живёт в Ирландии. Автор open source проектов <a href="https://github.com/dal-go/dalgo">DALgo</a>, <a href="https://github.com/ingitdb/ingitdb">inGitDB</a> и других.</p>
           </section>
 
         </div>

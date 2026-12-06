@@ -14,8 +14,8 @@ import SiteFooter from '../../components/SiteFooter.astro';
 ---
 
 <BaseLayout
-  title="FAQ — SpecScore"
-  description="Honest answers to the questions reviewers actually ask: how SpecScore differs from spec-kit, why a CLI exists alongside skills, what 'Score' means, and where the token-savings numbers come from."
+  title="FAQ — SpecsCore"
+  description="Honest answers to the questions reviewers actually ask: how SpecsCore differs from spec-kit, why a CLI exists alongside skills, what 'Score' means, and where the token-savings numbers come from."
   canonical="https://specscore.md/faq/"
 >
   <SiteHeader />
@@ -39,18 +39,18 @@ import SiteFooter from '../../components/SiteFooter.astro';
 
         <article class="faq-item">
           <h2 id="vs-spec-kit" class="faq-item__q">
-            How is SpecScore different from spec-kit?
+            How is SpecsCore different from spec-kit?
           </h2>
           <div class="faq-item__a">
             <p>
               <strong>spec-kit is a methodology — a process for writing specs.</strong>
-              SpecScore is a <strong>storage format</strong> for the specs you
+              SpecsCore is a <strong>storage format</strong> for the specs you
               write, plus a CLI for querying and editing them. The two compose:
-              spec-kit can produce SpecScore files, and a spec-kit extension that
-              writes the SpecScore format is in flight.
+              spec-kit can produce SpecsCore files, and a spec-kit extension that
+              writes the SpecsCore format is in flight.
             </p>
             <p>
-              Pick spec-kit when you need a process. Pick SpecScore when you need
+              Pick spec-kit when you need a process. Pick SpecsCore when you need
               specs that AI agents can lint, query, and mutate without reading
               every file in the repo. Run both when you want both.
             </p>
@@ -68,7 +68,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
               difference is mechanical, not philosophical.
             </p>
             <p>
-              <strong>SpecStudio Skills writes its artifacts in the SpecScore
+              <strong>SpecStudio Skills writes its artifacts in the SpecsCore
               format</strong> (a defined Markdown + YAML structure) and
               dispatches the <code>specscore</code> CLI for queries, linting,
               and status changes. Superpowers and agent-skills mostly read and
@@ -107,7 +107,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 
         <article class="faq-item">
           <h2 id="naming" class="faq-item__q">
-            Why is it called "SpecScore" — what does it score?
+            Why is it called "SpecsCore" — what does it score?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -116,7 +116,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <p>
               <strong>Partitura.</strong> A structured score of requirements —
               the way a musical score structures parts, voices, and timing. Open
-              a SpecScore tree and you should be able to read it the way a
+              a SpecsCore tree and you should be able to read it the way a
               conductor reads a score: hierarchy, parts, references, all visible
               at once.
             </p>
@@ -129,7 +129,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
               becomes a feature the tool produces, not just an aspiration.
             </p>
             <p>
-              More: <a href="/what-is-specscore/">What is SpecScore? What a spec score means</a>.
+              More: <a href="/what-is-specscore/">What is SpecsCore? What a spec score means</a>.
             </p>
           </div>
         </article>
@@ -143,7 +143,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
               A measured side-by-side comparison is in flight and will publish
               before the Habr post — same task ("what should I work on next?"),
               run twice: once with a vanilla agent reading docs, once with the
-              same agent calling the SpecScore CLI. Token counts and time-to-
+              same agent calling the SpecsCore CLI. Token counts and time-to-
               answer for both.
             </p>
             <p>
@@ -158,7 +158,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 
                 <article class="faq-item">
           <h2 id="licence" class="faq-item__q">
-            What licence is SpecScore under?
+            What licence is SpecsCore under?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -169,7 +169,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 
         <article class="faq-item">
           <h2 id="ai-vendor" class="faq-item__q">
-            Does SpecScore require a specific AI coding tool?
+            Does SpecsCore require a specific AI coding tool?
           </h2>
           <div class="faq-item__a">
             <p>
@@ -184,7 +184,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
           </h2>
           <div class="faq-item__a">
             <p>
-              Spec-driven development (SDD) means writing a testable specification — requirements and acceptance criteria — before code, then checking the result against that specification. SpecScore is one file format for those specifications.
+              Spec-driven development (SDD) means writing a testable specification — requirements and acceptance criteria — before code, then checking the result against that specification. SpecsCore is one file format for those specifications.
             </p>
           </div>
         </article>

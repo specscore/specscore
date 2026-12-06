@@ -1,6 +1,6 @@
-# As tecnologias do SpecScore
+# As tecnologias do SpecsCore
 
-Uma stack tecnológica é o conjunto de ferramentas usado para criar e operar um produto. SpecScore é um formato aberto em Markdown e YAML para especificações de software; este site as apresenta a pessoas e ferramentas.
+Uma stack tecnológica é o conjunto de ferramentas usado para criar e operar um produto. SpecsCore é um formato aberto em Markdown e YAML para especificações de software; este site as apresenta a pessoas e ferramentas.
 
 ## Este site
 
@@ -8,11 +8,11 @@ Um pequeno gerador em Node.js publica a documentação em HTML e uma cópia Mark
 
 ## O produto
 
-O [formato SpecScore](https://github.com/specscore/specscore) guarda funcionalidades, requisitos, planos e critérios de aceitação em arquivos versionados; especificação e documentação usam [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). A [CLI de referência](https://github.com/specscore/specscore-cli), separada, verifica e navega nesses arquivos sob [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+O [formato SpecsCore](https://github.com/specscore/specscore) guarda funcionalidades, requisitos, planos e critérios de aceitação em arquivos versionados; especificação e documentação usam [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). A [CLI de referência](https://github.com/specscore/specscore-cli), separada, verifica e navega nesses arquivos sob [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Nossas ferramentas aqui
 
-Usamos a CLI SpecScore para verificar a árvore de especificações deste repositório. O gerador do site serve as mesmas fontes Markdown em HTML e como arquivos originais, úteis a leitores e agentes.
+Usamos a CLI SpecsCore para verificar a árvore de especificações deste repositório. O gerador do site serve as mesmas fontes Markdown em HTML e como arquivos originais, úteis a leitores e agentes.
 
 ## Projetos relacionados
 

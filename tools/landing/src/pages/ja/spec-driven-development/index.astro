@@ -1,7 +1,7 @@
 ---
 // /ja/spec-driven-development/ — pillar page (Japanese).
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 // Design: docs/superpowers/specs/2026-05-29-spec-driven-development-pillar-page-design.md
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,8 +22,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/ja/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: '仕様駆動開発',
@@ -72,12 +72,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "SpecScoreとは何ですか？",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScoreは、MarkdownとYAMLで書かれた、仕様のためのオープンでリント可能なファイル形式です。コマンドラインインタフェース（CLI）がそれらのファイルを照会、編集、lintします。形式は公開リポジトリ specscore/specscore (https://github.com/specscore/specscore) にあります。" },
+          name: "SpecsCoreとは何ですか？",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCoreは、MarkdownとYAMLで書かれた、仕様のためのオープンでリント可能なファイル形式です。コマンドラインインタフェース（CLI）がそれらのファイルを照会、編集、lintします。形式は公開リポジトリ specscore/specscore (https://github.com/specscore/specscore) にあります。" },
         },
         {
           '@type': 'Question',
-          name: "SpecScoreのライセンスは何ですか？",
+          name: "SpecsCoreのライセンスは何ですか？",
           acceptedAnswer: { '@type': 'Answer', text: "公開リポジトリ specscore/specscore (https://github.com/specscore/specscore) の仕様とドキュメントは CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE) です。specscore/specscore-cli (https://github.com/specscore/specscore-cli) の参照用コマンドラインインタフェース（CLI）は Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE) です。" },
         },
         {
@@ -95,7 +95,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/ja/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/ja/' },
         { '@type': 'ListItem', position: 2, name: "AIコーディングエージェントのための仕様駆動開発", item: 'https://specscore.md/ja/spec-driven-development/' },
       ],
     },
@@ -105,7 +105,7 @@ const ld = {
 
 <BaseLayout
   lang="ja"
-  title="AIエージェントのための仕様駆動開発 — 完全ガイド | SpecScore"
+  title="AIエージェントのための仕様駆動開発 — 完全ガイド | SpecsCore"
   description="仕様駆動開発とは、コードの前にテスト可能な仕様を書くことで、AIコーディングエージェントが正しいものを構築できるようにすることです。それが何か、どう機能するか、TDDやプロンプトのみのコーディングとどう違うかを解説します。"
   canonical="https://specscore.md/ja/spec-driven-development/"
   markdownHref="/ja/spec-driven-development.md"
@@ -122,7 +122,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">AIコーディングエージェントのための仕様駆動開発</h1>
         <p class="sdd-hero__lede">
-          SpecScoreは、仕様のためのオープンでリント可能なファイル形式で、MarkdownとYAML（YAML Ain't Markup Language）で書かれ、コマンドラインインタフェース（CLI）がそれらを検査します。          <strong>仕様駆動開発（SDD）は、書かれたテスト可能な仕様 — 要件と受け入れ基準 — を、
+          SpecsCoreは、仕様のためのオープンでリント可能なファイル形式で、MarkdownとYAML（YAML Ain't Markup Language）で書かれ、コマンドラインインタフェース（CLI）がそれらを検査します。          <strong>仕様駆動開発（SDD）は、書かれたテスト可能な仕様 — 要件と受け入れ基準 — を、
           コードを構築し検証するための信頼できる唯一の情報源とするプラクティスです。</strong>
           プロンプトやチケットから直接コードに進むのではなく、まずソフトウェアが何をすべきかに合意し、
           その仕様に従って構築します。いまやAIエージェントがコードの多くを書くようになり、
@@ -234,7 +234,7 @@ const ld = {
           </table>
         </div>
         <p>
-          SpecScoreと他の仕様ツールの詳細な比較は、
+          SpecsCoreと他の仕様ツールの詳細な比較は、
           <a href="/ja/vs/">比較ページ</a>をご覧ください。
         </p>
         <p>
@@ -281,7 +281,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">AIエージェントとともに仕様駆動開発を実践する</h2>
@@ -291,7 +291,7 @@ const ld = {
           <strong>読み・書き・検証する手段</strong>です。
         </p>
         <p>
-          <strong>SpecScore</strong>はまさにそれを実現する一つの実装です。フィーチャー、要件、
+          <strong>SpecsCore</strong>はまさにそれを実現する一つの実装です。フィーチャー、要件、
           受け入れ基準のためのオープンなMarkdown + YAMLフォーマット — リポジトリ内のプレーンな
           ファイル — であり、エージェントがそれらを問い合わせ・編集・lintするために呼び出すCLIと
           組み合わさっています。構造が機械可読なので、エージェントは「次に何を構築すべきか？」と
@@ -326,12 +326,12 @@ const ld = {
           <p class="sdd-faq__a">仕様が機械可読であるとき、エージェントはコードベース全体を読み込む代わりに、現在のタスクに関連する要件と受け入れ基準を仕様に問い合わせ、その後で自分の出力をそれらの基準に照らして確認します — もっともらしいが誤ったコードに対するガードレールです。</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">SpecScoreとは何ですか？</p>
-          <p class="sdd-faq__a">SpecScoreは、MarkdownとYAMLで書かれた、仕様のためのオープンでリント可能なファイル形式です。コマンドラインインタフェース（CLI）がそれらのファイルを照会、編集、lintします。形式は公開リポジトリ <a href="https://github.com/specscore/specscore">specscore/specscore</a> にあります。</p>
+          <p class="sdd-faq__q">SpecsCoreとは何ですか？</p>
+          <p class="sdd-faq__a">SpecsCoreは、MarkdownとYAMLで書かれた、仕様のためのオープンでリント可能なファイル形式です。コマンドラインインタフェース（CLI）がそれらのファイルを照会、編集、lintします。形式は公開リポジトリ <a href="https://github.com/specscore/specscore">specscore/specscore</a> にあります。</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">SpecScoreのライセンスは何ですか？</p>
+          <p class="sdd-faq__q">SpecsCoreのライセンスは何ですか？</p>
           <p class="sdd-faq__a">公開リポジトリ <a href="https://github.com/specscore/specscore">specscore/specscore</a> の仕様とドキュメントは <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a> です。<a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> の参照用コマンドラインインタフェース（CLI）は <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a> です。</p>
         </div>
 
@@ -352,7 +352,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">AIエージェントとともに仕様駆動で構築を始めよう</h2>
-      <p>SpecScoreは、エージェントにオープンな仕様フォーマットと、それを問い合わせ・lintするCLIを与えます。</p>
+      <p>SpecsCoreは、エージェントにオープンな仕様フォーマットと、それを問い合わせ・lintするCLIを与えます。</p>
       <div class="sdd-cta__buttons">
         <a href="/ja/ai/" class="btn btn--primary">エージェント向けのAIスキルを入手</a>
         <a href="/ja/cli/" class="btn btn--secondary">CLIをインストール</a>

@@ -133,20 +133,20 @@ const intro = page ? t.specific : t.index;
 
 // Second sentence varies by page type.
 const i18nRequest: Record<string, { index: string; specific: string }> = {
-  en:      { index: 'If you want us to add a comparison with another spec format or tool,',  specific: 'Want us to compare SpecScore with another tool?' },
-  es:      { index: 'Si quieres que agreguemos una comparación con otro formato o herramienta de especificaciones,', specific: '¿Quieres que comparemos SpecScore con otra herramienta?' },
-  'pt-br': { index: 'Se você quer que adicionemos uma comparação com outro formato ou ferramenta de especificações,', specific: 'Quer que comparemos o SpecScore com outra ferramenta?' },
-  ru:      { index: 'Хотите, чтобы мы добавили сравнение с другим форматом или инструментом?', specific: 'Хотите, чтобы мы сравнили SpecScore с другим инструментом?' },
-  uk:      { index: 'Хочете, щоб ми додали порівняння з іншим форматом або інструментом?', specific: 'Хочете, щоб ми порівняли SpecScore з іншим інструментом?' },
+  en:      { index: 'If you want us to add a comparison with another spec format or tool,',  specific: 'Want us to compare SpecsCore with another tool?' },
+  es:      { index: 'Si quieres que agreguemos una comparación con otro formato o herramienta de especificaciones,', specific: '¿Quieres que comparemos SpecsCore con otra herramienta?' },
+  'pt-br': { index: 'Se você quer que adicionemos uma comparação com outro formato ou ferramenta de especificações,', specific: 'Quer que comparemos o SpecsCore com outra ferramenta?' },
+  ru:      { index: 'Хотите, чтобы мы добавили сравнение с другим форматом или инструментом?', specific: 'Хотите, чтобы мы сравнили SpecsCore с другим инструментом?' },
+  uk:      { index: 'Хочете, щоб ми додали порівняння з іншим форматом або інструментом?', specific: 'Хочете, щоб ми порівняли SpecsCore з іншим інструментом?' },
   ja:      { index: '他のツールとの比較を追加してほしい場合は、', specific: '他のツールとの比較をご希望ですか？' },
-  'zh-cn': { index: '如果您希望我们添加与其他规范格式或工具的对比，请', specific: '希望我们将 SpecScore 与其他工具进行对比？请' },
-  ko:      { index: '다른 도구와의 비교를 추가해 주길 원하시면', specific: 'SpecScore를 다른 도구와 비교해 주길 원하시나요?' },
-  de:      { index: 'Wenn wir einen Vergleich mit einem anderen Format oder Werkzeug hinzufügen sollen,', specific: 'Sollen wir SpecScore mit einem anderen Werkzeug vergleichen?' },
-  fr:      { index: 'Si vous voulez que nous ajoutions une comparaison avec un autre format ou outil,', specific: 'Voulez-vous que nous comparions SpecScore à un autre outil ?' },
-  it:      { index: 'Se vuoi che aggiungiamo un confronto con un altro formato o strumento,', specific: 'Vuoi che confrontiamo SpecScore con un altro strumento?' },
-  pl:      { index: 'Jeśli chcesz, żebyśmy dodali porównanie z innym formatem lub narzędziem,', specific: 'Chcesz, żebyśmy porównali SpecScore z innym narzędziem?' },
-  tr:      { index: 'Başka bir biçim veya araçla karşılaştırma eklememizi isterseniz,', specific: 'SpecScore’u başka bir araçla karşılaştırmamızı ister misiniz?' },
-  'zh-tw': { index: '如果您希望我們加入與其他規範格式或工具的對比，請', specific: '希望我們將 SpecScore 與其他工具對比？請' },
+  'zh-cn': { index: '如果您希望我们添加与其他规范格式或工具的对比，请', specific: '希望我们将 SpecsCore 与其他工具进行对比？请' },
+  ko:      { index: '다른 도구와의 비교를 추가해 주길 원하시면', specific: 'SpecsCore를 다른 도구와 비교해 주길 원하시나요?' },
+  de:      { index: 'Wenn wir einen Vergleich mit einem anderen Format oder Werkzeug hinzufügen sollen,', specific: 'Sollen wir SpecsCore mit einem anderen Werkzeug vergleichen?' },
+  fr:      { index: 'Si vous voulez que nous ajoutions une comparaison avec un autre format ou outil,', specific: 'Voulez-vous que nous comparions SpecsCore à un autre outil ?' },
+  it:      { index: 'Se vuoi che aggiungiamo un confronto con un altro formato o strumento,', specific: 'Vuoi che confrontiamo SpecsCore con un altro strumento?' },
+  pl:      { index: 'Jeśli chcesz, żebyśmy dodali porównanie z innym formatem lub narzędziem,', specific: 'Chcesz, żebyśmy porównali SpecsCore z innym narzędziem?' },
+  tr:      { index: 'Başka bir biçim veya araçla karşılaştırma eklememizi isterseniz,', specific: 'SpecsCore’u başka bir araçla karşılaştırmamızı ister misiniz?' },
+  'zh-tw': { index: '如果您希望我們加入與其他規範格式或工具的對比，請', specific: '希望我們將 SpecsCore 與其他工具對比？請' },
 };
 
 const reqSentence = page

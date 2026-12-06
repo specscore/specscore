@@ -9,14 +9,14 @@ format: https://specscore.md/scenario-specification
 ## Steps
 
 GIVEN a `specscore.yaml` whose first line is a blank line, a YAML document marker (`---`), or any content other than the exact schema-header comment
-WHEN SpecScore validates the project
+WHEN SpecsCore validates the project
 THEN it MUST emit a hard error indicating that the schema-header comment is missing or malformed
 AND validation MUST NOT proceed past schema identification
 
 ---
 
 GIVEN a `specscore.yaml` whose first line is `# Some other comment`
-WHEN SpecScore validates the project
+WHEN SpecsCore validates the project
 THEN it MUST emit the same hard error
 
 ---

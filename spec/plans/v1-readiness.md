@@ -14,7 +14,7 @@ status: Draft
 
 Executes the accepted recommendations of the
 [public readiness review 2026-07](../features/graphspec/reviews/readiness-review-2026-07.md)
-across the ecosystem (SpecScore core, GraphSpec, the policy kind, ModelSpec, the
+across the ecosystem (SpecsCore core, GraphSpec, the policy kind, ModelSpec, the
 reference CLI). The review's verdict — *ready for public preview, not beta, not
 v1* — defines two gates: Phase A (must-fix before announcing a public preview)
 and Phase B (before declaring v1). Strategic sequencing and success criteria live
@@ -96,7 +96,7 @@ code-graph snapshot.
 Mark every aspirational claim as planned (ModelSpec generator targets, schema
 publication, unbuilt ApiSpec/UiSpec/TestSpec consumers); verify which ecosystem
 domains actually resolve and remove or clearly label dead ones; state on every
-public GraphSpec surface that it is a component of SpecScore, not a standalone
+public GraphSpec surface that it is a component of SpecsCore, not a standalone
 standard; label the policy kind provisional (vocabulary subject to amendment
 until a second domain exercises it); fix the decisions-index `Accepted` status
 drift; align the GraphSpec host feature status with its shipped reality.
@@ -140,7 +140,7 @@ finding F3), which must be resolved as part of this task.
 **Status:** pending
 
 Execute the long-deferred independence validation: a consumer ingests a
-published ModelSpec module with no SpecScore or GraphSpec dependency (schema
+published ModelSpec module with no SpecsCore or GraphSpec dependency (schema
 validation, backend mapping). Guards ModelSpec decision 0012's independence
 promise with running code.
 

@@ -6,9 +6,9 @@ This bootstrap creates a high-quality starting point for GraphSpec.
 
 It is not intended to finalize the language. It records current architectural intent, unresolved questions, and modelling pressure points so review can improve the design with context intact. The Phase 1 architecture review (2026-07-08) resolved the first wave of questions in decisions [0003](../../decisions/0003-one-structural-language.md), [0004](../../decisions/0004-graphspec-kind-admission.md), and [0005](../../decisions/0005-graphspec-id-and-reference-syntax.md); this document reflects the post-review (v0.2) state.
 
-## Why GraphSpec Starts Inside SpecScore Features
+## Why GraphSpec Starts Inside SpecsCore Features
 
-SpecScore already has a feature-oriented specification tree. Placing GraphSpec under `spec/features/graphspec/` lets the language be developed using the existing repository conventions before GraphSpec has its own mature self-description format.
+SpecsCore already has a feature-oriented specification tree. Placing GraphSpec under `spec/features/graphspec/` lets the language be developed using the existing repository conventions before GraphSpec has its own mature self-description format.
 
 This does not mean GraphSpec conceptually depends on FeatureSpec.
 

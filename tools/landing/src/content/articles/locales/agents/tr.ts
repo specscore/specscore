@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Claude Code ve Cursor ile spesifikasyon odaklı geliştirme | SpecScore',
+  metaTitle: 'Claude Code ve Cursor ile spesifikasyon odaklı geliştirme | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development: Cursor specs bir SpecScore özelliğinde tutulur; specscore spec lint komutu ajan döngüsünde ve sürekli entegrasyonda (CI) çalışır.',
+    'Claude Code spec-driven development: Cursor specs bir SpecsCore özelliğinde tutulur; specscore spec lint komutu ajan döngüsünde ve sürekli entegrasyonda (CI) çalışır.',
   h1: 'Claude Code ve Cursor ile spesifikasyon odaklı geliştirme',
   updated: 'Son güncelleme: 6 Kasım 2026',
   breadcrumb: 'Makaleler',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     ' dosyaları olarak duran düzenleyicidir. ',
     t('Spesifikasyon odaklı geliştirme', agentsHref.sdd),
     ' (SDD, spec-driven development), spesifikasyonu koddan önce yazmak ve spesifikasyonu doğruluk kaynağı saymaktır. Ürün gereksinimleri belgesi (PRD, product requirements document), iş görevlere bölünmeden önce sorunu ve kapsamı anlatan düzyazıdır. ',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     ' içinde bir ',
     t('özellik spesifikasyonu', agentsHref.feature),
     ', tek bir ürün yeteneğinin dosyasıdır; bir ',
@@ -80,7 +80,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI README', agentsHref.cliReadme, 'us'),
       ', ',
       { c: 'specscore agent setup' },
-      ' komutunun her ajanın yönerge dosyasını yazdığını ve o ajanın bir beceriler dizini varsa SpecScore beceri paketlerini oraya kopyaladığını söyler. Komut, ',
+      ' komutunun her ajanın yönerge dosyasını yazdığını ve o ajanın bir beceriler dizini varsa SpecsCore beceri paketlerini oraya kopyaladığını söyler. Komut, ',
       { c: '--force' },
       ' geçilmedikçe var olan bir dosyayı atlar. Sözleşme, ',
       t('specscore/specscore-cli', agentsHref.cliRepo, 'us'),
@@ -319,7 +319,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       ' ve ',
       { c: 'specstudio:specify' },
-      ' becerilerini ayrıntılı belgeler. Bu beceriler SpecScore artefaktları yazar. ',
+      ' becerilerini ayrıntılı belgeler. Bu beceriler SpecsCore artefaktları yazar. ',
       { c: 'specscore spec lint' },
       ' komutunun yerini almazlar.',
     ],
@@ -362,7 +362,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'openspec validate' },
       ' komutunu ',
       t('CLI başvurusu', agentsHref.openSpecCli, 'them'),
-      ' içinde belgeler. Bu komut OpenSpec’in değişiklik ve spesifikasyon yapısını denetler. Bir SpecScore ',
+      ' içinde belgeler. Bu komut OpenSpec’in değişiklik ve spesifikasyon yapısını denetler. Bir SpecsCore ',
       { c: '### AC:' },
       ' başlığını denetlemez.',
     ],
@@ -374,7 +374,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      ', aşamaları Markdown artefaktları yazan bir ajan iş akışını anlatır. O belge ana sayfası, bir SpecScore özellik README’sini CI’da lintleyen bir komut anlatmaz.',
+      ', aşamaları Markdown artefaktları yazan bir ajan iş akışını anlatır. O belge ana sayfası, bir SpecsCore özellik README’sini CI’da lintleyen bir komut anlatmaz.',
     ],
   ],
   faqTitle: 'Sık sorulan sorular',
@@ -382,7 +382,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: 'Claude Code ile spesifikasyon odaklı geliştirme nedir?',
       a: [
-        'Claude Code kodu yazmadan önce SpecScore özelliğini yazmak, sonra ',
+        'Claude Code kodu yazmadan önce SpecsCore özelliğini yazmak, sonra ',
         { c: 'CLAUDE.md' },
         ' dosyasını o özelliği gösteren yönerge dosyası olarak tutmaktır. Özellik, gereksinimleri (REQ) ve kabul kriterlerini (AC) tutar. ',
         { c: 'specscore spec lint' },
@@ -515,7 +515,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: 'Claude Code ve Cursor ile spesifikasyon odaklı geliştirme',
   summary:
-    'Claude Code spec-driven development ve Cursor spesifikasyonları: bir SpecScore özelliğine neyin ait olduğu, specscore agent setup komutunun ne yazdığı ve specscore spec lint komutunun döngüde ve sürekli entegrasyonda (CI) nasıl çalıştığı.',
+    'Claude Code spec-driven development ve Cursor spesifikasyonları: bir SpecsCore özelliğine neyin ait olduğu, specscore agent setup komutunun ne yazdığı ve specscore spec lint komutunun döngüde ve sürekli entegrasyonda (CI) nasıl çalıştığı.',
 };
 
 export const relatedLabel = 'Claude Code ve Cursor ile spesifikasyon odaklı geliştirme';

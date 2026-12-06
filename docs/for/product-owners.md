@@ -1,6 +1,6 @@
-# SpecScore for Product Owners
+# SpecsCore for Product Owners
 
-SpecScore helps product owners translate business needs into specifications that development teams can execute on confidently.
+SpecsCore helps product owners translate business needs into specifications that development teams can execute on confidently.
 
 - **Project definitions** — capture vision, goals, and constraints in a standard format
 - **Feature specifications** — describe what you need built, clearly and completely. A Markdown product requirements document (PRD) in that shape is the [feature spec template](/articles/feature-spec-template/)

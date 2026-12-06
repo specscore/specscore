@@ -5,14 +5,14 @@ status: Approved
 
 # Feature: Idea
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/idea?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —
 
 ## Summary
 
-An idea is a **pre-spec, lintable one-pager** that captures a problem, a recommended direction, an MVP scope, and the assumptions that must hold for the direction to be worth pursuing. Ideas are the optional front-door to SpecScore: they refine a vague concept into something concrete enough to promote into one or more [Features](../feature/README.md).
+An idea is a **pre-spec, lintable one-pager** that captures a problem, a recommended direction, an MVP scope, and the assumptions that must hold for the direction to be worth pursuing. Ideas are the optional front-door to SpecsCore: they refine a vague concept into something concrete enough to promote into one or more [Features](../feature/README.md).
 
 Ideas come in two types: **feature-request ideas** (the default — greenfield new capabilities) and **change-request ideas** (proposals that target an existing Feature for mutation). Change-request ideas are also called **proposals** and live co-located with their target Feature at `{feature}/proposals/<slug>.md`. Both types share the same schema and lifecycle.
 
@@ -227,7 +227,7 @@ Every Idea follows this section schema:
 | Should-be-true | … | … |
 | Might-be-true | … | … |
 
-## SpecScore Integration
+## SpecsCore Integration
 - **New Features this would create:** <list or "TBD at design time">
 - **Existing Features affected:** <list or "none">
 - **Dependencies:** <other Ideas or in-flight work>
@@ -253,7 +253,7 @@ An Idea MUST include these sections, in this order:
 | MVP Scope | Yes | Describes the smallest useful release. |
 | Not Doing (and Why) | Yes | See [REQ: not-doing-non-empty](#req-not-doing-non-empty). |
 | Key Assumptions to Validate | Yes | See [REQ: must-be-true-present](#req-must-be-true-present). |
-| SpecScore Integration | Yes | Links the Idea back to the Feature graph. |
+| SpecsCore Integration | Yes | Links the Idea back to the Feature graph. |
 | Open Questions | Yes | Empty state: "None at this time." |
 
 #### REQ: not-doing-non-empty
@@ -415,7 +415,7 @@ For feature-request Ideas, `Specifying`, `Specified`, `Implementing`, and `Imple
 
 1. **`specscore` CLI (authoritative).** `specscore idea sync` (equivalently `specscore lint --fix`) scans `spec/features/**/README.md` for `**Source Ideas:**` fields and the referenced Features' own `**Status:**` values, recomputes every feature-request Idea's `**Promotes To:**`, and updates `**Status:**` based on the derivation rules: `Specifying` (any referenced Feature at Draft or In Review), `Specified` (all referenced Features at Approved), `Implementing` (any referenced Feature at Implementing), or `Implemented` (every referenced Feature at Stable). Running this command is the definitive way to reconcile feature-request Idea status.
 2. **Feature-creation and Feature-status-change tooling.** When `specscore feature new` (or an equivalent scaffolder) creates a Feature with `**Source Ideas:**`, or when a Feature transitions status, it performs the same update on each referenced Idea in the same commit.
-3. **Synchestra (optional).** When Synchestra is present, it watches for Feature changes and performs the update automatically, emitting `idea.specifying`, `idea.specified`, `idea.implementing`, and `idea.implemented` events. Standalone SpecScore users do not need Synchestra — the CLI is sufficient.
+3. **Synchestra (optional).** When Synchestra is present, it watches for Feature changes and performs the update automatically, emitting `idea.specifying`, `idea.specified`, `idea.implementing`, and `idea.implemented` events. Standalone SpecsCore users do not need Synchestra — the CLI is sufficient.
 
 For change-request Ideas, these statuses are author-managed (see [REQ: change-request-status-author-managed](#req-change-request-status-author-managed)). The promotion transitions do not apply.
 

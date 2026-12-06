@@ -10,7 +10,7 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 project:
   title: Acme Service
 publication:
@@ -30,7 +30,7 @@ publication:
   future_root_field:
     enabled: true
 ```
-WHEN a SpecScore tool updates `project.title`
+WHEN a SpecsCore tool updates `project.title`
 THEN `publication.events.idea.approved.future_policy_field` round-trips unchanged
 AND `publication.commands.implement.events.feature.approved.future_command_event_field` round-trips unchanged
 AND `publication.push.future_push_field` and `publication.future_root_field` round-trip unchanged

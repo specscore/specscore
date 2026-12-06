@@ -1,5 +1,5 @@
 ---
-// /zh-cn/vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (zh-cn).
+// /zh-cn/vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (zh-cn).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterZhCn from '../../../../components/SiteFooterZhCn.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="zh-CN"
-  title="SpecScore vs Plain Markdown — 客观对比"
-  description="SpecScore 与默认方案（临时 Markdown、Notion、Jira 工单）基于事实的对比。同样的 Markdown，外加代理可以 lint、查询并追溯到代码的结构。"
+  title="SpecsCore vs Plain Markdown — 客观对比"
+  description="SpecsCore 与默认方案（临时 Markdown、Notion、Jira 工单）基于事实的对比。同样的 Markdown，外加代理可以 lint、查询并追溯到代码的结构。"
   canonical="https://specscore.md/zh-cn/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,11 +21,11 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/zh-cn/vs/" class="xref">对比列表</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           大多数团队已经有了"规范"——以 docs 文件夹里的临时 Markdown、Notion 页面或
-          Jira 工单的形式存在。它免费、它早已就位、它能用。SpecScore 就是<strong>同样的
+          Jira 工单的形式存在。它免费、它早已就位、它能用。SpecsCore 就是<strong>同样的
           Markdown</strong>，外加 AI 代理可以 lint、查询并追溯回代码的结构。
         </p>
       </div>
@@ -39,7 +39,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>无论哪种方式都是 Markdown——纯文本、人类可读、对 diff 友好。</li>
           <li>规范可以放在仓库中，受版本控制，并在 PR 中审查。</li>
           <li>没有专有格式，没有锁定——你可以在任何编辑器中阅读它。</li>
-          <li>你继续编写散文；SpecScore 在它周围添加结构，而不是取代它。</li>
+          <li>你继续编写散文；SpecsCore 在它周围添加结构，而不是取代它。</li>
         </ul>
       </div>
     </section>
@@ -71,8 +71,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <div class="credit-card">
           <h3 class="credit-card__title">普遍可移植</h3>
           <p class="credit-card__desc">
-            Plain Markdown 在任何地方都能打开，并且比任何工具都更长久。SpecScore 正是建立在
-            这一特性之上——这也是为什么 SpecScore 同样采用 Markdown，而非数据库。
+            Plain Markdown 在任何地方都能打开，并且比任何工具都更长久。SpecsCore 正是建立在
+            这一特性之上——这也是为什么 SpecsCore 同样采用 Markdown，而非数据库。
           </p>
         </div>
       </div>
@@ -87,12 +87,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore 与 Plain Markdown 功能对比">
+          <table class="compare-table" aria-label="SpecsCore 与 Plain Markdown 功能对比">
             <thead>
               <tr>
                 <th scope="col">能力</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -157,10 +157,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore 更进一步之处。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore 更进一步之处。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -168,7 +168,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               使用自由格式规范时，每次代理交互都从解读开始——
               "登录应该能用"在正确与貌似合理但错误之间是一场抛硬币。
-              SpecScore 的 <code>lint</code> 会在代理据此行动之前标记出模糊的动词和缺失的
+              SpecsCore 的 <code>lint</code> 会在代理据此行动之前标记出模糊的动词和缺失的
               验收标准。
             </p>
             <div class="diff-card__example">
@@ -190,7 +190,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">代码可追溯回规范</h3>
             <p class="diff-card__desc">
-              纯文档与实现它们的代码之间没有任何链接。SpecScore 添加了
+              纯文档与实现它们的代码之间没有任何链接。SpecsCore 添加了
               <code>specscore:</code> 源注解和 <code>Verifies:</code>
               提交尾注——<code>specscore code refs</code> 能确定性地回答"哪些代码
               实现了这个需求？"。
@@ -209,7 +209,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">代理查询，而非反复阅读</h3>
             <p class="diff-card__desc">
               在 docs 文件夹里，要找出"哪些正在进行中？"意味着逐个打开文件。
-              在 SpecScore 中，那就是 <code>specscore feature list</code>——规范图谱
+              在 SpecsCore 中，那就是 <code>specscore feature list</code>——规范图谱
               从 CLI 给出答案，因此代理不必为反复阅读仓库而消耗上下文。
             </p>
           </div>
@@ -242,7 +242,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">以下场景适合使用 SpecScore……</h3>
+            <h3 class="when-card__title">以下场景适合使用 SpecsCore……</h3>
             <ul class="when-card__list">
               <li>AI 代理基于规范构建——歧义会变成错误的代码。</li>
               <li>多个代理或多人依赖同一批需求。</li>
@@ -261,12 +261,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">让你已有的规范进阶。</h2>
         <p class="prose-p">
           你无需转换你的待办列表，也无需更换工具。挑选你的下一个功能，
-          为它写一份 SpecScore 规范，运行 <code>specscore lint</code>——看看它是否
+          为它写一份 SpecsCore 规范，运行 <code>specscore lint</code>——看看它是否
           捕获到你的工单遗漏的东西。实现它时添加 <code>specscore:</code> 注解。
           只有在它真正有帮助时，才扩展到下一个 sprint。
         </p>
         <p class="prose-p">
-          Plain Markdown 是入口匝道。SpecScore 是它进阶后的样子。
+          Plain Markdown 是入口匝道。SpecsCore 是它进阶后的样子。
         </p>
       </div>
     </section>

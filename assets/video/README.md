@@ -1,6 +1,6 @@
 # Video assets
 
-Poster images for the SpecScore film, linked from the root README.
+Poster images for the SpecsCore film, linked from the root README.
 
 ## Open Questions
 

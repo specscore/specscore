@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Property
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/property?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** entity-and-property-definitions
@@ -14,19 +14,19 @@ status: Approved
 
 > **Frozen.** This Doc-Kind is feature-frozen per [decision 0003 — One Structural Language](../../decisions/0003-one-structural-language.md): its contract, lint rules, and `specscore property` CLI remain supported unchanged, but it accepts no new capabilities. New structural modelling work uses [ModelSpec](https://github.com/specscore/modelspec); a legacy-to-ModelSpec migration path will be specified before formal deprecation.
 
-A property is a reusable, standalone definition of a single business data field — its data type, its validation checks, and a human-readable description. Properties are SpecScore's smallest typed unit of business data: an `email` property defined once can be referenced from `User`, `Customer`, and `Contact` [entities](../entity/README.md) without copy-paste duplication.
+A property is a reusable, standalone definition of a single business data field — its data type, its validation checks, and a human-readable description. Properties are SpecsCore's smallest typed unit of business data: an `email` property defined once can be referenced from `User`, `Customer`, and `Contact` [entities](../entity/README.md) without copy-paste duplication.
 
 A property artifact is a single markdown file at `spec/features/**/<slug>.property.md`. The YAML frontmatter is the **source of truth** — it carries the data type and the full set of structured checks in machine-readable form. The body has two sections: a hand-written `## Description` and a machine-maintained `## Referenced by` that lists every entity and feature that references the property.
 
 ## Problem
 
-SpecScore today has no first-class way to describe a single reusable business field. When `email` shows up on `User`, `Customer`, and `Contact`, the validation rules (format, length, normalisation) are either re-stated three times in prose or omitted entirely. There is no canonical shape for downstream tooling (validators, code generators, datatug.io) to consume, and there is no traceable answer to "which features and entities depend on the definition of an email address?"
+SpecsCore today has no first-class way to describe a single reusable business field. When `email` shows up on `User`, `Customer`, and `Contact`, the validation rules (format, length, normalisation) are either re-stated three times in prose or omitted entirely. There is no canonical shape for downstream tooling (validators, code generators, datatug.io) to consume, and there is no traceable answer to "which features and entities depend on the definition of an email address?"
 
 Inlining the same field shape into every owning entity would also work, but real spec repos hit reuse patterns within a quarter — once two entities share a field, the inline-only model forces drift. A standalone Property Doc-Kind solves both problems with one extra Doc-Kind in the meta-spec: one canonical definition, machine-readable, with maintained back-references.
 
 ## Design Philosophy
 
-Properties are the **smallest typed unit** in SpecScore's business data layer:
+Properties are the **smallest typed unit** in SpecsCore's business data layer:
 
 | Layer | Granularity | Example |
 |---|---|---|

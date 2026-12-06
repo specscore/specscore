@@ -5,14 +5,14 @@ status: Draft
 
 # Feature: Plans Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plans-index?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
 
 ## Summary
 
-The plans index — `spec/plans/README.md` for same-repository storage or a source namespace `README.md` in an external store — is the canonical entry point for understanding what implementation work is planned, in flight, approved, or superseded in a spec repository. It inherits the shared shape of every SpecScore index from the [Index feature](../index/README.md) and declares only the plans-specific overrides: the Contents column set, a Recently Closed section, sub-plan indentation, and an optional per-plan summary convention.
+The plans index — `spec/plans/README.md` for same-repository storage or a source namespace `README.md` in an external store — is the canonical entry point for understanding what implementation work is planned, in flight, approved, or superseded in a spec repository. It inherits the shared shape of every SpecsCore index from the [Index feature](../index/README.md) and declares only the plans-specific overrides: the Contents column set, a Recently Closed section, sub-plan indentation, and an optional per-plan summary convention.
 
 ## Problem
 
@@ -34,7 +34,7 @@ The plans index adds one per-domain section, **Recently Closed**, between the li
 2. `## Recently Closed` — plans whose status indicates completion, supersession, or abandonment.
 3. `## Open Questions` — the shared terminal section.
 
-Repositories MAY prepend optional header prose and an optional `## Conventions` section for project-specific naming or structural conventions beyond the SpecScore baseline.
+Repositories MAY prepend optional header prose and an optional `## Conventions` section for project-specific naming or structural conventions beyond the SpecsCore baseline.
 
 #### REQ: required-sections
 
@@ -126,8 +126,8 @@ Every plans index ends with a footer containing the bare URL `https://specscore.
 ## Open Questions
 
 - Should the default N for Recently Closed (currently 5) be defined here or be purely project-configurable with no baseline? Current position: project-configurable, default 5.
-- Should the index support deeper sub-plan indentation (`&ensp;&ensp;` and beyond) for three-or-more levels of nesting? Current position: one level of indentation sufficient for current SpecScore patterns.
-- Should status vocabulary in the Status column be constrained to the SpecScore canonical set (`draft | in_review | approved`), or explicitly permit project-extended values (`paused`, `superseded`, `completed`)? Current position: permit project-extended; tooling treats anything beyond the canonical set as project-specific.
+- Should the index support deeper sub-plan indentation (`&ensp;&ensp;` and beyond) for three-or-more levels of nesting? Current position: one level of indentation sufficient for current SpecsCore patterns.
+- Should status vocabulary in the Status column be constrained to the SpecsCore canonical set (`draft | in_review | approved`), or explicitly permit project-extended values (`paused`, `superseded`, `completed`)? Current position: permit project-extended; tooling treats anything beyond the canonical set as project-specific.
 
 ---
 *This document follows the https://specscore.md/feature-specification*

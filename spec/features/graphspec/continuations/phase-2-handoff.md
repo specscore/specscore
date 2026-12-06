@@ -10,14 +10,14 @@ anything.
 
 ## Current Architecture
 
-The SpecScore family after Phase 1:
+The SpecsCore family after Phase 1:
 
 ```text
 ModelSpec  — owns STRUCTURE: entities, properties, types, constraints,
              components (value objects), named enums, collections,
              recordsets, projections, migration metadata. HCL-authored,
              JSON AST serialization. Independent: never references
-             GraphSpec, SpecScore, or any consumer.
+             GraphSpec, SpecsCore, or any consumer.
 
 GraphSpec  — owns DOMAIN SEMANTICS: modules, entities-as-graph-nodes,
              relationships, commands, events, ownership, lifecycle.
@@ -129,7 +129,7 @@ Phase 2 is expected to feed:
 
 | Repository | Path (owner's machine) | Role |
 |---|---|---|
-| `specscore/specscore` | `~/projects/specscore/specscore/` | Public. SpecScore meta-spec + website. GraphSpec language bootstrap at `spec/features/graphspec/`; family decisions at `spec/decisions/` (0003–0005). |
+| `specscore/specscore` | `~/projects/specscore/specscore/` | Public. SpecsCore meta-spec + website. GraphSpec language bootstrap at `spec/features/graphspec/`; family decisions at `spec/decisions/` (0003–0005). |
 | `specscore/modelspec` | `~/projects/specscore/modelspec/` | Public. ModelSpec language. Core spec at `spec/core-model.md`; decisions at `spec/decisions/` (0012 GraphSpec-as-consumer, 0013 named enums). |
 | `specscore/specscore-cli` | `~/projects/specscore/specscore-cli/` | Public. Go CLI. `graph` command specs at `spec/features/cli/graph/` (v0.2 staged surface). |
 | Consumer spec repo (private) | `~/projects/sneat-co/backstage/` | Private. First consumer's spec tree; the pre-review bootstrap graph at `spec/graph/` does NOT yet conform to v0.2 and is where the Phase 2 pilot is authored. |

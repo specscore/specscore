@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'git에서의 명세 관리 | SpecScore',
+  metaTitle: 'git에서의 명세 관리 | SpecsCore',
   metaDescription:
     '명세 관리란 무엇이며, git에서 명세를 어떻게 관리하고, 어떤 도구가 명세를 저장하고 버전을 매기고 검사하는가.',
   h1: 'git에서의 명세 관리',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       ' (EARS)는 요구사항을 위한 문장 틀입니다. ',
       t('명령줄 인터페이스', manageHref.cli),
       ' (CLI, command-line interface)는 터미널에서 실행하는 프로그램입니다. ',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' 는 그 명세를 위한 열린 파일 형식입니다.',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('지속적 통합', manageHref.validators),
     '(CI, continuous integration)은 제안된 변경마다 도는 자동 검사입니다. 제품 요구사항 문서(PRD, product requirements document)는 문제와 범위를 적는 산문입니다. ',
     t('Markdown PRD 템플릿', manageHref.templateArticle),
-    '은 그 형태의 SpecScore 기능 파일 하나입니다. ',
+    '은 그 형태의 SpecsCore 기능 파일 하나입니다. ',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     '(EARS)는 요구사항의 문장 패턴입니다. ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     '에서 요구사항(REQ)은 기능 안의 이름이 있는 규칙이고, ',
     t('인수 기준', manageHref.acceptanceArticle),
     '(AC, acceptance criterion)은 그 규칙 하나 이상을 가리키는 선택적 추상 조건입니다. 그 검사는 ',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       '명세 관리란 명세를 쓰고, 팀이 찾을 수 있는 곳에 저장하고, 각 변경의 버전을 매기고, 그 변경을 검토하고, 문서를 최신으로 유지하는 실천입니다. 명세가 여러 개여도 같은 일입니다.',
     ],
     [
-      'git 저장소에서 명세는 파일이고, 버전은 커밋이고, 검토는 풀 리퀘스트이며, 지속적 통합은 파일이 아직 형식에 맞는지를 검사할 수 있습니다. SpecScore는 그 검사를 ', { c: 'specscore spec lint' }, '로 합니다. 아래 단계가 그 설정입니다.',
+      'git 저장소에서 명세는 파일이고, 버전은 커밋이고, 검토는 풀 리퀘스트이며, 지속적 통합은 파일이 아직 형식에 맞는지를 검사할 수 있습니다. SpecsCore는 그 검사를 ', { c: 'specscore spec lint' }, '로 합니다. 아래 단계가 그 설정입니다.',
     ],
   ],
-  howTitle: 'SpecScore로 저장소의 명세를 관리하는 방법',
+  howTitle: 'SpecsCore로 저장소의 명세를 관리하는 방법',
   how: [
     [
       '이 단계는 ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: [{ c: 'proposal.md' }, ', ', { c: 'specs/' }, ' 디렉터리, ', { c: 'design.md' }, ', ', { c: 'tasks.md' }, '가 있는 ', { c: 'openspec/changes/' }, ' 아래의 디렉터리. 2026년 10월 30일에 읽은 README는 ', { c: 'openspec/changes/add-dark-mode/' }, '를 보여 줍니다.'],
       version: ['그 파일을 커밋하는 경우.'],
       review: ['파일이 저장소에 있으면 풀 리퀘스트.'],
-      check: [{ c: 'openspec validate' }, '는 변경과 spec의 구조 문제를 검사하고 0이 아닌 코드로 끝날 수 있습니다. CI 스크립트에서도 그렇습니다. 그 검사는 OpenSpec의 형태이지 SpecScore의 ', { c: '### AC:' }, ' 제목이 아닙니다.'],
+      check: [{ c: 'openspec validate' }, '는 변경과 spec의 구조 문제를 검사하고 0이 아닌 코드로 끝날 수 있습니다. CI 스크립트에서도 그렇습니다. 그 검사는 OpenSpec의 형태이지 SpecsCore의 ', { c: '### AC:' }, ' 제목이 아닙니다.'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('비교', manageHref.vsKiro), '. ', t('대안', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['사이트는 그 요구사항을 변경마다 제품 안에서 강제한다고 말합니다.'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('형식', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('형식', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: [{ c: 'spec/' }, ' 아래의 Markdown과 ', { c: 'specscore.yaml' }, '.'],
-      version: ['git 커밋과 문서의 상태 줄. SpecScore는 기능에 두 번째 버전 번호를 더하지 않습니다.'],
+      version: ['git 커밋과 문서의 상태 줄. SpecsCore는 기능에 두 번째 버전 번호를 더하지 않습니다.'],
       review: ['풀 리퀘스트 diff. 린터는 사람이 산문에 동의했음을 기록하지 않습니다.'],
       check: [{ c: 'dogfood.yml' }, '은 풀 리퀘스트와 main으로의 push에서 ', { c: 'specscore spec lint' }, '를 실행합니다.'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: '명세 버전 관리',
   version: [
     [
-      'git에 커밋된 파일에 대한 명세 버전 관리는 그 파일들의 커밋 이력입니다. SpecScore는 기능에 두 번째 버전 번호를 더하지 않습니다. 리뷰어가 보는 리비전은 브랜치의 커밋입니다. 문서의 상태 줄은 그 기능이 수명 주기의 어디에 있는지를 말합니다. 그것은 git 해시와는 다른 사실입니다.',
+      'git에 커밋된 파일에 대한 명세 버전 관리는 그 파일들의 커밋 이력입니다. SpecsCore는 기능에 두 번째 버전 번호를 더하지 않습니다. 리뷰어가 보는 리비전은 브랜치의 커밋입니다. 문서의 상태 줄은 그 기능이 수명 주기의 어디에 있는지를 말합니다. 그것은 git 해시와는 다른 사실입니다.',
     ],
     [
       '저장소의 ',
@@ -417,7 +417,7 @@ export const manage: ManageArticleCopy = {
       { c: 'plan.md' },
       ', ',
       { c: 'tasks.md' },
-      '에 걸친 읽기 전용 검사로 설명합니다. 충돌, 빈틈, 모호함을 보고하고, 파일을 편집하지 않으며, 구현 전에 에이전트 안에서 실행합니다. 같은 페이지의 명령 목록은 SpecScore 트리에 대해 ',
+      '에 걸친 읽기 전용 검사로 설명합니다. 충돌, 빈틈, 모호함을 보고하고, 파일을 편집하지 않으며, 구현 전에 에이전트 안에서 실행합니다. 같은 페이지의 명령 목록은 SpecsCore 트리에 대해 ',
       { c: 'specscore spec lint' },
       '를 실행하는 CI 작업을 설명하지 않습니다.',
     ],
@@ -427,7 +427,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       ' 바로 아래의 디렉터리로 저장합니다. ',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      '는 변경과 명세의 구조적 문제를 검사합니다. 참고 문서는 종료 코드 0이 검증한 항목이 모두 통과했음을 뜻하고, 종료 코드 1은 항목이 실패했거나, 보고 요청이 유효하지 않거나, 설정을 읽을 수 없거나, 실행이 실패했음을 뜻한다고 말합니다. 그 검사는 OpenSpec의 형태이며, 요구사항 블록과 시나리오 블록을 포함하고, SpecScore의 ',
+      '는 변경과 명세의 구조적 문제를 검사합니다. 참고 문서는 종료 코드 0이 검증한 항목이 모두 통과했음을 뜻하고, 종료 코드 1은 항목이 실패했거나, 보고 요청이 유효하지 않거나, 설정을 읽을 수 없거나, 실행이 실패했음을 뜻한다고 말합니다. 그 검사는 OpenSpec의 형태이며, 요구사항 블록과 시나리오 블록을 포함하고, SpecsCore의 ',
       { c: '### AC:' },
       ' 제목이 아닙니다. 다른 명령 ',
       { c: 'openspec status' },
@@ -443,7 +443,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '명세 관리란 무엇입니까?',
       a: [
-        '명세 관리는 소프트웨어 명세를 저장하고, 각 변경을 기록하고, 그 변경을 검토하고, 명세를 최신으로 유지하는 일입니다. SpecScore에서 파일은 git 저장소의 Markdown이고, ',
+        '명세 관리는 소프트웨어 명세를 저장하고, 각 변경을 기록하고, 그 변경을 검토하고, 명세를 최신으로 유지하는 일입니다. SpecsCore에서 파일은 git 저장소의 Markdown이고, ',
         { c: 'specscore spec lint' },
         '는 CI 작업이 실패할 수 있는 구조 검사입니다.',
       ],
@@ -497,7 +497,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '명세 관리에는 어떤 도구를 씁니까',
       a: [
-        '문서와 위키, 요구사항 관리 도구, 명세 주도 개발 도구를 씁니다. 이 사이트가 공개 페이지를 읽은 도구 가운데 GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI, CodeSpeak는 표가 말하는 대로 명세를 저장하거나 초안을 만듭니다. SpecScore는 그것들을 git 저장소의 Markdown으로 저장하고 ',
+        '문서와 위키, 요구사항 관리 도구, 명세 주도 개발 도구를 씁니다. 이 사이트가 공개 페이지를 읽은 도구 가운데 GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI, CodeSpeak는 표가 말하는 대로 명세를 저장하거나 초안을 만듭니다. SpecsCore는 그것들을 git 저장소의 Markdown으로 저장하고 ',
         { c: 'specscore spec lint' },
         ' 로 검사합니다. 표는 위에 있습니다. ',
         t('도구 개관', manageHref.tools),
@@ -521,7 +521,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint 규칙 목록',
     lintRules55: 'specscore-cli v0.55.1 — lint 규칙 목록',
     dogfood: 'specscore/specscore — dogfood.yml (CLI v0.39.1)',
-    validators: 'SpecScore가 검증하는 것',
+    validators: 'SpecsCore가 검증하는 것',
     lintArticle: 'CI에서 명세 린터로 명세를 린트하기',
     earsArticle: 'EARS 요구사항 구문을 예와 함께 설명',
     acceptanceArticle: 'AI 에이전트가 검증할 수 있는 인수 기준을 쓰는 법',
@@ -553,7 +553,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: '기능 명세' },
     { href: manageHref.plan, label: '계획 명세' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'SpecScore가 검증하는 것' },
+    { href: manageHref.validators, label: 'SpecsCore가 검증하는 것' },
   ],
   ctaTitle: '명세를 저장소에 두세요.',
   ctaInstall: 'CLI 설치',

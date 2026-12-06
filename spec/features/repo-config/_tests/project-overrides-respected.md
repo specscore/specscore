@@ -11,7 +11,7 @@ format: https://specscore.md/scenario-specification
 GIVEN the git remote `origin` URL is `git@github.com:dev-fork/my-service.git`
 AND `specscore.yaml` contains:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 project:
   host: github.com
   org: acme

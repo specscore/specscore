@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Git’te spesifikasyon yönetimi | SpecScore',
+  metaTitle: 'Git’te spesifikasyon yönetimi | SpecsCore',
   metaDescription:
     'Spesifikasyon yönetimi: nedir, spesifikasyonlar git’te nasıl yönetilir ve hangi araçlar onları saklar, sürümler ve denetler.',
   h1: 'Git’te spesifikasyon yönetimi',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       ' (EARS), bir gereksinim için cümle kalıbıdır. Bir ',
       t('komut satırı arayüzü', manageHref.cli),
       ' (CLI, command-line interface), bir terminalde çalıştırdığınız programdır. ',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' bu spesifikasyonlar için açık bir dosya biçimidir.',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('Sürekli entegrasyon', manageHref.validators),
     ' (CI, continuous integration), her önerilen değişiklikte otomatik bir denetimdir. Ürün gereksinimleri belgesi (PRD, product requirements document), sorunu ve kapsamı anlatan düzyazıdır; ',
     t('Markdown’da PRD şablonu', manageHref.templateArticle),
-    ' bu biçimde bir SpecScore özellik dosyasıdır. ',
+    ' bu biçimde bir SpecsCore özellik dosyasıdır. ',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     ' (EARS), bir gereksinim için cümle kalıbıdır. ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ' içinde bir gereksinim (REQ), bir özelliğin içindeki adlandırılmış kuraldır ve bir ',
     t('kabul kriteri', manageHref.acceptanceArticle),
     ' (AC, acceptance criterion), bu kurallardan birine ya da birkaçına işaret eden isteğe bağlı soyut bir koşuldur. Denetim, ',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       'Spesifikasyon yönetimi, bir spesifikasyon yazmak, ekibin bulacağı yerde saklamak, her değişikliği sürümlendirmek, o değişikliği gözden geçirmek ve belgeyi güncel tutmaktır. Birden fazla spesifikasyon için de aynı iştir.',
     ],
     [
-      'Bir git deposunda spesifikasyon bir dosyadır, sürüm bir commit’tir, gözden geçirme bir pull request’tir ve sürekli entegrasyon dosyanın biçime hâlâ uyup uymadığını denetleyebilir. SpecScore bu denetimi ', { c: 'specscore spec lint' }, ' ile yapar. Aşağıdaki adımlar bunu nasıl kuracağınızı gösterir.',
+      'Bir git deposunda spesifikasyon bir dosyadır, sürüm bir commit’tir, gözden geçirme bir pull request’tir ve sürekli entegrasyon dosyanın biçime hâlâ uyup uymadığını denetleyebilir. SpecsCore bu denetimi ', { c: 'specscore spec lint' }, ' ile yapar. Aşağıdaki adımlar bunu nasıl kuracağınızı gösterir.',
     ],
   ],
-  howTitle: 'SpecScore ile bir depoda spesifikasyonlar nasıl yönetilir',
+  howTitle: 'SpecsCore ile bir depoda spesifikasyonlar nasıl yönetilir',
   how: [
     [
       'Bu adımlar ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: [{ c: 'proposal.md' }, ', bir ', { c: 'specs/' }, ' dizini, ', { c: 'design.md' }, ' ve ', { c: 'tasks.md' }, ' ile ', { c: 'openspec/changes/' }, ' altında bir dizin. 30 Ekim 2026’da okunan README, ', { c: 'openspec/changes/add-dark-mode/' }, ' gösterir.'],
       version: ['Bu dosyalar, commit ederseniz.'],
       review: ['Dosyalar depodaysa bir pull request.'],
-      check: [{ c: 'openspec validate' }, ' değişiklikleri ve spec’leri yapısal sorunlar için denetler ve sıfırdan farklı bir kodla çıkabilir; bu bir CI betiğinden de olur. Bu denetim OpenSpec’in biçimidir, SpecScore ', { c: '### AC:' }, ' başlığı değildir.'],
+      check: [{ c: 'openspec validate' }, ' değişiklikleri ve spec’leri yapısal sorunlar için denetler ve sıfırdan farklı bir kodla çıkabilir; bu bir CI betiğinden de olur. Bu denetim OpenSpec’in biçimidir, SpecsCore ', { c: '### AC:' }, ' başlığı değildir.'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Karşılaştırma', manageHref.vsKiro), '. ', t('Alternatifler', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['Site, bu gereksinimleri her değişiklikte, ürünün içinde uyguladığını söyler.'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('Biçim', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('Biçim', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: [{ c: 'spec/' }, ' altında Markdown, artı ', { c: 'specscore.yaml' }, '.'],
-      version: ['Git commit’i, artı belgedeki durum satırı. SpecScore bir özelliğe ikinci bir sürüm numarası eklemez.'],
+      version: ['Git commit’i, artı belgedeki durum satırı. SpecsCore bir özelliğe ikinci bir sürüm numarası eklemez.'],
       review: ['Pull request diff’i. Linter, bir kişinin düzyazıyı kabul ettiğini kaydetmez.'],
       check: [{ c: 'dogfood.yml' }, ', pull request’lerde ve main’e yapılan push’larda ', { c: 'specscore spec lint' }, ' çalıştırır.'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: 'Spesifikasyon sürümleme',
   version: [
     [
-      'Git’e commit edilmiş dosyalar için spesifikasyon sürümleme, o dosyaların commit geçmişidir. SpecScore bir özelliğe ikinci bir sürüm numarası eklemez. İnceleyenin baktığı revizyon, daldaki commit’tir. Belgedeki durum satırı, özelliğin yaşam döngüsünde nerede durduğunu söyler; bu, git hash’inden farklı bir olgudur.',
+      'Git’e commit edilmiş dosyalar için spesifikasyon sürümleme, o dosyaların commit geçmişidir. SpecsCore bir özelliğe ikinci bir sürüm numarası eklemez. İnceleyenin baktığı revizyon, daldaki commit’tir. Belgedeki durum satırı, özelliğin yaşam döngüsünde nerede durduğunu söyler; bu, git hash’inden farklı bir olgudur.',
     ],
     [
       'Bu ',
@@ -419,7 +419,7 @@ export const manage: ManageArticleCopy = {
       { c: 'plan.md' },
       ' ve ',
       { c: 'tasks.md' },
-      ' üzerinde salt okunur bir denetim olarak anlatır. Çatışmaları, boşlukları ve belirsizlikleri bildirir, dosyaları hiç düzenlemez ve uygulamadan önce ajanda çalıştırılır. Aynı sayfanın komut listesi, bir SpecScore ağacına karşı ',
+      ' üzerinde salt okunur bir denetim olarak anlatır. Çatışmaları, boşlukları ve belirsizlikleri bildirir, dosyaları hiç düzenlemez ve uygulamadan önce ajanda çalıştırılır. Aynı sayfanın komut listesi, bir SpecsCore ağacına karşı ',
       { c: 'specscore spec lint' },
       ' çalıştıran bir CI job’u anlatmaz.',
     ],
@@ -429,7 +429,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       ' altında bir dizin olarak saklar. ',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ', değişiklikleri ve spesifikasyonları yapısal sorunlara karşı denetler. Başvuru, çıkış kodu 0’ın doğrulanan her öğenin geçtiği anlamına geldiğini, çıkış kodu 1’in ise bir öğenin başarısız olduğunu, rapor isteğinin geçersiz olduğunu, yapılandırmanın okunamadığını ya da çalıştırmanın başarısız olduğunu söylediğini söyler. Bu denetim, gereksinim ve senaryo blokları dahil OpenSpec’in biçimidir; bir SpecScore ',
+      ', değişiklikleri ve spesifikasyonları yapısal sorunlara karşı denetler. Başvuru, çıkış kodu 0’ın doğrulanan her öğenin geçtiği anlamına geldiğini, çıkış kodu 1’in ise bir öğenin başarısız olduğunu, rapor isteğinin geçersiz olduğunu, yapılandırmanın okunamadığını ya da çalıştırmanın başarısız olduğunu söylediğini söyler. Bu denetim, gereksinim ve senaryo blokları dahil OpenSpec’in biçimidir; bir SpecsCore ',
       { c: '### AC:' },
       ' başlığı değildir. Başka bir komutta, ',
       { c: 'openspec status' },
@@ -445,7 +445,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Spesifikasyon yönetimi nedir?',
       a: [
-        'Spesifikasyon yönetimi, bir yazılım spesifikasyonunu saklamak, her değişikliği kaydetmek, o değişikliği gözden geçirmek ve spesifikasyonu güncel tutmaktır. SpecScore’da dosyalar git deposunda Markdown’dır ve ',
+        'Spesifikasyon yönetimi, bir yazılım spesifikasyonunu saklamak, her değişikliği kaydetmek, o değişikliği gözden geçirmek ve spesifikasyonu güncel tutmaktır. SpecsCore’da dosyalar git deposunda Markdown’dır ve ',
         { c: 'specscore spec lint' },
         ', bir CI job’unun başarısız kılabileceği yapısal denetimdir.',
       ],
@@ -499,7 +499,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Spesifikasyon yönetimi için hangi araçlar kullanılır?',
       a: [
-        'Belgeler ve vikiler, gereksinim yönetimi araçları ve spesifikasyon odaklı geliştirme araçları kullanılır. Bu sitenin herkese açık sayfalarını okuduğu araçlar arasında GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI ve CodeSpeak spesifikasyonları tablonun anlattığı gibi saklar veya taslaklar. SpecScore onları git deposunda Markdown olarak saklar ve ',
+        'Belgeler ve vikiler, gereksinim yönetimi araçları ve spesifikasyon odaklı geliştirme araçları kullanılır. Bu sitenin herkese açık sayfalarını okuduğu araçlar arasında GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI ve CodeSpeak spesifikasyonları tablonun anlattığı gibi saklar veya taslaklar. SpecsCore onları git deposunda Markdown olarak saklar ve ',
         { c: 'specscore spec lint' },
         ' ile denetler. Tablo yukarıdadır. ',
         t('araç turu', manageHref.tools),
@@ -523,7 +523,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint kuralı kataloğu',
     lintRules55: 'specscore-cli v0.55.1 — lint kuralı kataloğu',
     dogfood: 'specscore/specscore — dogfood.yml (CLI v0.39.1)',
-    validators: 'SpecScore neyi doğrular',
+    validators: 'SpecsCore neyi doğrular',
     lintArticle: 'Spesifikasyonları CI’da bir spesifikasyon linter’ı ile lintlemek',
     earsArticle: 'EARS gereksinim sözdizimi örneklerle açıklandı',
     acceptanceArticle: 'Bir yapay zeka ajanının doğrulayabileceği kabul kriterleri nasıl yazılır',
@@ -555,7 +555,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: 'Özellik spesifikasyonu' },
     { href: manageHref.plan, label: 'Plan spesifikasyonu' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'SpecScore neyi doğrular' },
+    { href: manageHref.validators, label: 'SpecsCore neyi doğrular' },
   ],
   ctaTitle: 'Spesifikasyonu depoda tutun.',
   ctaInstall: 'CLI’ı kurun',

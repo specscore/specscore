@@ -1,6 +1,6 @@
-# SpecScore’un arkasındaki teknolojiler
+# SpecsCore’un arkasındaki teknolojiler
 
-Teknoloji yığını, bir ürünü geliştirmek ve çalıştırmak için kullanılan araçların bütünüdür. SpecScore, yazılım belirtimleri için açık bir Markdown ve YAML biçimidir; bu site belirtimleri insanlara ve araçlara sunar.
+Teknoloji yığını, bir ürünü geliştirmek ve çalıştırmak için kullanılan araçların bütünüdür. SpecsCore, yazılım belirtimleri için açık bir Markdown ve YAML biçimidir; bu site belirtimleri insanlara ve araçlara sunar.
 
 ## Bu web sitesi
 
@@ -8,11 +8,11 @@ Küçük bir Node.js üreteci belgeleri HTML olarak ve her sayfanın bayt düzey
 
 ## Ürün
 
-[SpecScore biçimi](https://github.com/specscore/specscore) özellikleri, gereksinimleri, planları ve kabul ölçütlerini sürümlü dosyalar olarak saklar; belirtim ve belgeler [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) lisanslıdır. Ayrı [başvuru CLI aracı](https://github.com/specscore/specscore-cli) bu dosyaları denetler ve gezdirir; lisansı [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) kapsamındadır.
+[SpecsCore biçimi](https://github.com/specscore/specscore) özellikleri, gereksinimleri, planları ve kabul ölçütlerini sürümlü dosyalar olarak saklar; belirtim ve belgeler [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) lisanslıdır. Ayrı [başvuru CLI aracı](https://github.com/specscore/specscore-cli) bu dosyaları denetler ve gezdirir; lisansı [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) kapsamındadır.
 
 ## Burada kullandığımız araçlar
 
-Bu deponun belirtim ağacını denetlemek için SpecScore CLI aracını kullanıyoruz. Site üreteci aynı Markdown kaynaklarını HTML ve ham dosya olarak sunarak hem okurlara hem ajanlara yardımcı olur.
+Bu deponun belirtim ağacını denetlemek için SpecsCore CLI aracını kullanıyoruz. Site üreteci aynı Markdown kaynaklarını HTML ve ham dosya olarak sunarak hem okurlara hem ajanlara yardımcı olur.
 
 ## İlgili projeler
 

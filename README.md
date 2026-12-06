@@ -1,10 +1,10 @@
-# [SpecScore.md](https://specscore.md)
+# [SpecsCore.md](https://specscore.md)
 
 **An open standard for AI-readable software specifications.**
 
-SpecScore is a structured Markdown + YAML format for software specifications — features, requirements, acceptance criteria, plans, tasks — designed so an AI agent can read a spec and execute against it without losing information to ambiguity. Specs are plain files in `spec/`; lint runs in CI and in `pre-commit` hooks; status transitions are CLI-driven rather than hand-edited.
+SpecsCore is a structured Markdown + YAML format for software specifications — features, requirements, acceptance criteria, plans, tasks — designed so an AI agent can read a spec and execute against it without losing information to ambiguity. Specs are plain files in `spec/`; lint runs in CI and in `pre-commit` hooks; status transitions are CLI-driven rather than hand-edited.
 
-The format is portable by construction. Adopt SpecScore with any AI-coding tool, or none. Leave it any time — your specs come with you.
+The format is portable by construction. Adopt SpecsCore with any AI-coding tool, or none. Leave it any time — your specs come with you.
 
 > [Read the specification](spec/README.md) · [specscore.md](https://specscore.md) · [Ecosystem](docs/ecosystem.md)
 
@@ -13,8 +13,8 @@ The format is portable by construction. Adopt SpecScore with any AI-coding tool,
 ## Video
 
 <p>
-  <a href="https://youtu.be/dvYYsFzfDlk"><img src="assets/video/specscore-en-poster.webp" alt="Play the 1:38 film: SpecScore — specs that pass" width="640"></a><br>
-  ▶ <b><a href="https://youtu.be/dvYYsFzfDlk">Watch the SpecScore film (1:38)</a></b>
+  <a href="https://youtu.be/dvYYsFzfDlk"><img src="assets/video/specscore-en-poster.webp" alt="Play the 1:38 film: SpecsCore — specs that pass" width="640"></a><br>
+  ▶ <b><a href="https://youtu.be/dvYYsFzfDlk">Watch the SpecsCore film (1:38)</a></b>
 </p>
 
 Русская версия: https://youtu.be/VBTWMyOfkLs
@@ -26,7 +26,7 @@ The format is portable by construction. Adopt SpecScore with any AI-coding tool,
 
 We build with our own tooling:
 
-- **[SpecScore](https://specscore.md)** — specify requirements as `SpecScore.md` artifacts
+- **[SpecsCore](https://specscore.md)** — specify requirements as `SpecsCore.md` artifacts
 - **[ModelSpec](https://github.com/specscore/modelspec)** — define application data models once
 - **[SpecStudio](https://specscore.studio)** — author & manage specs across their lifecycle
 - **[inGitDB](https://ingitdb.com)** — store structured data in Git where applicable
@@ -50,7 +50,7 @@ Free forever, including for private repos. Source: [`specstudio-skills`](https:/
 
 ## CLI
 
-The reference SpecScore CLI lives in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
+The reference SpecsCore CLI lives in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
 
 ```bash
 curl -fsSL https://specscore.md/install/get-cli | sh
@@ -68,7 +68,7 @@ Full installation guide: [docs/installation.md](docs/installation.md).
 
 ---
 
-## What SpecScore defines
+## What SpecsCore defines
 
 A spec tree contains:
 
@@ -80,13 +80,13 @@ A spec tree contains:
 - **[Source References](spec/features/source-references/README.md)** — traceable links from specs to code and back
 - **[Repo Config](spec/features/repo-config/README.md)** — root configuration in `specscore.yaml` that ties a project together
 
-The schema is published; every `specscore.yaml` carries `# SpecScore Repo Config Schema: https://specscore.md/repo-config` on line one as a self-identifying header.
+The schema is published; every `specscore.yaml` carries `# SpecsCore Repo Config Schema: https://specscore.md/repo-config` on line one as a self-identifying header.
 
 ---
 
 ## A short example
 
-A SpecScore feature looks like this:
+A SpecsCore feature looks like this:
 
 ```markdown
 # Feature: Password reset
@@ -116,12 +116,12 @@ A SpecScore feature looks like this:
 
 | Tool | Role | Status |
 |---|---|---|
-| **SpecScore** | The open specification format — this repository | Standard |
-| [ModelSpec](https://github.com/specscore/modelspec) *(repo: `modelspec`)* | Independent open specification language for application data models — the single structural language of the ecosystem; SpecScore validates it but does not own its semantics | Bootstrap |
+| **SpecsCore** | The open specification format — this repository | Standard |
+| [ModelSpec](https://github.com/specscore/modelspec) *(repo: `modelspec`)* | Independent open specification language for application data models — the single structural language of the ecosystem; SpecsCore validates it but does not own its semantics | Bootstrap |
 | [GraphSpec](spec/features/graphspec/README.md) *(bootstrap in this repository)* | Specification language for connected domain models — modules, entities, relationships, commands, events; references ModelSpec for structure | Bootstrap (v0.2) |
 | [SpecStudio Skills](https://github.com/specscore/specstudio-skills) *(repo: `specstudio-skills`)* | Opinionated SDD workflow Claude Code plugin — the entry gate for cold users | Live (MIT, free) |
-| [SpecScore Studio](https://specscore.studio) | Hosted web UI for SpecScore — Stage 0 minimal viewer (view documents + spec graph, navigate) live 2026-05-20 | Stage 0 viewer |
-| [Rehearse](https://github.com/specscore/rehearse) | Markdown-native test framework for SpecScore specs | Sibling, Apache-2.0 |
+| [SpecsCore Studio](https://specscore.studio) | Hosted web UI for SpecsCore — Stage 0 minimal viewer (view documents + spec graph, navigate) live 2026-05-20 | Stage 0 viewer |
+| [Rehearse](https://github.com/specscore/rehearse) | Markdown-native test framework for SpecsCore specs | Sibling, Apache-2.0 |
 
 See [docs/ecosystem.md](docs/ecosystem.md) for the full architecture.
 
@@ -129,24 +129,24 @@ See [docs/ecosystem.md](docs/ecosystem.md) for the full architecture.
 
 ## Code exploration & spec ↔ code linkage
 
-We use [Codegrapher](https://codegrapher.dev/) for efficient code exploration and bidirectional linkage between specifications and source code. Codegrapher indexes the codebase into a queryable knowledge graph of symbols and their relationships, letting AI agents navigate and trace code quickly instead of grepping — and connect SpecScore specs to the code that implements them, and back.
+We use [Codegrapher](https://codegrapher.dev/) for efficient code exploration and bidirectional linkage between specifications and source code. Codegrapher indexes the codebase into a queryable knowledge graph of symbols and their relationships, letting AI agents navigate and trace code quickly instead of grepping — and connect SpecsCore specs to the code that implements them, and back.
 
 ---
 
 ## Used by
 
-Projects and tools built on SpecScore:
+Projects and tools built on SpecsCore:
 
-- [**DataTug**](https://datatug.app) — uses SpecScore feature, acceptance, and plan contracts to define product intent and guide development; [the tools behind DataTug](https://datatug.app/en/under-the-hood/tools-we-built/).
-- [**specscore-cli**](https://github.com/specscore/specscore-cli) — reference CLI: lint, query, and scaffold SpecScore specifications
-- [**specstudio-skills**](https://github.com/specscore/specstudio-skills) — Claude Code plugin: opinionated SDD authoring workflow for SpecScore
-- [**rehearse**](https://github.com/specscore/rehearse) — Markdown-native test framework that turns SpecScore specs into executable scenarios
-- [**modelspec**](https://github.com/specscore/modelspec) — independent specification for application data models; validated by SpecScore
-- [**spec-driven-todo-app**](https://github.com/specscore/spec-driven-todo-app) — demo todo app specified end-to-end across all four SpecScore layers
-- [**inGitDB**](https://github.com/ingitdb) — open-source Git-backed versioned database, specified with SpecScore
-- [**dal-go/dalgo**](https://github.com/dal-go/dalgo) — *(planned)* Go data access layer, SpecScore specification in progress
+- [**DataTug**](https://datatug.app) — uses SpecsCore feature, acceptance, and plan contracts to define product intent and guide development; [the tools behind DataTug](https://datatug.app/en/under-the-hood/tools-we-built/).
+- [**specscore-cli**](https://github.com/specscore/specscore-cli) — reference CLI: lint, query, and scaffold SpecsCore specifications
+- [**specstudio-skills**](https://github.com/specscore/specstudio-skills) — Claude Code plugin: opinionated SDD authoring workflow for SpecsCore
+- [**rehearse**](https://github.com/specscore/rehearse) — Markdown-native test framework that turns SpecsCore specs into executable scenarios
+- [**modelspec**](https://github.com/specscore/modelspec) — independent specification for application data models; validated by SpecsCore
+- [**spec-driven-todo-app**](https://github.com/specscore/spec-driven-todo-app) — demo todo app specified end-to-end across all four SpecsCore layers
+- [**inGitDB**](https://github.com/ingitdb) — open-source Git-backed versioned database, specified with SpecsCore
+- [**dal-go/dalgo**](https://github.com/dal-go/dalgo) — *(planned)* Go data access layer, SpecsCore specification in progress
 
-Using SpecScore in your project? Open a PR.
+Using SpecsCore in your project? Open a PR.
 
 ---
 
@@ -166,16 +166,16 @@ Using SpecScore in your project? Open a PR.
 
 ## The `.md` is the format
 
-SpecScore specifications are Markdown files. SpecScore lives at [`specscore.md`](https://specscore.md). The naming is deliberate.
+SpecsCore specifications are Markdown files. SpecsCore lives at [`specscore.md`](https://specscore.md). The naming is deliberate.
 
 ---
 
 ## Read more
 
-- [The SpecScore specification](spec/README.md)
+- [The SpecsCore specification](spec/README.md)
 - [Installation guide](docs/installation.md)
 - [Ecosystem](docs/ecosystem.md)
-- [specscore.md/principles](https://specscore.md/principles) — the SpecScore worldview
+- [specscore.md/principles](https://specscore.md/principles) — the SpecsCore worldview
 
 ## Design history
 

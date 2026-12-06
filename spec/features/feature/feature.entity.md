@@ -3,7 +3,7 @@ kind: entity
 id: feature
 singular: Feature
 plural: Features
-description: A single SpecScore feature — the directory under spec/features/ that describes one product capability.
+description: A single SpecsCore feature — the directory under spec/features/ that describes one product capability.
 properties:
   - name: id
     data_type: string
@@ -67,13 +67,13 @@ format: https://specscore.md/entity-specification
 
 ## Description
 
-The Feature entity is the typed shape of a SpecScore [Feature](README.md) —
+The Feature entity is the typed shape of a SpecsCore [Feature](README.md) —
 the directory under `spec/features/` that defines one product capability.
 The `id` is the directory's path relative to `spec/features/` (e.g.
 `billing/payments`); the `status` follows the Feature lifecycle defined
 in the Feature spec.
 
-A Feature is the **"what"** layer of SpecScore. It is downstream of one
+A Feature is the **"what"** layer of SpecsCore. It is downstream of one
 or more [Idea entities](../idea/idea.entity.md) (via `source_ideas`) and
 upstream of one or more [Plan entities](../plan/plan.entity.md) that
 break the work into [Task entities](../task/task.entity.md).

@@ -5,13 +5,13 @@ status: Draft
 
 # Feature: Meaning References
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/meaning-references?op=request-change) |
 **Status:** Draft
 **Source Ideas:** meaninggraph-linkage
 
 ## Summary
 
-Meaning references link SpecScore artifacts and source code to MeaningGraph concepts.
+Meaning references link SpecsCore artifacts and source code to MeaningGraph concepts.
 
 A spec names the domain concepts it talks about with `meaning://` URLs; code claims to implement or reference a concept with a `meaninggraph:` directive. [MeaningGraph](https://meaninggraph.io) defines those concepts in Git repositories. Pins live once per meaning repository in `specscore.yaml`, every reference is resolved strictly by lint, and edits made in a graph view are written back to the repository that owns the changed file.
 
@@ -21,7 +21,7 @@ Features and requirements describe behaviour over domain concepts — an invoice
 
 ## Design Philosophy
 
-- **The concept keeps its own address.** A meaning is referenced by MeaningGraph's `meaning://` URL, never by a SpecScore alias, so one concept has one address everywhere.
+- **The concept keeps its own address.** A meaning is referenced by MeaningGraph's `meaning://` URL, never by a SpecsCore alias, so one concept has one address everywhere.
 - **Same shape as spec references.** Same-repository and cross-repository forms, pinning, strictness and typed code relations follow [source-references](../source-references/README.md) and [decision 0010](../../decisions/0010-references-are-urls.md).
 - **Git is the store.** Links exist only in committed files. A graph view is an index and an editor, never a second source of truth.
 
@@ -38,7 +38,7 @@ meaning://{host}/{org}/{repo}/{concept}       # concept in another repository
 
 #### REQ: meaning-url-forms
 
-A meaning reference in a SpecScore artifact MUST use `meaning:///{concept}` for a concept in the current repository or `meaning://{host}/{org}/{repo}/{concept}` for a concept in another repository. The last path segment is the concept id; host, org, repo and concept are compared exactly as written. Any other `meaning:` form is a validation error.
+A meaning reference in a SpecsCore artifact MUST use `meaning:///{concept}` for a concept in the current repository or `meaning://{host}/{org}/{repo}/{concept}` for a concept in another repository. The last path segment is the concept id; host, org, repo and concept are compared exactly as written. Any other `meaning:` form is a validation error.
 
 #### REQ: reference-locations
 
@@ -97,7 +97,7 @@ Only committed directives are accepted links. Links inferred from names, binding
 
 #### REQ: provider-indexes-spec-meaning-edges
 
-A code-intelligence provider that indexes SpecScore artifacts MUST expose each meaning reference as a spec → concept edge carrying the artifact, the section (REQ or AC id when inside one), the reference as written and its pin. It MUST resolve the edge to an indexed concept when that graph is indexed at the same pin and otherwise keep it as unresolved, without fetching.
+A code-intelligence provider that indexes SpecsCore artifacts MUST expose each meaning reference as a spec → concept edge carrying the artifact, the section (REQ or AC id when inside one), the reference as written and its pin. It MUST resolve the edge to an indexed concept when that graph is indexed at the same pin and otherwise keep it as unresolved, without fetching.
 
 #### REQ: edits-write-to-owning-repository
 

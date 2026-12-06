@@ -5,14 +5,14 @@ status: Draft
 
 # Feature: Adherence Footer
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/adherence-footer?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** adherence-footer-and-doc-type-registry
 
 ## Summary
 
-The adherence footer is a single italic line at the bottom of every SpecScore document that declares — in one machine-verifiable, human-readable sentence — which specification format the document conforms to. It is the mechanism every Document-Kind feature uses so authors do not re-specify the rule per document type, and so lint can validate conformance from the footer alone.
+The adherence footer is a single italic line at the bottom of every SpecsCore document that declares — in one machine-verifiable, human-readable sentence — which specification format the document conforms to. It is the mechanism every Document-Kind feature uses so authors do not re-specify the rule per document type, and so lint can validate conformance from the footer alone.
 
 This feature defines the mechanism once: what the footer looks like, where it lives, how it is matched by tooling, and the policy that footer URLs are unversioned. Each Document-Kind feature declares its own URL in a short local `REQ: adherence-footer` that delegates here.
 
@@ -20,13 +20,13 @@ This feature defines the mechanism once: what the footer looks like, where it li
 
 Without a shared mechanism, every Document-Kind feature re-specifies the footer rule in full — syntax, placement, bare-URL requirement, lint behavior, unversioned policy. The rule duplicates across `feature`, `plan`, `idea`, `task`, `scenario`, and every Index-Kind feature. A policy change (e.g., "authors MAY reword the prose") requires editing N features. Worse, inconsistencies creep in — one feature insists the URL be bare while another quietly accepts Markdown links — and lint has no single definition to enforce against.
 
-The adherence footer is one of the most common structural rules in SpecScore. It deserves its own Meta-Kind feature.
+The adherence footer is one of the most common structural rules in SpecsCore. It deserves its own Meta-Kind feature.
 
 ## Behavior
 
 ### Footer shape
 
-Every SpecScore document of a Document Kind or Index Kind carries a single-line adherence footer at the very bottom of the file.
+Every SpecsCore document of a Document Kind or Index Kind carries a single-line adherence footer at the very bottom of the file.
 
 #### REQ: footer-shape
 
@@ -79,7 +79,7 @@ Footer URLs are stable forever. There is no versioning scheme.
 
 #### REQ: unversioned
 
-The footer URL MUST NOT carry a version suffix (`/v1/`, `-v2`, `?version=`). SpecScore commits to additive-only evolution of document formats; breaking changes are not planned. If a breaking change ever becomes unavoidable, the canonical URL will be reissued rather than branched into parallel versions.
+The footer URL MUST NOT carry a version suffix (`/v1/`, `-v2`, `?version=`). SpecsCore commits to additive-only evolution of document formats; breaking changes are not planned. If a breaking change ever becomes unavoidable, the canonical URL will be reissued rather than branched into parallel versions.
 
 ### Lint matching
 
@@ -104,7 +104,7 @@ A missing adherence footer in a document of a Document or Index Kind MUST be a l
 | [Feature](../feature/README.md) | Feature READMEs carry an adherence footer per this mechanism. The Feature feature's local `REQ: adherence-footer` declares the URL `https://specscore.md/feature-specification`. |
 | [Document Types Registry](../document-types-registry/README.md) | The registry is the canonical source of each document type's footer URL. Lint cross-checks that every Document-Kind feature's local `REQ: adherence-footer` URL matches its registry row. |
 | [Plan](../plan/README.md), [Idea](../idea/README.md), [Task](../task/README.md), [Scenario](../scenario/README.md), [Plans Index](../plans-index/README.md) | Each declares its consumer URL via a local two-line `REQ: adherence-footer` that delegates here. |
-| [Artifact Frontmatter Convention](../artifact-frontmatter-convention/README.md) | The footer is **retained** (not retired) alongside a frontmatter `format:` field carrying the same URL. That Feature's `REQ: footer-format-mirror` keeps the two in sync (frontmatter canonical; `--fix` derives the footer URL). Authors MAY reword the footer prose to associate spec-driven development with SpecScore — only the bare URL is matched (`REQ: lint-matches-url`). |
+| [Artifact Frontmatter Convention](../artifact-frontmatter-convention/README.md) | The footer is **retained** (not retired) alongside a frontmatter `format:` field carrying the same URL. That Feature's `REQ: footer-format-mirror` keeps the two in sync (frontmatter canonical; `--fix` derives the footer URL). Authors MAY reword the footer prose to associate spec-driven development with SpecsCore — only the bare URL is matched (`REQ: lint-matches-url`). |
 
 ## Acceptance Criteria
 

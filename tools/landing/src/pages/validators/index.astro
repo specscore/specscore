@@ -1,5 +1,5 @@
 ---
-// SpecScore /validators — what the two validators check, and where they stop.
+// SpecsCore /validators — what the two validators check, and where they stop.
 //
 // Value-first: a cold reader (e.g. from a Habr link or Google) is oriented in
 // the hero, sees what each validator CATCHES, then reaches the honest-limits
@@ -13,8 +13,8 @@ import ScoreExample from '../../components/ScoreExample.astro';
 ---
 
 <BaseLayout
-  title="What SpecScore validates — and what it can't."
-  description="SpecScore checks your specs with two validators: a deterministic linter and an AI reviewer. See exactly what each one catches — and where automated validation stops and your judgment takes over."
+  title="What SpecsCore validates — and what it can't."
+  description="SpecsCore checks your specs with two validators: a deterministic linter and an AI reviewer. See exactly what each one catches — and where automated validation stops and your judgment takes over."
   canonical="https://specscore.md/validators/"
 >
   <SiteHeader />
@@ -24,17 +24,17 @@ import ScoreExample from '../../components/ScoreExample.astro';
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
         <h1 id="hero-title" class="hero__headline">
-          What SpecScore<br />validates.
+          What SpecsCore<br />validates.
         </h1>
         <div class="hero__copy">
           <p class="hero__sub">
-            SpecScore is an open Markdown format for features, requirements, and
+            SpecsCore is an open Markdown format for features, requirements, and
             acceptance criteria — checked by two validators: a deterministic
             <strong>linter</strong> and an <strong>AI reviewer</strong>. Here's
             what each one catches, and where automated checking stops.
           </p>
           <p class="hero__context">
-            New to SpecScore? <a class="xref" href="/">Start here</a> ·
+            New to SpecsCore? <a class="xref" href="/">Start here</a> ·
             <a class="xref" href="/cli/">The CLI</a> ·
             <a class="xref" href="/ai/">AI Skills</a>
           </p>
@@ -57,7 +57,7 @@ import ScoreExample from '../../components/ScoreExample.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="layers-title" class="section-title">Three layers, not one.</h2>
         <p class="prose-p">
-          SpecScore validates in layers, cheapest and most certain first.
+          SpecsCore validates in layers, cheapest and most certain first.
           <strong>Lint</strong> is deterministic — fast, free, runs on every
           commit. <strong>AI review</strong> is probabilistic — deeper, costs
           tokens, catches things lint can't reach. <strong>Human judgment</strong>
@@ -209,7 +209,7 @@ import ScoreExample from '../../components/ScoreExample.astro';
           <p class="worked__body">
             <strong>Neither layer reliably catches this — and we're not going to
             pretend otherwise.</strong> This exact class of contradiction is why
-            the third layer exists. SpecScore's job is to make the tree
+            the third layer exists. SpecsCore's job is to make the tree
             navigable enough that a human reviewing the seams can <em>find</em>
             the conflict — open questions propagate up the hierarchy, related
             requirements are one query away — not to claim a tool already found

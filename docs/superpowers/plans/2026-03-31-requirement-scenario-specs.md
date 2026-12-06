@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add Requirement and Scenario as SpecScore spec features, update existing Feature and AC specs to reference them, and create a demo todo CLI app that exercises all four layers.
+**Goal:** Add Requirement and Scenario as SpecsCore spec features, update existing Feature and AC specs to reference them, and create a demo todo CLI app that exercises all four layers.
 
 **Architecture:** Pure markdown spec authoring — no code changes. Two new spec feature directories, edits to two existing specs, one new `examples/` directory with a complete todo-app specification tree.
 
-**Tech Stack:** Markdown, SpecScore conventions
+**Tech Stack:** Markdown, SpecsCore conventions
 
 ---
 
@@ -28,7 +28,7 @@ A requirement is a discrete, testable rule or condition that a system must satis
 
 ## Problem
 
-SpecScore features describe behavior in prose Behavior sections. When a feature has many behavioral rules, individual obligations are not addressable — acceptance criteria cannot trace back to the specific rule they verify, and tooling cannot enumerate or lint individual requirements. This makes it hard to answer: "Which specific rule does this AC verify?" or "Are all behavioral rules covered by ACs?"
+SpecsCore features describe behavior in prose Behavior sections. When a feature has many behavioral rules, individual obligations are not addressable — acceptance criteria cannot trace back to the specific rule they verify, and tooling cannot enumerate or lint individual requirements. This makes it hard to answer: "Which specific rule does this AC verify?" or "Are all behavioral rules covered by ACs?"
 
 ## Design Philosophy
 
@@ -202,7 +202,7 @@ A scenario is a concrete example of system behavior written in Given/When/Then f
 
 ## Problem
 
-SpecScore's acceptance criteria define *what must be true* — abstract conditions like "creating a todo without a title is rejected." But ACs deliberately omit concrete inputs, flows, and edge-case sequences. This creates a gap:
+SpecsCore's acceptance criteria define *what must be true* — abstract conditions like "creating a todo without a title is rejected." But ACs deliberately omit concrete inputs, flows, and edge-case sequences. This creates a gap:
 
 - **Developers** need concrete examples to understand expected behavior
 - **Test runners** need exact inputs and expected outputs to execute
@@ -345,7 +345,7 @@ assert_contains "$output" "[active]"
 **Rules:**
 - The script language is determined by the shebang line (`#!/bin/bash`, `#!/usr/bin/env python3`, etc.)
 - Scripts use assertion helpers provided by the Rehearse framework (`assert_contains`, `assert_not_contains`, `assert_eq`, `assert_exit_code`)
-- Scripts are executed by the [Rehearse test runner](https://github.com/synchestra-io/rehearse) — SpecScore defines the format, Rehearse executes it
+- Scripts are executed by the [Rehearse test runner](https://github.com/synchestra-io/rehearse) — SpecsCore defines the format, Rehearse executes it
 - The `rehearse` fence tag distinguishes executable blocks from regular code examples
 
 ### Shared flows
@@ -516,7 +516,7 @@ Acceptance criteria are **abstract verification conditions** — success/failure
 ACs answer: **"What must be true?"** — not **"How do we test it?"** That is the [scenario](../scenario/README.md)'s job.
 ```
 
-- [ ] **Step 2: Add Requirement reference metadata to SpecScore Conventions**
+- [ ] **Step 2: Add Requirement reference metadata to SpecsCore Conventions**
 
 After the "Mandatory AC section in feature READMEs" subsection (around line 17), add a new subsection:
 
@@ -637,7 +637,7 @@ git commit -m "feat(spec): add Requirement and Scenario to features index"
 ```markdown
 # Todo App — Features
 
-A demo CLI todo application specified using all four SpecScore layers: Features, Requirements, Acceptance Criteria, and Scenarios.
+A demo CLI todo application specified using all four SpecsCore layers: Features, Requirements, Acceptance Criteria, and Scenarios.
 
 ## CLI Interface
 

@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'Alternativa ao BMAD Method: SpecScore vs BMAD.',
+  metaTitle: 'Alternativa ao BMAD Method: SpecsCore vs BMAD.',
   metaDescription:
-    'SpecScore vs o BMAD Method (método inovador para o desenvolvimento ágil orientado por IA): um fluxo ágil de agentes, contra um formato de especificação lintado na CI. Verificado em 30 de outubro de 2026.',
-  h1: 'SpecScore vs o BMAD Method',
+    'SpecsCore vs o BMAD Method (método inovador para o desenvolvimento ágil orientado por IA): um fluxo ágil de agentes, contra um formato de especificação lintado na CI. Verificado em 30 de outubro de 2026.',
+  h1: 'SpecsCore vs o BMAD Method',
   hero: [
     'O ',
     { a: 'BMAD Method', href: bmad, kind: 'them' },
@@ -24,14 +24,14 @@ export const bmadMethod: ComparePage = {
     ' de conduzir a entrega ágil com agentes de IA: esclarecer o trabalho, planejá-lo, construí-lo e verificá-lo, com as decisões escritas. Um documento de requisitos do produto (PRD) é a descrição em prosa do que construir e para quem; o mapa de workflow do método produz um, depois a arquitetura e as histórias. O ',
     { a: 'desenvolvimento baseado em especificações', href: '/pt-br/spec-driven-development/' },
     ' (SDD) é a ideia mais ampla em que os dois se situam — o comportamento é especificado antes do código. ',
-    { a: 'SpecScore', href: '/pt-br/' },
+    { a: 'SpecsCore', href: '/pt-br/' },
     ' é um formato ',
     { a: 'de código aberto', href: repo, kind: 'us' },
     ' para essa especificação, mais uma ',
     { a: 'interface de linha de comando', href: '/pt-br/cli/' },
     ' (CLI). A ',
     { a: 'integração contínua', href: '/pt-br/validators/' },
-    ' (CI) — uma verificação automática de cada mudança proposta — pode falhar quando um arquivo SpecScore está estruturalmente errado.',
+    ' (CI) — uma verificação automática de cada mudança proposta — pode falhar quando um arquivo SpecsCore está estruturalmente errado.',
   ],
   shared: [
     ['Ambos se recusam a deixar um agente inventar o produto enquanto escreve o código.'],
@@ -76,8 +76,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'O BMAD é o processo. O SpecScore é o formato do artefato que um processo pode visar. A tabela compara esses papéis.',
-  tableLabel: 'Comparação de funcionalidades SpecScore vs BMAD Method',
+  tableNote: 'O BMAD é o processo. O SpecsCore é o formato do artefato que um processo pode visar. A tabela compara esses papéis.',
+  tableLabel: 'Comparação de funcionalidades SpecsCore vs BMAD Method',
   rows: [
     {
       cap: 'Papel principal',
@@ -101,7 +101,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: 'Ids de requisitos',
-      them: ['Histórias e requisitos funcionais dentro do PRD e dos arquivos de épico. Não é o REQ: slug do SpecScore.'],
+      them: ['Histórias e requisitos funcionais dentro do PRD e dos arquivos de épico. Não é o REQ: slug do SpecsCore.'],
       us: [{ s: 'REQ: slug' }, ' e ids de critérios de aceitação'],
     },
     {
@@ -129,7 +129,7 @@ export const bmadMethod: ComparePage = {
       title: 'A verificação é um comando, não um passo do método',
       terminal: true,
       body: [
-        'O resultado de prontidão do BMAD é uma decisão dentro do workflow dele. O resultado do SpecScore é um código de saída de processo. O ',
+        'O resultado de prontidão do BMAD é uma decisão dentro do workflow dele. O resultado do SpecsCore é um código de saída de processo. O ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' executa ',
         { c: 'specscore spec lint' },
@@ -141,13 +141,13 @@ export const bmadMethod: ComparePage = {
     {
       title: 'O formato sobrevive a um método diferente',
       body: [
-        'Os documentos do BMAD são moldados pelos workflows dele. Se você parar de rodar o BMAD, ainda tem o Markdown, mas nada fora do método impõe a forma. Uma árvore SpecScore é o contrato. Outro workflow — inclusive o BMAD — pode escrevê-la, e o linter continua valendo.',
+        'Os documentos do BMAD são moldados pelos workflows dele. Se você parar de rodar o BMAD, ainda tem o Markdown, mas nada fora do método impõe a forma. Uma árvore SpecsCore é o contrato. Outro workflow — inclusive o BMAD — pode escrevê-la, e o linter continua valendo.',
       ],
     },
     {
       title: 'Histórias e requisitos ficam ligados por id',
       body: [
-        'As histórias do BMAD carregam o contexto adiante para o agente não decidir o produto de novo. O SpecScore torna o vínculo mecânico: uma tarefa do plano cita ',
+        'As histórias do BMAD carregam o contexto adiante para o agente não decidir o produto de novo. O SpecsCore torna o vínculo mecânico: uma tarefa do plano cita ',
         { c: 'REQ: slug' },
         ', e anotações ',
         { c: 'specscore:' },
@@ -171,10 +171,10 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: 'O método pode escrever o formato.',
   bridge: [
     [
-      'O BMAD responde “como tocamos o trabalho”. O SpecScore responde “qual arquivo é o contrato, e como a CI sabe que ele está intacto”. Uma equipe pode manter o PRD e as histórias do BMAD para a conversa, e manter uma funcionalidade SpecScore para os requisitos que precisam passar no lint.',
+      'O BMAD responde “como tocamos o trabalho”. O SpecsCore responde “qual arquivo é o contrato, e como a CI sabe que ele está intacto”. Uma equipe pode manter o PRD e as histórias do BMAD para a conversa, e manter uma funcionalidade SpecsCore para os requisitos que precisam passar no lint.',
     ],
     [
-      'Use o BMAD Method para o ciclo. Use o SpecScore para o artefato que o pull request verifica.',
+      'Use o BMAD Method para o ciclo. Use o SpecsCore para o artefato que o pull request verifica.',
     ],
   ],
   sources: [

@@ -30,7 +30,7 @@ async function build() {
   await cp(join(__dirname, 'assets', 'feedback.js'), join(OUTPUT, 'assets', 'feedback.js'));
 
   // Adopter-facing badge served at https://specscore.md/badge.svg.
-  // Referenced from README badges in projects that adopt SpecScore.
+  // Referenced from README badges in projects that adopt SpecsCore.
   await cp(
     join(__dirname, 'assets', 'badge.svg'),
     join(OUTPUT, 'badge.svg')
@@ -107,7 +107,7 @@ async function build() {
     // 3. Render markdown to HTML
     const renderedContent = renderMarkdownToHtml(mermaidRendered);
     const htmlContent = page.slug.endsWith('about/tech-stack')
-      ? `<nav aria-label="Breadcrumb"><a href="/${page.locale === 'en' ? '' : `${page.locale}/`}">SpecScore</a> / ${page.title}</nav>\n${renderedContent}`
+      ? `<nav aria-label="Breadcrumb"><a href="/${page.locale === 'en' ? '' : `${page.locale}/`}">SpecsCore</a> / ${page.title}</nav>\n${renderedContent}`
       : renderedContent;
 
     // 4. Inject into template (Mermaid script loaded only on pages with diagrams)
@@ -138,7 +138,7 @@ async function build() {
   }
 
   // --- New-artefact template gallery (/new/) ---
-  // Raw, ready-to-fill skeletons for each SpecScore artefact type. Sources
+  // Raw, ready-to-fill skeletons for each SpecsCore artefact type. Sources
   // live in `new/` at the repo root (outside `spec/`, so `specscore spec lint`
   // does not dispatch them as real artefacts) and are published verbatim at
   // /new/<type>.md, with a browsable index at /new/.
@@ -179,7 +179,7 @@ async function build() {
       `<li><a href="/new/${e.file}"><code>/new/${e.file}</code></a> — ${e.type} JSON Schema</li>`
     )).join('\n');
     const indexContent = `<h1>New-Artefact Templates</h1>
-<p>Blank, ready-to-fill skeletons for each SpecScore artefact type. Each link returns the raw Markdown you start a new artefact from — copy it, fill the prompts, and save it to its canonical path in your spec tree.</p>
+<p>Blank, ready-to-fill skeletons for each SpecsCore artefact type. Each link returns the raw Markdown you start a new artefact from — copy it, fill the prompts, and save it to its canonical path in your spec tree.</p>
 <ul>
 ${listItems}
 </ul>`;

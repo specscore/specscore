@@ -1,5 +1,5 @@
 ---
-// /zh-cn/vs/spec-kit/ — SpecScore vs GitHub Spec Kit comparison (zh-cn).
+// /zh-cn/vs/spec-kit/ — SpecsCore vs GitHub Spec Kit comparison (zh-cn).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterZhCn from '../../../../components/SiteFooterZhCn.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="zh-CN"
-  title="SpecScore vs Spec Kit — 客观对比"
-  description="SpecScore 与 GitHub Spec Kit 基于事实的逐项对比：工作流 vs 格式、linting、生命周期、可追溯性和 CLI。它们可以组合使用——这里说明如何配合。"
+  title="SpecsCore vs Spec Kit — 客观对比"
+  description="SpecsCore 与 GitHub Spec Kit 基于事实的逐项对比：工作流 vs 格式、linting、生命周期、可追溯性和 CLI。它们可以组合使用——这里说明如何配合。"
   canonical="https://specscore.md/zh-cn/vs/spec-kit/"
 >
   <SiteHeader />
@@ -21,13 +21,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/zh-cn/vs/" class="xref">对比列表</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           它们运作在不同的层面。Spec Kit 是一套<strong>工作流</strong>——
           一个引导代理从想法走向实现的有序流程。
-          SpecScore 是规范书写所用的<strong>格式</strong>，外加一个用于 lint、查询和追溯它们的 CLI。
-          Spec Kit 可以产出 SpecScore 文件。
+          SpecsCore 是规范书写所用的<strong>格式</strong>，外加一个用于 lint、查询和追溯它们的 CLI。
+          Spec Kit 可以产出 SpecsCore 文件。
         </p>
       </div>
     </section>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore 与 Spec Kit 功能对比">
+          <table class="compare-table" aria-label="SpecsCore 与 Spec Kit 功能对比">
             <thead>
               <tr>
                 <th scope="col">能力</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -147,7 +147,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>关系</td>
-                <td colspan="2"><strong>它们可以组合</strong> — Spec Kit 可以产出 SpecScore 文件</td>
+                <td colspan="2"><strong>它们可以组合</strong> — Spec Kit 可以产出 SpecsCore 文件</td>
               </tr>
               <tr>
                 <td>许可证</td>
@@ -160,17 +160,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore 增添了什么。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore 增添了什么。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">产出是可 lint 的</h3>
             <p class="diff-card__desc">
               Spec Kit 产出自由格式 Markdown——无论好坏，它都会交付。
-              SpecScore 分两层检查结果：<code>lint</code>
+              SpecsCore 分两层检查结果：<code>lint</code>
               确定性地校验每个需求都有验收标准、交叉引用可解析、
               状态转换合法——而 AI
               审查器（<code>/review</code>、<code>/score</code>）则捕获含糊的
@@ -186,7 +186,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">产出是可查询的</h3>
             <p class="diff-card__desc">
-              Spec Kit 写文件；要回头读它们就得打开它们。SpecScore
+              Spec Kit 写文件；要回头读它们就得打开它们。SpecsCore
               的规范能从 CLI 回答问题：<code>specscore feature list</code>、
               <code>feature deps</code>、<code>code refs</code>——这样代理无需
               阅读仓库中的每个文件即可导航规范图谱。
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">每个需求都有 ID</h3>
             <p class="diff-card__desc">
-              Spec Kit 通过散文引用需求。SpecScore 分配基于 slug 的
+              Spec Kit 通过散文引用需求。SpecsCore 分配基于 slug 的
               ID（<code>REQ: slug-format</code>）和验收标准 ID，在重命名、
               重构和代理交接时保持稳定。
             </p>
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">生命周期是强制的</h3>
             <p class="diff-card__desc">
               在 Spec Kit 中，规范的阶段取决于你处在工作流的何处。
-              在 SpecScore 中，生命周期是一个强制执行的状态字段——Draft → Approved
+              在 SpecsCore 中，生命周期是一个强制执行的状态字段——Draft → Approved
               → Implementing → Stable → Deprecated——由 lint 验证，并通过 git 钩子或 CI 中的
               <code>specscore change-status</code> 进行状态转换。
             </p>
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">代码可追溯回规范</h3>
             <p class="diff-card__desc">
-              Spec Kit 没有可追溯性机制。SpecScore 拥有
+              Spec Kit 没有可追溯性机制。SpecsCore 拥有
               <code>specscore:</code> 源注解和 <code>Verifies:</code>
               提交尾注——运行 <code>specscore code refs</code> 即可确定性地回答
               "哪些代码实现了这个需求？"。
@@ -225,7 +225,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">无运行时依赖</h3>
             <p class="diff-card__desc">
-              SpecScore 是单个 Go 二进制文件——无需安装任何运行时。
+              SpecsCore 是单个 Go 二进制文件——无需安装任何运行时。
               可直接用于 Go、Rust、Python、Java 或 JavaScript 项目，
               无需在工具链中引入任何东西。
             </p>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">以下场景适合使用 SpecScore……</h3>
+            <h3 class="when-card__title">以下场景适合使用 SpecsCore……</h3>
             <ul class="when-card__list">
               <li>你需要代理无需阅读每个文件即可 lint、查询和修改的规范。</li>
               <li>你需要带有确定性答案的代码到规范可追溯性。</li>
@@ -266,14 +266,14 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore 扩展 Spec Kit——而非取代它。</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore 扩展 Spec Kit——而非取代它。</h2>
         <p class="prose-p">
-          Spec Kit 是产出规范的流程；SpecScore 是该规范可以书写所用的格式。
-          一个能输出 SpecScore 格式的 Spec Kit 扩展正在开发中——
+          Spec Kit 是产出规范的流程；SpecsCore 是该规范可以书写所用的格式。
+          一个能输出 SpecsCore 格式的 Spec Kit 扩展正在开发中——
           运行 Spec Kit 工作流，在另一端得到可 lint、可查询、可追溯的规范。
         </p>
         <p class="prose-p">
-          为流程选择 Spec Kit。为工件选择 SpecScore。当你两者都想要时，两者一起用。
+          为流程选择 Spec Kit。为工件选择 SpecsCore。当你两者都想要时，两者一起用。
         </p>
       </div>
     </section>

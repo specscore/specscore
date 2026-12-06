@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Dein Projekt ist spezifiziert. Was stellst du diese Woche fertig?',
   description: 'Aus der Spezifikation wird ein Wochenziel: ein Ergebnis für Nutzer wählen, Zeit reservieren, Nachweise prüfen und die nächste Entscheidung treffen.',
   promoTitle: 'Definiere Erfolg. Schaffe dann Platz dafür.',
-  promoBody: 'SpecScore legt fest, wann dein Projekt fertig ist. Ein Wochenziel hilft dir, den nächsten Schritt zu wählen. Verbinde beides mit einer kurzen Prüfung der Ergebnisse.',
+  promoBody: 'SpecsCore legt fest, wann dein Projekt fertig ist. Ein Wochenziel hilft dir, den nächsten Schritt zu wählen. Verbinde beides mit einer kurzen Prüfung der Ergebnisse.',
   readArticle: 'Das nächste fertige Ergebnis wählen', explore: 'CommittedMe kennenlernen (auf Englisch)', breadcrumb: 'Artikel',
   relatedTitle: 'Das Ergebnis überprüfbar machen', relatedLink: 'Überprüfbare Akzeptanzkriterien schreiben',
   intro: 'Eine Spezifikation kann vollständig sein, während das Projekt stillsteht. Die Anforderungen sind klar, der Agent hat einen Plan, und die Aufgabenliste wächst. Vielleicht fehlt eine kleinere Entscheidung: Welches nützliche Ergebnis wirst du diese Woche fertigstellen, und was lässt du dafür liegen? Diese Rückschau funktioniert mit einem Kollegen, einem Mentor oder einem Notizbuch.',
   sections: [
     { title: 'Wähle ein Nutzerergebnis statt eines Aufgabenstapels', paragraphs: [
       'Nimm ein Akzeptanzkriterium und mache daraus eine kurze Vorführung. Beim CSV-Import beschreibt „Parser implementieren“ eine Tätigkeit. „Eine Person importiert eine gültige Datei, sieht die Datensätze und erhält bei einer ungültigen Zeile eine hilfreiche Fehlermeldung“ beschreibt etwas Prüfbares. Behalte den Fehlerfall bei: Ihn wegen eines Termins zu streichen verändert die Zusage.',
-      'SpecScore strukturiert Anforderungen und Akzeptanzkriterien in Dateien, die dein Team und deine Agenten lesen können. Verweise in der Wochennotiz darauf. Die Spezifikation definiert weiterhin korrektes Verhalten; die Notiz wählt einen überschaubaren Ausschnitt. Eine zweite Kopie oder ein neues Projektmanagementsystem ist unnötig.'
+      'SpecsCore strukturiert Anforderungen und Akzeptanzkriterien in Dateien, die dein Team und deine Agenten lesen können. Verweise in der Wochennotiz darauf. Die Spezifikation definiert weiterhin korrektes Verhalten; die Notiz wählt einen überschaubaren Ausschnitt. Eine zweite Kopie oder ein neues Projektmanagementsystem ist unnötig.'
     ] },
     { title: 'Plane mit deinem tatsächlichen Kalender', paragraphs: [
       'Notiere die konzentrierten Arbeitsblöcke, die wirklich verfügbar sind, einschließlich Review und Integration. Zwei Abende sind keine fünf Arbeitstage. Reserviere Zeit für den vollständigen Ablauf und ein unerwartetes Problem. Passt das Ergebnis nicht hinein, wähle vor dem Start einen kleineren, zusammenhängenden Ablauf.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Nutze diese Notiz mit jemandem, der nachfragt, was passiert ist, und die nächste Entscheidung mit dir prüft. CommittedMe konzentriert sich auf menschliches Mentoring und Verbindlichkeit. Die Seite für Entwickler und Gründer stellt diesen Ansatz vor. Lass die Spezifikation im Repository und bring ein Ziel mit, das du ohne vertrauliche Informationen besprechen kannst.',
   mentorBody: "Erklärst du Entwicklung bereits auf YouTube, TikTok, Instagram oder in einem Blog? Wer Abwägungen und Tests erklärt, entdeckt dabei eigene Annahmen. Die Fragen anderer können dir beim Weiterlernen helfen, während sie Fortschritte machen. Wenn dich solche Gespräche interessieren, lies mehr über die Rolle als Mentor.",
   mentorLink: "Mehr über die Mentorenrolle (auf Englisch)",
-  disclosure: 'CommittedMe ist ein weiteres Produkt unseres Ökosystems. Dieser Artikel beschreibt eine Reviewpraxis und setzt keine Integration mit SpecScore voraus.'
+  disclosure: 'CommittedMe ist ein weiteres Produkt unseres Ökosystems. Dieser Artikel beschreibt eine Reviewpraxis und setzt keine Integration mit SpecsCore voraus.'
 };

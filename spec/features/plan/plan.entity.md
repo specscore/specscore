@@ -67,7 +67,7 @@ format: https://specscore.md/entity-specification
 
 ## Description
 
-The Plan entity is the typed shape of a SpecScore
+The Plan entity is the typed shape of a SpecsCore
 [Plan](README.md) — the **how** layer that decomposes one or more
 [Feature entities](../feature/feature.entity.md) into ordered
 [Task entities](../task/task.entity.md).

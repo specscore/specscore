@@ -1,7 +1,7 @@
 ---
-// /vs/openspec/ — SpecScore vs OpenSpec comparison.
+// /vs/openspec/ — SpecsCore vs OpenSpec comparison.
 // Honest, factual, side-by-side. Credits OpenSpec's real strengths,
-// then shows where SpecScore goes further.
+// then shows where SpecsCore goes further.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
@@ -10,8 +10,8 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
 ---
 
 <BaseLayout
-  title="SpecScore vs OpenSpec: Honest Comparison and Alternatives"
-  description="What is OpenSpec? Compare SpecScore vs OpenSpec on format, linting, lifecycle and agent support, then explore OpenSpec alternatives for your workflow."
+  title="SpecsCore vs OpenSpec: Honest Comparison and Alternatives"
+  description="What is OpenSpec? Compare SpecsCore vs OpenSpec on format, linting, lifecycle and agent support, then explore OpenSpec alternatives for your workflow."
   canonical="https://specscore.md/vs/openspec/"
 >
   <SiteHeader />
@@ -22,12 +22,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/vs/" class="xref">Comparisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec
+          SpecsCore vs OpenSpec
         </h1>
         <p class="hero__sub">
           Both put specifications in Markdown, next to your code, readable by AI agents.
           They answer different questions: OpenSpec organizes specs and generates agent
-          commands. SpecScore lints spec structure and references, enforces lifecycle, and traces code
+          commands. SpecsCore lints spec structure and references, enforces lifecycle, and traces code
           back to requirements.
         </p>
         <p class="hero__sub"><a href="/alternatives/openspec/" class="xref">Explore OpenSpec alternatives in 2026</a>.</p>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">Feature comparison.</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs OpenSpec feature comparison">
+          <table class="compare-table" aria-label="SpecsCore vs OpenSpec feature comparison">
             <thead>
               <tr>
                 <th scope="col">Capability</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -177,17 +177,17 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Where SpecScore goes further.</h2>
+        <h2 id="further-title" class="section-title">Where SpecsCore goes further.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Validation goes beyond file structure</h3>
             <p class="diff-card__desc">
               OpenSpec's <code>validate</code> checks file structure — does the file
-              exist, does it have the right sections. SpecScore checks more, in two
+              exist, does it have the right sections. SpecsCore checks more, in two
               layers: <code>spec lint</code> deterministically verifies structure and references — required sections, heading shapes, cross-references and indexes resolve, statuses stay consistent — and an AI reviewer (<code>/review</code>, <code>/score</code>) catches what no linter can: ambiguous criteria and vague verbs.
             </p>
             <div class="diff-card__example">
@@ -205,7 +205,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Every requirement has a machine-readable ID</h3>
             <p class="diff-card__desc">
               OpenSpec references requirements by title — fragile to renames.
-              SpecScore assigns slug-based IDs (<code>REQ: slug-format</code>) and
+              SpecsCore assigns slug-based IDs (<code>REQ: slug-format</code>) and
               AC IDs that survive renames, refactors, and agent handoffs.
             </p>
           </div>
@@ -215,7 +215,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <p class="diff-card__desc">
               In OpenSpec, a spec's lifecycle is its file location: <code>specs/</code>
               (current), <code>changes/</code> (proposed), <code>archive/</code> (done).
-              In SpecScore, lifecycle is an enforced status field — Draft → Under Review
+              In SpecsCore, lifecycle is an enforced status field — Draft → Under Review
               → Approved → Implementing → Stable → Deprecated — validated by lint,
               transitioned by <code>specscore feature change-status</code> from git hooks or CI.
             </p>
@@ -224,7 +224,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Code traces back to specs</h3>
             <p class="diff-card__desc">
-              OpenSpec has no traceability mechanism. SpecScore has <code>specscore:</code>
+              OpenSpec has no traceability mechanism. SpecsCore has <code>specscore:</code>
               source annotations in code comments and <code>Verifies:</code> commit
               trailers. Run <code>specscore code refs</code> and get a deterministic
               answer to "which code implements this requirement?"
@@ -234,7 +234,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">No runtime dependency</h3>
             <p class="diff-card__desc">
-              OpenSpec requires Node.js 20.19+. SpecScore is a single Go binary —
+              OpenSpec requires Node.js 20.19+. SpecsCore is a single Go binary —
               no runtime, no <code>node_modules</code>. Works in Go, Rust, Python,
               Java projects without adding Node to the toolchain.
             </p>
@@ -243,7 +243,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Composable artifact hierarchy</h3>
             <p class="diff-card__desc">
-              OpenSpec specs are flat by domain. SpecScore has a typed hierarchy:
+              OpenSpec specs are flat by domain. SpecsCore has a typed hierarchy:
               Ideas promote to Features, Features contain Requirements and ACs,
               Plans reference ACs, Tasks reference Plans. All relationships are
               machine-navigable via the CLI.
@@ -269,7 +269,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Use SpecScore when…</h3>
+            <h3 class="when-card__title">Use SpecsCore when…</h3>
             <ul class="when-card__list">
               <li>You need spec quality enforcement — lint catches structural gaps before agents waste tokens on them.</li>
               <li>You need code-to-spec traceability — "which code implements this requirement?" returns a deterministic answer.</li>
@@ -287,14 +287,14 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">They're not mutually exclusive.</h2>
         <p class="prose-p">
-          SpecScore can lint OpenSpec's <code>spec.md</code> files.
-          Teams that start with OpenSpec can add SpecScore's quality layer
+          SpecsCore can lint OpenSpec's <code>spec.md</code> files.
+          Teams that start with OpenSpec can add SpecsCore's quality layer
           without migrating — lint the specs you already have, add
           traceability when you need it, enforce lifecycle when your team
           grows.
         </p>
         <p class="prose-p">
-          OpenSpec is a solid on-ramp. SpecScore is the guardrails.
+          OpenSpec is a solid on-ramp. SpecsCore is the guardrails.
         </p>
       </div>
     </section>
@@ -475,7 +475,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
     color: var(--ink);
   }
 
-  /* ── Diff grid (SpecScore advantages) ── */
+  /* ── Diff grid (SpecsCore advantages) ── */
   .diff-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);

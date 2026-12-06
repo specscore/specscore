@@ -48,7 +48,7 @@ You won't ask everything in every session. The checklist is a net, not a script 
 - **Reconcile contradictions on the spot.** When an answer conflicts with the existing code, a prior answer, or another stakeholder, stop and resolve it. Don't paper over the seam and hope.
 - **Don't silently pick.** If a question can't be answered now, record it as an Open Question. A quietly-assumed default is a landmine; a written unknown is a to-do.
 
-## From answers to a SpecScore spec
+## From answers to a SpecsCore spec
 
 Good answers slot directly into the [Feature](/feature-specification) structure:
 
