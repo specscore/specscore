@@ -9,7 +9,7 @@ format: https://specscore.md/scenario-specification
 ## Steps
 
 GIVEN a `specscore.yaml` containing only the schema-header comment
-WHEN SpecScore enumerates modules
+WHEN SpecsCore enumerates modules
 THEN it MUST behave as if a single module `{}` were declared
 AND that module's effective `name` MUST be `default`
 AND that module's effective `path` MUST be the repository root (`.`)

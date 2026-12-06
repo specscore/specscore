@@ -1,12 +1,12 @@
-# SpecScore — AI Agent Rules
+# SpecsCore — AI Agent Rules
 
 ## Repository scope
 
-This repository holds the SpecScore **specification format** and the public website. The reference `specscore` CLI was extracted to [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli); changes to CLI code, linter rules, or Go packages belong there, not here.
+This repository holds the SpecsCore **specification format** and the public website. The reference `specscore` CLI was extracted to [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli); changes to CLI code, linter rules, or Go packages belong there, not here.
 
 ## High-level layout
 
-- `spec/` — technical source of truth for the SpecScore format (features, acceptance criteria, plans, project definition, source references). Linted via `specscore spec lint`.
+- `spec/` — technical source of truth for the SpecsCore format (features, acceptance criteria, plans, project definition, source references). Linted via `specscore spec lint`.
 - `docs/` — user-facing explanations and role-based guides under `docs/for/`.
 - `blog/` — long-form articles published to the site.
 - `tools/site-generator/` — Node.js (pnpm) static site builder for `https://specscore.md`.

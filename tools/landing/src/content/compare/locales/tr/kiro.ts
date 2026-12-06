@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Kiro alternatifi: SpecScore ve Kiro spesifikasyonları.',
+  metaTitle: 'Kiro alternatifi: SpecsCore ve Kiro spesifikasyonları.',
   metaDescription:
-    'SpecScore ve Kiro. Kiro, EARS gereksinimleri yazan, Amazon Web Services (AWS) ajanlı IDE’sidir. SpecScore, CI’ın lint edebildiği açık bir spesifikasyon biçimidir. 30 Ekim 2026’da kontrol edildi.',
-  h1: 'SpecScore vs Kiro',
+    'SpecsCore ve Kiro. Kiro, EARS gereksinimleri yazan, Amazon Web Services (AWS) ajanlı IDE’sidir. SpecsCore, CI’ın lint edebildiği açık bir spesifikasyon biçimidir. 30 Ekim 2026’da kontrol edildi.',
+  h1: 'SpecsCore vs Kiro',
   hero: [
     { a: 'Spesifikasyon odaklı geliştirme', href: '/tr/spec-driven-development/' },
     ' (SDD), bir yapay zeka ajanı kodu yazmadan önce yazılımın ne yapması gerektiğini yazıya dökmek demektir. Amazon Web Services (AWS) ürünü ',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     ' (CLI) ve bir web uygulaması — ve bir istemi Kiro spesifikasyonlarına çevirir: gereksinimler, bir tasarım ve görevler. Bu gereksinimler ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     ' (Gereksinim Sözdizimine Kolay Yaklaşım) kullanır. Cümleler “WHEN bir şey olduğunda, THE SYSTEM SHALL bir şey yapsın” biçimindedir. ',
-    { a: 'SpecScore', href: '/tr/' },
+    { a: 'SpecsCore', href: '/tr/' },
     ', spesifikasyonun kendisi için ',
     { a: 'açık kaynak', href: repo, kind: 'us' },
     ' bir biçimdir ve dosyaları denetleyen bir CLI ile gelir. ',
     { a: 'Sürekli entegrasyon', href: '/tr/validators/' },
-    ' (CI) — önerilen her değişiklikte çalışan otomatik bir denetim — biçimi bozan bir SpecScore spesifikasyonunu reddedebilir.',
+    ' (CI) — önerilen her değişiklikte çalışan otomatik bir denetim — biçimi bozan bir SpecsCore spesifikasyonunu reddedebilir.',
   ],
   shared: [
     ['İkisi de, ajanın üretmesi gereken şeyin dayanağını bir sohbet dökümü değil, yazılmış bir spesifikasyon olarak görür.'],
     ['İkisi de bu spesifikasyonu projede Markdown olarak tutar; böylece kod gibi gözden geçirilebilir.'],
-    ['İkisi de işi gereksinimlere, bir tasarıma ve görevlere böler. Kiro bu üç dosyayı üretir. SpecScore, oturum bittikten sonra da ekibin saklayabildiği bir biçimdir.'],
+    ['İkisi de işi gereksinimlere, bir tasarıma ve görevlere böler. Kiro bu üç dosyayı üretir. SpecsCore, oturum bittikten sonra da ekibin saklayabildiği bir biçimdir.'],
   ],
   creditTitle: 'Kiro’nun iyi yaptığı şeyler.',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro, spesifikasyon taslağı çıkaran bir üründür. SpecScore, bir deponun denetleyebildiği biçimdir. Tablo bu rolleri karşılaştırır.',
-  tableLabel: 'SpecScore ve Kiro özellik karşılaştırması',
+  tableNote: 'Kiro, spesifikasyon taslağı çıkaran bir üründür. SpecsCore, bir deponun denetleyebildiği biçimdir. Tablo bu rolleri karşılaştırır.',
+  tableLabel: 'SpecsCore ve Kiro özellik karşılaştırması',
   rows: [
     {
       cap: 'Birincil rol',
@@ -137,7 +137,7 @@ export const kiro: ComparePage = {
       title: 'Biçim, tek başına CI’ı düşürür',
       terminal: true,
       body: [
-        'Kiro’nun analizi Kiro’nun içinde çalışır. SpecScore’un denetimi bir komuttur. Bu deponun ',
+        'Kiro’nun analizi Kiro’nun içinde çalışır. SpecsCore’un denetimi bir komuttur. Bu deponun ',
         { a: 'dogfood iş akışı', href: dogfood, kind: 'us' },
         ' her pull request’te ve main üzerinde ',
         { c: 'specscore spec lint' },
@@ -149,13 +149,13 @@ export const kiro: ComparePage = {
     {
       title: 'Spesifikasyon tek bir IDE’ye bağlı değildir',
       body: [
-        'Kiro spesifikasyonları Markdown’dır; ürün olmadan da okunabilir. Onları oluşturan ve yürüten iş akışı Kiro’nundur. Bir SpecScore ağacı, Claude Code, Cursor, Copilot veya hiç ajan olmadığında da aynı dosyalardır. CLI, lint için bir model çağırmaz.',
+        'Kiro spesifikasyonları Markdown’dır; ürün olmadan da okunabilir. Onları oluşturan ve yürüten iş akışı Kiro’nundur. Bir SpecsCore ağacı, Claude Code, Cursor, Copilot veya hiç ajan olmadığında da aynı dosyalardır. CLI, lint için bir model çağırmaz.',
       ],
     },
     {
       title: 'Gereksinimlerin bir kimliği kalır',
       body: [
-        'Kiro’nun belgeleri izlenebilirliği, bir gereksinimi uygulamaya kadar izlemek olarak anlatır. Yeniden yazmayı aşan kararlı bir kimlik anlatmaz. SpecScore bir gereksinimi ',
+        'Kiro’nun belgeleri izlenebilirliği, bir gereksinimi uygulamaya kadar izlemek olarak anlatır. Yeniden yazmayı aşan kararlı bir kimlik anlatmaz. SpecsCore bir gereksinimi ',
         { c: 'REQ: slug' },
         ' olarak adresler ve bir kabul kriterini kendi kimliğiyle adresler.',
       ],
@@ -163,7 +163,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS ile Given/When/Then farklı sorulara yanıt verir',
       body: [
-        'Kiro’nun belgelediği haliyle EARS, sistem davranışının tek cümlesidir. SpecScore kabul kriterleri, bir gereksinim kimliğine bağlı Given/When/Then senaryolarıdır. Düz yazıda bir EARS satırı yazılıp senaryo, linter’ın denetlediği SpecScore dosyasında tutulabilir.',
+        'Kiro’nun belgelediği haliyle EARS, sistem davranışının tek cümlesidir. SpecsCore kabul kriterleri, bir gereksinim kimliğine bağlı Given/When/Then senaryolarıdır. Düz yazıda bir EARS satırı yazılıp senaryo, linter’ın denetlediği SpecsCore dosyasında tutulabilir.',
         ' Cümle kalıpları şurada: ',
         { a: 'EARS gereksinim sözdizimi', href: '/articles/ears-requirements/' },
         '.',
@@ -181,15 +181,15 @@ export const kiro: ComparePage = {
     ['Gereksinim kimlikleri, yaşam döngüsü durumu ve belirlenimci bir lint sonucu gerektiğinde.'],
     ['Biçimin ', { a: 'açık kaynak', href: repo, kind: 'us' }, ' olmasını ve denetleyicinin tek bir ikili dosya olmasını istediğinizde.'],
   ],
-  bridgeTitle: 'Kiro taslak çıkarabilir. SpecScore kapı tutabilir.',
+  bridgeTitle: 'Kiro taslak çıkarabilir. SpecsCore kapı tutabilir.',
   bridge: [
     [
-      'Buradaki hiçbir şey Kiro’nun editörünün yerine geçmez. Ekip istemleri Kiro’da yazıyorsa taslağı ona bırakın. Spesifikasyon gözden geçirilen bir dosya olarak kalacaksa o sözleşmeyi SpecScore ile yazın ve yapı bozulduğunda ',
+      'Buradaki hiçbir şey Kiro’nun editörünün yerine geçmez. Ekip istemleri Kiro’da yazıyorsa taslağı ona bırakın. Spesifikasyon gözden geçirilen bir dosya olarak kalacaksa o sözleşmeyi SpecsCore ile yazın ve yapı bozulduğunda ',
       { c: 'specscore spec lint' },
       ' pull request’i düşürsün. İki dosya aynı depoda durabilir.',
     ],
     [
-      'Oturum için Kiro’yu seçin. Bir CI işinin reddedebileceği eser için SpecScore’u seçin.',
+      'Oturum için Kiro’yu seçin. Bir CI işinin reddedebileceği eser için SpecsCore’u seçin.',
     ],
   ],
   sources: [

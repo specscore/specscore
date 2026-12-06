@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'SpecScore 与 BMAD Method：格式与敏捷方法',
+  metaTitle: 'SpecsCore 与 BMAD Method：格式与敏捷方法',
   metaDescription:
-    'SpecScore 与 BMAD Method（面向敏捷、由人工智能驱动的突破性开发方法）：一边是敏捷代理工作流，一边是可在 CI 中检查的规格格式。查阅于 2026年10月30日。',
-  h1: 'SpecScore 与 BMAD Method',
+    'SpecsCore 与 BMAD Method（面向敏捷、由人工智能驱动的突破性开发方法）：一边是敏捷代理工作流，一边是可在 CI 中检查的规格格式。查阅于 2026年10月30日。',
+  h1: 'SpecsCore 与 BMAD Method',
   hero: [
     { a: 'BMAD Method', href: bmad, kind: 'them' },
     '（面向敏捷、由人工智能驱动的突破性开发方法，Breakthrough Method for Agile AI-Driven Development）是一种',
@@ -23,14 +23,14 @@ export const bmadMethod: ComparePage = {
     '做法，用 AI 代理来做敏捷交付：把工作澄清、排成计划、做出来、再检查，并把决定写下来。产品需求文档（PRD）是用散文说明要构建什么、做给谁；这个方法的工作流地图会先产出一份，然后才是架构和故事。',
     { a: '规范驱动开发', href: '/zh-cn/spec-driven-development/' },
     '（SDD）是两边共同所处的更大想法——行为在代码之前被写明。',
-    { a: 'SpecScore', href: '/zh-cn/' },
+    { a: 'SpecsCore', href: '/zh-cn/' },
     ' 是这种规格的一种',
     { a: '开源', href: repo, kind: 'us' },
     '格式，外加',
     { a: '命令行界面', href: '/zh-cn/cli/' },
     '（CLI）。',
     { a: '持续集成', href: '/zh-cn/validators/' },
-    '（CI）——每一次提议的变更都会自动查一遍——可以在 SpecScore 文件结构不对时失败。',
+    '（CI）——每一次提议的变更都会自动查一遍——可以在 SpecsCore 文件结构不对时失败。',
   ],
   shared: [
     ['两边都不让代理一边写代码、一边把产品发明出来。'],
@@ -75,8 +75,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'BMAD 是过程。SpecScore 是过程可以去对准的产物格式。下表比较的是这两种角色。',
-  tableLabel: 'SpecScore 与 BMAD Method 的功能对比',
+  tableNote: 'BMAD 是过程。SpecsCore 是过程可以去对准的产物格式。下表比较的是这两种角色。',
+  tableLabel: 'SpecsCore 与 BMAD Method 的功能对比',
   rows: [
     {
       cap: '主要角色',
@@ -100,7 +100,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: '需求标识',
-      them: ['故事和功能需求写在 PRD 与史诗文件里。不是 SpecScore 的 REQ: slug。'],
+      them: ['故事和功能需求写在 PRD 与史诗文件里。不是 SpecsCore 的 REQ: slug。'],
       us: [{ s: 'REQ: slug' }, '，以及验收标准的标识'],
     },
     {
@@ -128,7 +128,7 @@ export const bmadMethod: ComparePage = {
       title: '检查是一条命令，不是方法里的一步',
       terminal: true,
       body: [
-        'BMAD 的就绪结果，是它工作流内部的一个决定。SpecScore 的结果是进程退出码。',
+        'BMAD 的就绪结果，是它工作流内部的一个决定。SpecsCore 的结果是进程退出码。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' 在每一个拉取请求上运行 ',
         { c: 'specscore spec lint' },
@@ -140,13 +140,13 @@ export const bmadMethod: ComparePage = {
     {
       title: '换一种方法，格式还在',
       body: [
-        'BMAD 的文档，形状是它的工作流定下来的。你若停止运行 BMAD，Markdown 还在，但方法之外没有东西再去强制这个形状。一棵 SpecScore 目录树就是契约。别的工作流——包括 BMAD——也可以去写它，检查器照样适用。',
+        'BMAD 的文档，形状是它的工作流定下来的。你若停止运行 BMAD，Markdown 还在，但方法之外没有东西再去强制这个形状。一棵 SpecsCore 目录树就是契约。别的工作流——包括 BMAD——也可以去写它，检查器照样适用。',
       ],
     },
     {
       title: '故事和需求靠标识连在一起',
       body: [
-        'BMAD 的故事把上下文往后带，免得代理把产品重新决定一遍。SpecScore 把这条关联做成机械的：计划里的任务引用 ',
+        'BMAD 的故事把上下文往后带，免得代理把产品重新决定一遍。SpecsCore 把这条关联做成机械的：计划里的任务引用 ',
         { c: 'REQ: slug' },
         '，',
         { c: 'specscore:' },
@@ -170,9 +170,9 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: '方法可以去写这种格式。',
   bridge: [
     [
-      'BMAD 回答的是“我们怎么把工作跑起来”。SpecScore 回答的是“哪一份文件才是契约，CI 又怎么知道它还完好”。团队可以留着 BMAD 的 PRD 和故事来谈话，再留一份 SpecScore 功能，放那些必须通过检查的需求。',
+      'BMAD 回答的是“我们怎么把工作跑起来”。SpecsCore 回答的是“哪一份文件才是契约，CI 又怎么知道它还完好”。团队可以留着 BMAD 的 PRD 和故事来谈话，再留一份 SpecsCore 功能，放那些必须通过检查的需求。',
     ],
-    ['循环用 BMAD Method。拉取请求要检查的那份产物，用 SpecScore。'],
+    ['循环用 BMAD Method。拉取请求要检查的那份产物，用 SpecsCore。'],
   ],
   sources: [
     { href: bmad, label: 'bmad-code-org/BMAD-METHOD' },

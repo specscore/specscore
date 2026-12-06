@@ -1,16 +1,16 @@
 ---
 format: https://specscore.md/plan-specification
-status: approved
+status: Approved
 ---
 
 # Plan: Decision and Decisions-Index CLI Implementation
 
-**Status:** approved
+**Status:** Approved
 **Features:**
   - [decision](../../features/decision/README.md)
   - [decisions-index](../../features/decisions-index/README.md)
 **Source type:** feature
-**Source:** [decision](../../features/decision/README.md), [decisions-index](../../features/decisions-index/README.md)
+**Source:** none
 **Author:** alexander.trakhimenok
 **Approver:** alexander.trakhimenok
 **Created:** 2026-05-26

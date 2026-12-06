@@ -1,6 +1,6 @@
-# The technology behind SpecScore
+# The technology behind SpecsCore
 
-A tech stack is the set of tools used to build and run a product. SpecScore is an open Markdown and YAML format for software specifications, with a website that makes those specifications readable to people and tools.
+A tech stack is the set of tools used to build and run a product. SpecsCore is an open Markdown and YAML format for software specifications, with a website that makes those specifications readable to people and tools.
 
 ## This website
 
@@ -8,11 +8,11 @@ A small Node.js generator renders the documentation as HTML and publishes a byte
 
 ## The product
 
-The [SpecScore format](https://github.com/specscore/specscore) stores features, requirements, plans, and acceptance criteria as versioned files; its specification and documentation use [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). The separate [reference CLI](https://github.com/specscore/specscore-cli) lints and navigates those files and uses [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+The [SpecsCore format](https://github.com/specscore/specscore) stores features, requirements, plans, and acceptance criteria as versioned files; its specification and documentation use [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). The separate [reference CLI](https://github.com/specscore/specscore-cli) lints and navigates those files and uses [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Our tools used here
 
-We use the SpecScore CLI on this repository to check its own specification tree. The website generator serves the same Markdown source as HTML and as raw files, so the format is useful both to readers and to the agents working with it.
+We use the SpecsCore CLI on this repository to check its own specification tree. The website generator serves the same Markdown source as HTML and as raw files, so the format is useful both to readers and to the agents working with it.
 
 ## Related projects
 

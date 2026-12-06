@@ -8,7 +8,7 @@ record for the foundational decisions is the repository Decision artifacts:
 - [0005 — Identifier, Reference, and File-Naming Syntax](../../decisions/0005-graphspec-id-and-reference-syntax.md)
 - [0006 — Model-Source Location and Identity by Placement](../../decisions/0006-graphspec-model-source-location.md)
 - [0007 — ModelSpec Reference Resolution](../../decisions/0007-modelspec-reference-resolution.md)
-- [0008 — GraphSpec Is A SpecScore Component](../../decisions/archived/0008-graphspec-is-a-specscore-component.md)
+- [0008 — GraphSpec Is A SpecsCore Component](../../decisions/archived/0008-graphspec-is-a-specscore-component.md)
 - [0009 — Per-Module Graph Roots](../../decisions/0009-per-module-graph-roots.md)
 - [0010 — References Are URLs](../../decisions/0010-references-are-urls.md)
 - [0011 — Addressable Model Concepts and Kind Segments](../../decisions/0011-addressable-model-concepts.md)
@@ -20,16 +20,16 @@ rejected options are catalogued in [alternatives considered](alternatives-consid
 
 ## Accepted Decisions
 
-### GraphSpec is a SpecScore component, not a standalone standard
+### GraphSpec is a SpecsCore component, not a standalone standard
 
-GraphSpec is not intended for use outside SpecScore and freely reuses SpecScore
+GraphSpec is not intended for use outside SpecsCore and freely reuses SpecsCore
 machinery: `specscore.yaml` (`modules:` for graph-root discovery, `projects:` for
 resolution), the `source-references` linkage model, artifact conventions, and shared
 lint/CLI/Studio infrastructure. The formerly planned v1 extraction to its own
 repository is dropped (plain-Markdown artifacts keep extraction *possible* if
 external demand ever materializes). *Why:* every mechanism a standalone GraphSpec
-would need already exists in SpecScore, and there is no adopter without SpecScore —
-unlike ModelSpec, which has real non-SpecScore consumers and stays independent. The
+would need already exists in SpecsCore, and there is no adopter without SpecsCore —
+unlike ModelSpec, which has real non-SpecsCore consumers and stays independent. The
 layering rule is unaffected: GraphSpec never depends on FeatureSpec semantically.
 ([0008](../../decisions/archived/0008-graphspec-is-a-specscore-component.md))
 
@@ -133,7 +133,7 @@ revisit after the first consumer graph is populated.
 
 A module's ModelSpec sources live at `<module-root>/models/*.hcl` and together form
 its one ModelSpec module, whose short name is the graph module ID (path-derived, like
-every other SpecScore identity). Sources stay pure HCL: the graph module (ModuleSpec
+every other SpecsCore identity). Sources stay pure HCL: the graph module (ModuleSpec
 README, EntitySpec/RelationshipSpec artifacts, the mandatory `models/README.md`) is
 their documentation. Markdown-embedded models and required paired `.md` files were
 both rejected as drift channels. *Why:* one identity rule ecosystem-wide; standalone
@@ -145,7 +145,7 @@ ModelSpec tooling keeps consuming plain HCL. ([0006](../../decisions/0006-graphs
 resolve through one rule: local graph root (placement per 0006) → `specscore.yaml`
 `projects:` local paths → explicit repository in the URL authority
 (`modelspec://{host}/{org}/{repo}/<module>.<Name>`), with no implicit network
-fetch. SpecScore is thereby ModelSpec's consumer-resolver (ModelSpec decision 0014
+fetch. SpecsCore is thereby ModelSpec's consumer-resolver (ModelSpec decision 0014
 keeps the syntax consumer-neutral), and model-level cross-module references count
 against the owning module's `dependsOn`. *Why:* one resolution rule ecosystem-wide; no
 registry, no second linking convention.
@@ -209,7 +209,7 @@ and removes two. The owner approved the decision on 9 October 2026.
 ### Graph roots: repo-level plus per-module, unified; cross-repo deferred
 
 A repository's graph is the union of its graph roots: the repo-level root (default
-`spec/graph/`) plus one per configured SpecScore module
+`spec/graph/`) plus one per configured SpecsCore module
 (`<module.path>/<specs_dir>/graph/`, via the same repo-config machinery as all other
 tooling — no GraphSpec-specific configuration). GraphSpec module IDs are unique
 across the union; decision 0007's resolution step 1 searches the union; every root

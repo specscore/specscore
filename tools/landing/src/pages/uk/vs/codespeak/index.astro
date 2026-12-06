@@ -1,5 +1,5 @@
 ---
-// /uk/vs/codespeak/ — SpecScore vs CodeSpeak comparison (uk).
+// /uk/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (uk).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterUk from '../../../../components/SiteFooterUk.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="uk"
-  title="SpecScore vs CodeSpeak — Чесне порівняння."
-  description="Фактичне порівняння SpecScore та CodeSpeak пліч-о-пліч: специфікація-як-джерело проти специфікації-як-контракт, генерація коду, портативність, лінтинг та простежуваність."
+  title="SpecsCore vs CodeSpeak — Чесне порівняння."
+  description="Фактичне порівняння SpecsCore та CodeSpeak пліч-о-пліч: специфікація-як-джерело проти специфікації-як-контракт, генерація коду, портативність, лінтинг та простежуваність."
   canonical="https://specscore.md/uk/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/uk/vs/" class="xref">Порівняння</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           Дві відповіді на питання «для чого мають бути специфікації». CodeSpeak вважає
           специфікацію <strong>вихідним кодом</strong> — LLM компілює її, а ви підтримуєте
-          специфікацію замість коду. SpecScore вважає специфікацію <strong>довговічним,
+          специфікацію замість коду. SpecsCore вважає специфікацію <strong>довговічним,
           відкритим контрактом</strong> — ви залишаєте свій код, і будь-який агент (чи
           жоден) може читати, лінтувати та простежувати її.
         </p>
@@ -94,12 +94,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Порівняння функцій SpecScore та CodeSpeak">
+          <table class="compare-table" aria-label="Порівняння функцій SpecsCore та CodeSpeak">
             <thead>
               <tr>
                 <th scope="col">Можливість</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -164,17 +164,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Чим SpecScore відрізняється.</h2>
+        <h2 id="further-title" class="section-title">Чим SpecsCore відрізняється.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Ви залишаєте свій код</h3>
             <p class="diff-card__desc">
               CodeSpeak генерує та регенерує реалізацію; код — це результат, а не актив.
-              SpecScore залишає код там, де йому місце — у ваших руках, вашою мовою, з
+              SpecsCore залишає код там, де йому місце — у ваших руках, вашою мовою, з
               можливістю рев'ю рядок за рядком. Специфікація додає ясність та
               простежуваність, не забираючи код.
             </p>
@@ -184,9 +184,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Ваші специфікації портативні</h3>
             <p class="diff-card__desc">
               Специфікація CodeSpeak цінна, бо CodeSpeak її компілює. Специфікація
-              SpecScore цінна сама собою — це добре структурований Markdown, який може
+              SpecsCore цінна сама собою — це добре структурований Markdown, який може
               читати будь-який агент, і вона залишається корисною узагалі без жодного
-              встановленого інструментарію SpecScore. Впроваджуйте її з будь-яким
+              встановленого інструментарію SpecsCore. Впроваджуйте її з будь-яким
               інструментом або жодним. Ідіть будь-коли.
             </p>
           </div>
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Неоднозначність ловиться, доки вона не коштує</h3>
             <p class="diff-card__desc">
               З LLM-компілятором неоднозначна специфікація стає хибним кодом під час
-              збірки. <code>lint</code> у SpecScore виявляє нечіткі дієслова, відсутні
+              збірки. <code>lint</code> у SpecsCore виявляє нечіткі дієслова, відсутні
               критерії приймання та висячі посилання <em>до того</em>, як агент почне діяти на їх основі.
             </p>
             <div class="diff-card__example">
@@ -209,7 +209,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Детермінованість та простежуваність</h3>
             <p class="diff-card__desc">
               Відповідь CodeSpeak на питання «який код це реалізує?» — «увесь, регенеровано».
-              Відповідь SpecScore — конкретний файл та рядок, через
+              Відповідь SpecsCore — конкретний файл та рядок, через
               <code>specscore code refs</code> та трейлери комітів <code>Verifies:</code>
               — детерміновано, з можливістю аудиту та diff.
             </p>
@@ -218,7 +218,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Структурований граф артефактів</h3>
             <p class="diff-card__desc">
-              Одиниця CodeSpeak — це файл специфікації прозою. SpecScore має типізовану
+              Одиниця CodeSpeak — це файл специфікації прозою. SpecsCore має типізовану
               ієрархію — ідеї перетворюються на функції, функції несуть вимоги та
               критерії приймання з ідентифікаторами, плани посилаються на критерії приймання,
               завдання посилаються на плани — усе доступне для машинної навігації.
@@ -228,7 +228,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Жодного постачальника в шляху збірки</h3>
             <p class="diff-card__desc">
-              SpecScore — це один Go-бінарник. Lint працює в CI та pre-commit хуках
+              SpecsCore — це один Go-бінарник. Lint працює в CI та pre-commit хуках
               без облікового запису, без виклику сервісу, без LLM-циклу у вашій збірці.
             </p>
           </div>
@@ -252,7 +252,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Використовуйте SpecScore, коли…</h3>
+            <h3 class="when-card__title">Використовуйте SpecsCore, коли…</h3>
             <ul class="when-card__list">
               <li>Вам потрібні специфікації, що переживають будь-який окремий інструмент — портативні за побудовою.</li>
               <li>Ви хочете залишити свій код, вашою мовою, з можливістю рев'ю та володінням.</li>
@@ -271,7 +271,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">Дві різні ставки.</h2>
         <p class="prose-p">
           CodeSpeak — це ставка на компілятор: дайте йому специфікацію й довіртеся, що він
-          створить та відтворить код. SpecScore — це ставка на формат: тримайте специфікацію
+          створить та відтворить код. SpecsCore — це ставка на формат: тримайте специфікацію
           відкритою та портативною, тримайте код своїм і дайте будь-якому агенту працювати з ним.
         </p>
         <p class="prose-p">

@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Task Master AI alternative: SpecScore vs Task Master.',
+  metaTitle: 'Task Master AI alternative: SpecsCore vs Task Master.',
   metaDescription:
-    'SpecScore vs Task Master AI. Task Master parses a product requirements document into tasks for coding agents. SpecScore is the spec format CI can lint. Checked 30 October 2026.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore vs Task Master AI. Task Master parses a product requirements document into tasks for coding agents. SpecsCore is the spec format CI can lint. Checked 30 October 2026.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     ' (the ',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' and parse it into tasks. ',
     { a: 'Spec-driven development', href: '/spec-driven-development/' },
     ' (SDD) is the practice of specifying behavior before code. ',
-    { a: 'SpecScore', href: '/' },
+    { a: 'SpecsCore', href: '/' },
     ' is an ',
     { a: 'open-source', href: repo, kind: 'us' },
     ' format for that specification, plus a ',
@@ -76,8 +76,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master manages tasks. SpecScore is the specification those tasks can cite. The table compares those roles.',
-  tableLabel: 'SpecScore vs Task Master AI feature comparison',
+  tableNote: 'Task Master manages tasks. SpecsCore is the specification those tasks can cite. The table compares those roles.',
+  tableLabel: 'SpecsCore vs Task Master AI feature comparison',
   rows: [
     {
       cap: 'Primary role',
@@ -131,7 +131,7 @@ export const taskMaster: ComparePage = {
       title: 'A PRD is not a lintable spec',
       terminal: true,
       body: [
-        'Task Master’s quality depends on how detailed the PRD is — the README says so. Nothing in that README checks the PRD’s structure before the model parses it. SpecScore refuses a feature that is missing a required section. ',
+        'Task Master’s quality depends on how detailed the PRD is — the README says so. Nothing in that README checks the PRD’s structure before the model parses it. SpecsCore refuses a feature that is missing a required section. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' runs ',
         { c: 'specscore spec lint' },
@@ -143,7 +143,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Tasks can cite a requirement',
       body: [
-        'Task Master gives tasks numeric ids and dependencies. SpecScore gives requirements stable ids (',
+        'Task Master gives tasks numeric ids and dependencies. SpecsCore gives requirements stable ids (',
         { c: 'REQ: slug' },
         '). A plan task can name the criterion it satisfies, and a commit trailer can name it again. The task list and the spec stop being two unrelated documents.',
       ],
@@ -151,7 +151,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Lint does not need an API key',
       body: [
-        'Parsing a PRD in Task Master calls a model. Checking a SpecScore tree does not. The CLI is a Go binary from ',
+        'Parsing a PRD in Task Master calls a model. Checking a SpecsCore tree does not. The CLI is a Go binary from ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ', so CI can run it without a provider account.',
       ],
@@ -171,14 +171,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'Parse tasks from a spec that already lints.',
   bridge: [
     [
-      'Task Master is a strong task board. It is not a specification language. Write the behavior in SpecScore, let CI lint it, and point the task list at ',
+      'Task Master is a strong task board. It is not a specification language. Write the behavior in SpecsCore, let CI lint it, and point the task list at ',
       { c: 'REQ: slug' },
       ' ids. If you still want Task Master’s editor tools, feed it a PRD you generated from a spec that already passed ',
       { c: 'specscore spec lint' },
       '.',
     ],
     [
-      'Use Task Master AI to sequence work. Use SpecScore so the work has a contract.',
+      'Use Task Master AI to sequence work. Use SpecsCore so the work has a contract.',
     ],
   ],
   sources: [

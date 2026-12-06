@@ -1,7 +1,7 @@
 ---
 // ai-plugin-specscore (CLI Skills) — Traditional Chinese translation.
 // Canonical URL: specscore.md/zh-tw/ai/cli-skills/
-// Product names (SpecScore, Claude Code, SpecStudio Skills, ai-plugin-specscore) stay English.
+// Product names (SpecsCore, Claude Code, SpecStudio Skills, ai-plugin-specscore) stay English.
 // Slash-command names and terminal content stay English.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
@@ -11,8 +11,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
 
 <BaseLayout
   lang="zh-TW"
-  title="CLI Skills — 在 Claude Code 中使用 SpecScore CLI"
-  description="輕量級 Claude Code 外掛，包裝 SpecScore CLI。將 specscore lint、feature、task 和 change-status 作為原生外掛命令提供。"
+  title="CLI Skills — 在 Claude Code 中使用 SpecsCore CLI"
+  description="輕量級 Claude Code 外掛，包裝 SpecsCore CLI。將 specscore lint、feature、task 和 change-status 作為原生外掛命令提供。"
   canonical="https://specscore.md/zh-tw/ai/cli-skills/"
 >
   <SiteHeader />
@@ -22,12 +22,12 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
         <h1 id="hero-title" class="hero__headline">
-          SpecScore CLI，直接在 Claude Code 中使用。
+          SpecsCore CLI，直接在 Claude Code 中使用。
         </h1>
         <p class="hero__sub">
           <code>ai-plugin-specscore</code> 是一個輕量級 Claude Code 外掛，
           包裝了開源的
-          <a class="xref" href="/zh-tw/cli/">SpecScore CLI</a>。將
+          <a class="xref" href="/zh-tw/cli/">SpecsCore CLI</a>。將
           <code>specscore lint</code>、<code>specscore feature</code>、
           <code>specscore task</code> 和 <code>specscore change-status</code>
           作為原生外掛命令提供——無需跳脫 shell，無需切換上下文。
@@ -49,8 +49,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
               為你的代理寫入正確的指令檔案 —
               <code>claude</code>、<code>copilot</code>、<code>cursor</code>、<code>codex</code>、
               <code>antigravity.google</code>、<code>pi.dev</code> 或 <code>opencode</code>。
-              在 SpecScore 管理的專案內執行。需要
-              <a class="xref" href="/zh-tw/cli/">SpecScore CLI</a>。
+              在 SpecsCore 管理的專案內執行。需要
+              <a class="xref" href="/zh-tw/cli/">SpecsCore CLI</a>。
             </p>
           </div>
           <div id="qs-panel-manual" role="tabpanel" aria-labelledby="qs-tab-manual" class="qs-panel" data-panel="manual" hidden>
@@ -67,7 +67,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
     <section class="section">
       <div class="section-inner section-inner--prose">
         <p class="prose-p">
-          這是 SpecScore CLI 的<strong>輕量包裝</strong>，
+          這是 SpecsCore CLI 的<strong>輕量包裝</strong>，
           用於在你的 AI 代理中使用——僅此而已。
           沒有工作流程主張，沒有生命週期編排，沒有斜線命令管線。
         </p>
@@ -76,7 +76,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
           <code>/ideate</code>、<code>/specify</code>、<code>/plan</code>、
           <code>/implement</code>——請安裝
           <a class="xref" href="/zh-tw/ai/specstudio-skills/">SpecStudio Skills</a>。
-          兩個外掛都執行在同一個 SpecScore CLI 之上。
+          兩個外掛都執行在同一個 SpecsCore CLI 之上。
         </p>
 
         
@@ -86,8 +86,8 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
         <div class="callout">
           <strong>何時使用哪一個：</strong>
           <ul class="callout-list">
-            <li><strong>CLI Skills</strong> — 你已經了解 SpecScore，想在代理循環中使用原始 CLI。</li>
-            <li><strong>SpecStudio Skills</strong> — 你是 SpecScore 新手，想要分步引導的工作流程。</li>
+            <li><strong>CLI Skills</strong> — 你已經了解 SpecsCore，想在代理循環中使用原始 CLI。</li>
+            <li><strong>SpecStudio Skills</strong> — 你是 SpecsCore 新手，想要分步引導的工作流程。</li>
           </ul>
         </div>
       </div>
@@ -110,7 +110,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
 
         <div class="cmd-block">
           <h3 class="cmd-name">/specscore-feature</h3>
-          <p class="cmd-desc">檢視、檢查或建立 SpecScore 功能的鷹架。</p>
+          <p class="cmd-desc">檢視、檢查或建立 SpecsCore 功能的鷹架。</p>
         </div>
 
         <div class="cmd-block">
@@ -130,7 +130,7 @@ import QsTabsScript from '../../../../components/QsTabsScript.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="builders-title" class="section-title">面向工具開發者</h2>
         <p class="prose-p">
-          <code>ai-plugin-specscore</code> 的存在是為了讓任何在 SpecScore
+          <code>ai-plugin-specscore</code> 的存在是為了讓任何在 SpecsCore
           之上構建自訂工作流程外掛的人都可以依賴 CLI 介面層，
           而無需重新發明它。如果你正在撰寫 SpecStudio Skills 的
           社群替代方案——這就是你的基礎層。

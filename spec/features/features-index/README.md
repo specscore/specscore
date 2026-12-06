@@ -5,20 +5,20 @@ status: Draft
 
 # Feature: Features Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/features-index?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
 
 ## Summary
 
-The features index — `spec/features/README.md` — is the canonical entry point for understanding the feature surface of a SpecScore repository. It inherits the shared shape of every SpecScore index from the [Index feature](../index/README.md) and declares only the features-specific override: the column set (Feature, Status, Description). Consumer repos that use SpecScore carry a features-index that follows this spec; no extra metadata is required.
+The features index — `spec/features/README.md` — is the canonical entry point for understanding the feature surface of a SpecsCore repository. It inherits the shared shape of every SpecsCore index from the [Index feature](../index/README.md) and declares only the features-specific override: the column set (Feature, Status, Description). Consumer repos that use SpecsCore carry a features-index that follows this spec; no extra metadata is required.
 
-In the SpecScore meta-spec repo specifically, the same file doubles as the [Document Types Registry](../document-types-registry/README.md) — an overlay that adds four columns (Kind, URL, Consumer Path, Index) capturing SpecScore's internal doc type taxonomy. The overlay applies only to SpecScore's own meta-spec; consumer repos do not need the registry columns.
+In the SpecsCore meta-spec repo specifically, the same file doubles as the [Document Types Registry](../document-types-registry/README.md) — an overlay that adds four columns (Kind, URL, Consumer Path, Index) capturing SpecsCore's internal doc type taxonomy. The overlay applies only to SpecsCore's own meta-spec; consumer repos do not need the registry columns.
 
 ## Problem
 
-A SpecScore repo can have dozens of feature specifications, nested and flat, with varied status. Readers, reviewers, and tooling need a single place to answer "what features exist and what's their status?". Without a pinned shape for this listing, each repo drifts on column choice, row ordering, and section layout, making cross-repo comparison painful. The [Index feature](../index/README.md) solves the generic shape; this feature declares the features-specific columns that make the listing useful for the Feature-kind surface.
+A SpecsCore repo can have dozens of feature specifications, nested and flat, with varied status. Readers, reviewers, and tooling need a single place to answer "what features exist and what's their status?". Without a pinned shape for this listing, each repo drifts on column choice, row ordering, and section layout, making cross-repo comparison painful. The [Index feature](../index/README.md) solves the generic shape; this feature declares the features-specific columns that make the listing useful for the Feature-kind surface.
 
 ## Behavior
 
@@ -47,7 +47,7 @@ The features index holds a table with one row per top-level feature. Required co
 | Status | The feature's declared `**Status:**` (`Draft` \| `In Progress` \| `Stable` \| `Deprecated` \| `Conceptual`) |
 | Description | One-line human summary of the feature |
 
-Projects MAY append additional columns after Description (e.g., `Owner`, `Last Updated`, or — in the SpecScore meta-spec — the four registry columns). The three required columns MUST appear in the order above.
+Projects MAY append additional columns after Description (e.g., `Owner`, `Last Updated`, or — in the SpecsCore meta-spec — the four registry columns). The three required columns MUST appear in the order above.
 
 #### REQ: index-columns
 
@@ -80,7 +80,7 @@ Every features-index document MUST end with an adherence footer per the [Adheren
 | [Feature](../feature/README.md) | The features index aggregates top-level Feature metadata. Individual Feature documents are specified by the Feature feature; this feature specifies only the index. Features-Index is a top-level sibling of Feature (not nested) so its specification URL stays flat. |
 | [Index](../index/README.md) | Features-Index inherits its shared shape from the Index Meta feature: location, minimum required sections, completeness, and adherence-footer delegation. This feature declares only the features-specific overrides (column set, top-level-only). |
 | [Adherence Footer](../adherence-footer/README.md) | Features-Index delegates its footer mechanism to the shared Adherence Footer feature; the local `REQ: adherence-footer` above uses the two-line delegation form. |
-| [Document Types Registry](../document-types-registry/README.md) | In the SpecScore meta-spec specifically, the features-index document is ALSO the Document Types Registry. The registry is a Meta overlay that adds four columns (Kind, URL, Consumer Path, Index) on top of this feature's base shape. Consumer repos carry only the features-index shape; they do not carry the registry. |
+| [Document Types Registry](../document-types-registry/README.md) | In the SpecsCore meta-spec specifically, the features-index document is ALSO the Document Types Registry. The registry is a Meta overlay that adds four columns (Kind, URL, Consumer Path, Index) on top of this feature's base shape. Consumer repos carry only the features-index shape; they do not carry the registry. |
 
 ## Acceptance Criteria
 

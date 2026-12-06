@@ -1,6 +1,6 @@
 # Superpowers Plans
 
-Planning documents for Superpowers-related work in SpecScore.
+Planning documents for Superpowers-related work in SpecsCore.
 
 ## Outstanding Questions
 

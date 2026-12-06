@@ -2,8 +2,8 @@
 // Polish variant of WhatSpecScoreIs.astro.
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
-// Tab labels translate (idea / feature / plan stay because they ARE the SpecScore artifact type names);
-// the artifact example content stays English because that IS the SpecScore format.
+// Tab labels translate (idea / feature / plan stay because they ARE the SpecsCore artifact type names);
+// the artifact example content stays English because that IS the SpecsCore format.
 ---
 
 <section class="what-is section" aria-labelledby="what-is-title">
@@ -14,13 +14,13 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore to format Markdown + YAML</strong> dla funkcji,
+          <strong>SpecsCore to format Markdown + YAML</strong> dla funkcji,
           wymagań i kryteriów akceptacji. Definiuje strukturę zrozumiałą
           zarówno dla Twojego zespołu, jak i agentów AI — to po prostu
           zwykłe pliki w Twoim repozytorium.
         </p>
         <p class="what-is__intro">
-          Projekt SpecScore składa się z trzech rodzajów artefaktów w cyklu życia:
+          Projekt SpecsCore składa się z trzech rodzajów artefaktów w cyklu życia:
           <strong>Idea</strong> rejestruje wstępny kierunek; specyfikacja
           <strong>Feature</strong> zamraża uzgodnione zachowanie;
           <strong>Plan</strong> dzieli funkcję na uporządkowane zadania,
@@ -38,7 +38,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="Hierarchia SpecScore. Feature zawiera Wymagania (R1, R2, R3). Każde Wymaganie zawiera Kryteria Akceptacji (AC). Poniżej znajdują się Scenariusze."
+          aria-label="Hierarchia SpecsCore. Feature zawiera Wymagania (R1, R2, R3). Każde Wymaganie zawiera Kryteria Akceptacji (AC). Poniżej znajdują się Scenariusze."
         >
           <svg
             viewBox="0 0 760 320"
@@ -89,7 +89,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="Cykl życia artefaktów SpecScore">
+        <div class="wi-tabs" role="tablist" aria-label="Cykl życia artefaktów SpecsCore">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">idea</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">feature</button>

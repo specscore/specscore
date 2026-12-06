@@ -5,18 +5,18 @@ status: In Review
 
 # Feature: Session Recap
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/session-recap?op=request-change) |
 
 **Status:** In Review
 **Source Ideas:** recap-artifacts-drift-and-session
 
 ## Summary
 
-A **session recap** is an **automatically generated** journal rollup over a working session window — its goal, decisions, scope changes, what shipped, the commits, verification, and follow-ups — the persisted "summary" projection of the [journal](../journal-and-summary/README.md). Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), it is **status-less** (no `Draft → Final → Archived` lifecycle, no `status:` frontmatter), gains an **optional human notes/comments** section, and is keyed `<timestamp>-<title>.md`. It lives in the user's hub repo with a per-user subdirectory so one shared repo can hold many people's recaps without collisions. This Feature defines the artifact type — frontmatter, body shape, storage rule, the `recaps:` config block — and a `specscore recap new --session` scaffold. SpecScore defines the artifact; a producing skill writes it.
+A **session recap** is an **automatically generated** journal rollup over a working session window — its goal, decisions, scope changes, what shipped, the commits, verification, and follow-ups — the persisted "summary" projection of the [journal](../journal-and-summary/README.md). Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), it is **status-less** (no `Draft → Final → Archived` lifecycle, no `status:` frontmatter), gains an **optional human notes/comments** section, and is keyed `<timestamp>-<title>.md`. It lives in the user's hub repo with a per-user subdirectory so one shared repo can hold many people's recaps without collisions. This Feature defines the artifact type — frontmatter, body shape, storage rule, the `recaps:` config block — and a `specscore recap new --session` scaffold. SpecsCore defines the artifact; a producing skill writes it.
 
 ## Problem
 
-A session's summary — what the goal was, what changed mid-stream, what shipped, what's left to do — should be captured cheaply at the end of a working session without taxing the developer's flow. Today it has no artifact home. It also doesn't fit the drift-recap mould: a session routinely spans many Features or none, and may touch repos that aren't SpecScore-managed, so it can't be filed under a single Feature. And because a session recap is most useful aggregated across all of a developer's projects, it lives in the hub repo — which a shared, committed project `specscore.yaml` cannot encode without leaking per-user/per-machine paths. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), the session recap is the automatic rollup projection of the journal over a session window, status-less, with an optional human notes section. This Feature gives it a defined shape and a collision-free shared-repo storage rule.
+A session's summary — what the goal was, what changed mid-stream, what shipped, what's left to do — should be captured cheaply at the end of a working session without taxing the developer's flow. Today it has no artifact home. It also doesn't fit the drift-recap mould: a session routinely spans many Features or none, and may touch repos that aren't SpecsCore-managed, so it can't be filed under a single Feature. And because a session recap is most useful aggregated across all of a developer's projects, it lives in the hub repo — which a shared, committed project `specscore.yaml` cannot encode without leaking per-user/per-machine paths. Per [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md), the session recap is the automatic rollup projection of the journal over a session window, status-less, with an optional human notes section. This Feature gives it a defined shape and a collision-free shared-repo storage rule.
 
 ## Behavior
 
@@ -83,7 +83,7 @@ The `<username>` path segment MUST be a username/userid, **never a raw email**. 
 
 #### REQ: single-home-repo
 
-A session has exactly **one** home repo (the cwd repo, or a configured default). Other repos a session touched — including non-SpecScore-managed ones — MUST be referenced by path/origin in the body, never written to. A session recap MUST NOT be duplicated into each touched repo.
+A session has exactly **one** home repo (the cwd repo, or a configured default). Other repos a session touched — including non-SpecsCore-managed ones — MUST be referenced by path/origin in the body, never written to. A session recap MUST NOT be duplicated into each touched repo.
 
 ### Configuration
 
@@ -107,7 +107,7 @@ One CLI verb creates a blank, lint-clean session recap.
 
 **Requirements:** session-recap#req:registry-row
 
-**Given** a SpecScore repo with the document-types registry
+**Given** a SpecsCore repo with the document-types registry
 **When** `specscore spec lint` resolves document types
 **Then** `session-recap` is present with Kind `Document` and a Consumer Path under the configured recap repo.
 
@@ -171,7 +171,7 @@ One CLI verb creates a blank, lint-clean session recap.
 
 **Requirements:** session-recap#req:single-home-repo
 
-**Given** a session that edited a home repo and a second (possibly non-SpecScore) repo
+**Given** a session that edited a home repo and a second (possibly non-SpecsCore) repo
 **When** the recap is written
 **Then** exactly one recap is written in the home repo's recap location, and the second repo is named by path/origin in the body, not given its own copy.
 

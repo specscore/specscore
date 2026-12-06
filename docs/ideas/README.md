@@ -1,6 +1,6 @@
 # Ideas Documentation
 
-User-facing guides for the SpecScore [Idea feature](../../spec/features/idea/README.md) — the pre-spec layer that refines concepts before they become Features.
+User-facing guides for the SpecsCore [Idea feature](../../spec/features/idea/README.md) — the pre-spec layer that refines concepts before they become Features.
 
 For the top-level workflow overview, see [`workflow.md`](workflow.md).
 

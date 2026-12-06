@@ -2,12 +2,14 @@
 format: https://specscore.md/lessons-index-specification
 ---
 
-# SpecScore Lessons
+# SpecsCore Lessons
 
 ## Lessons
 
-| Lesson | Status | Classifications | Occurrences | Last Occurred | Enforcement |
-|---|---|---|---:|---|---|
+| Lesson | Status | Classifications | Occurrences | Last Occurred |
+|---|---|---|---:|---|
+
+_No lessons recorded yet._
 
 ## Open Questions
 

@@ -63,7 +63,7 @@ The header should advertise *what the site offers*, not be a residual list of "p
 
 The four nav items (left → right = general → specific → external):
 
-1. **Specification** *(singular, intentional)* — the canonical content (what SpecScore IS). Label promises a single confident thing ("the specification of SpecScore"); the destination is `/docs/` (the welcoming hub with intro + role-based guides + links to the raw spec tree), not `/specifications` (the bare spec-tree index — kept available for power users via links from `/docs/`). English-only URL for now.
+1. **Specification** *(singular, intentional)* — the canonical content (what SpecsCore IS). Label promises a single confident thing ("the specification of SpecsCore"); the destination is `/docs/` (the welcoming hub with intro + role-based guides + links to the raw spec tree), not `/specifications` (the bare spec-tree index — kept available for power users via links from `/docs/`). English-only URL for now.
 2. **CLI** — the primary tool. Links to `/cli/` (locale-routed).
 3. **AI Skills** — wrappers around the CLI for AI coding agents. Links to `/ai/` (locale-routed), the hub that lists all available Skills.
 4. **GitHub** — open-source verification signal.
@@ -80,14 +80,14 @@ Don't:
 
 ### 5. No timeline claims about sibling projects
 
-Don't write "specified with SpecScore from the ground up," "since day one," "since 2024," or similar for ecosystem projects in `Ecosystem.astro`. These claims are hard to verify and embarrassing to get wrong. State what the project *is*, not its history with us.
+Don't write "specified with SpecsCore from the ground up," "since day one," "since 2024," or similar for ecosystem projects in `Ecosystem.astro`. These claims are hard to verify and embarrassing to get wrong. State what the project *is*, not its history with us.
 
-Wrong: "Go data-access layer specified with SpecScore from the ground up."
-Right: "Go data-access layer specified with SpecScore."
+Wrong: "Go data-access layer specified with SpecsCore from the ground up."
+Right: "Go data-access layer specified with SpecsCore."
 
 ### 6. Links to our own projects: no `rel="noopener"`, yes `target="_blank"`
 
-Ecosystem cards (DALgo, inGitDB, SpecScore Studio) link out with `target="_blank"` only — no `rel="noopener"` or `rel="nofollow"`. We want to pass trust and link equity between sibling SpecScore-org projects.
+Ecosystem cards (DALgo, inGitDB, SpecsCore Studio) link out with `target="_blank"` only — no `rel="noopener"` or `rel="nofollow"`. We want to pass trust and link equity between sibling SpecsCore-org projects.
 
 Third-party external links keep the standard `rel="noopener"` for security.
 

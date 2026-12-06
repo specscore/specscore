@@ -5,14 +5,14 @@ status: Draft
 
 # Feature: Ideas Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/ideas-index?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
 
 ## Summary
 
-The ideas index — `spec/ideas/README.md` — is the canonical entry point for understanding the pre-spec thinking in a SpecScore repository. It inherits the shared shape of every SpecScore index from the [Index feature](../index/README.md) and declares only the ideas-specific overrides: the Index column set and the archived-exclusion rule that keeps Archived Ideas out of the active index.
+The ideas index — `spec/ideas/README.md` — is the canonical entry point for understanding the pre-spec thinking in a SpecsCore repository. It inherits the shared shape of every SpecsCore index from the [Index feature](../index/README.md) and declares only the ideas-specific overrides: the Index column set and the archived-exclusion rule that keeps Archived Ideas out of the active index.
 
 Archived Ideas live at `spec/ideas/archived/README.md` in a different shape (chronological list, not a table) per the [Idea feature's](../idea/README.md) existing `REQ: archived-index-chronological`. This feature covers only the active index; the archived index remains specified within the Idea feature.
 

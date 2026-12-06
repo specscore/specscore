@@ -14,7 +14,7 @@ Reach for an Idea when:
 - You need a reviewable artifact to get stakeholder buy-in.
 - A retrospective may later need to audit the thinking behind a shipped Feature.
 
-Skip the Idea step when the Feature is obvious, the direction is high-conviction, and the work can go straight to `specscore:design` or a hand-authored Feature. SpecScore does not force an Idea to exist for every Feature.
+Skip the Idea step when the Feature is obvious, the direction is high-conviction, and the work can go straight to `specscore:design` or a hand-authored Feature. SpecsCore does not force an Idea to exist for every Feature.
 
 ## Anatomy of an Idea
 
@@ -31,7 +31,7 @@ An Idea is a single markdown file at `spec/ideas/<slug>.md` with a fixed section
 | MVP Scope | The single job the MVP nails — timeboxed, not feature-listed. |
 | Not Doing (and Why) | Explicit exclusions with reasons. Must be non-empty. |
 | Key Assumptions to Validate | Must-be-true, Should-be-true, Might-be-true. At least one Must-be-true. |
-| SpecScore Integration | Features this would create or affect, and dependencies. |
+| SpecsCore Integration | Features this would create or affect, and dependencies. |
 | Open Questions | Questions blocking promotion. Empty state: "None at this time." |
 
 A short example:

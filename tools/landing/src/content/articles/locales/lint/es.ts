@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const lint: LintArticleCopy = {
-  metaTitle: 'Lintear especificaciones en CI con un linter de especificaciones | SpecScore',
+  metaTitle: 'Lintear especificaciones en CI con un linter de especificaciones | SpecsCore',
   metaDescription:
-    'Lintea especificaciones en CI con el linter de especificaciones de SpecScore: las comprobaciones de calidad de requisitos que ejecuta specscore spec lint, un ejemplo de GitHub Actions y su salida, y cómo se compara con herramientas que no validan especificaciones en CI/CD.',
+    'Lintea especificaciones en CI con el linter de especificaciones de SpecsCore: las comprobaciones de calidad de requisitos que ejecuta specscore spec lint, un ejemplo de GitHub Actions y su salida, y cómo se compara con herramientas que no validan especificaciones en CI/CD.',
   h1: 'Lintear especificaciones en CI con un linter de especificaciones',
   updated: 'Última actualización: 4 de noviembre de 2026',
   breadcrumb: 'Artículos',
@@ -20,7 +20,7 @@ export const lint: LintArticleCopy = {
     ' (CI, continuous integration) es una comprobación automática en cada cambio propuesto. La integración continua y la entrega continua (CI/CD, continuous integration and continuous delivery) es el pipeline que ejecuta esa comprobación y mantiene publicable un cambio que pasa. El ',
     t('desarrollo basado en especificaciones', lintHref.sdd),
     ' (SDD, spec-driven development) es la práctica de escribir la especificación antes del código y tratarla como la fuente de verdad. Un documento de requisitos de producto (PRD, product requirements document) es la prosa que enuncia el problema y el alcance. En ',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     ', un requisito (REQ) es una regla con nombre dentro de una funcionalidad, y un criterio de aceptación (AC, acceptance criterion) es una condición abstracta y opcional que apunta a una o más de esas reglas. La comprobación es un comando de la ',
     t('interfaz de línea de comandos', lintHref.cli),
     ' (CLI, command-line interface), ',
@@ -242,7 +242,7 @@ export const lint: LintArticleCopy = {
       t('referencia de SDD agéntico', lintHref.specKitSdd, 'them'),
       ' describe ',
       { c: '/speckit.analyze' },
-      ' como un informe de inconsistencias entre la especificación, el plan y las tareas, sin editar los archivos. Se ejecuta en el agente. La portada de la documentación también nombra extensiones de la comunidad, incluida una llamada CI Guard, que añaden puertas de cumplimiento. Eso no es un comando que lintee un README de funcionalidad de SpecScore.',
+      ' como un informe de inconsistencias entre la especificación, el plan y las tareas, sin editar los archivos. Se ejecuta en el agente. La portada de la documentación también nombra extensiones de la comunidad, incluida una llamada CI Guard, que añaden puertas de cumplimiento. Eso no es un comando que lintee un README de funcionalidad de SpecsCore.',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -252,7 +252,7 @@ export const lint: LintArticleCopy = {
       t('referencia de la CLI', lintHref.openSpecCli, 'them'),
       ', comprueba la estructura de cambio y de especificación de OpenSpec, sale distinto de cero cuando la validación falla, y la referencia incluye un fragmento de shell que un job de CI puede ejecutar. Esa comprobación es la forma de OpenSpec, no los encabezados ',
       { c: '### AC:' },
-      ' ni un índice de SpecScore.',
+      ' ni un índice de SpecsCore.',
     ],
     [
       'La ',
@@ -270,7 +270,7 @@ export const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' describe convertir un PRD en tareas con ',
       { c: 'task-master parse-prd' },
-      '. No describe un linter para ese PRD. Un PRD puede seguir siendo la entrada de una funcionalidad SpecScore, y ',
+      '. No describe un linter para ese PRD. Un PRD puede seguir siendo la entrada de una funcionalidad SpecsCore, y ',
       { c: 'specscore spec lint' },
       ' es lo que entonces comprueba el archivo de la funcionalidad.',
     ],
@@ -282,7 +282,7 @@ export const lint: LintArticleCopy = {
       a: [
         'Un linter de especificaciones lee archivos de especificación e informa de violaciones estructurales. ',
         { c: 'specscore spec lint' },
-        ' es ese comando para un árbol SpecScore. Sale con 0 cuando no encuentra nada en la severidad elegida, y con 1 cuando encuentra violaciones.',
+        ' es ese comando para un árbol SpecsCore. Sale con 0 cuando no encuentra nada en la severidad elegida, y con 1 cuando encuentra violaciones.',
       ],
     },
     {
@@ -328,9 +328,9 @@ export const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' de OpenSpec puede hacer fallar un job de CI, y comprueba la estructura de cambio propia de OpenSpec. El ',
         { c: '/speckit.analyze' },
-        ' de Spec Kit se ejecuta en la sesión del agente. Analyze Requirements de Kiro se ejecuta dentro de Kiro. Los README de BMAD Method y de Task Master no documentan un linter de formato para CI. El workflow dogfood de SpecScore ejecuta ',
+        ' de Spec Kit se ejecuta en la sesión del agente. Analyze Requirements de Kiro se ejecuta dentro de Kiro. Los README de BMAD Method y de Task Master no documentan un linter de formato para CI. El workflow dogfood de SpecsCore ejecuta ',
         { c: 'specscore spec lint' },
-        ' sobre el árbol SpecScore.',
+        ' sobre el árbol SpecsCore.',
       ],
     },
   ],
@@ -349,7 +349,7 @@ export const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'Qué valida SpecScore',
+    validators: 'Qué valida SpecsCore',
     acceptanceArticle: 'Cómo escribir criterios de aceptación que un agente de IA pueda verificar',
     earsArticle: 'Notación EARS: formato y ejemplos de requisitos',
     specKitDocs: 'Documentación de GitHub Spec Kit (fecha de página 28 de septiembre de 2026)',
@@ -368,7 +368,7 @@ export const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: 'Cómo escribir criterios de aceptación que un agente de IA pueda verificar' },
     { href: lintHref.earsArticle, label: 'Notación EARS: formato y ejemplos de requisitos' },
-    { href: lintHref.validators, label: 'Qué valida SpecScore' },
+    { href: lintHref.validators, label: 'Qué valida SpecsCore' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: 'Instalar la CLI' },
     { href: lintHref.sdd, label: 'Desarrollo basado en especificaciones' },

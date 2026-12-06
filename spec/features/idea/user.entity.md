@@ -3,7 +3,7 @@ kind: entity
 id: user
 singular: User
 plural: Users
-description: The human or service identity that owns a SpecScore artifact (the value of an Idea's, Feature's, or Plan's Owner-equivalent field).
+description: The human or service identity that owns a SpecsCore artifact (the value of an Idea's, Feature's, or Plan's Owner-equivalent field).
 properties:
   - name: id
     data_type: string
@@ -24,7 +24,7 @@ properties:
       trim: true
   - name: created_at
     data_type: datetime
-    description: When this owner first appeared as the author of a SpecScore artifact.
+    description: When this owner first appeared as the author of a SpecsCore artifact.
     checks:
       required: false
 format: https://specscore.md/entity-specification
@@ -37,9 +37,9 @@ format: https://specscore.md/entity-specification
 The User entity is the smoke-test fixture for the
 [entity Feature](../entity/README.md). It models the human or service
 identity that appears in the `**Owner:**` line of every Idea, Feature,
-and Plan in a SpecScore repository.
+and Plan in a SpecsCore repository.
 
-The `id` field is deliberately permissive in MVP — SpecScore does not
+The `id` field is deliberately permissive in MVP — SpecsCore does not
 own an authentication system, so a User is whatever string the
 authoring tool stamped on the artifact (a GitHub handle, an email
 local-part, a service account name). The `email` field is a `ref:` to
@@ -57,9 +57,9 @@ move it as they adopt their own placement convention.
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | `id` | string | yes | Stable identifier. Free-form in MVP — typically a GitHub handle, an email local-part, or a service account name. |
-| `email` | string *(via [email](email.property.md))* | yes | An RFC 5322 email address used to identify the human or service owner of a SpecScore artifact. |
+| `email` | string *(via [email](email.property.md))* | yes | An RFC 5322 email address used to identify the human or service owner of a SpecsCore artifact. |
 | `display_name` | string | no | Human-readable name shown in indexes and rendered docs. Falls back to `id` when absent. |
-| `created_at` | datetime | no | When this owner first appeared as the author of a SpecScore artifact. |
+| `created_at` | datetime | no | When this owner first appeared as the author of a SpecsCore artifact. |
 <!-- end-managed -->
 
 ## Referenced by

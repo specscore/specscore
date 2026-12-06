@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: '面向 AI 编程的 Markdown PRD 模板 | SpecScore',
+  metaTitle: '面向 AI 编程的 Markdown PRD 模板 | SpecsCore',
   metaDescription:
-    '面向 AI 编程的 Markdown 功能规格模板。Claude Code 能读的 Markdown PRD 模板：SpecScore 的 REQ 标识、验收标准、场景、计划、任务，以及 CI 中的 specscore spec lint。',
+    '面向 AI 编程的 Markdown 功能规格模板。Claude Code 能读的 Markdown PRD 模板：SpecsCore 的 REQ 标识、验收标准、场景、计划、任务，以及 CI 中的 specscore spec lint。',
   h1: '面向 AI 编程的 Markdown PRD 模板',
   updated: '最近更新：2026年11月5日',
   breadcrumb: '文章',
   hero: [
     '产品需求文档（PRD，product requirements document）是在把工作拆成任务之前，陈述问题和范围的散文。',
     t('功能规格', templateHref.feature),
-    '是 SpecScore 为一项产品能力准备的文件：它做什么、为什么存在、如何表现。Markdown 是该文件的纯文本格式。',
+    '是 SpecsCore 为一项产品能力准备的文件：它做什么、为什么存在、如何表现。Markdown 是该文件的纯文本格式。',
     t('规范驱动开发', templateHref.sdd),
     '（SDD，spec-driven development）是先写规格、再写代码，并把规格当作事实来源的做法。在 ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ' 里，需求（REQ，requirement）是功能内部一条有名字的规则。',
     t('验收标准', templateHref.acceptance),
     '（AC，acceptance criterion）是可选的抽象条件，指向其中一条或多条规则。场景是用 Given、When、Then 步骤写成的具体例子。',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: '这份功能规格模板是什么',
   what: [
     [
-      'PRD 常常是一个人阅读的一份散文文件。SpecScore 把同一份简述存成检查器能够检查的文件。',
+      'PRD 常常是一个人阅读的一份散文文件。SpecsCore 把同一份简述存成检查器能够检查的文件。',
       t('功能规格', templateHref.feature),
       '把功能称作产品规格的原子单位：',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       '，写在它的 ',
       t('CLI 参考', templateHref.openSpecCli, 'them'),
-      ' 里。该命令检查 OpenSpec 的变更和规格结构，验证失败时以非零退出。它不检查 SpecScore 的 ',
+      ' 里。该命令检查 OpenSpec 的变更和规格结构，验证失败时以非零退出。它不检查 SpecsCore 的 ',
       { c: '### AC:' },
-      ' 标题，也不检查 SpecScore 的索引。',
+      ' 标题，也不检查 SpecsCore 的索引。',
     ],
     [
       t('Task Master', templateHref.tmRepo, 'them'),
@@ -371,7 +371,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' 描述一套代理工作流，其阶段写下 Markdown 产物。那份文档首页没有描述一条在 CI 中检查 SpecScore 功能 README 的命令。那些工具的比较是 ',
+      ' 描述一套代理工作流，其阶段写下 Markdown 产物。那份文档首页没有描述一条在 CI 中检查 SpecsCore 功能 README 的命令。那些工具的比较是 ',
       t('工具综述', templateHref.tools),
       '。',
     ],
@@ -400,7 +400,7 @@ export const template: TemplateArticleCopy = {
       '。',
     ],
     [
-      '同一页还记录了在 SpecScore 管理的项目里运行的 ',
+      '同一页还记录了在 SpecsCore 管理的项目里运行的 ',
       { c: 'specscore agent setup <agent-name>' },
       '，用于 ',
       { c: 'claude' },
@@ -434,7 +434,7 @@ export const template: TemplateArticleCopy = {
     {
       q: '什么是 Markdown 中的 PRD 模板？',
       a: [
-        '它是写成固定形状的 Markdown 文件的产品需求文档。在 SpecScore 里，这个形状是一份功能 README：标题、状态、摘要、问题、带 ',
+        '它是写成固定形状的 Markdown 文件的产品需求文档。在 SpecsCore 里，这个形状是一份功能 README：标题、状态、摘要、问题、带 ',
         { c: '#### REQ:' },
         ' 规则的行为、验收标准，以及开放问题。本页的 checkout 文件就是 ',
         { c: 'specscore spec lint' },
@@ -533,10 +533,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: '在 CI 中用规格检查器检查规格',
     acceptanceArticle: '怎样写出 AI 代理能够验证的验收标准',
     earsArticle: 'EARS 需求语法详解与示例',
-    cliSkills: 'CLI Skills — Claude Code 里的 SpecScore CLI',
+    cliSkills: 'CLI Skills — Claude Code 里的 SpecsCore CLI',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'SpecScore 验证什么',
+    validators: 'SpecsCore 验证什么',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec CLI 参考 — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

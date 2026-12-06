@@ -11,20 +11,20 @@ The most likely Habr top comment is a trust attack on the linter: *"it'll say
 them."* (Alexey Boyko). Pre-empting this on our own terms costs days; defending
 it under fire during the launch costs the launch.
 
-There was no page stating, precisely and without spin, what SpecScore's
+There was no page stating, precisely and without spin, what SpecsCore's
 validators do and do not catch. A first draft lived at `/limits`, but that
 framing had three problems for cold traffic (Google, pasted Habr links):
 
 1. **The name oversold scope** — `/limits` implies limitations of the whole
    system; the page only covers *validation*.
-2. **No orientation** — it assumed the reader knew what SpecScore, the linter,
+2. **No orientation** — it assumed the reader knew what SpecsCore, the linter,
    and the skills are.
 3. **No problem statement** — it dove straight into catch/doesn't-catch.
 
 ## Goal
 
 A dedicated **`/validators`** page that works for a cold reader and answers the
-skeptic. A reader walks away believing: **SpecScore is a layered validation
+skeptic. A reader walks away believing: **SpecsCore is a layered validation
 system, with real limits, and is honest about them.** Honesty is demonstrated —
 not asserted — by naming the edge of each layer precisely.
 
@@ -53,7 +53,7 @@ AI cannot defend; AI catches what lint cannot reach.
 - **URL: `/validators`** — accurate to scope; "specscore validators / validation"
   is a more natural search than "specscore limits". Replaces the earlier
   `/limits` draft.
-- **Cold-reader orientation in the hero** — one line on what SpecScore is, the
+- **Cold-reader orientation in the hero** — one line on what SpecsCore is, the
   two validators named, scope set ("where automated checking stops"), plus escape
   links to `/`, `/cli/`, `/ai/`.
 - **AI validator presented as real (no preview/Idea marker).** The `/review` and
@@ -89,9 +89,9 @@ final-CTA and page-footer patterns, and existing design tokens. Scoped `<style>`
 only.
 
 1. **Hero** (copy left, terminal art right — mirrors `/cli`)
-   - H1: **"What SpecScore validates."**
-   - Sub: one-line "what SpecScore is" + names the two validators + scope.
-   - Escape links: *New to SpecScore? Start here · The CLI · AI Skills*.
+   - H1: **"What SpecsCore validates."**
+   - Sub: one-line "what SpecsCore is" + names the two validators + scope.
+   - Escape links: *New to SpecsCore? Start here · The CLI · AI Skills*.
    - Art: a positive `specscore lint … 0 problems` terminal.
 2. **Three layers** intro band (lint → AI → human, complementary, not redundant).
 3. **What each validator checks** — two columns (linter ✓ / AI review ✓), the

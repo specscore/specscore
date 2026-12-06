@@ -12,7 +12,7 @@ status: Executing
 
 ## Summary
 
-Master plan for linking SpecScore specs to MeaningGraph meanings ([meaninggraph-linkage](../ideas/meaninggraph-linkage.md)), for keeping GraphSpec's behavior half as [domain behavior](../features/domain-behavior/README.md) artifacts ([domain-behavior-artifacts](../ideas/domain-behavior-artifacts.md)), and for removing GraphSpec, which MeaningGraph supersedes ([decision 0015](../decisions/0015-meaninggraph-supersedes-graphspec.md)). The work spans seven repositories: `specscore/specscore` (format), `meaninggraph/core` and `meaninggraph/cli` (address grammar, a `meaning/draft-2` reader, value-set transitions, inverse labels, concept deprecation), `specscore/specscore-cli` (lint), `code-grapher/codegrapher` (indexing, annotations, write-back), SpecScore Studio (write-back) and `sneat-co/backstage` (first consumer and GraphSpec migration).
+Master plan for linking SpecsCore specs to MeaningGraph meanings ([meaninggraph-linkage](../ideas/meaninggraph-linkage.md)), for keeping GraphSpec's behavior half as [domain behavior](../features/domain-behavior/README.md) artifacts ([domain-behavior-artifacts](../ideas/domain-behavior-artifacts.md)), and for removing GraphSpec, which MeaningGraph supersedes ([decision 0015](../decisions/0015-meaninggraph-supersedes-graphspec.md)). The work spans seven repositories: `specscore/specscore` (format), `meaninggraph/core` and `meaninggraph/cli` (address grammar, a `meaning/draft-2` reader, value-set transitions, inverse labels, concept deprecation), `specscore/specscore-cli` (lint), `code-grapher/codegrapher` (indexing, annotations, write-back), SpecsCore Studio (write-back) and `sneat-co/backstage` (first consumer and GraphSpec migration).
 
 ## Approach
 
@@ -73,7 +73,7 @@ Retarget the command, event and policy parsing and checks of `pkg/graph` to co-l
 
 Emit a `references_meaning` ref from `specdoc` (artifact, REQ/AC section, reference, pin) and resolve it to `meaning_concept` nodes when the graph is indexed, otherwise keep it unresolved. Index behavior artifacts as nodes owned by their Feature, with edges to the concepts they reference and command → event edges. Replace the literal `// meaninggraph: references ` match in `semantic/build.go` with the `meaninggraph:{relation}` grammar on the source-references comment scanner (any comment syntax, `implements`/`references`, unknown relation is an error), keeping the old spelling readable with a deprecation diagnostic. Add the triangulation queries named in the meaninggraph-linkage idea.
 
-### Task 8: Write graph edits back to source repositories (in codegrapher and SpecScore Studio)
+### Task 8: Write graph edits back to source repositories (in codegrapher and SpecsCore Studio)
 
 **Depends-On:** 7
 **Status:** queued

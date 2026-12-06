@@ -21,7 +21,7 @@ A persistent sidebar sits left of the main content area. The top header contains
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│  SpecScore                          GitHub  [theme]  │  ← sticky header, 56px
+│  SpecsCore                          GitHub  [theme]  │  ← sticky header, 56px
 ├──────────┬───────────────────────────────────────────┤
 │          │                                           │
 │ Sidebar  │  Main content                             │
@@ -86,7 +86,7 @@ The landing page has two sections:
 
 **Hero:**
 - H1: "The specification framework for AI-driven development"
-- Tagline paragraph describing SpecScore in 1–2 sentences
+- Tagline paragraph describing SpecsCore in 1–2 sentences
 - Two CTAs: "View Specifications" (primary, indigo button → `/specifications`) and "GitHub ↗" (secondary, outline button)
 
 **Spec list:**

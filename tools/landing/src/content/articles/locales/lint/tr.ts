@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const lint: LintArticleCopy = {
-  metaTitle: 'Spesifikasyonları CI’da bir spesifikasyon linter’ı ile lintlemek | SpecScore',
+  metaTitle: 'Spesifikasyonları CI’da bir spesifikasyon linter’ı ile lintlemek | SpecsCore',
   metaDescription:
-    'Spesifikasyonları CI’da SpecScore’un spesifikasyon linter’ı ile lintleyin: specscore spec lint komutunun çalıştırdığı gereksinim kalitesi denetimleri, bir GitHub Actions örneği ve onun metin çıktısı, ve bunun spesifikasyonları CI/CD’de doğrulamayan araçlarla nasıl karşılaştırıldığı.',
+    'Spesifikasyonları CI’da SpecsCore’un spesifikasyon linter’ı ile lintleyin: specscore spec lint komutunun çalıştırdığı gereksinim kalitesi denetimleri, bir GitHub Actions örneği ve onun metin çıktısı, ve bunun spesifikasyonları CI/CD’de doğrulamayan araçlarla nasıl karşılaştırıldığı.',
   h1: 'Spesifikasyonları CI’da bir spesifikasyon linter’ı ile lintlemek',
   updated: 'Son güncelleme: 4 Kasım 2026',
   breadcrumb: 'Makaleler',
@@ -20,7 +20,7 @@ export const lint: LintArticleCopy = {
     ' (CI, continuous integration), önerilen her değişiklikte otomatik bir denetimdir. Sürekli entegrasyon ve sürekli teslim (CI/CD, continuous integration and continuous delivery), bu denetimi çalıştıran ve geçen bir değişikliği yayınlanabilir tutan iş hattıdır. ',
     t('Spesifikasyon odaklı geliştirme', lintHref.sdd),
     ' (SDD, spec-driven development), spesifikasyonu koddan önce yazmak ve spesifikasyonu doğruluk kaynağı saymaktır. Ürün gereksinimleri belgesi (PRD, product requirements document), sorunu ve kapsamı anlatan düzyazıdır. ',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     ' içinde bir gereksinim (REQ), bir özelliğin içindeki adlandırılmış kuraldır; bir kabul kriteri (AC, acceptance criterion) ise bu kurallardan birine ya da birkaçına işaret eden isteğe bağlı soyut bir koşuldur. Denetim, ',
     t('komut satırı arayüzü', lintHref.cli),
     ' (CLI, command-line interface) komutudur: ',
@@ -242,7 +242,7 @@ export const lint: LintArticleCopy = {
       t('Ajanlı SDD başvurusu', lintHref.specKitSdd, 'them'),
       ', ',
       { c: '/speckit.analyze' },
-      ' komutunu, dosyaları düzenlemeden spesifikasyon, plan ve görevler arasındaki tutarsızlıkların raporu olarak anlatır. Onu ajanda çalıştırırsınız. Belge giriş sayfası, uyum kapıları ekleyen topluluk uzantılarını da adlandırır; bunlardan birinin adı CI Guard’dır. Bu, bir SpecScore özellik README’sini lintleyen bir komut değildir.',
+      ' komutunu, dosyaları düzenlemeden spesifikasyon, plan ve görevler arasındaki tutarsızlıkların raporu olarak anlatır. Onu ajanda çalıştırırsınız. Belge giriş sayfası, uyum kapıları ekleyen topluluk uzantılarını da adlandırır; bunlardan birinin adı CI Guard’dır. Bu, bir SpecsCore özellik README’sini lintleyen bir komut değildir.',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -252,7 +252,7 @@ export const lint: LintArticleCopy = {
       { c: 'openspec validate' },
       ', OpenSpec’in değişiklik ve spesifikasyon yapısını denetler, doğrulama başarısız olunca sıfırdan farklı çıkar ve başvuru, bir CI job’unun çalıştırabileceği bir shell parçası içerir. Bu denetim OpenSpec’in biçimidir; ',
       { c: '### AC:' },
-      ' başlıkları ya da bir SpecScore indeksi değildir.',
+      ' başlıkları ya da bir SpecsCore indeksi değildir.',
     ],
     [
       t('Kiro’nun özellik spesifikasyonları sayfası', lintHref.kiroSpecs, 'them'),
@@ -268,7 +268,7 @@ export const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' README’si bir PRD’yi ',
       { c: 'task-master parse-prd' },
-      ' ile görevlere ayrıştırmayı anlatır. O PRD için bir linter anlatmaz. Bir PRD yine de bir SpecScore özelliğinin girdisi olabilir ve özellik dosyasını o zaman denetleyen ',
+      ' ile görevlere ayrıştırmayı anlatır. O PRD için bir linter anlatmaz. Bir PRD yine de bir SpecsCore özelliğinin girdisi olabilir ve özellik dosyasını o zaman denetleyen ',
       { c: 'specscore spec lint' },
       ' olur.',
     ],
@@ -280,7 +280,7 @@ export const lint: LintArticleCopy = {
       a: [
         'Bir spesifikasyon linter’ı spesifikasyon dosyalarını okur ve yapısal ihlalleri bildirir. ',
         { c: 'specscore spec lint' },
-        ', bir SpecScore ağacı için bu komuttur. Seçilen önem düzeyinde bir şey bulmayınca 0 ile çıkar, ihlal bulunca 1 ile çıkar.',
+        ', bir SpecsCore ağacı için bu komuttur. Seçilen önem düzeyinde bir şey bulmayınca 0 ile çıkar, ihlal bulunca 1 ile çıkar.',
       ],
     },
     {
@@ -326,7 +326,7 @@ export const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' komutu bir CI job’unu düşürebilir ve OpenSpec’in kendi değişiklik yapısını denetler. Spec Kit’in ',
         { c: '/speckit.analyze' },
-        ' komutu ajan oturumunda çalışır. Kiro’nun Analyze Requirements’ı Kiro’nun içinde çalışır. BMAD Method ve Task Master README’leri CI için bir biçim linter’ı belgelemez. SpecScore’un dogfood iş akışı, SpecScore ağacı üzerinde ',
+        ' komutu ajan oturumunda çalışır. Kiro’nun Analyze Requirements’ı Kiro’nun içinde çalışır. BMAD Method ve Task Master README’leri CI için bir biçim linter’ı belgelemez. SpecsCore’un dogfood iş akışı, SpecsCore ağacı üzerinde ',
         { c: 'specscore spec lint' },
         ' çalıştırır.',
       ],
@@ -347,7 +347,7 @@ export const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'SpecScore neyi doğrular',
+    validators: 'SpecsCore neyi doğrular',
     acceptanceArticle: 'Bir yapay zeka ajanının doğrulayabileceği kabul kriterleri nasıl yazılır',
     earsArticle: 'EARS gereksinim sözdizimi örneklerle açıklandı',
     specKitDocs: 'GitHub Spec Kit belgeleri (sayfa tarihi 28 Eylül 2026)',
@@ -366,7 +366,7 @@ export const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: 'Bir yapay zeka ajanının doğrulayabileceği kabul kriterleri nasıl yazılır' },
     { href: lintHref.earsArticle, label: 'EARS gereksinim sözdizimi örneklerle açıklandı' },
-    { href: lintHref.validators, label: 'SpecScore neyi doğrular' },
+    { href: lintHref.validators, label: 'SpecsCore neyi doğrular' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: 'CLI’ı kurun' },
     { href: lintHref.sdd, label: 'Spesifikasyon odaklı geliştirme' },

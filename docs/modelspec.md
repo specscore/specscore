@@ -2,9 +2,9 @@
 
 ModelSpec is an independent open specification language for application data models.
 
-SpecScore validates ModelSpec but does not own its semantics.
+SpecsCore validates ModelSpec but does not own its semantics.
 
-## What SpecScore Should Support
+## What SpecsCore Should Support
 
 - linting
 - structural validation
@@ -31,5 +31,5 @@ GraphSpec describes connected domain models. ModelSpec describes application dat
 models and storage-neutral schemas. `projection`, `index`, and `migration` are
 reserved words in ModelSpec, with no content.
 
-OpenVaultDB consumes ModelSpec directly. It may use SpecScore validation in
-development or CI, but it depends on ModelSpec rather than SpecScore.
+OpenVaultDB consumes ModelSpec directly. It may use SpecsCore validation in
+development or CI, but it depends on ModelSpec rather than SpecsCore.

@@ -1,12 +1,12 @@
 # Entities and Properties
 
-How to add typed business-data definitions to a SpecScore repository.
+How to add typed business-data definitions to a SpecsCore repository.
 
 > **Frozen.** The `entity` and `property` Doc-Kinds are feature-frozen per [decision 0003 — One Structural Language](../spec/decisions/0003-one-structural-language.md): existing files, lint rules, and the shipped CLI support (`specscore entity …`, `specscore property …` in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli)) remain supported unchanged, but the Doc-Kinds accept no new capabilities. **New structural modelling work uses [ModelSpec](https://github.com/specscore/modelspec)**; a legacy-to-ModelSpec migration path will be specified before formal deprecation. This page remains the author walkthrough for repositories that already use the frozen Doc-Kinds. Authoritative specs: [`entity`](../spec/features/entity/README.md), [`property`](../spec/features/property/README.md).
 
 ## Two Doc-Kinds, One Pair
 
-SpecScore historically only described *behavior*. Entities and properties add a typed *data* layer:
+SpecsCore historically only described *behavior*. Entities and properties add a typed *data* layer:
 
 | Doc-Kind | One-line job | File pattern |
 |---|---|---|
@@ -17,9 +17,9 @@ Both Doc-Kinds live anywhere under `spec/features/**` — typically next to the 
 
 ## The Big Idea: Frontmatter is the Source of Truth
 
-Unlike every other SpecScore Doc-Kind (`feature`, `idea`, `plan`, `scenario`, `task`), an entity or property file carries its structured data in YAML frontmatter, not in Markdown prose. The body is human commentary on the frontmatter, plus two machine-maintained sections.
+Unlike every other SpecsCore Doc-Kind (`feature`, `idea`, `plan`, `scenario`, `task`), an entity or property file carries its structured data in YAML frontmatter, not in Markdown prose. The body is human commentary on the frontmatter, plus two machine-maintained sections.
 
-This is a deliberate departure. The reason: every YAML parser in every language can consume the definition directly, without parsing Markdown tables. That makes downstream tooling — validators, code generators, third-party UI surfaces over the spec graph — viable on top of SpecScore.
+This is a deliberate departure. The reason: every YAML parser in every language can consume the definition directly, without parsing Markdown tables. That makes downstream tooling — validators, code generators, third-party UI surfaces over the spec graph — viable on top of SpecsCore.
 
 A worked example: the [`email` property](../spec/features/idea/email.property.md) lives in this repo as a smoke-test fixture. Its full source of truth is:
 
@@ -28,7 +28,7 @@ A worked example: the [`email` property](../spec/features/idea/email.property.md
 kind: property
 id: email
 data_type: string
-description: An RFC 5322 email address used to identify the human or service owner of a SpecScore artifact.
+description: An RFC 5322 email address used to identify the human or service owner of a SpecsCore artifact.
 checks:
   required: true
   max_length: 320
@@ -52,7 +52,7 @@ kind: entity
 id: user
 singular: User
 plural: Users
-description: The human or service identity that owns a SpecScore artifact.
+description: The human or service identity that owns a SpecsCore artifact.
 properties:
   - name: id
     data_type: string

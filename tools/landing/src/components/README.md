@@ -13,7 +13,7 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `WhatShips.astro` | 5 | Two cards: format + linter, with wireframe icons. |
 | `ToolAgnostic.astro` | 6 | Short pivot. No logos. |
 | `Quickstart.astro` | 7 | Tabbed install (auto-detect Win/macOS-Linux) + lint demo. |
-| `Ecosystem.astro` | 8 | Three quiet cards: Rehearse, SpecScore Studio, Synchestra (alphabetical). |
+| `Ecosystem.astro` | 8 | Three quiet cards: Rehearse, SpecsCore Studio, Synchestra (alphabetical). |
 | `FinalCta.astro` | 9 | "Specs that pass." headline + Star + Read the docs. |
 | `SiteFooter.astro` | — | Four-column footer. |
 | `CompareArticle.astro` | — | Shared structure for a `/vs/` article. Copy comes from `src/content/compare/`. |

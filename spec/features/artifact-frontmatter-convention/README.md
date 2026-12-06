@@ -5,14 +5,14 @@ status: Approved
 
 # Feature: Artifact Frontmatter Convention
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/artifact-frontmatter-convention?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** artifact-frontmatter-convention
 
 ## Summary
 
-Every SpecScore artifact carries two YAML-frontmatter fields: **`format:`** — the spec URL for its type (machine-readable, mirrored by the human-visible footer line `*This document follows the …*`, which is **retained**, not replaced) — and, for status-bearing types, **`status:`** — a mirror of the body `**Status:**` token. The body `**Status:**` stays canonical; frontmatter `status:` is a derived mirror kept in lockstep by the CLI and validated by lint. The footer keeps a human-visible format surface for renderers that hide frontmatter; lint keeps the footer URL and frontmatter `format:` in sync. This reconciliation follows the Approved [Format Declaration — Footer + Frontmatter Mirror](../../ideas/format-declaration-footer-and-frontmatter.md) Idea, which supersedes the earlier footer-removal stance. This is the generic convention the [drift-recap](../drift-recap/README.md) and [session-recap](../session-recap/README.md) Features name as a forward dependency: it defines the `format:` requirement and the **Status-concept classification** that determines which types carry `status:` and which (the status-less ones) must not.
+Every SpecsCore artifact carries two YAML-frontmatter fields: **`format:`** — the spec URL for its type (machine-readable, mirrored by the human-visible footer line `*This document follows the …*`, which is **retained**, not replaced) — and, for status-bearing types, **`status:`** — a mirror of the body `**Status:**` token. The body `**Status:**` stays canonical; frontmatter `status:` is a derived mirror kept in lockstep by the CLI and validated by lint. The footer keeps a human-visible format surface for renderers that hide frontmatter; lint keeps the footer URL and frontmatter `format:` in sync. This reconciliation follows the Approved [Format Declaration — Footer + Frontmatter Mirror](../../ideas/format-declaration-footer-and-frontmatter.md) Idea, which supersedes the earlier footer-removal stance. This is the generic convention the [drift-recap](../drift-recap/README.md) and [session-recap](../session-recap/README.md) Features name as a forward dependency: it defines the `format:` requirement and the **Status-concept classification** that determines which types carry `status:` and which (the status-less ones) must not.
 
 ## Problem
 
@@ -24,7 +24,7 @@ Today an artifact's conformance and lifecycle are split across two unstructured 
 
 #### REQ: format-field
 
-Every SpecScore artifact MUST carry a `format:` key in YAML frontmatter whose value is the canonical spec URL for its type (e.g. `https://specscore.md/feature-specification`, `https://specscore.md/idea-specification`, `https://specscore.md/plan-specification`, `https://specscore.md/drift-recap-specification`). The value is a **bare URL** for v1 — no registry indirection — but the grammar is forward-compatible: a future non-URL token MAY be interpreted as a registry key without breaking existing bare-URL artifacts. The `format:` value is essentially static per type, set at create time and never edited thereafter.
+Every SpecsCore artifact MUST carry a `format:` key in YAML frontmatter whose value is the canonical spec URL for its type (e.g. `https://specscore.md/feature-specification`, `https://specscore.md/idea-specification`, `https://specscore.md/plan-specification`, `https://specscore.md/drift-recap-specification`). The value is a **bare URL** for v1 — no registry indirection — but the grammar is forward-compatible: a future non-URL token MAY be interpreted as a registry key without breaking existing bare-URL artifacts. The `format:` value is essentially static per type, set at create time and never edited thereafter.
 
 #### REQ: status-field
 
@@ -73,7 +73,7 @@ Create verbs (`specscore feature new`, `idea new`, `task new`, `plan new`, and t
 
 #### REQ: migration-sequencing
 
-To avoid a flag day across SpecScore-managed repos, the enforcing lint rules MUST ship behind a grace period (rule disabled or warning-only) so existing repos do not break on landing. Each repo is migrated by a one-shot, deterministic script (read body Status → write frontmatter `status:`; derive `format:` from type; keep the footer line and align its URL to `format:`), one commit per repo. After all target repos are migrated, the rules flip to error by default.
+To avoid a flag day across SpecsCore-managed repos, the enforcing lint rules MUST ship behind a grace period (rule disabled or warning-only) so existing repos do not break on landing. Each repo is migrated by a one-shot, deterministic script (read body Status → write frontmatter `status:`; derive `format:` from type; keep the footer line and align its URL to `format:`), one commit per repo. After all target repos are migrated, the rules flip to error by default.
 
 ## Acceptance Criteria
 
@@ -121,7 +121,7 @@ To avoid a flag day across SpecScore-managed repos, the enforcing lint rules MUS
 
 **Requirements:** artifact-frontmatter-convention#req:scaffold-and-change-status
 
-**Given** a SpecScore repo
+**Given** a SpecsCore repo
 **When** the user runs `specscore feature new <slug>` or `specscore plan new <slug>` (both status-bearing types)
 **Then** each scaffold contains both `format:` (the type's spec URL) and `status:` (the initial status); a status-less type's scaffold contains `format:` only.
 

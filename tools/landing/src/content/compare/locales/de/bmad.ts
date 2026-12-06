@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'Alternative zur BMAD Method: SpecScore gegen BMAD.',
+  metaTitle: 'Alternative zur BMAD Method: SpecsCore gegen BMAD.',
   metaDescription:
-    'SpecScore gegen die BMAD Method (Breakthrough Method for Agile AI-Driven Development): ein agiler Agenten-Workflow, gegenüber einem Spezifikationsformat, das die CI lintet. Geprüft am 30. Oktober 2026.',
-  h1: 'SpecScore vs die BMAD Method',
+    'SpecsCore gegen die BMAD Method (Breakthrough Method for Agile AI-Driven Development): ein agiler Agenten-Workflow, gegenüber einem Spezifikationsformat, das die CI lintet. Geprüft am 30. Oktober 2026.',
+  h1: 'SpecsCore vs die BMAD Method',
   hero: [
     'Die ',
     { a: 'BMAD Method', href: bmad, kind: 'them' },
@@ -24,14 +24,14 @@ export const bmadMethod: ComparePage = {
     ' Weg, agile Lieferung mit KI-Agenten zu führen: die Arbeit klären, planen, bauen und prüfen, mit aufgeschriebenen Entscheidungen. Ein Product Requirements Document (PRD) ist die Prosa darüber, was gebaut werden soll und für wen; die Workflow-Karte der Methode erzeugt eines, danach Architektur und Stories. ',
     { a: 'Spezifikationsgetriebene Entwicklung', href: '/de/spec-driven-development/' },
     ' (SDD) ist die weitere Idee, in der beide stehen — Verhalten wird vor dem Code spezifiziert. ',
-    { a: 'SpecScore', href: '/de/' },
+    { a: 'SpecsCore', href: '/de/' },
     ' ist ein ',
     { a: 'quelloffenes', href: repo, kind: 'us' },
     ' Format für diese Spezifikation, plus eine ',
     { a: 'Befehlszeilenschnittstelle', href: '/de/cli/' },
     ' (CLI). ',
     { a: 'Kontinuierliche Integration', href: '/de/validators/' },
-    ' (CI) — eine automatische Prüfung bei jeder vorgeschlagenen Änderung — kann fehlschlagen, wenn eine SpecScore-Datei strukturell falsch ist.',
+    ' (CI) — eine automatische Prüfung bei jeder vorgeschlagenen Änderung — kann fehlschlagen, wenn eine SpecsCore-Datei strukturell falsch ist.',
   ],
   shared: [
     ['Beide lassen nicht zu, dass ein Agent das Produkt erfindet, während er den Code schreibt.'],
@@ -76,8 +76,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'BMAD ist der Prozess. SpecScore ist das Artefaktformat, auf das ein Prozess zielen kann. Die Tabelle vergleicht diese Rollen.',
-  tableLabel: 'Feature-Vergleich SpecScore vs BMAD Method',
+  tableNote: 'BMAD ist der Prozess. SpecsCore ist das Artefaktformat, auf das ein Prozess zielen kann. Die Tabelle vergleicht diese Rollen.',
+  tableLabel: 'Feature-Vergleich SpecsCore vs BMAD Method',
   rows: [
     {
       cap: 'Hauptrolle',
@@ -101,7 +101,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: 'Anforderungs-IDs',
-      them: ['Stories und funktionale Anforderungen innerhalb der PRD- und Epic-Dateien. Nicht das REQ: slug von SpecScore.'],
+      them: ['Stories und funktionale Anforderungen innerhalb der PRD- und Epic-Dateien. Nicht das REQ: slug von SpecsCore.'],
       us: [{ s: 'REQ: slug' }, ' und IDs der Akzeptanzkriterien'],
     },
     {
@@ -129,7 +129,7 @@ export const bmadMethod: ComparePage = {
       title: 'Die Prüfung ist ein Befehl, kein Schritt der Methode',
       terminal: true,
       body: [
-        'Das Bereitschaftsergebnis von BMAD ist eine Entscheidung innerhalb des Workflows. Das Ergebnis von SpecScore ist ein Exit-Code des Prozesses. ',
+        'Das Bereitschaftsergebnis von BMAD ist eine Entscheidung innerhalb des Workflows. Das Ergebnis von SpecsCore ist ein Exit-Code des Prozesses. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' führt ',
         { c: 'specscore spec lint' },
@@ -141,13 +141,13 @@ export const bmadMethod: ComparePage = {
     {
       title: 'Das Format übersteht eine andere Methode',
       body: [
-        'Die Dokumente von BMAD erhalten ihre Form durch die Workflows. Wenn Sie BMAD nicht mehr ausführen, haben Sie das Markdown noch, aber nichts außerhalb der Methode erzwingt die Form. Ein SpecScore-Baum ist der Vertrag. Ein anderer Workflow — einschließlich BMAD — kann ihn schreiben, und der Linter gilt weiter.',
+        'Die Dokumente von BMAD erhalten ihre Form durch die Workflows. Wenn Sie BMAD nicht mehr ausführen, haben Sie das Markdown noch, aber nichts außerhalb der Methode erzwingt die Form. Ein SpecsCore-Baum ist der Vertrag. Ein anderer Workflow — einschließlich BMAD — kann ihn schreiben, und der Linter gilt weiter.',
       ],
     },
     {
       title: 'Stories und Anforderungen bleiben über die ID verknüpft',
       body: [
-        'BMAD-Stories tragen den Kontext weiter, damit der Agent das Produkt nicht neu entscheidet. SpecScore macht die Verknüpfung mechanisch: eine Planaufgabe zitiert ',
+        'BMAD-Stories tragen den Kontext weiter, damit der Agent das Produkt nicht neu entscheidet. SpecsCore macht die Verknüpfung mechanisch: eine Planaufgabe zitiert ',
         { c: 'REQ: slug' },
         ', und ',
         { c: 'specscore:' },
@@ -171,10 +171,10 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: 'Die Methode kann das Format schreiben.',
   bridge: [
     [
-      'BMAD beantwortet „wie führen wir die Arbeit aus“. SpecScore beantwortet „welche Datei ist der Vertrag, und woran erkennt die CI, dass er intakt ist“. Ein Team kann PRD und Stories von BMAD für das Gespräch behalten und ein SpecScore-Feature für die Anforderungen, die linten müssen.',
+      'BMAD beantwortet „wie führen wir die Arbeit aus“. SpecsCore beantwortet „welche Datei ist der Vertrag, und woran erkennt die CI, dass er intakt ist“. Ein Team kann PRD und Stories von BMAD für das Gespräch behalten und ein SpecsCore-Feature für die Anforderungen, die linten müssen.',
     ],
     [
-      'Nutzen Sie die BMAD Method für die Schleife. Nutzen Sie SpecScore für das Artefakt, das der Pull Request prüft.',
+      'Nutzen Sie die BMAD Method für die Schleife. Nutzen Sie SpecsCore für das Artefakt, das der Pull Request prüft.',
     ],
   ],
   sources: [

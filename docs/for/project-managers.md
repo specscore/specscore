@@ -1,6 +1,6 @@
-# SpecScore for Project Managers
+# SpecsCore for Project Managers
 
-SpecScore helps project managers maintain visibility into what's being built, why, and how — with a consistent specification format across the project.
+SpecsCore helps project managers maintain visibility into what's being built, why, and how — with a consistent specification format across the project.
 
 - **Project definitions** — standardized scope and goals documentation
 - **Plans** — structured task breakdowns for estimation and tracking

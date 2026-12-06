@@ -1,6 +1,6 @@
-# Contributing to SpecScore
+# Contributing to SpecsCore
 
-SpecScore is an open-source specification framework. Contributions are welcome — whether that's improving the spec format, fixing bugs, improving documentation, or writing guides.
+SpecsCore is an open-source specification framework. Contributions are welcome — whether that's improving the spec format, fixing bugs, improving documentation, or writing guides.
 
 This repository holds the **specification format** and the public website. The `specscore` CLI (and its linter rules) lives at [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli) — see [Linter Rules](#linter-rules) below.
 

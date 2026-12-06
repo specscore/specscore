@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Tessl alternatifi: SpecScore ve kaynak olarak spesifikasyon.',
+  metaTitle: 'Tessl alternatifi: SpecsCore ve kaynak olarak spesifikasyon.',
   metaDescription:
-    'SpecScore ve Tessl. Tessl bir ajan becerileri platformudur; karosu ve 2025 denemesi spesifikasyonu kaynak sayar. SpecScore, taşınabilir bir biçimi CI’da lint eder. 30 Ekim 2026’da kontrol edildi.',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore ve Tessl. Tessl bir ajan becerileri platformudur; karosu ve 2025 denemesi spesifikasyonu kaynak sayar. SpecsCore, taşınabilir bir biçimi CI’da lint eder. 30 Ekim 2026’da kontrol edildi.',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: 'Spesifikasyon odaklı geliştirme', href: '/tr/spec-driven-development/' },
     ' (SDD), amaçlanan davranışın spesifikasyonunun koddan önce yazılması demektir. ',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     ' (Tessl AI Ltd), 30 Ekim 2026 itibarıyla bir ajan etkinleştirme platformudur: kodlama ajanlarının yüklediği beceriler, kurallar ve eklentiler için bir kayıt defteri ve kontrol düzlemi. “Kaynak olarak spesifikasyon”, Tessl’in ',
     { a: 'Haziran 2025 denemesindeki', href: essay, kind: 'them' },
     ' daha güçlü iddiadır: uzun ömürlü eser spesifikasyondur ve kod ondan türetilir. ',
-    { a: 'SpecScore', href: '/tr/' },
+    { a: 'SpecsCore', href: '/tr/' },
     ', bu spesifikasyon için ',
     { a: 'açık kaynak', href: repo, kind: 'us' },
     ' bir dosya biçimidir ve bir ',
@@ -75,8 +75,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '“Kaynak olarak spesifikasyon” Tessl’in denemesidir. Karo, bugünkü platformun üstündeki bir beceri paketidir. SpecScore, sürümlü bir linter’ı olan bir biçimdir.',
-  tableLabel: 'SpecScore ve Tessl özellik karşılaştırması',
+  tableNote: '“Kaynak olarak spesifikasyon” Tessl’in denemesidir. Karo, bugünkü platformun üstündeki bir beceri paketidir. SpecsCore, sürümlü bir linter’ı olan bir biçimdir.',
+  tableLabel: 'SpecsCore ve Tessl özellik karşılaştırması',
   rows: [
     {
       cap: 'Birincil rol',
@@ -103,7 +103,7 @@ export const tessl: ComparePage = {
       cap: 'Spesifikasyonu denetlemek',
       them: ['O karoyu frontmatter ve bağlantıları için, karoyla birlikte gelen kabuk betikleri'],
       us: [
-        'Bu deponun CI’ında, SpecScore biçimi üzerinde ',
+        'Bu deponun CI’ında, SpecsCore biçimi üzerinde ',
         { s: 'specscore spec lint' },
         '. ',
         { c: '/score' },
@@ -141,7 +141,7 @@ export const tessl: ComparePage = {
       body: [
         'Karonun kabuk betikleri, o karonun ajana yazdırdığı ',
         { c: '.spec.md' },
-        ' dosyalarını denetler. SpecScore, bu sitede belgelenmiş bir biçimi denetler. ',
+        ' dosyalarını denetler. SpecsCore, bu sitede belgelenmiş bir biçimi denetler. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' sabitlenmiş bir ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -155,7 +155,7 @@ export const tessl: ComparePage = {
     {
       title: 'Kod her iki durumda da sizde kalır — deneme daha ileri gider',
       body: [
-        '2025 denemesi, kodun spesifikasyondan yeniden üretilmesi gerektiğini söyler. 30 Ekim 2026’da okunan sayfadaki karo, ajanın onaylanmış bir spesifikasyona göre uygulamasını anlatır ve kaynak ağacınızın yerine geçen bir derleyici tarif etmez. SpecScore kodu elinizden almaz. Spesifikasyon gözden geçirilen sözleşmedir; kod sizin kalır.',
+        '2025 denemesi, kodun spesifikasyondan yeniden üretilmesi gerektiğini söyler. 30 Ekim 2026’da okunan sayfadaki karo, ajanın onaylanmış bir spesifikasyona göre uygulamasını anlatır ve kaynak ağacınızın yerine geçen bir derleyici tarif etmez. SpecsCore kodu elinizden almaz. Spesifikasyon gözden geçirilen sözleşmedir; kod sizin kalır.',
       ],
     },
     {
@@ -165,7 +165,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' ve ',
         { c: '[@test]' },
-        ' ile dosyalara yöneltir. SpecScore gereksinimi ',
+        ' ile dosyalara yöneltir. SpecsCore gereksinimi ',
         { c: 'REQ: slug' },
         ' diye adlandırır; böylece dosyalar taşındıktan sonra bir plan, bir görev ve bir commit fragmanı onu anabilir.',
       ],
@@ -185,10 +185,10 @@ export const tessl: ComparePage = {
   bridgeTitle: 'Kaynak olarak spesifikasyon ve lint edilebilen bir spesifikasyon.',
   bridge: [
     [
-      'Bayat bir PRD’nin koda yenildiğini söyleyen Tessl denemesi haklıdır. Spesifikasyonun güvendiğiniz şey olarak kalmasının yolu, bir biçim denetimidir. SpecScore uygulamanızı spesifikasyondan üretmez. Yapı, bağlantılar veya durum yanlış olduğunda spesifikasyonun CI’da düşmesini sağlar.',
+      'Bayat bir PRD’nin koda yenildiğini söyleyen Tessl denemesi haklıdır. Spesifikasyonun güvendiğiniz şey olarak kalmasının yolu, bir biçim denetimidir. SpecsCore uygulamanızı spesifikasyondan üretmez. Yapı, bağlantılar veya durum yanlış olduğunda spesifikasyonun CI’da düşmesini sağlar.',
     ],
     [
-      'Platformu ve karoyu istiyorsanız Tessl’i kullanın. Pull request’in kanıtlaması gereken şey git’teki eserse SpecScore’u kullanın.',
+      'Platformu ve karoyu istiyorsanız Tessl’i kullanın. Pull request’in kanıtlaması gereken şey git’teki eserse SpecsCore’u kullanın.',
     ],
   ],
   sources: [

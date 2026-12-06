@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Task Master AI の代替: SpecScore と Task Master。',
+  metaTitle: 'Task Master AI の代替: SpecsCore と Task Master。',
   metaDescription:
-    'SpecScore と Task Master AI。Task Master はプロダクト要求文書を、コーディングエージェント向けのタスクに分解します。SpecScore は CI が検査できる仕様フォーマットです。2026年10月30日に確認。',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore と Task Master AI。Task Master はプロダクト要求文書を、コーディングエージェント向けのタスクに分解します。SpecsCore は CI が検査できる仕様フォーマットです。2026年10月30日に確認。',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     '（',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' に置き、タスクへ分解する、と述べます。',
     { a: '仕様駆動開発', href: '/ja/spec-driven-development/' },
     '（SDD）は、コードより先に振る舞いを指定する実践です。',
-    { a: 'SpecScore', href: '/ja/' },
+    { a: 'SpecsCore', href: '/ja/' },
     ' はその仕様のための ',
     { a: 'オープンソース', href: repo, kind: 'us' },
     'のフォーマットであり、それを検査する ',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master はタスクを管理します。SpecScore は、それらのタスクが引用できる仕様です。表はその役割を比べます。',
-  tableLabel: 'SpecScore と Task Master AI の機能比較',
+  tableNote: 'Task Master はタスクを管理します。SpecsCore は、それらのタスクが引用できる仕様です。表はその役割を比べます。',
+  tableLabel: 'SpecsCore と Task Master AI の機能比較',
   rows: [
     {
       cap: '主な役割',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'PRD は検査できる仕様ではない',
       terminal: true,
       body: [
-        'Task Master の質は PRD がどれだけ詳しいかに依存します。README がそう述べています。その README の中には、モデルが分解する前に PRD の構造を検査するものはありません。SpecScore は、必須の節が欠けた機能を拒否します。',
+        'Task Master の質は PRD がどれだけ詳しいかに依存します。README がそう述べています。その README の中には、モデルが分解する前に PRD の構造を検査するものはありません。SpecsCore は、必須の節が欠けた機能を拒否します。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' はすべてのプルリクエストで ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'タスクは要件を引用できる',
       body: [
-        'Task Master はタスクに数値の ID と依存関係を与えます。SpecScore は要件に安定した ID（',
+        'Task Master はタスクに数値の ID と依存関係を与えます。SpecsCore は要件に安定した ID（',
         { c: 'REQ: slug' },
         '）を与えます。計画のタスクは満たす基準を名指しでき、コミットトレーラーはもう一度それを名指しできます。タスク一覧と仕様は、無関係な二つの文書ではなくなります。',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Lint に API キーは要らない',
       body: [
-        'Task Master で PRD を分解すると、モデルを呼びます。SpecScore のツリーを検査しても、呼びません。CLI は ',
+        'Task Master で PRD を分解すると、モデルを呼びます。SpecsCore のツリーを検査しても、呼びません。CLI は ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ' の Go バイナリなので、提供者のアカウントなしに CI が実行できます。',
       ],
@@ -169,14 +169,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'すでに検査を通った仕様から、タスクを分解する。',
   bridge: [
     [
-      'Task Master は強いタスクボードです。仕様の言語ではありません。振る舞いを SpecScore で書き、CI に検査させ、タスク一覧を ',
+      'Task Master は強いタスクボードです。仕様の言語ではありません。振る舞いを SpecsCore で書き、CI に検査させ、タスク一覧を ',
       { c: 'REQ: slug' },
       ' の ID へ向けてください。それでも Task Master のエディタツールが欲しいなら、すでに ',
       { c: 'specscore spec lint' },
       ' を通った仕様から生成した PRD を渡してください。',
     ],
     [
-      '作業の順序には Task Master AI を。作業に契約を持たせるには SpecScore を。',
+      '作業の順序には Task Master AI を。作業に契約を持たせるには SpecsCore を。',
     ],
   ],
   sources: [

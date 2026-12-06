@@ -5,7 +5,7 @@ status: Draft
 
 # Feature: Capability Delivery Matrix
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/capability-delivery-matrix?op=request-change) |
 **Status:** Draft
 **Source Ideas:** —
 
@@ -58,7 +58,7 @@ The required top-level fields are `$schema`, `schema_version`, `binary`, and
 `capabilities`; unknown fields are rejected. Each capability contains:
 
 - binary/product identity and manifest schema version;
-- stable capability ID and optional SpecScore Feature/AC references;
+- stable capability ID and optional SpecsCore Feature/AC references;
 - runtime command paths, flags, applicability and support limitations;
 - help topic/command anchors;
 - AI skill package/path plus capability marker and example anchors;
@@ -86,7 +86,7 @@ checker pass.
 
 ### Delivery surfaces and status
 
-Each capability has four surface statuses using the existing SpecScore parity
+Each capability has four surface statuses using the existing SpecsCore parity
 vocabulary:
 
 | Surface | Full means |
@@ -157,7 +157,7 @@ derived matrix/snapshots; it never changes support status or invents skills.
 Per-CLI manifests remain authoritative in their owning repositories. Fleet
 tools MAY aggregate manifests into project/organization views, filter missing
 surfaces, and link to repository evidence. Aggregation labels stale/unavailable
-source revisions and never edits product manifests. SpecScore defines the
+source revisions and never edits product manifests. SpecsCore defines the
 vendor-neutral schema/check; it knows nothing about WB, Synchestra, or a
 particular AI harness.
 

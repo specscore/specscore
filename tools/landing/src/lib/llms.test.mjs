@@ -4,26 +4,26 @@ import { composeLlmsFull, composeLlmsTxt, companionUrl, oneLineDescription } fro
 
 describe('llms.txt', () => {
   it('starts with the site name and a blockquote, then curated .md links', () => {
-    const spec = '# SpecScore\n\n> old summary\n\n## Specifications\n\n- [Feature](https://specscore.md/feature-specification.md): The feature spec.\n';
+    const spec = '# SpecsCore\n\n> old summary\n\n## Specifications\n\n- [Feature](https://specscore.md/feature-specification.md): The feature spec.\n';
     const out = composeLlmsTxt(spec, [
       ['Start here', [{
         title: 'Home',
         url: 'https://specscore.md/index.md',
-        description: 'SpecScore is an open, lintable file format for specifications.',
+        description: 'SpecsCore is an open, lintable file format for specifications.',
       }]],
     ]);
-    assert.match(out, /^# SpecScore\n/);
-    assert.match(out, /^> SpecScore is an open, lintable Markdown and YAML/m);
+    assert.match(out, /^# SpecsCore\n/);
+    assert.match(out, /^> SpecsCore is an open, lintable Markdown and YAML/m);
     assert.match(out, /https:\/\/github\.com\/specscore\/specscore/);
-    assert.match(out, /## Start here\n\n- \[Home\]\(https:\/\/specscore\.md\/index\.md\): SpecScore is/);
+    assert.match(out, /## Start here\n\n- \[Home\]\(https:\/\/specscore\.md\/index\.md\): SpecsCore is/);
     assert.match(out, /## Specifications\n\n- \[Feature\]/);
     assert.ok(out.indexOf('## Start here') < out.indexOf('## Specifications'));
     JSON.parse(JSON.stringify({ ok: true }));
   });
 
   it('keeps a one-sentence description', () => {
-    const line = oneLineDescription('# Title\n\nSpecScore is a format. Second sentence stays out.', 'fallback');
-    assert.equal(line, 'SpecScore is a format.');
+    const line = oneLineDescription('# Title\n\nSpecsCore is a format. Second sentence stays out.', 'fallback');
+    assert.equal(line, 'SpecsCore is a format.');
   });
 
   it('maps directory routes to raw Markdown URLs', () => {
@@ -41,11 +41,11 @@ describe('llms.txt', () => {
 
   it('concatenates key pages ahead of the specification corpus', () => {
     const out = composeLlmsFull(
-      [{ title: 'Home', url: 'https://specscore.md/index.md', body: 'SpecScore is a format.' }],
-      '# SpecScore — Full Documentation\n\n## File: feature-specification\n\nbody\n',
+      [{ title: 'Home', url: 'https://specscore.md/index.md', body: 'SpecsCore is a format.' }],
+      '# SpecsCore — Full Documentation\n\n## File: feature-specification\n\nbody\n',
     );
-    assert.match(out, /^# SpecScore — Full documentation\n/);
-    assert.match(out, /## Home\n\nURL: https:\/\/specscore\.md\/index\.md\n\nSpecScore is a format\./);
+    assert.match(out, /^# SpecsCore — Full documentation\n/);
+    assert.match(out, /## Home\n\nURL: https:\/\/specscore\.md\/index\.md\n\nSpecsCore is a format\./);
     assert.ok(out.indexOf('## Home') < out.indexOf('feature-specification'));
   });
 });

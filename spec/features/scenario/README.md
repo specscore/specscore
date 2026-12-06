@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Scenario
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenario?op=request-change) |
 
 **Status:** Stable
 **Source Ideas:** —
@@ -16,7 +16,7 @@ A scenario is a concrete example of system behavior written in Given/When/Then f
 
 ## Problem
 
-SpecScore's requirements define *what rules must hold* — formal obligations like "A todo MUST have a non-empty title." But requirements deliberately omit concrete inputs, flows, and edge-case sequences. This creates a gap:
+SpecsCore's requirements define *what rules must hold* — formal obligations like "A todo MUST have a non-empty title." But requirements deliberately omit concrete inputs, flows, and edge-case sequences. This creates a gap:
 
 - **Developers** need concrete examples to understand expected behavior
 - **Test runners** need exact inputs and expected outputs to execute

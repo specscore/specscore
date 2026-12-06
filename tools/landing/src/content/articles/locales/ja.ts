@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS記法とは：要件の書き方と例 | SpecScore',
+    metaTitle: 'EARS記法とは：要件の書き方と例 | SpecsCore',
     metaDescription:
-      'EARS記法（Easy Approach to Requirements Syntax）とは、要件を書くための文型です。書き方、例、リンターを通るSpecScoreの要件。',
+      'EARS記法（Easy Approach to Requirements Syntax）とは、要件を書くための文型です。書き方、例、リンターを通るSpecsCoreの要件。',
     h1: 'EARS記法とは：要件の書き方と例',
     updated: '最終更新: 2026年11月2日',
     breadcrumb: '記事',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       '（Easy Approach to Requirements Syntax）は、要件を書くための記法（EARS記法）です。条件、契機、システムの応答を決まった順に置く、英語の文型の小さな集合で、EARS形式またはEARS構文とも呼びます。要件とは、システムが満たさなければならない検証可能な義務が一つあることです。',
       t('仕様駆動開発', earsHref.sdd),
       '（SDD、spec-driven development）は、その義務をコードの前に仕様へ書き、仕様を真実の源として扱うやり方です。製品要求文書（PRD、product requirements document）は、作業をタスクに分ける前に問題と範囲を述べる散文です。',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       'では、要件（REQ）は機能の中の名前付き規則で、受け入れ基準（AC、acceptance criterion）はそれらの規則の一つ以上を指す、任意の抽象的な条件です。',
       t('継続的インテグレーション', earsHref.validators),
       '（CI、continuous integration）は、提案された変更のたびに走る自動検査です。その検査は',
@@ -30,7 +30,7 @@ const ears: EarsArticleCopy = {
       ' です。',
       t('CIで仕様をリントする方法', lintHref.article),
       '。',
-      t('SpecScoreとは', '/what-is-specscore/'),
+      t('SpecsCoreとは', '/what-is-specscore/'),
       '。',
       t('Kiro', earsHref.kiro, 'them'),
       'は Amazon Web Services（AWS）のエージェント型統合開発環境（IDE、integrated development environment）で、これらの文型の一つを書きます。記法は2009年、Alistair Mavin と Rolls-Royce の同僚が Institute of Electrical and Electronics Engineers（IEEE）の要求工学会議で初めて発表しました。',
@@ -116,7 +116,7 @@ const ears: EarsArticleCopy = {
         title: '一つの文に複数の義務',
         body: [
           '論文は複合文を複雑さの問題として分けます。',
-          t('SpecScoreの要件仕様', earsHref.requirement),
+          t('SpecsCoreの要件仕様', earsHref.requirement),
           'も同じことを自身の言葉で言います。各 ',
           { c: 'REQ' },
           ' は検証可能な義務をちょうど一つ表さなければなりません。',
@@ -193,14 +193,14 @@ const ears: EarsArticleCopy = {
         'その分析はKiroの中の手順です。機能仕様のページは、自分のCIに足す形式リンターだとは書いていません。他のツールが仕様をどう検査するかは',
         t('ツール案内', earsHref.tools),
         'にあります。二つの製品の比較は',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         'です。',
       ],
     ],
-    mapTitle: '同じ要件をSpecScoreで書く',
+    mapTitle: '同じ要件をSpecsCoreで書く',
     map: [
       [
-        'SpecScoreは、文がEARSの型に合うかを検査しません。',
+        'SpecsCoreは、文がEARSの型に合うかを検査しません。',
         t('specscore-cli', earsHref.cliRepo, 'us'),
         ' リポジトリの ',
         { c: 'specscore spec lint' },
@@ -287,11 +287,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScoreはEARS構文を検証しますか',
+        q: 'SpecsCoreはEARS構文を検証しますか',
         a: [
           'しません。',
           { c: 'specscore spec lint' },
-          ' はSpecScoreのファイル構造を検証します。EARSの文は ',
+          ' はSpecsCoreのファイル構造を検証します。EARSの文は ',
           { c: 'REQ' },
           ' の散文になれます。リンターは英文を採点しません。',
         ],
@@ -325,7 +325,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "AIエージェントが検証できる受け入れ基準の書き方" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: '仕様駆動開発のツール' },
       { href: earsHref.sdd, label: '仕様駆動開発' },
       { href: earsHref.requirement, label: '要件仕様' },
@@ -356,9 +356,9 @@ const acceptance: AcceptanceArticleCopy = {
       t('仕様駆動開発', acceptanceHref.sdd),
       '（SDD、spec-driven development）は、あの散文だけを正本とせず、構造化された仕様を、実装を突き合わせる正本として扱います。',
       t('EARS', acceptanceHref.ears, 'them'),
-      '（Easy Approach to Requirements Syntax）は、要求の文を制約し、その節が決まった順序に並ぶようにする書き方です。継続的インテグレーション（CI、continuous integration）は、提案された変更のたびに走る自動検査です。このサイトは SpecScore の二つの検査を ',
+      '（Easy Approach to Requirements Syntax）は、要求の文を制約し、その節が決まった順序に並ぶようにする書き方です。継続的インテグレーション（CI、continuous integration）は、提案された変更のたびに走る自動検査です。このサイトは SpecsCore の二つの検査を ',
       t('バリデーターのページ', acceptanceHref.validators),
-      ' で説明しています。このページでは、人工知能（AI）のコーディングエージェントが検証できる受け入れ基準の書き方と受け入れ基準の例、そして SpecScore のコマンドラインインターフェース（CLI、command-line interface）が実際に検査するものを示します。',
+      ' で説明しています。このページでは、人工知能（AI）のコーディングエージェントが検証できる受け入れ基準の書き方と受け入れ基準の例、そして SpecsCore のコマンドラインインターフェース（CLI、command-line interface）が実際に検査するものを示します。',
     ],
     whatTitle: '受け入れ基準とは',
     what: [
@@ -366,7 +366,7 @@ const acceptance: AcceptanceArticleCopy = {
         '受け入れ基準は「何が真でなければならないか」に答えます。レビューア、テスト、またはエージェントが受け入れるか退けるかを決められる条件を名指しします。呼び出す関数や編集するファイルは名指ししません。それらの選択は実装に属します。',
       ],
       [
-        '要件は規則です。SpecScore の ',
+        '要件は規則です。SpecsCore の ',
         t('要件の仕様', acceptanceHref.requirementRepo, 'us'),
         ' では、要件は機能の中の ',
         { c: '#### REQ:' },
@@ -424,7 +424,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber の ',
         t('Gherkin リファレンス', acceptanceHref.gherkin, 'them'),
-        ' は、ステップに Given、When、Then、And、But というキーワードを与えます。リファレンスは英語です。Gherkin にはそれらのキーワードの翻訳もあります。キーワードのあとの語は、Cucumber がファイルを実行するとき、ステップ定義（step definition）と呼ばれるコードに対応付けられます。SpecScore はそのステップ定義の層を使いません。下の例は Gherkin で、形を見慣れたものにするためのものです。SpecScore のファイルではありません。',
+        ' は、ステップに Given、When、Then、And、But というキーワードを与えます。リファレンスは英語です。Gherkin にはそれらのキーワードの翻訳もあります。キーワードのあとの語は、Cucumber がファイルを実行するとき、ステップ定義（step definition）と呼ばれるコードに対応付けられます。SpecsCore はそのステップ定義の層を使いません。下の例は Gherkin で、形を見慣れたものにするためのものです。SpecsCore のファイルではありません。',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -452,7 +452,7 @@ const acceptance: AcceptanceArticleCopy = {
         'その文は義務です。システムが満たすべき規則です。受け入れ基準は、その義務が満たされたと数えるために真でなければならない条件です。Given/When/Then のシナリオは、その条件の一つの具体例です。要件を EARS の文で書き、基準には見本の入力を含めないままにできます。',
       ],
       [
-        'SpecScore の機能では、要件を ',
+        'SpecsCore の機能では、要件を ',
         { c: '#### REQ:' },
         ' 見出しの下の EARS 風の文にできます。基準は抽象的な条件のままです。シナリオが見本を持ちます。EARS はどちらも置き換えません。要件の文を制約するだけです。',
       ],
@@ -486,10 +486,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'SpecScore がそれらをどう保存し、CI が何を検査するか',
+    specscoreTitle: 'SpecsCore がそれらをどう保存し、CI が何を検査するか',
     specscore: [
       [
-        'SpecScore はフォーマットを ',
+        'SpecsCore はフォーマットを ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' リポジトリで、CLI を ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -646,13 +646,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '受け入れ基準とは何ですか？',
         a: [
-          '受け入れ基準（AC）とは、変更が完了と数えられる前に真でなければならない条件です。SpecScore の受け入れ基準の仕様では抽象的です。何が真でなければならないかを述べ、具体的なステップはシナリオに残します。',
+          '受け入れ基準（AC）とは、変更が完了と数えられる前に真でなければならない条件です。SpecsCore の受け入れ基準の仕様では抽象的です。何が真でなければならないかを述べ、具体的なステップはシナリオに残します。',
         ],
       },
       {
         q: 'Given/When/Then とは何ですか？',
         a: [
-          'Given/When/Then は Gherkin におけるステップの形です。Given は開始状態、When は一つの操作が起きること、Then はそれに続く観測できる結果です。Cucumber は Gherkin リファレンスでキーワードを文書化しています。SpecScore のシナリオの仕様は、大文字のキーワード GIVEN、WHEN、THEN、AND を使い、シナリオファイルごとに WHEN はちょうど一つです。',
+          'Given/When/Then は Gherkin におけるステップの形です。Given は開始状態、When は一つの操作が起きること、Then はそれに続く観測できる結果です。Cucumber は Gherkin リファレンスでキーワードを文書化しています。SpecsCore のシナリオの仕様は、大文字のキーワード GIVEN、WHEN、THEN、AND を使い、シナリオファイルごとに WHEN はちょうど一つです。',
         ],
       },
       {
@@ -664,7 +664,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '受け入れ基準はテストケースと同じですか？',
         a: [
-          'いいえ。基準は条件を述べます。テストケース、または SpecScore のシナリオは、具体的な入力による一回の実行で、条件が成り立つか失敗するかを示します。複数のシナリオが一つの基準を支えられます。',
+          'いいえ。基準は条件を述べます。テストケース、または SpecsCore のシナリオは、具体的な入力による一回の実行で、条件が成り立つか失敗するかを示します。複数のシナリオが一つの基準を支えられます。',
         ],
       },
       {
@@ -676,7 +676,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Given/When/Then のステップは SpecScore のどこに置きますか？',
+        q: 'Given/When/Then のステップは SpecsCore のどこに置きますか？',
         a: [
           'シナリオに置き、受け入れ基準の中には置きません。受け入れ基準の仕様は、基準の中の Given/When/Then ステップを禁じています。シナリオの仕様は、それらを _tests/ の ## Steps の下に置きます。Rehearse は関連する形を実行します。_tests/ の下の見出しとフェンスされたコマンドで、Rehearse ガイドに文書化されています。リンターはステップのキーワードを強制しません。',
         ],
@@ -689,14 +689,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — 振る舞い駆動開発',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS記法とは：要件の書き方と例",
-      acceptance: 'SpecScore — 受け入れ基準の仕様',
+      acceptance: 'SpecsCore — 受け入れ基準の仕様',
       acceptanceRepo: 'specscore/specscore — 受け入れ基準の機能',
       scenarioRepo: 'specscore/specscore — シナリオの機能',
       requirementRepo: 'specscore/specscore — 要件の機能',
-      feature: 'SpecScore — 機能の仕様',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — ログインの例',
-      questions: 'SpecScore — 良い質問のしかた',
+      feature: 'SpecsCore — 機能の仕様',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — ログインの例',
+      questions: 'SpecsCore — 良い質問のしかた',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'dogfood ワークフロー（CLI v0.39.1）',
@@ -714,7 +714,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: '良い質問のしかた' },
       { href: acceptanceHref.example, label: 'ログイン機能を例でたどる' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'SpecScore が検証するもの' },
+      { href: acceptanceHref.validators, label: 'SpecsCore が検証するもの' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: '手元の仕様を lint する。',
@@ -731,15 +731,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: '記事 | SpecScore',
-    metaDescription: "要件記法と仕様駆動開発の記事。EARS要件構文と、要件をSpecScoreへ書く方法を含む。 受け入れ基準の書き方、Given/When/Then、AIコーディングエージェント向けの検証できる受け入れ基準についての SpecScore の記事です。",
+    metaTitle: '記事 | SpecsCore',
+    metaDescription: "要件記法と仕様駆動開発の記事。EARS要件構文と、要件をSpecsCoreへ書く方法を含む。 受け入れ基準の書き方、Given/When/Then、AIコーディングエージェント向けの検証できる受け入れ基準についての SpecsCore の記事です。",
     h1: '記事',
     hero: [
 'ここにある記事は、要件記法か仕様駆動開発（SDD、spec-driven development）のやり方を説明し、同じ考えを、',
       { c: 'specscore spec lint' },
-      ' が継続的インテグレーション（CI、continuous integration）で検査できる SpecScore の要件（REQ）として示します。',
+      ' が継続的インテグレーション（CI、continuous integration）で検査できる SpecsCore の要件（REQ）として示します。',
       ' ',
-'SpecScore の記事は、仕様を平易な言葉で説明します。',
+'SpecsCore の記事は、仕様を平易な言葉で説明します。',
       t('受け入れ基準', acceptanceHref.acceptance),
       '（AC、acceptance criteria）とは、変更が完了と数えられる前に真でなければならない条件です。',
       t('仕様駆動開発', acceptanceHref.sdd),
@@ -758,7 +758,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS記法とは：要件の書き方と例',
-        summary: 'EARS（Easy Approach to Requirements Syntax）とは何か、文型、KiroがEARS記法をどう使うか、リンターを通るSpecScoreの要件。',
+        summary: 'EARS（Easy Approach to Requirements Syntax）とは何か、文型、KiroがEARS記法をどう使うか、リンターを通るSpecsCoreの要件。',
       },
     ],
   },

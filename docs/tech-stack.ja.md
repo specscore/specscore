@@ -1,6 +1,6 @@
-# SpecScore を支える技術
+# SpecsCore を支える技術
 
-技術スタックとは、製品の開発と運用に使うツールの組み合わせです。SpecScore はソフトウェア仕様を記述するためのオープンな Markdown と YAML の形式で、このサイトは仕様を人にもツールにも読める形で公開します。
+技術スタックとは、製品の開発と運用に使うツールの組み合わせです。SpecsCore はソフトウェア仕様を記述するためのオープンな Markdown と YAML の形式で、このサイトは仕様を人にもツールにも読める形で公開します。
 
 ## このウェブサイト
 
@@ -8,11 +8,11 @@
 
 ## 製品
 
-[SpecScore 形式](https://github.com/specscore/specscore)は機能、要件、計画、受け入れ基準をバージョン管理できるファイルに保存します。仕様と文書は [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) です。別の[公式 CLI](https://github.com/specscore/specscore-cli)はそれらのファイルを検証・参照し、[Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) で公開されています。
+[SpecsCore 形式](https://github.com/specscore/specscore)は機能、要件、計画、受け入れ基準をバージョン管理できるファイルに保存します。仕様と文書は [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) です。別の[公式 CLI](https://github.com/specscore/specscore-cli)はそれらのファイルを検証・参照し、[Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) で公開されています。
 
 ## ここで使う自社ツール
 
-このリポジトリの仕様ツリーは SpecScore CLI で検証しています。サイトのジェネレーターは同じ Markdown ソースを HTML と元のファイルとして配信し、読者とエージェントの双方が利用できます。
+このリポジトリの仕様ツリーは SpecsCore CLI で検証しています。サイトのジェネレーターは同じ Markdown ソースを HTML と元のファイルとして配信し、読者とエージェントの双方が利用できます。
 
 ## 関連プロジェクト
 

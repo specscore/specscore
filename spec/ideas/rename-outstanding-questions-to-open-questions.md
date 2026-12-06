@@ -18,11 +18,11 @@ How might we name the spec section for unresolved questions so it's both ergonom
 
 ## Context
 
-The SpecScore convention currently mandates the heading `## Outstanding Questions` in every README. Two real-world frictions have emerged from daily use: (1) typing cost — 'Outstanding' is 11 characters versus 4 for 'Open', and the author types this heading multiple times per spec session; (2) LLM-default — AI coding agents naturally emit 'Open Questions' in non-SpecScore contexts, so SpecScore work requires constant correction back to 'Outstanding'. The OQ abbreviation, which appears in lint-rule IDs and tooling, works equally well for either expansion. We are pre-launch with a single user; rename cost is near-zero today but will compound rapidly after external adoption.
+The SpecsCore convention currently mandates the heading `## Outstanding Questions` in every README. Two real-world frictions have emerged from daily use: (1) typing cost — 'Outstanding' is 11 characters versus 4 for 'Open', and the author types this heading multiple times per spec session; (2) LLM-default — AI coding agents naturally emit 'Open Questions' in non-SpecsCore contexts, so SpecsCore work requires constant correction back to 'Outstanding'. The OQ abbreviation, which appears in lint-rule IDs and tooling, works equally well for either expansion. We are pre-launch with a single user; rename cost is near-zero today but will compound rapidly after external adoption.
 
 ## Recommended Direction
 
-Rename the canonical heading from `## Outstanding Questions` to `## Open Questions` across all SpecScore convention sources. Update the CLI lint rule (`oq-section`) to require the new form and hard-reject the old form with an autofix hint. Implement `specscore spec lint --fix` to rewrite the heading line. Keep the `oq` abbreviation unchanged — it expands naturally to 'Open Questions'.
+Rename the canonical heading from `## Outstanding Questions` to `## Open Questions` across all SpecsCore convention sources. Update the CLI lint rule (`oq-section`) to require the new form and hard-reject the old form with an autofix hint. Implement `specscore spec lint --fix` to rewrite the heading line. Keep the `oq` abbreviation unchanged — it expands naturally to 'Open Questions'.
 
 ## Alternatives Considered
 
@@ -45,14 +45,14 @@ Convention spec changes in the specscore meta-repo (`AGENTS.md`, `spec/features/
 
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
-| Must-be-true | LLM coding agents default to "Open Questions" in non-SpecScore contexts. | Sample 5–10 LLM-generated specs without SpecScore prompting and confirm the phrase used. (Author's direct observation in daily use is the current evidence.) |
+| Must-be-true | LLM coding agents default to "Open Questions" in non-SpecsCore contexts. | Sample 5–10 LLM-generated specs without SpecsCore prompting and confirm the phrase used. (Author's direct observation in daily use is the current evidence.) |
 | Must-be-true | The autofix can rewrite the heading line safely without touching adjacent content. | Run `specscore spec lint --fix` against the full spec tree and review `git diff` — every change MUST be a heading-line rewrite and nothing else. |
 | Must-be-true | No external tooling depends on the literal string `## Outstanding Questions`. | Repo-wide grep across all sibling repos. Done in this session: ~450 hits, all internal (specscore, specscore-cli, specstudio-skills, ai-plugin-specscore, marketing, specscore-studio-app). |
 | Should-be-true | "Open" is unambiguous as a heading in context (not confused with "open-source" or "openness"). | Render a handful of converted specs in the website builder and review. Low-risk; the heading is structural and section-scoped. |
 | Might-be-true | The `oq` abbreviation reads naturally as "Open Questions" without explanation. | No formal validation; revisit if any documentation or tool surface conflates the abbreviation with the long form. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - One in this repo: the convention rename across the meta-spec (canonical heading, `AGENTS.md` rule, feature/idea/index entity specs, lint-rule spec).

@@ -63,10 +63,10 @@ One cycle after `adherence-footer-and-doc-type-registry` has shipped and at leas
 |------|------------|-----------------|
 | Must-be-true | After `plans-index` is reshaped to overrides-only, its override page has non-trivial content — otherwise the feature should be deleted rather than kept. | Sketch the override page before committing to the refactor. If it is <15 lines and adds nothing `index/` does not already cover, delete `plans-index` and let `index/` specify plans directly. |
 | Must-be-true | The shared Index shape is extractable — the duplication between `plans-index` today and any second index is genuinely structural, not coincidental. | Before promoting this Idea to Features, author a second Index-Kind feature (features-index is the natural candidate) and confirm ≥70% shape overlap with `plans-index`. If overlap is low, this Idea is wrong and per-index definition is correct. |
-| Should-be-true | The delegation mechanism (Index-Kind feature "overrides" `index/`) is expressible in the SpecScore REQ model without inventing new syntax. | Prototype the `plans-index` override page using only existing SpecScore conventions (REQs, Interaction tables, Dependencies, Source Ideas). |
+| Should-be-true | The delegation mechanism (Index-Kind feature "overrides" `index/`) is expressible in the SpecsCore REQ model without inventing new syntax. | Prototype the `plans-index` override page using only existing SpecsCore conventions (REQs, Interaction tables, Dependencies, Source Ideas). |
 | Might-be-true | Consumers will ever need to define their own custom Index-Kind features in their own repos. | Monitor; out of scope for v1 either way. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `index` (Meta Kind).
 - **Existing Features affected:** `plans-index` (reshaped to overrides-only; may be deleted if nothing non-trivial remains), `document-types-registry` (lint extended to cross-check Index-Kind delegation to `index/`).

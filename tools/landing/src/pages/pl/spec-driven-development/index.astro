@@ -18,8 +18,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/pl/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: 'Rozwój sterowany specyfikacją',
@@ -68,12 +68,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "Czym jest SpecScore?",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScore to otwarty, lintowalny format plików dla specyfikacji, zapisany w Markdown i YAML, z interfejsem wiersza poleceń (CLI), który je odpytuje, edytuje i lintuje. Format jest w publicznym repozytorium specscore/specscore (https://github.com/specscore/specscore)." },
+          name: "Czym jest SpecsCore?",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCore to otwarty, lintowalny format plików dla specyfikacji, zapisany w Markdown i YAML, z interfejsem wiersza poleceń (CLI), który je odpytuje, edytuje i lintuje. Format jest w publicznym repozytorium specscore/specscore (https://github.com/specscore/specscore)." },
         },
         {
           '@type': 'Question',
-          name: "Na jakiej licencji jest SpecScore?",
+          name: "Na jakiej licencji jest SpecsCore?",
           acceptedAnswer: { '@type': 'Answer', text: "Specyfikacja i dokumentacja w publicznym repozytorium specscore/specscore (https://github.com/specscore/specscore) są na CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE). Referencyjny interfejs wiersza poleceń (CLI) w specscore/specscore-cli (https://github.com/specscore/specscore-cli) jest na Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE)." },
         },
         {
@@ -91,7 +91,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/pl/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/pl/' },
         { '@type': 'ListItem', position: 2, name: "Rozwój sterowany specyfikacją dla agentów AI", item: 'https://specscore.md/pl/spec-driven-development/' },
       ],
     },
@@ -101,7 +101,7 @@ const ld = {
 
 <BaseLayout
   lang="pl"
-  title="Rozwój sterowany specyfikacją dla agentów AI — Kompletny przewodnik | SpecScore"
+  title="Rozwój sterowany specyfikacją dla agentów AI — Kompletny przewodnik | SpecsCore"
   description="Rozwój sterowany specyfikacją (SDD) oznacza pisanie testowalnej specyfikacji przed kodem, aby agenci AI budowali to, co trzeba. Czym jest, jak działa i czym różni się od TDD oraz promptowania."
   canonical="https://specscore.md/pl/spec-driven-development/"
   markdownHref="/pl/spec-driven-development.md"
@@ -118,7 +118,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">Rozwój sterowany specyfikacją dla agentów AI</h1>
         <p class="sdd-hero__lede">
-          SpecScore to otwarty, sprawdzany linterem format plików dla specyfikacji, zapisany w Markdown i YAML (YAML Ain't Markup Language), z interfejsem wiersza poleceń (CLI), który je sprawdza.           <strong>Rozwój sterowany specyfikacją (SDD) to praktyka inżynierska, w której pisemna,
+          SpecsCore to otwarty, sprawdzany linterem format plików dla specyfikacji, zapisany w Markdown i YAML (YAML Ain't Markup Language), z interfejsem wiersza poleceń (CLI), który je sprawdza.           <strong>Rozwój sterowany specyfikacją (SDD) to praktyka inżynierska, w której pisemna,
           testowalna specyfikacja — wymagania i kryteria akceptacji — stanowi źródło prawdy,
           według którego tworzy się i weryfikuje kod.</strong> Zamiast przechodzić bezpośrednio
           z promptu lub ticketu do kodu, najpierw uzgadniasz, co oprogramowanie ma robić,
@@ -235,7 +235,7 @@ const ld = {
           </table>
         </div>
         <p>
-          Szczegółowe zestawienie SpecScore z innymi narzędziami do specyfikacji znajdziesz na
+          Szczegółowe zestawienie SpecsCore z innymi narzędziami do specyfikacji znajdziesz na
           <a href="/pl/vs/">stronach z porównaniami</a>.
         </p>
         <p>
@@ -283,7 +283,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">SDD z agentami AI w praktyce</h2>
@@ -294,7 +294,7 @@ const ld = {
           te specyfikacje.
         </p>
         <p>
-          <strong>SpecScore</strong> to implementacja dokładnie takiego rozwiązania. Jest to otwarty
+          <strong>SpecsCore</strong> to implementacja dokładnie takiego rozwiązania. Jest to otwarty
           format Markdown + YAML dla funkcji, wymagań i kryteriów akceptacji — zwykłe pliki
           w Twoim repozytorium — połączony z CLI, które agenci wywołują w celu odpytywania,
           edycji i lintowania. Ponieważ struktura jest czytelna maszynowo, agent może zapytać:
@@ -330,12 +330,12 @@ const ld = {
           <p class="sdd-faq__a">Gdy specyfikacja jest czytelna maszynowo, agent odpytuje ją o wymagania i kryteria akceptacji istotne dla bieżącego zadania zamiast ładować cały codebase, a następnie weryfikuje wynik z tymi kryteriami — chroniąc przed kodem pozornie poprawnym, lecz niezgodnym z celem.</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Czym jest SpecScore?</p>
-          <p class="sdd-faq__a">SpecScore to otwarty, lintowalny format plików dla specyfikacji, zapisany w Markdown i YAML, z interfejsem wiersza poleceń (CLI), który je odpytuje, edytuje i lintuje. Format jest w publicznym repozytorium <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
+          <p class="sdd-faq__q">Czym jest SpecsCore?</p>
+          <p class="sdd-faq__a">SpecsCore to otwarty, lintowalny format plików dla specyfikacji, zapisany w Markdown i YAML, z interfejsem wiersza poleceń (CLI), który je odpytuje, edytuje i lintuje. Format jest w publicznym repozytorium <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Na jakiej licencji jest SpecScore?</p>
+          <p class="sdd-faq__q">Na jakiej licencji jest SpecsCore?</p>
           <p class="sdd-faq__a">Specyfikacja i dokumentacja w publicznym repozytorium <a href="https://github.com/specscore/specscore">specscore/specscore</a> są na <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a>. Referencyjny interfejs wiersza poleceń (CLI) w <a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> jest na <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a>.</p>
         </div>
 
@@ -356,7 +356,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">Zacznij budować w oparciu o specyfikacje ze swoim agentem AI</h2>
-      <p>SpecScore daje Twojemu agentowi otwarty format specyfikacji oraz CLI do ich odpytywania i weryfikacji.</p>
+      <p>SpecsCore daje Twojemu agentowi otwarty format specyfikacji oraz CLI do ich odpytywania i weryfikacji.</p>
       <div class="sdd-cta__buttons">
         <a href="/pl/ai/" class="btn btn--primary">Skille AI dla Twojego agenta</a>
         <a href="/pl/cli/" class="btn btn--secondary">Zainstaluj CLI</a>

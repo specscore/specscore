@@ -5,14 +5,14 @@ status: Approved
 
 # Feature: Decisions Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decisions-index?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** decision-and-decisions-index
 
 ## Summary
 
-The decisions index — `spec/decisions/README.md` — is the canonical entry point for reviewing the architectural, product, and process choices made in a SpecScore repository. It inherits the shared shape of every SpecScore index from the [Index feature](../index/README.md) and declares only the decisions-specific overrides: the Index column set, the numeric ordering rule, and the exclusion of Rejected, Superseded, and Deprecated Decisions from the active index.
+The decisions index — `spec/decisions/README.md` — is the canonical entry point for reviewing the architectural, product, and process choices made in a SpecsCore repository. It inherits the shared shape of every SpecsCore index from the [Index feature](../index/README.md) and declares only the decisions-specific overrides: the Index column set, the numeric ordering rule, and the exclusion of Rejected, Superseded, and Deprecated Decisions from the active index.
 
 Rejected, Superseded, and Deprecated Decisions live at `spec/decisions/archived/README.md` in a chronological list (oldest first), per the [Decision feature's](../decision/README.md) archival rule. This feature covers only the active index; the archived index shape is specified within the Decision feature.
 

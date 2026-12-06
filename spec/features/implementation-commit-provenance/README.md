@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Implementation Commit Provenance
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/implementation-commit-provenance?op=request-change) |
 **Status:** Approved
 **Source Ideas:** implementation-commit-provenance
 
@@ -37,7 +37,7 @@ A Task MAY carry a single implementation-commit provenance reference recording t
 
 #### REQ: provenance-ref-format
 
-An implementation-commit provenance reference MUST take the form `<repo>@<sha>` with an OPTIONAL trailing branch in parentheses: `<repo>@<sha> (<branch>)`. `<repo>` is EITHER a **repo slug** (reusing the slug vocabulary of the cross-repo soft-reference convention in [plan#req:cross-repo-parent-ref](../plan/README.md#req-cross-repo-parent-ref)) **or a full git clone URL** (for code repos that are not SpecScore-managed siblings). Note the **separator differs** from a cross-repo plan parent: provenance joins repo and commit with `@<sha>`, not the `:<slug>` of `P-005`, so a `P-005` colon parser MUST NOT be reused verbatim. `<repo>` is OPTIONAL when the implementing commit lives in the same repository as the spec, in which case a bare `<sha>` (optionally `<sha> (<branch>)`) is permitted. `<sha>` is a git commit hash (a 7–40 character hex string).
+An implementation-commit provenance reference MUST take the form `<repo>@<sha>` with an OPTIONAL trailing branch in parentheses: `<repo>@<sha> (<branch>)`. `<repo>` is EITHER a **repo slug** (reusing the slug vocabulary of the cross-repo soft-reference convention in [plan#req:cross-repo-parent-ref](../plan/README.md#req-cross-repo-parent-ref)) **or a full git clone URL** (for code repos that are not SpecsCore-managed siblings). Note the **separator differs** from a cross-repo plan parent: provenance joins repo and commit with `@<sha>`, not the `:<slug>` of `P-005`, so a `P-005` colon parser MUST NOT be reused verbatim. `<repo>` is OPTIONAL when the implementing commit lives in the same repository as the spec, in which case a bare `<sha>` (optionally `<sha> (<branch>)`) is permitted. `<sha>` is a git commit hash (a 7–40 character hex string).
 
 #### REQ: provenance-validated-syntactically
 

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Publish SpecScore specification content from `spec/` as a static website at specscore.org, serving both HTML and raw markdown at each URL.
+Publish SpecsCore specification content from `spec/` as a static website at specscore.org, serving both HTML and raw markdown at each URL.
 
 ## URL Scheme
 
@@ -26,10 +26,10 @@ HTML files are generated as `{slug}.html` (e.g., `feature-specification.html`). 
 
 ## Domain Separation
 
-- **specscore.org** hosts the SpecScore framework specifications (this site).
+- **specscore.org** hosts the SpecsCore framework specifications (this site).
 - **synchestra.io/{host}/{org}/{repo}/{path}** hosts per-project specification views for Synchestra users (separate concern, not part of this design).
 
-Users reference SpecScore specs with links like `https://specscore.org/feature-specification` in their own feature definitions.
+Users reference SpecsCore specs with links like `https://specscore.org/feature-specification` in their own feature definitions.
 
 ## Build Pipeline
 
@@ -87,7 +87,7 @@ tools/site-generator/
     {
       "source": "spec/README.md",
       "slug": "index",
-      "title": "SpecScore",
+      "title": "SpecsCore",
       "nav": true,
       "navLabel": "Home",
       "navOrder": 0
@@ -142,7 +142,7 @@ Single `template.html` with a simple structure:
 
 ```
 ┌─────────────────────────────────────┐
-│  SpecScore wordmark    [theme toggle]│
+│  SpecsCore wordmark    [theme toggle]│
 │  Nav: Home | Specifications | GitHub│
 ├─────────────────────────────────────┤
 │                                     │

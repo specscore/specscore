@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'git 中的規格管理 | SpecScore',
+  metaTitle: 'git 中的規格管理 | SpecsCore',
   metaDescription:
     '規格管理是什麼，如何在 git 中管理規格，以及哪些工具負責儲存、版本和檢查。',
   h1: 'git 中的規格管理',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       '（EARS）是需求的一種句式。',
       t('命令列介面', manageHref.cli),
       '（CLI，command-line interface）是你在終端機裡執行的程式。',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' 是這些規格的開放檔案格式。',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('持續整合', manageHref.validators),
     '（CI，continuous integration）是對每一項提議變更的自動檢查。產品需求文件（PRD，product requirements document）是陳述問題和範圍的散文。',
     t('Markdown PRD 範本', manageHref.templateArticle),
-    '就是一份這種形態的 SpecScore 功能檔案。',
+    '就是一份這種形態的 SpecsCore 功能檔案。',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     '（EARS）是一條需求的句式。在 ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ' 裡，需求（REQ）是功能內部一條有名字的規則，',
     t('驗收標準', manageHref.acceptanceArticle),
     '（AC，acceptance criterion）是可選的抽象條件，指向其中一條或多條規則。這項檢查是',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       '規格管理是編寫一份規格、把它存在團隊找得到的地方、為每次變更做版本、審查那次變更，並保持文件最新的實踐。多份規格也是同一項工作。',
     ],
     [
-      '在 git 倉庫裡，規格是檔案，版本是提交，審查是拉取請求，持續整合可以檢查檔案是否仍然符合格式。SpecScore 用 ', { c: 'specscore spec lint' }, ' 做這項檢查。下面的步驟說明如何建立它。',
+      '在 git 倉庫裡，規格是檔案，版本是提交，審查是拉取請求，持續整合可以檢查檔案是否仍然符合格式。SpecsCore 用 ', { c: 'specscore spec lint' }, ' 做這項檢查。下面的步驟說明如何建立它。',
     ],
   ],
-  howTitle: '如何用 SpecScore 在倉庫裡管理規格',
+  howTitle: '如何用 SpecsCore 在倉庫裡管理規格',
   how: [
     [
       '這些步驟使用 ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: [{ c: 'openspec/changes/' }, ' 下的目錄，含 ', { c: 'proposal.md' }, '、', { c: 'specs/' }, ' 目錄、', { c: 'design.md' }, ' 和 ', { c: 'tasks.md' }, '。2026年10月30日閱讀的 README 展示了 ', { c: 'openspec/changes/add-dark-mode/' }, '。'],
       version: ['這些檔案，如果你提交它們。'],
       review: ['如果檔案在倉庫裡，可以用拉取請求。'],
-      check: [{ c: 'openspec validate' }, ' 檢查變更和 spec 的結構問題，並且可以以非零代碼結束，包括從 CI 指令碼結束。這項檢查是 OpenSpec 的形狀，不是 SpecScore 的 ', { c: '### AC:' }, ' 標題。'],
+      check: [{ c: 'openspec validate' }, ' 檢查變更和 spec 的結構問題，並且可以以非零代碼結束，包括從 CI 指令碼結束。這項檢查是 OpenSpec 的形狀，不是 SpecsCore 的 ', { c: '### AC:' }, ' 標題。'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('比較', manageHref.vsKiro), '. ', t('替代', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['該網站說它在每次變更時、在產品內部強制這些需求。'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('格式', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: [{ c: 'spec/' }, ' 下的 Markdown，加上 ', { c: 'specscore.yaml' }, '。'],
-      version: ['git 提交，加上文件上的狀態行。SpecScore 不在功能上另加第二個版本號。'],
+      version: ['git 提交，加上文件上的狀態行。SpecsCore 不在功能上另加第二個版本號。'],
       review: ['拉取請求的 diff。檢查器不記錄某人同意了正文。'],
       check: [{ c: 'dogfood.yml' }, ' 在拉取請求和推送到 main 時執行 ', { c: 'specscore spec lint' }, '。'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: '規格的版本管理',
   version: [
     [
-      '對已提交到 git 的檔案來說，規格的版本管理就是這些檔案的提交歷史。SpecScore 不在功能上再加第二個版本號。審閱者所看的修訂，是分支上的那次提交。文件上的狀態行說明該功能處在生命週期的哪一處。這是和 git 雜湊不同的另一件事實。',
+      '對已提交到 git 的檔案來說，規格的版本管理就是這些檔案的提交歷史。SpecsCore 不在功能上再加第二個版本號。審閱者所看的修訂，是分支上的那次提交。文件上的狀態行說明該功能處在生命週期的哪一處。這是和 git 雜湊不同的另一件事實。',
     ],
     [
       '儲存庫裡的 ',
@@ -417,7 +417,7 @@ export const manage: ManageArticleCopy = {
       { c: 'plan.md' },
       ' 和 ',
       { c: 'tasks.md' },
-      ' 的唯讀檢查。它報告衝突、缺口和含糊之處，它從不編輯檔案，並且你在實作之前於代理裡執行它。同一頁的命令列表沒有描述一個 CI 作業，會針對 SpecScore 樹執行 ',
+      ' 的唯讀檢查。它報告衝突、缺口和含糊之處，它從不編輯檔案，並且你在實作之前於代理裡執行它。同一頁的命令列表沒有描述一個 CI 作業，會針對 SpecsCore 樹執行 ',
       { c: 'specscore spec lint' },
       '。',
     ],
@@ -427,7 +427,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       ' 正下方的一個目錄。',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ' 檢查變更和規格的結構問題。該參考說，結束碼 0 表示每一個被驗證的項目都通過，結束碼 1 表示某一項失敗、報告請求無效、設定無法讀取，或這次執行失敗。那項檢查是 OpenSpec 的形態，包括它的需求區塊和情境區塊，不是 SpecScore 的 ',
+      ' 檢查變更和規格的結構問題。該參考說，結束碼 0 表示每一個被驗證的項目都通過，結束碼 1 表示某一項失敗、報告請求無效、設定無法讀取，或這次執行失敗。那項檢查是 OpenSpec 的形態，包括它的需求區塊和情境區塊，不是 SpecsCore 的 ',
       { c: '### AC:' },
       ' 標題。對另一個命令 ',
       { c: 'openspec status' },
@@ -443,7 +443,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '什麼是規格管理？',
       a: [
-        '規格管理是存放一份軟體規格、記錄每一次變更、審查該變更，並讓規格保持最新。在 SpecScore 裡，檔案是 git 儲存庫中的 Markdown，',
+        '規格管理是存放一份軟體規格、記錄每一次變更、審查該變更，並讓規格保持最新。在 SpecsCore 裡，檔案是 git 儲存庫中的 Markdown，',
         { c: 'specscore spec lint' },
         ' 是一項結構檢查，CI 作業可以因此失敗。',
       ],
@@ -497,7 +497,7 @@ export const manage: ManageArticleCopy = {
     {
       q: '規格管理使用哪些工具？',
       a: [
-        '人們使用文件和維基、需求管理工具，以及規格驅動開發工具。在本站讀過其公開頁面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述儲存或起草規格。SpecScore 把它們存為 git 倉庫裡的 Markdown，並用 ',
+        '人們使用文件和維基、需求管理工具，以及規格驅動開發工具。在本站讀過其公開頁面的工具中，GitHub Spec Kit、OpenSpec、Kiro、Tessl、BMAD Method、Task Master AI 和 CodeSpeak 按表中所述儲存或起草規格。SpecsCore 把它們存為 git 倉庫裡的 Markdown，並用 ',
         { c: 'specscore spec lint' },
         ' 檢查。表在上方。',
         t('工具綜述', manageHref.tools),
@@ -521,7 +521,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — lint 規則一覽',
     lintRules55: 'specscore-cli v0.55.1 — lint 規則一覽',
     dogfood: 'specscore/specscore — dogfood.yml（CLI v0.39.1）',
-    validators: 'SpecScore 驗證什麼',
+    validators: 'SpecsCore 驗證什麼',
     lintArticle: '在 CI 中用規格檢查器檢查規格',
     earsArticle: 'EARS 格式與需求記法：句式與範例',
     acceptanceArticle: '寫出 AI 代理驗得過的驗收標準',
@@ -553,7 +553,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: '功能規範' },
     { href: manageHref.plan, label: '計畫規範' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'SpecScore 驗證什麼' },
+    { href: manageHref.validators, label: 'SpecsCore 驗證什麼' },
   ],
   ctaTitle: '把規格留在儲存庫裡。',
   ctaInstall: '安裝 CLI',

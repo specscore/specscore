@@ -3,7 +3,7 @@
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
 // Tab labels translate (ideia / feature / plano); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 //
 // JS for the tab strip queries `.wi-tab` and `.wi-track` — same class
@@ -20,13 +20,13 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore é um formato em Markdown + YAML</strong> para
+          <strong>SpecsCore é um formato em Markdown + YAML</strong> para
           features, requisitos e critérios de aceitação. Ele define uma
           estrutura que tanto seu time quanto seus agentes de IA entendem —
           e são só arquivos no seu repositório.
         </p>
         <p class="what-is__intro">
-          Um projeto SpecScore tem três tipos de artefato ao longo de um
+          Um projeto SpecsCore tem três tipos de artefato ao longo de um
           ciclo de vida: uma <strong>Ideia</strong> captura uma direção ainda
           em formação; uma especificação de <strong>Feature</strong> congela o
           comportamento acordado; um <strong>Plano</strong> decompõe a
@@ -45,7 +45,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="Hierarquia do SpecScore. Uma Feature contém Requisitos (R1, R2, R3). Cada Requisito contém Critérios de Aceitação (AC). Cenários ficam abaixo."
+          aria-label="Hierarquia do SpecsCore. Uma Feature contém Requisitos (R1, R2, R3). Cada Requisito contém Critérios de Aceitação (AC). Cenários ficam abaixo."
         >
           <svg
             viewBox="0 0 760 320"
@@ -96,7 +96,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="Ciclo de vida dos artefatos SpecScore">
+        <div class="wi-tabs" role="tablist" aria-label="Ciclo de vida dos artefatos SpecsCore">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">ideia</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">feature</button>

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Deploy the SpecScore static site (built by `tools/site-generator/` into `public/`) to Firebase Hosting under the `synchestra-io` GCP project, served at the `specscore-org` hosting site. Deployment is automated via GitHub Actions on every push to `main`.
+Deploy the SpecsCore static site (built by `tools/site-generator/` into `public/`) to Firebase Hosting under the `synchestra-io` GCP project, served at the `specscore-org` hosting site. Deployment is automated via GitHub Actions on every push to `main`.
 
 ## Firebase Configuration
 

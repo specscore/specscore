@@ -1,5 +1,5 @@
 ---
-// /es/vs/codespeak/ — SpecScore vs CodeSpeak comparison.
+// /es/vs/codespeak/ — SpecsCore vs CodeSpeak comparison.
 // Honest, factual, side-by-side. Credits CodeSpeak's bold thesis,
 // then frames the core difference: a bet on a compiler vs a bet on a format.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="es"
-  title="SpecScore vs CodeSpeak — Comparación honesta."
-  description="Una comparación objetiva y lado a lado de SpecScore y CodeSpeak: especificación-como-fuente vs especificación-como-contrato, generación de código, portabilidad, linting y trazabilidad."
+  title="SpecsCore vs CodeSpeak — Comparación honesta."
+  description="Una comparación objetiva y lado a lado de SpecsCore y CodeSpeak: especificación-como-fuente vs especificación-como-contrato, generación de código, portabilidad, linting y trazabilidad."
   canonical="https://specscore.md/es/vs/codespeak/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/es/vs/" class="xref">Comparaciones</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           Dos respuestas a "para qué deberían servir las especificaciones". CodeSpeak trata la especificación como
           <strong>código fuente</strong> — un LLM la compila, y tú mantienes la especificación
-          en lugar del código. SpecScore trata la especificación como un <strong>contrato abierto y
+          en lugar del código. SpecsCore trata la especificación como un <strong>contrato abierto y
           duradero</strong> — conservas tu código, y cualquier agente (o ninguno) puede leerla,
           lintearla y trazarla.
         </p>
@@ -96,12 +96,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Comparación de funcionalidades SpecScore vs CodeSpeak">
+          <table class="compare-table" aria-label="Comparación de funcionalidades SpecsCore vs CodeSpeak">
             <thead>
               <tr>
                 <th scope="col">Capacidad</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -166,17 +166,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">En qué difiere SpecScore.</h2>
+        <h2 id="further-title" class="section-title">En qué difiere SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Conservas tu código</h3>
             <p class="diff-card__desc">
               CodeSpeak genera y regenera la implementación; el código es una
-              salida, no un activo. SpecScore deja el código donde corresponde — en
+              salida, no un activo. SpecsCore deja el código donde corresponde — en
               tus manos, en tu lenguaje, revisable línea por línea. La especificación agrega
               claridad y trazabilidad sin quitarte el código.
             </p>
@@ -185,9 +185,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Tus especificaciones son portables</h3>
             <p class="diff-card__desc">
-              Una especificación de CodeSpeak es valiosa porque CodeSpeak la compila. Una especificación de SpecScore
+              Una especificación de CodeSpeak es valiosa porque CodeSpeak la compila. Una especificación de SpecsCore
               es valiosa por sí misma — es Markdown bien estructurado que cualquier
-              agente puede leer, y sigue siendo útil sin ningún tooling de SpecScore instalado
+              agente puede leer, y sigue siendo útil sin ningún tooling de SpecsCore instalado
               en absoluto. Adóptala con cualquier herramienta, o ninguna. Vete cuando quieras.
             </p>
           </div>
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">La ambigüedad se detecta antes de que cueste</h3>
             <p class="diff-card__desc">
               Con un compilador LLM, una especificación ambigua se convierte en código incorrecto en tiempo de build.
-              El <code>lint</code> de SpecScore saca a la luz verbos vagos, criterios de aceptación
+              El <code>lint</code> de SpecsCore saca a la luz verbos vagos, criterios de aceptación
               faltantes y referencias colgantes <em>antes</em> de que un agente actúe sobre ellos.
             </p>
             <div class="diff-card__example">
@@ -210,7 +210,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Determinismo y trazabilidad</h3>
             <p class="diff-card__desc">
               La respuesta de CodeSpeak a "¿qué código implementa esto?" es "todo,
-              regenerado." La respuesta de SpecScore es un archivo y una línea específicos, vía
+              regenerado." La respuesta de SpecsCore es un archivo y una línea específicos, vía
               <code>specscore code refs</code> y trailers de commit <code>Verifies:</code>
               — determinista, auditable, diff-able.
             </p>
@@ -219,7 +219,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Un grafo de artefactos estructurado</h3>
             <p class="diff-card__desc">
-              La unidad de CodeSpeak es un archivo de especificación en prosa. SpecScore tiene una
+              La unidad de CodeSpeak es un archivo de especificación en prosa. SpecsCore tiene una
               jerarquía tipada — Ideas se promueven a Features, Features llevan Requisitos y
               Criterios de Aceptación con IDs, Plans referencian ACs, Tasks referencian Plans —
               todo navegable por máquina.
@@ -229,7 +229,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Sin proveedor en la ruta de build</h3>
             <p class="diff-card__desc">
-              SpecScore es un binario Go único. Lint se ejecuta en CI y en hooks de pre-commit
+              SpecsCore es un binario Go único. Lint se ejecuta en CI y en hooks de pre-commit
               sin cuenta, sin llamada a servicio, sin ida y vuelta a un LLM en tu build.
             </p>
           </div>
@@ -253,7 +253,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Usa SpecScore cuando…</h3>
+            <h3 class="when-card__title">Usa SpecsCore cuando…</h3>
             <ul class="when-card__list">
               <li>Quieres especificaciones que sobrevivan a cualquier herramienta individual — portables por construcción.</li>
               <li>Quieres conservar tu código, en tu lenguaje, revisable y propio.</li>
@@ -272,7 +272,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">Dos apuestas distintas.</h2>
         <p class="prose-p">
           CodeSpeak es una apuesta por un compilador: entrégale la especificación y confía en que producirá
-          y reproducirá el código. SpecScore es una apuesta por un formato: mantén la especificación abierta
+          y reproducirá el código. SpecsCore es una apuesta por un formato: mantén la especificación abierta
           y portable, mantén el código tuyo, y deja que cualquier agente trabaje contra ella.
         </p>
         <p class="prose-p">

@@ -2,7 +2,7 @@
 format: https://specscore.md/plans-index-specification
 ---
 
-# SpecScore Plans
+# SpecsCore Plans
 
 Canonical index of all plans in this repository. Each plan lives in its own
 directory under `spec/plans/` and is governed by the

@@ -1,6 +1,6 @@
 ---
-// /vs/datarim/ — SpecScore vs Datarim comparison.
-// Datarim is a Claude Code workflow pack; SpecScore is the open format
+// /vs/datarim/ — SpecsCore vs Datarim comparison.
+// Datarim is a Claude Code workflow pack; SpecsCore is the open format
 // a workflow can target. No public attack — two packs, one open format.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
@@ -10,8 +10,8 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
 ---
 
 <BaseLayout
-  title="SpecScore vs Datarim — Honest comparison."
-  description="A factual comparison of SpecScore and Datarim: a Claude Code workflow pack vs an open, portable spec format. Different layers — and they can compose."
+  title="SpecsCore vs Datarim — Honest comparison."
+  description="A factual comparison of SpecsCore and Datarim: a Claude Code workflow pack vs an open, portable spec format. Different layers — and they can compose."
   canonical="https://specscore.md/vs/datarim/"
 >
   <SiteHeader />
@@ -22,12 +22,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/vs/" class="xref">Comparisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Different layers. Datarim is an opinionated <strong>workflow pack</strong> for
           Claude Code — slash commands that run a project from requirements to
-          completion. SpecScore is the <strong>open format</strong> the specs are written
+          completion. SpecsCore is the <strong>open format</strong> the specs are written
           in, plus a CLI to lint, query, and trace them. A workflow can target it.
         </p>
         <p class="hero__sub"><a href="/alternatives/datarim/" class="xref">Datarim alternatives in 2026</a></p>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Both bring structured methodology to AI-assisted development.</li>
           <li>Both are open source (<a href="https://github.com/specscore/specscore">specscore/specscore</a>).</li>
-          <li>Both run inside Claude Code — Datarim as commands, SpecScore via SpecStudio Skills.</li>
+          <li>Both run inside Claude Code — Datarim as commands, SpecsCore via SpecStudio Skills.</li>
           <li>Both keep their state as Markdown in the repo, version-controlled.</li>
         </ul>
       </div>
@@ -95,12 +95,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Datarim feature comparison">
+          <table class="compare-table" aria-label="SpecsCore vs Datarim feature comparison">
             <thead>
               <tr>
                 <th scope="col">Capability</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -165,18 +165,18 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">What SpecScore adds.</h2>
+        <h2 id="further-title" class="section-title">What SpecsCore adds.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">The output outlives the workflow</h3>
             <p class="diff-card__desc">
               Datarim's state lives in its own backlog and <code>CLAUDE.md</code> shape —
-              valuable while you run Datarim. SpecScore specs are a portable format that
-              stays readable, lintable, and queryable with no SpecScore tooling installed
+              valuable while you run Datarim. SpecsCore specs are a portable format that
+              stays readable, lintable, and queryable with no SpecsCore tooling installed
               at all. The workflow can change; the specs come with you.
             </p>
           </div>
@@ -184,7 +184,7 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Specs are lintable</h3>
             <p class="diff-card__desc">
-              A workflow guides authoring, but doesn't gate the result. SpecScore's <code>spec lint</code> checks required sections, heading shapes, cross-references and indexes, and that statuses stay consistent.
+              A workflow guides authoring, but doesn't gate the result. SpecsCore's <code>spec lint</code> checks required sections, heading shapes, cross-references and indexes, and that statuses stay consistent.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -200,7 +200,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Code traces back to specs</h3>
             <p class="diff-card__desc">
-              SpecScore adds <code>specscore:</code> source annotations and
+              SpecsCore adds <code>specscore:</code> source annotations and
               <code>Verifies:</code> commit trailers — <code>specscore code refs</code>
               answers "which code implements this requirement?" deterministically,
               independent of the workflow that produced the spec.
@@ -210,7 +210,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Not tied to one agent</h3>
             <p class="diff-card__desc">
-              Datarim is built for Claude Code. SpecScore is a format any agent can read,
+              Datarim is built for Claude Code. SpecsCore is a format any agent can read,
               and a single Go binary any CI can run — no Claude Code, no
               <code>~/.claude/</code> install required.
             </p>
@@ -235,7 +235,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Use SpecScore when…</h3>
+            <h3 class="when-card__title">Use SpecsCore when…</h3>
             <ul class="when-card__list">
               <li>You want specs that outlive any single workflow or tool.</li>
               <li>You need lint, IDs, lifecycle, and code-to-spec traceability.</li>
@@ -254,13 +254,13 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bridge-title" class="section-title">Two workflow packs, one open format.</h2>
         <p class="prose-p">
           Datarim and SpecStudio Skills are both opinionated workflows on top of Claude
-          Code. SpecScore is the open format underneath — the artifact a workflow can
+          Code. SpecsCore is the open format underneath — the artifact a workflow can
           produce so the specs stay portable, lintable, and traceable after the pipeline
-          finishes. A Datarim that emits SpecScore would keep its UX and gain durable
+          finishes. A Datarim that emits SpecsCore would keep its UX and gain durable
           output.
         </p>
         <p class="prose-p">
-          Pick Datarim for the pipeline. Use SpecScore for the artifact it leaves behind.
+          Pick Datarim for the pipeline. Use SpecsCore for the artifact it leaves behind.
         </p>
       </div>
     </section>

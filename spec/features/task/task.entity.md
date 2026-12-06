@@ -3,7 +3,7 @@ kind: entity
 id: task
 singular: Task
 plural: Tasks
-description: The atomic unit of work in SpecScore — a leaf node an agent or human picks up and completes.
+description: The atomic unit of work in SpecsCore — a leaf node an agent or human picks up and completes.
 properties:
   - name: id
     data_type: string
@@ -55,7 +55,7 @@ properties:
         - inherit
   - name: model_override
     data_type: string
-    description: Optional exact, opaque model identifier; when present it takes precedence over `model` for this Task. Opaque to SpecScore — consumers interpret it.
+    description: Optional exact, opaque model identifier; when present it takes precedence over `model` for this Task. Opaque to SpecsCore — consumers interpret it.
     checks:
       required: false
   - name: sub_plan
@@ -77,7 +77,7 @@ format: https://specscore.md/entity-specification
 
 ## Description
 
-The Task entity is the typed shape of a SpecScore [Task](README.md) —
+The Task entity is the typed shape of a SpecsCore [Task](README.md) —
 the leaf-node work item that an agent or human actually picks up.
 
 A Task with subtasks is, by structure, a [Plan](../plan/plan.entity.md);
@@ -96,7 +96,7 @@ Plan's `features` list.
 | `status` | string | yes | Task lifecycle stage. |
 | `depends_on` | array | no | Other Tasks that must reach `complete` before this Task may transition from `queued` to `in_progress`. Required on tasks within non-terminal plans (the value is `none` when there are no dependencies); lint enforces. Grandfathered (optional) for tasks in terminal-status plans once those statuses exist. |
 | `model` | string | no | Capability tier the Task runs on when executed in isolation — one of small, medium, large, inherit. `inherit` runs on the ambient/session model. Required on tasks within non-terminal plans; lint enforces. Grandfathered for terminal-status plans once those statuses exist. |
-| `model_override` | string | no | Optional exact, opaque model identifier; when present it takes precedence over `model` for this Task. Opaque to SpecScore — consumers interpret it. |
+| `model_override` | string | no | Optional exact, opaque model identifier; when present it takes precedence over `model` for this Task. Opaque to SpecsCore — consumers interpret it. |
 | `sub_plan` | string | no | When set, this Task delegates its work to a separate sub-Plan rather than acting as a leaf — the master-side expression of master/sub-plan composition. The value is a Plan reference — a same-repo plan slug or a cross-repo `<repo-slug>:<plan-slug>` soft reference. Absent for ordinary leaf tasks. The referenced sub-plan declares this tree's master as its `parent`. Lint enforcement of the delegation ref is future work; `parent` (on the sub-plan) is the canonical, lint-validated link in the MVP. |
 | `implementation_commit` | string | no | Optional single provenance reference naming the code commit that implemented this Task — a `<repo>@<sha>` soft reference with an optional trailing `(<branch>)`; `<repo>` is a repo slug or a full clone URL, and may be omitted for same-repo implementations (bare `<sha>`). Correctable via the CLI's corrective re-stamp path. Surfaced on the Task as the `**Implemented-by:**` field. Actor-supplied (never auto-derived from ambient HEAD) and validated syntactically only — the linter never scans the referenced repo to confirm the sha exists, mirroring the cross-repo `P-005` precedent. See the implementation-commit-provenance feature. |
 <!-- end-managed -->

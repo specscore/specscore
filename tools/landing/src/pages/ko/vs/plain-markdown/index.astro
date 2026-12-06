@@ -1,5 +1,5 @@
 ---
-// /ko/vs/plain-markdown/ — SpecScore vs Plain Markdown / Notion / Jira comparison (ko).
+// /ko/vs/plain-markdown/ — SpecsCore vs Plain Markdown / Notion / Jira comparison (ko).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterKo from '../../../../components/SiteFooterKo.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ko"
-  title="SpecScore vs Plain Markdown — 솔직한 비교."
-  description="SpecScore와 기본값의 사실 기반 비교: 임시 Markdown, Notion, Jira 티켓. 같은 Markdown에 에이전트가 lint하고, 쿼리하고, 코드까지 추적할 수 있는 구조를 더합니다."
+  title="SpecsCore vs Plain Markdown — 솔직한 비교."
+  description="SpecsCore와 기본값의 사실 기반 비교: 임시 Markdown, Notion, Jira 티켓. 같은 Markdown에 에이전트가 lint하고, 쿼리하고, 코드까지 추적할 수 있는 구조를 더합니다."
   canonical="https://specscore.md/ko/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ko/vs/" class="xref">비교</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           대부분의 팀은 이미 "스펙"을 가지고 있습니다 — docs 폴더의 임시
           Markdown, Notion 페이지, 또는 Jira 티켓으로요. 무료이고, 이미 거기에
-          있으며, 작동합니다. SpecScore는 <strong>같은 Markdown</strong>에, AI
+          있으며, 작동합니다. SpecsCore는 <strong>같은 Markdown</strong>에, AI
           에이전트가 lint하고, 쿼리하고, 코드까지 추적할 수 있는 구조를 더한 것입니다.
         </p>
       </div>
@@ -40,7 +40,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>어느 쪽이든 Markdown입니다 — 일반 텍스트, 사람이 읽을 수 있고, diff하기 좋습니다.</li>
           <li>스펙은 저장소에 존재할 수 있으며, 버전 관리되고 PR에서 리뷰됩니다.</li>
           <li>독점 형식도, 종속도 없습니다 — 어떤 에디터에서든 읽을 수 있습니다.</li>
-          <li>계속 산문을 작성하면 됩니다; SpecScore는 그 대신이 아니라 그 주위에 구조를 더합니다.</li>
+          <li>계속 산문을 작성하면 됩니다; SpecsCore는 그 대신이 아니라 그 주위에 구조를 더합니다.</li>
         </ul>
       </div>
     </section>
@@ -75,7 +75,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <h3 class="credit-card__title">보편적으로 이식 가능</h3>
           <p class="credit-card__desc">
             Plain Markdown은 어디서든 열리고 어떤 도구보다 오래 살아남습니다.
-            SpecScore는 바로 이 속성 위에 만들어졌습니다 — SpecScore가 데이터베이스가
+            SpecsCore는 바로 이 속성 위에 만들어졌습니다 — SpecsCore가 데이터베이스가
             아니라 Markdown인 이유입니다.
           </p>
         </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Plain Markdown 기능 비교">
+          <table class="compare-table" aria-label="SpecsCore vs Plain Markdown 기능 비교">
             <thead>
               <tr>
                 <th scope="col">기능</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,10 +161,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore가 더 나아가는 부분.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore가 더 나아가는 부분.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -172,7 +172,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               자유 형식 스펙에서는 모든 에이전트 상호작용이 해석으로 시작됩니다 —
               "로그인이 작동해야 한다"는 맞는 것과 그럴듯하지만 틀린 것 사이의
-              동전 던지기입니다. SpecScore의 <code>lint</code>는 에이전트가
+              동전 던지기입니다. SpecsCore의 <code>lint</code>는 에이전트가
               행동하기 전에 막연한 동사와 누락된 인수 기준을 표시합니다.
             </p>
             <div class="diff-card__example">
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">코드가 스펙으로 추적됩니다</h3>
             <p class="diff-card__desc">
-              일반 문서는 그것을 구현하는 코드와의 연결이 없습니다. SpecScore는
+              일반 문서는 그것을 구현하는 코드와의 연결이 없습니다. SpecsCore는
               <code>specscore:</code> 소스 어노테이션과 <code>Verifies:</code>
               커밋 트레일러를 더합니다 — <code>specscore code refs</code>는 "어떤
               코드가 이 요구사항을 구현하는가?"에 결정적으로 답합니다.
@@ -214,7 +214,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">에이전트는 다시 읽지 않고 쿼리합니다</h3>
             <p class="diff-card__desc">
               docs 폴더에서 "무엇이 진행 중인가?"를 찾으려면 파일을 열어야 합니다.
-              SpecScore에서는 <code>specscore feature list</code> 입니다 — 스펙
+              SpecsCore에서는 <code>specscore feature list</code> 입니다 — 스펙
               그래프가 CLI에서 답하므로, 에이전트가 저장소를 다시 읽느라 컨텍스트를
               태우지 않습니다.
             </p>
@@ -249,7 +249,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore를 선택하세요…</h3>
+            <h3 class="when-card__title">SpecsCore를 선택하세요…</h3>
             <ul class="when-card__list">
               <li>AI 에이전트가 스펙으로부터 빌드하는 경우 — 모호함이 틀린 코드가 됩니다.</li>
               <li>여러 에이전트나 사람이 동일한 요구사항에 의존하는 경우.</li>
@@ -268,13 +268,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">이미 가진 스펙을 졸업시키세요.</h2>
         <p class="prose-p">
           백로그를 변환하거나 도구를 바꾸지 않아도 됩니다. 다음 기능을 골라
-          SpecScore 스펙을 작성하고 <code>specscore lint</code>를 실행해 보세요 —
+          SpecsCore 스펙을 작성하고 <code>specscore lint</code>를 실행해 보세요 —
           당신의 티켓이 놓친 것을 잡아내는지 보세요. 구현할 때
           <code>specscore:</code> 어노테이션을 추가하세요. 도움이 됐을 때만 다음
           스프린트로 확장하세요.
         </p>
         <p class="prose-p">
-          Plain Markdown은 진입로입니다. SpecScore는 그것이 졸업해 도달하는 곳입니다.
+          Plain Markdown은 진입로입니다. SpecsCore는 그것이 졸업해 도달하는 곳입니다.
         </p>
       </div>
     </section>

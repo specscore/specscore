@@ -38,12 +38,12 @@ Clarify the existing child-index contract so only the first contiguous Markdown 
 
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
-| Must-be-true | Existing conforming Feature READMEs already place child rows in the Contents table | Run the tightened CLI lint across the SpecScore repositories and inspect any new violations |
+| Must-be-true | Existing conforming Feature READMEs already place child rows in the Contents table | Run the tightened CLI lint across the SpecsCore repositories and inspect any new violations |
 | Should-be-true | A detached child link is always authoring drift rather than deliberate structure | Search current Feature parents for child links outside their Contents tables |
 | Might-be-true | Explicit table-only wording makes third-party validators more consistent | Compare independent parser behavior after publication |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** none
 - **Existing Features affected:** feature

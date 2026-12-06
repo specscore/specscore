@@ -14,11 +14,11 @@ status: Specified
 
 ## Problem Statement
 
-How might we make every SpecScore artifact self-describing (which spec it conforms to) and queryable by third-party tools and databases (current status) without depending on body-markdown parsing?
+How might we make every SpecsCore artifact self-describing (which spec it conforms to) and queryable by third-party tools and databases (current status) without depending on body-markdown parsing?
 
 ## Context
 
-Today's SpecScore artifacts express their conformance to a spec in two split places:
+Today's SpecsCore artifacts express their conformance to a spec in two split places:
 
 - **Format link** lives at the document footer as a free-text line, e.g.
   `*This document follows the https://specscore.md/feature-specification*`.
@@ -43,7 +43,7 @@ Two recent dogfood signals (2026-05-19 session in `specscore/specstudio-skills`)
    needs cheap-to-read frontmatter access. That precedent already exists
    inside the system; it just hasn't been generalized.
 
-Earlier in the same session I argued the opposite — that "SpecScore artifacts
+Earlier in the same session I argued the opposite — that "SpecsCore artifacts
 do not expect frontmatter; status is body-only." This Idea is a change of
 mind. The body form is still canonical (the CLI / lint own it); but a
 mirrored frontmatter copy serves a genuinely different audience (third-party
@@ -51,9 +51,9 @@ queries, indexing, in-database filtering) at near-zero cost.
 
 ## Recommended Direction
 
-Every SpecScore artifact MUST carry two YAML-frontmatter fields:
+Every SpecsCore artifact MUST carry two YAML-frontmatter fields:
 
-- **`format:`** — URL to the SpecScore specification for this artifact type
+- **`format:`** — URL to the SpecsCore specification for this artifact type
   (e.g. `https://specscore.md/feature-specification`,
   `https://specscore.md/idea-specification`,
   `https://specscore.md/plan-specification`,
@@ -102,7 +102,7 @@ time by `specscore feature new` / `specscore idea new` / `specscore task new`
 
 ## MVP Scope
 
-One job: **every artifact across SpecScore-managed repos carries the two frontmatter fields,
+One job: **every artifact across SpecsCore-managed repos carries the two frontmatter fields,
 and `specscore spec lint` enforces them.** Concretely —
 
 1. The `specscore-cli` lint rule set gains:
@@ -119,7 +119,7 @@ and `specscore spec lint` enforces them.** Concretely —
    any failure mid-flight, both are rolled back.
 3. `specscore feature new` / `specscore idea new` / `specscore task new`
    emit the two frontmatter fields in the scaffold.
-4. Existing artifacts across SpecScore-managed repos — at minimum
+4. Existing artifacts across SpecsCore-managed repos — at minimum
    `specscore/specscore`, `specscore/specscore-cli`,
    `specscore/ai-plugin-specscore`, and `specscore/specstudio-skills` —
    are migrated in one commit per repo via a one-shot script: read body
@@ -142,12 +142,12 @@ already there).
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
 | Must-be-true | Frontmatter `status:` can be kept in lockstep with body `**Status:**` via CLI + lint without race conditions in practice | Implement the dual-write inside `change-status`; run a 100-transition stress loop; confirm no drift survives `lint --fix`. |
-| Must-be-true | Third-party tooling (ingitdb, generic indexers, downstream dashboards) materially prefers YAML-frontmatter parsing over Markdown body parsing | Prototype a tiny indexer that ingests a SpecScore-managed repo's artifacts; measure parse time and code complexity with frontmatter-only vs body-parsing. |
+| Must-be-true | Third-party tooling (ingitdb, generic indexers, downstream dashboards) materially prefers YAML-frontmatter parsing over Markdown body parsing | Prototype a tiny indexer that ingests a SpecsCore-managed repo's artifacts; measure parse time and code complexity with frontmatter-only vs body-parsing. |
 | Should-be-true | The canonical `format:` URL for each artifact type is stable enough to bake into every artifact | Check `specscore.md`'s URL history for the four spec endpoints over the last 12 months; require any rename to ship a redirect. |
 | Should-be-true | Migration of existing artifacts can be done by deterministic script without human review per file | Write the migration script; dry-run against `specscore/specscore`; diff for spot-check; require zero non-mechanical edits. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - `artifact-frontmatter` (in `specscore/specscore`) — defines the

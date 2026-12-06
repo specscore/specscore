@@ -14,15 +14,15 @@ status: Specifying
 
 ## Problem Statement
 
-How might we define a canonical domain modelling language for SpecScore that remains Markdown-first, AI-friendly, and independent from downstream feature, API, UI, and test specs?
+How might we define a canonical domain modelling language for SpecsCore that remains Markdown-first, AI-friendly, and independent from downstream feature, API, UI, and test specs?
 
 ## Context
 
-SpecScore needs a reusable domain vocabulary layer. GraphSpec is intended to describe connected domain models, including identity, ownership, lifecycle, relationships, commands, events, constraints, examples, and rationale. The bootstrap should preserve architectural thinking rather than finalize the language too early.
+SpecsCore needs a reusable domain vocabulary layer. GraphSpec is intended to describe connected domain models, including identity, ownership, lifecycle, relationships, commands, events, constraints, examples, and rationale. The bootstrap should preserve architectural thinking rather than finalize the language too early.
 
 ## Recommended Direction
 
-Create a provisional GraphSpec feature under spec/features/graphspec/ with one child feature per initial specification kind. Keep the language Markdown-first with YAML structure, document current decisions and alternatives, use SpecScore's unified cross-repo linking system for distributed graph roots, and use a small Sneat graph example as a modelling stress test.
+Create a provisional GraphSpec feature under spec/features/graphspec/ with one child feature per initial specification kind. Keep the language Markdown-first with YAML structure, document current decisions and alternatives, use SpecsCore's unified cross-repo linking system for distributed graph roots, and use a small Sneat graph example as a modelling stress test.
 
 ## Alternatives Considered
 
@@ -47,10 +47,10 @@ Bootstrap GraphSpec with README files for ModuleSpec, EntitySpec, ValueObjectSpe
 | Must-be-true | Markdown plus YAML can express the first useful version of GraphSpec clearly enough for humans and tools. | Bootstrap the language docs and at least one consumer example, then review readability and parseability. |
 | Should-be-true | First-class relationships improve reviewability more than they increase authoring complexity. | Model Sneat membership and booking-resource relationships both ways during architecture review. |
 | Might-be-true | GraphSpec can later generate TypeSpec, OpenAPI, diagrams, and migrations from the same vocabulary. | Defer generation experiments until the core vocabulary and reference model stabilize. |
-| Must-be-true | GraphSpec can reuse SpecScore's unified cross-repo linking and versioning model. | Define distributed graph examples across module repos before adding any GraphSpec-specific link syntax. |
+| Must-be-true | GraphSpec can reuse SpecsCore's unified cross-repo linking and versioning model. | Define distributed graph examples across module repos before adding any GraphSpec-specific link syntax. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** graphspec, graphspec/entity, graphspec/relationship, graphspec/command, graphspec/event, graphspec/module, graphspec/value-object, graphspec/enum, graphspec/glossary
 - **Existing Features affected:** none

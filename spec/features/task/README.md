@@ -5,14 +5,14 @@ status: Stable
 
 # Feature: Task
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/task?op=request-change) |
 
 **Status:** Stable
 **Source Ideas:** —
 
 ## Summary
 
-A task is the atomic unit of work in SpecScore. It is a leaf node -- actionable work that an agent or human picks up and completes. Tasks live as directories with a `README.md` and carry properties that describe their dependencies, acceptance criteria, status, and artifacts.
+A task is the atomic unit of work in SpecsCore. It is a leaf node -- actionable work that an agent or human picks up and completes. Tasks live as directories with a `README.md` and carry properties that describe their dependencies, acceptance criteria, status, and artifacts.
 
 A task with subtasks is called a **plan** -- this is determined by structure, not declaration. The task concept is the foundation of the unified plan/task model: one recursive concept that spans specification and execution. The typed shape of a single Task is captured in the co-located [task entity](task.entity.md).
 
@@ -24,11 +24,11 @@ A task with subtasks is called a **plan** -- this is determined by structure, no
 
 ## Problem
 
-There is no standard definition of an executable work item in the SpecScore methodology. Plans define the "how" at the planning level, but the atomic unit of execution -- the thing an agent or human actually picks up and completes -- has no formal specification.
+There is no standard definition of an executable work item in the SpecsCore methodology. Plans define the "how" at the planning level, but the atomic unit of execution -- the thing an agent or human actually picks up and completes -- has no formal specification.
 
 Without a formal task definition:
 
-- Execution tools invent their own task models, creating terminology drift between SpecScore and orchestration tools.
+- Execution tools invent their own task models, creating terminology drift between SpecsCore and orchestration tools.
 - There is no shared vocabulary for status, dependencies, or completion criteria at the work-item level.
 - Agents and humans cannot reason about task lifecycle without consulting tool-specific documentation.
 
@@ -172,7 +172,7 @@ Every task document MUST include a `Model` field declaring a capability tier, on
 
 #### REQ: task-model-override
 
-A task MAY additionally declare a `Model override` field carrying an exact, opaque model identifier. When present, the override MUST take precedence over the tier when the runtime selects the concrete model for that task. The override string is opaque to SpecScore — consumers interpret it.
+A task MAY additionally declare a `Model override` field carrying an exact, opaque model identifier. When present, the override MUST take precedence over the tier when the runtime selects the concrete model for that task. The override string is opaque to SpecsCore — consumers interpret it.
 
 ### Task status board format
 

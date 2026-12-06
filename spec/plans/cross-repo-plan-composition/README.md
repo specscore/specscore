@@ -1,17 +1,17 @@
 ---
 format: https://specscore.md/plan-specification
-status: draft
+status: Draft
 ---
 
 # Plan: Cross-Repo Plan Composition (master)
 
-**Status:** draft
+**Status:** Draft
 **Features:**
   - [plan](../../features/plan/README.md)
   - [task](../../features/task/README.md)
   - [feature](../../features/feature/README.md)
 **Source type:** idea
-**Source:** [cross-repo-plan-composition](../../ideas/cross-repo-plan-composition.md)
+**Source:** idea:cross-repo-plan-composition
 **Author:** alexander.trakhimenok
 **Created:** 2026-06-07
 

@@ -13,7 +13,7 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__title">
-        SpecScore: an open, lintable format for AI-readable specs
+        SpecsCore: an open, lintable format for AI-readable specs
       </h1>
       <p class="hero__headline">
         Every ambiguity in your spec<br />is a token your agent burns.
@@ -22,7 +22,7 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
       
       
       <p class="hero__sub">
-        SpecScore is an open, lintable file format for specifications, written in Markdown and YAML (YAML Ain't Markup Language) — like JSON (JavaScript Object Notation) for data — with a command-line interface (CLI) your agents call to query and edit them, like <code>jq</code> for JSON. A spec score is the check on those files: the linter passes or fails a specification when required sections, references or lifecycle status are wrong, and you can run that check in CI (continuous integration), the automated build that runs on every change. SDD (<a href="/spec-driven-development/">spec-driven development</a>) means writing that specification before the code and checking the code against it. <a href="/what-is-specscore/">What a spec score means</a> explains the name; <a href="/articles/lint-specs-in-ci/">how to lint specs in CI</a> shows the check in the build.
+        SpecsCore is an open, lintable file format for specifications, written in Markdown and YAML (YAML Ain't Markup Language) — like JSON (JavaScript Object Notation) for data — with a command-line interface (CLI) your agents call to query and edit them, like <code>jq</code> for JSON. A spec score is the check on those files: the linter passes or fails a specification when required sections, references or lifecycle status are wrong, and you can run that check in CI (continuous integration), the automated build that runs on every change. SDD (<a href="/spec-driven-development/">spec-driven development</a>) means writing that specification before the code and checking the code against it. <a href="/what-is-specscore/">What a spec score means</a> explains the name; <a href="/articles/lint-specs-in-ci/">how to lint specs in CI</a> shows the check in the build.
       </p>
       <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.en}</time></p>
       <p class="hero__stakes">
@@ -39,7 +39,7 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
     <div class="hero__art">
       <figure
         class="hero__illustration"
-        aria-label="A SpecScore specification on cream drafting paper: two requirements pass lint (green checks), one fails (red mark)."
+        aria-label="A SpecsCore specification on cream drafting paper: two requirements pass lint (green checks), one fails (red mark)."
       >
         <Image
           src={heroImage}
@@ -55,8 +55,8 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         poster="/film/specscore-specs-that-pass-en.webp"
         duration="1:38"
         lang="en"
-        title="SpecScore: specs that pass"
-        playLabel="Play the 1:38 film: SpecScore — specs that pass"
+        title="SpecsCore: specs that pass"
+        playLabel="Play the 1:38 film: SpecsCore — specs that pass"
         headingId="hero-film-caption"
         eager
       />

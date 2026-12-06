@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Configurable Ideas Path
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/configurable-ideas-path?op=request-change) |
 **Status:** Approved
 **Source Ideas:** configurable-ideas-path
 
@@ -21,10 +21,10 @@ Resolve each module's ideas directory through repo-config's per-module path_over
 
 ## Problem
 
-The ideas directory is a hardcoded literal across SpecScore. The [idea](../idea/README.md) Feature mandates that every feature-request Idea reside at `spec/ideas/<slug>.md` and rejects any other location; the CLI's `idea` commands, the authoring skills, and studio URL building all assume `spec/ideas/`. This is fine for single-layout repos, but two needs are unmet:
+The ideas directory is a hardcoded literal across SpecsCore. The [idea](../idea/README.md) Feature mandates that every feature-request Idea reside at `spec/ideas/<slug>.md` and rejects any other location; the CLI's `idea` commands, the authoring skills, and studio URL building all assume `spec/ideas/`. This is fine for single-layout repos, but two needs are unmet:
 
 1. **Discoverability** — contributors browse the file tree, not the README; ideas buried under `spec/` are easy to miss, and a top-level `ideas/` (alongside `docs/`) surfaces them.
-2. **Multi-module repos** — a SpecScore repo can declare several [modules](../repo-config/README.md), each of which may want to own its ideas under its own root.
+2. **Multi-module repos** — a SpecsCore repo can declare several [modules](../repo-config/README.md), each of which may want to own its ideas under its own root.
 
 Today there is no seam: even if [repo-config](../repo-config/README.md) carried an override, the readers would ignore it. A *partial* wiring (some readers honor an override, others keep the literal) would split-brain the tree and is worse than a fixed convention. This Feature introduces a single resolution contract so the ideas directory can be overridden per module, opt-in, with the default unchanged.
 

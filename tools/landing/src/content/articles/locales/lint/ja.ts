@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const lint: LintArticleCopy = {
-  metaTitle: 'CIで仕様リンターを使って仕様をリントする | SpecScore',
+  metaTitle: 'CIで仕様リンターを使って仕様をリントする | SpecsCore',
   metaDescription:
-    'SpecScore の仕様リンターで、継続的インテグレーション（CI、continuous integration）の仕様をリントする。specscore spec lint が実際に実行する要件品質の検査、GitHub Actions の例とそのテキスト出力、そして CI/CD で仕様を検証しないツールとの比較。',
+    'SpecsCore の仕様リンターで、継続的インテグレーション（CI、continuous integration）の仕様をリントする。specscore spec lint が実際に実行する要件品質の検査、GitHub Actions の例とそのテキスト出力、そして CI/CD で仕様を検証しないツールとの比較。',
   h1: 'CIで仕様リンターを使って仕様をリントする',
   updated: '最終更新: 2026年11月4日',
   breadcrumb: '記事',
@@ -20,7 +20,7 @@ export const lint: LintArticleCopy = {
     '（CI、continuous integration）は、提案された変更のたびに走る自動検査です。継続的インテグレーションと継続的デリバリー（CI/CD、continuous integration and continuous delivery）は、その検査を実行し、通った変更をリリースできる状態に保つパイプラインです。',
     t('仕様駆動開発', lintHref.sdd),
     '（SDD、spec-driven development）は、コードの前に仕様を書き、仕様を真実の源として扱うやり方です。製品要求文書（PRD、product requirements document）は、問題と範囲を述べる散文です。',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     'では、要件（REQ）は機能の中の名前付き規則で、受け入れ基準（AC、acceptance criterion）は、それらの規則の一つ以上を指す任意の抽象的な条件です。検査は',
     t('コマンドラインインターフェース', lintHref.cli),
     '（CLI、command-line interface）のコマンド ',
@@ -242,7 +242,7 @@ export const lint: LintArticleCopy = {
       t('エージェント型 SDD のリファレンス', lintHref.specKitSdd, 'them'),
       ' は ',
       { c: '/speckit.analyze' },
-      ' を、仕様、プラン、タスクのあいだの不整合の報告であり、ファイルは編集しない、と説明します。実行するのはエージェントの中です。文書のホームは、CI Guard と呼ばれるものを含むコミュニティ拡張も名指しし、それらは準拠のゲートを足します。それは SpecScore の機能 README をリントするコマンドではありません。',
+      ' を、仕様、プラン、タスクのあいだの不整合の報告であり、ファイルは編集しない、と説明します。実行するのはエージェントの中です。文書のホームは、CI Guard と呼ばれるものを含むコミュニティ拡張も名指しし、それらは準拠のゲートを足します。それは SpecsCore の機能 README をリントするコマンドではありません。',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -252,7 +252,7 @@ export const lint: LintArticleCopy = {
       t('CLI リファレンス', lintHref.openSpecCli, 'them'),
       ' に書かれており、OpenSpec の変更と仕様の構造を検査し、検証が失敗すると非ゼロで終わります。リファレンスには、CI ジョブが実行できるシェルの断片もあります。その検査は OpenSpec の形であり、',
       { c: '### AC:' },
-      ' 見出しや SpecScore のインデックスではありません。',
+      ' 見出しや SpecsCore のインデックスではありません。',
     ],
     [
       t('Kiroの機能仕様のページ', lintHref.kiroSpecs, 'them'),
@@ -268,7 +268,7 @@ export const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' の README は、',
       { c: 'task-master parse-prd' },
-      ' で PRD をタスクへ解析することを説明します。その PRD のリンターは説明していません。PRD は、なお SpecScore の機能への入力になり得ます。そのとき機能のファイルを検査するのが ',
+      ' で PRD をタスクへ解析することを説明します。その PRD のリンターは説明していません。PRD は、なお SpecsCore の機能への入力になり得ます。そのとき機能のファイルを検査するのが ',
       { c: 'specscore spec lint' },
       ' です。',
     ],
@@ -280,7 +280,7 @@ export const lint: LintArticleCopy = {
       a: [
         '仕様リンターは仕様のファイルを読み、構造上の違反を報告します。',
         { c: 'specscore spec lint' },
-        ' は、SpecScore のツリーに対するそのコマンドです。選んだ深刻度で何も見つからなければ終了コード 0、違反が見つかれば 1 です。',
+        ' は、SpecsCore のツリーに対するそのコマンドです。選んだ深刻度で何も見つからなければ終了コード 0、違反が見つかれば 1 です。',
       ],
     },
     {
@@ -326,7 +326,7 @@ export const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' は CI ジョブを失敗させることができ、検査するのは OpenSpec 自身の変更構造です。Spec Kit の ',
         { c: '/speckit.analyze' },
-        ' はエージェントのセッションで実行されます。Kiro の Analyze Requirements は Kiro の中で実行されます。BMAD Method と Task Master の README は、CI 向けの形式リンターを記載していません。SpecScore の dogfood ワークフローは、SpecScore のツリーに対して ',
+        ' はエージェントのセッションで実行されます。Kiro の Analyze Requirements は Kiro の中で実行されます。BMAD Method と Task Master の README は、CI 向けの形式リンターを記載していません。SpecsCore の dogfood ワークフローは、SpecsCore のツリーに対して ',
         { c: 'specscore spec lint' },
         ' を実行します。',
       ],
@@ -347,7 +347,7 @@ export const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'SpecScore が検証するもの',
+    validators: 'SpecsCore が検証するもの',
     acceptanceArticle: 'AIエージェントが検証できる受け入れ基準の書き方',
     earsArticle: 'EARS記法とは：要件の書き方と例',
     specKitDocs: 'GitHub Spec Kit の文書（ページの日付 2026年9月28日）',
@@ -366,7 +366,7 @@ export const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: 'AIエージェントが検証できる受け入れ基準の書き方' },
     { href: lintHref.earsArticle, label: 'EARS記法とは：要件の書き方と例' },
-    { href: lintHref.validators, label: 'SpecScore が検証するもの' },
+    { href: lintHref.validators, label: 'SpecsCore が検証するもの' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: 'CLI をインストール' },
     { href: lintHref.sdd, label: '仕様駆動開発' },

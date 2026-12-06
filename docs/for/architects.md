@@ -1,6 +1,6 @@
-# SpecScore for Architects
+# SpecsCore for Architects
 
-SpecScore gives architects a structured specification format that captures technical requirements alongside business context.
+SpecsCore gives architects a structured specification format that captures technical requirements alongside business context.
 
 - **Feature specifications** — detailed enough to inform architectural decisions
 - **Plans** — validate that implementation approach aligns with system design

@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Управління специфікаціями в git | SpecScore',
+  metaTitle: 'Управління специфікаціями в git | SpecsCore',
   metaDescription:
     'Управління специфікаціями: що це, як керувати специфікаціями в git і які інструменти їх зберігають, версіонують і перевіряють.',
   h1: 'Управління специфікаціями в git',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       ' (EARS) — шаблон речення для вимоги. ',
       t('Інтерфейс командного рядка', manageHref.cli),
       ' (CLI, command-line interface) — програма, яку запускають у терміналі. ',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' — відкритий формат файлів для цих специфікацій.',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('Безперервна інтеграція', manageHref.validators),
     ' (CI, continuous integration) — автоматична перевірка кожної запропонованої зміни. Документ вимог до продукту (PRD, product requirements document) — проза, яка формулює проблему і межі; ',
     t('шаблон PRD у Markdown', manageHref.templateArticle),
-    ' — це один файл функції SpecScore такої форми. ',
+    ' — це один файл функції SpecsCore такої форми. ',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     ' (EARS) — шаблон речення для вимоги. У ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ' вимога (REQ) — іменоване правило всередині функції, а ',
     t('критерій приймання', manageHref.acceptanceArticle),
     ' (AC, acceptance criterion) — необов’язкова абстрактна умова, яка вказує на одне або кілька таких правил. Перевірка — це команда ',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       'Управління специфікаціями — це практика написати специфікацію, зберігати її там, де команда її знайде, версіонувати кожну зміну, рецензувати цю зміну і тримати документ актуальним. Та сама робота і для кількох специфікацій.',
     ],
     [
-      'У репозиторії git специфікація — це файл, версія — це коміт, рецензія — це pull request, а безперервна інтеграція може перевірити, що файл досі відповідає формату. SpecScore робить цю перевірку командою ', { c: 'specscore spec lint' }, '. Кроки нижче показують, як це влаштувати.',
+      'У репозиторії git специфікація — це файл, версія — це коміт, рецензія — це pull request, а безперервна інтеграція може перевірити, що файл досі відповідає формату. SpecsCore робить цю перевірку командою ', { c: 'specscore spec lint' }, '. Кроки нижче показують, як це влаштувати.',
     ],
   ],
-  howTitle: 'Як керувати специфікаціями в репозиторії за допомогою SpecScore',
+  howTitle: 'Як керувати специфікаціями в репозиторії за допомогою SpecsCore',
   how: [
     [
       'Ці кроки використовують команди з ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: ['Каталог під ', { c: 'openspec/changes/' }, ' із ', { c: 'proposal.md' }, ', каталогом ', { c: 'specs/' }, ', ', { c: 'design.md' }, ' і ', { c: 'tasks.md' }, '. README, прочитаний 30 жовтня 2026 року, показує ', { c: 'openspec/changes/add-dark-mode/' }, '.'],
       version: ['Ці файли, якщо ви їх комітите.'],
       review: ['Pull request, якщо файли в репозиторії.'],
-      check: [{ c: 'openspec validate' }, ' перевіряє зміни і spec на структурні проблеми і може завершитися ненульовим кодом, зокрема зі скрипта CI. Ця перевірка — форма OpenSpec, а не заголовок ', { c: '### AC:' }, ' SpecScore.'],
+      check: [{ c: 'openspec validate' }, ' перевіряє зміни і spec на структурні проблеми і може завершитися ненульовим кодом, зокрема зі скрипта CI. Ця перевірка — форма OpenSpec, а не заголовок ', { c: '### AC:' }, ' SpecsCore.'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Порівняння', manageHref.vsKiro), '. ', t('Альтернативи', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['Сайт каже, що забезпечує ці вимоги при кожній зміні, всередині продукту.'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('Формат', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('Формат', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: ['Markdown під ', { c: 'spec/' }, ', плюс ', { c: 'specscore.yaml' }, '.'],
-      version: ['Коміт git плюс рядок статусу на документі. SpecScore не додає другий номер версії у функції.'],
+      version: ['Коміт git плюс рядок статусу на документі. SpecsCore не додає другий номер версії у функції.'],
       review: ['Diff pull request. Лінтер не записує, що людина погодилася з прозою.'],
       check: [{ c: 'dogfood.yml' }, ' запускає ', { c: 'specscore spec lint' }, ' на pull request і при push у main.'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: 'Версіонування специфікацій',
   version: [
     [
-      'Версіонування специфікацій, для файлів, які закомічено в git, — це історія commit цих файлів. SpecScore не додає другий номер версії до функції. Ревізія, на яку дивиться рецензент, — це commit на гілці. Рядок статусу в документі каже, де ця функція перебуває у своєму життєвому циклі, а це інший факт, ніж хеш git.',
+      'Версіонування специфікацій, для файлів, які закомічено в git, — це історія commit цих файлів. SpecsCore не додає другий номер версії до функції. Ревізія, на яку дивиться рецензент, — це commit на гілці. Рядок статусу в документі каже, де ця функція перебуває у своєму життєвому циклі, а це інший факт, ніж хеш git.',
     ],
     [
       'Сама ',
@@ -421,7 +421,7 @@ export const manage: ManageArticleCopy = {
       { c: 'tasks.md' },
       '. Він повідомляє про конфлікти, прогалини й неоднозначності, ніколи не редагує файли, і його запускають в агенті до реалізації. Список команд тієї самої сторінки не описує job CI, який виконує ',
       { c: 'specscore spec lint' },
-      ' проти дерева SpecScore.',
+      ' проти дерева SpecsCore.',
     ],
     [
       t('OpenSpec', manageHref.openSpecRepo, 'them'),
@@ -429,7 +429,7 @@ export const manage: ManageArticleCopy = {
       { c: 'openspec/changes/' },
       '. ',
       t('openspec validate', manageHref.openSpecCli, 'them'),
-      ' перевіряє зміни і специфікації на структурні проблеми. Довідник каже, що код виходу 0 означає, що кожен перевірений елемент пройшов, а код виходу 1 означає, що елемент не пройшов, запит звіту недійсний, конфігурацію не можна прочитати або запуск не вдався. Ця перевірка — форма OpenSpec, включно з його блоками вимоги і сценарію, а не заголовок SpecScore ',
+      ' перевіряє зміни і специфікації на структурні проблеми. Довідник каже, що код виходу 0 означає, що кожен перевірений елемент пройшов, а код виходу 1 означає, що елемент не пройшов, запит звіту недійсний, конфігурацію не можна прочитати або запуск не вдався. Ця перевірка — форма OpenSpec, включно з його блоками вимоги і сценарію, а не заголовок SpecsCore ',
       { c: '### AC:' },
       '. В іншій команді, ',
       { c: 'openspec status' },
@@ -445,7 +445,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Що таке управління специфікаціями?',
       a: [
-        'Управління специфікаціями — це зберігання специфікації програмного забезпечення, запис кожної зміни, рецензія цієї зміни і те, що специфікацію тримають актуальною. У SpecScore файли — це Markdown у репозиторії git, а ',
+        'Управління специфікаціями — це зберігання специфікації програмного забезпечення, запис кожної зміни, рецензія цієї зміни і те, що специфікацію тримають актуальною. У SpecsCore файли — це Markdown у репозиторії git, а ',
         { c: 'specscore spec lint' },
         ' — структурна перевірка, яку job CI може провалити.',
       ],
@@ -499,7 +499,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Які інструменти використовують для управління специфікаціями?',
       a: [
-        'Використовують документи і вікі, інструменти управління вимогами та інструменти розробки за специфікаціями. Серед інструментів, чиї публічні сторінки прочитав цей сайт, GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI і CodeSpeak зберігають або накидають специфікації так, як описує таблиця. SpecScore зберігає їх як Markdown у репозиторії git і перевіряє їх через ',
+        'Використовують документи і вікі, інструменти управління вимогами та інструменти розробки за специфікаціями. Серед інструментів, чиї публічні сторінки прочитав цей сайт, GitHub Spec Kit, OpenSpec, Kiro, Tessl, BMAD Method, Task Master AI і CodeSpeak зберігають або накидають специфікації так, як описує таблиця. SpecsCore зберігає їх як Markdown у репозиторії git і перевіряє їх через ',
         { c: 'specscore spec lint' },
         '. Таблиця вище. ',
         t('огляд інструментів', manageHref.tools),
@@ -523,7 +523,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — каталог правил lint',
     lintRules55: 'specscore-cli v0.55.1 — каталог правил lint',
     dogfood: 'specscore/specscore — dogfood.yml (CLI v0.39.1)',
-    validators: 'Що перевіряє SpecScore',
+    validators: 'Що перевіряє SpecsCore',
     lintArticle: 'Лінтувати специфікації в CI лінтером специфікацій',
     earsArticle: 'Синтаксис вимог EARS з поясненням і прикладами',
     acceptanceArticle: 'Як писати критерії приймання, які перевірить ШІ-агент',
@@ -555,7 +555,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: 'Специфікація функції' },
     { href: manageHref.plan, label: 'Специфікація плану' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'Що перевіряє SpecScore' },
+    { href: manageHref.validators, label: 'Що перевіряє SpecsCore' },
   ],
   ctaTitle: 'Тримайте специфікацію в репозиторії.',
   ctaInstall: 'Встановити CLI',

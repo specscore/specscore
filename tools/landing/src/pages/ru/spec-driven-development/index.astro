@@ -1,7 +1,7 @@
 ---
 // /ru/spec-driven-development/ — pillar page (Russian).
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 // Design: docs/superpowers/specs/2026-05-29-spec-driven-development-pillar-page-design.md
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,8 +22,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/ru/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: 'Разработка по спецификациям',
@@ -72,12 +72,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "Что такое SpecScore?",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScore — открытый, линтуемый файловый формат для спецификаций на Markdown и YAML, с интерфейсом командной строки (CLI), который запрашивает, правит и линтует эти файлы. Формат лежит в публичном репозитории specscore/specscore (https://github.com/specscore/specscore)." },
+          name: "Что такое SpecsCore?",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCore — открытый, линтуемый файловый формат для спецификаций на Markdown и YAML, с интерфейсом командной строки (CLI), который запрашивает, правит и линтует эти файлы. Формат лежит в публичном репозитории specscore/specscore (https://github.com/specscore/specscore)." },
         },
         {
           '@type': 'Question',
-          name: "Под какой лицензией SpecScore?",
+          name: "Под какой лицензией SpecsCore?",
           acceptedAnswer: { '@type': 'Answer', text: "Спецификация и документация в публичном репозитории specscore/specscore (https://github.com/specscore/specscore) — CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE). Эталонный интерфейс командной строки (CLI) в specscore/specscore-cli (https://github.com/specscore/specscore-cli) — Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE)." },
         },
         {
@@ -95,7 +95,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/ru/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/ru/' },
         { '@type': 'ListItem', position: 2, name: "Разработка по спецификациям с помощью ИИ-агентов", item: 'https://specscore.md/ru/spec-driven-development/' },
       ],
     },
@@ -105,7 +105,7 @@ const ld = {
 
 <BaseLayout
   lang="ru"
-  title="Разработка по спецификациям с помощью ИИ-агентов — полное руководство | SpecScore"
+  title="Разработка по спецификациям с помощью ИИ-агентов — полное руководство | SpecsCore"
   description="Разработка по спецификациям означает написание проверяемой спецификации до кода, чтобы ИИ-агенты строили то, что нужно. Что это такое, как работает и чем отличается от TDD и программирования только по промптам."
   canonical="https://specscore.md/ru/spec-driven-development/"
   markdownHref="/ru/spec-driven-development.md"
@@ -122,7 +122,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">Разработка по спецификациям с помощью ИИ-агентов</h1>
         <p class="sdd-hero__lede">
-          SpecScore — открытый, линтуемый файловый формат для спецификаций, записанный в Markdown и YAML (YAML Ain't Markup Language), с интерфейсом командной строки (CLI), который их проверяет.           <strong>Разработка по спецификациям (SDD) — это практика, при которой написанная и проверяемая
+          SpecsCore — открытый, линтуемый файловый формат для спецификаций, записанный в Markdown и YAML (YAML Ain't Markup Language), с интерфейсом командной строки (CLI), который их проверяет.           <strong>Разработка по спецификациям (SDD) — это практика, при которой написанная и проверяемая
           спецификация — требования и критерии приёмки — является источником истины, по которому
           код строится и относительно которого проверяется.</strong> Вместо того чтобы идти напрямую от
           промпта или тикета к коду, вы сначала договариваетесь о том, что должно делать ПО, а затем
@@ -237,7 +237,7 @@ const ld = {
           </table>
         </div>
         <p>
-          Подробное сравнение SpecScore с другими инструментами для спецификаций смотрите на
+          Подробное сравнение SpecsCore с другими инструментами для спецификаций смотрите на
           <a href="/ru/vs/">страницах сравнения</a>.
         </p>
         <p>
@@ -284,7 +284,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">Разработка по спецификациям с ИИ-агентами на практике</h2>
@@ -294,7 +294,7 @@ const ld = {
           читать, писать и валидировать</strong> эти спецификации.
         </p>
         <p>
-          <strong>SpecScore</strong> — это одна из реализаций именно этого. Это открытый формат
+          <strong>SpecsCore</strong> — это одна из реализаций именно этого. Это открытый формат
           Markdown + YAML для фич, требований и критериев приёмки — простые файлы
           в вашем репозитории — в паре с CLI, который ваши агенты вызывают, чтобы запрашивать,
           редактировать и линтить их. Поскольку структура машиночитаема, агент может
@@ -330,12 +330,12 @@ const ld = {
           <p class="sdd-faq__a">Когда спецификация машиночитаема, агент запрашивает из неё требования и критерии приёмки, относящиеся к текущей задаче, вместо того чтобы загружать весь кодбейс, а затем сверяет свой результат с этими критериями — защита от правдоподобного, но неверного кода.</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Что такое SpecScore?</p>
-          <p class="sdd-faq__a">SpecScore — открытый, линтуемый файловый формат для спецификаций на Markdown и YAML, с интерфейсом командной строки (CLI), который запрашивает, правит и линтует эти файлы. Формат лежит в публичном репозитории <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
+          <p class="sdd-faq__q">Что такое SpecsCore?</p>
+          <p class="sdd-faq__a">SpecsCore — открытый, линтуемый файловый формат для спецификаций на Markdown и YAML, с интерфейсом командной строки (CLI), который запрашивает, правит и линтует эти файлы. Формат лежит в публичном репозитории <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Под какой лицензией SpecScore?</p>
+          <p class="sdd-faq__q">Под какой лицензией SpecsCore?</p>
           <p class="sdd-faq__a">Спецификация и документация в публичном репозитории <a href="https://github.com/specscore/specscore">specscore/specscore</a> — <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a>. Эталонный интерфейс командной строки (CLI) в <a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> — <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a>.</p>
         </div>
 
@@ -356,7 +356,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">Начните разработку по спецификациям со своим ИИ-агентом</h2>
-      <p>SpecScore даёт вашему агенту открытый формат спецификаций и CLI, чтобы их запрашивать и линтить.</p>
+      <p>SpecsCore даёт вашему агенту открытый формат спецификаций и CLI, чтобы их запрашивать и линтить.</p>
       <div class="sdd-cta__buttons">
         <a href="/ru/ai/" class="btn btn--primary">Получить AI-скилы для вашего агента</a>
         <a href="/ru/cli/" class="btn btn--secondary">Установить CLI</a>

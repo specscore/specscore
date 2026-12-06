@@ -1,6 +1,6 @@
-# Le tecnologie dietro SpecScore
+# Le tecnologie dietro SpecsCore
 
-Uno stack tecnologico è l’insieme degli strumenti usati per costruire e gestire un prodotto. SpecScore è un formato aperto Markdown e YAML per le specifiche software; questo sito le rende leggibili da persone e strumenti.
+Uno stack tecnologico è l’insieme degli strumenti usati per costruire e gestire un prodotto. SpecsCore è un formato aperto Markdown e YAML per le specifiche software; questo sito le rende leggibili da persone e strumenti.
 
 ## Questo sito
 
@@ -8,11 +8,11 @@ Un piccolo generatore Node.js produce la documentazione in HTML e una copia Mark
 
 ## Il prodotto
 
-Il [formato SpecScore](https://github.com/specscore/specscore) conserva funzionalità, requisiti, piani e criteri di accettazione come file versionati; specifica e documentazione usano [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI di riferimento](https://github.com/specscore/specscore-cli), separata, controlla e naviga quei file con licenza [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+Il [formato SpecsCore](https://github.com/specscore/specscore) conserva funzionalità, requisiti, piani e criteri di accettazione come file versionati; specifica e documentazione usano [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI di riferimento](https://github.com/specscore/specscore-cli), separata, controlla e naviga quei file con licenza [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## I nostri strumenti qui
 
-Usiamo la CLI SpecScore per controllare l’albero delle specifiche di questo repository. Il generatore del sito serve lo stesso Markdown come HTML e come file originale, utile sia ai lettori sia agli agenti.
+Usiamo la CLI SpecsCore per controllare l’albero delle specifiche di questo repository. Il generatore del sito serve lo stesso Markdown come HTML e come file originale, utile sia ai lettori sia agli agenti.
 
 ## Progetti correlati
 

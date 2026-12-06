@@ -1,5 +1,5 @@
 ---
-// /uk/vs/datarim/ — SpecScore vs Datarim comparison (uk).
+// /uk/vs/datarim/ — SpecsCore vs Datarim comparison (uk).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterUk from '../../../../components/SiteFooterUk.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="uk"
-  title="SpecScore vs Datarim — Чесне порівняння."
-  description="Фактичне порівняння SpecScore та Datarim: набір робочих процесів для Claude Code проти відкритого, портативного формату специфікацій. Різні рівні — і вони можуть поєднуватися."
+  title="SpecsCore vs Datarim — Чесне порівняння."
+  description="Фактичне порівняння SpecsCore та Datarim: набір робочих процесів для Claude Code проти відкритого, портативного формату специфікацій. Різні рівні — і вони можуть поєднуватися."
   canonical="https://specscore.md/uk/vs/datarim/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/uk/vs/" class="xref">Порівняння</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Різні рівні. Datarim — це виразний <strong>набір робочих процесів</strong> для
           Claude Code — слеш-команди, що ведуть проєкт від вимог до завершення.
-          SpecScore — це <strong>відкритий формат</strong>, у якому пишуться специфікації,
+          SpecsCore — це <strong>відкритий формат</strong>, у якому пишуться специфікації,
           плюс CLI для лінтингу, запитів та простежування. Робочий процес може орієнтуватися на нього.
         </p>
       </div>
@@ -39,7 +39,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Обидва привносять структуровану методологію в розробку за допомогою ШІ.</li>
           <li>Обидва мають відкритий вихідний код під ліцензією MIT.</li>
-          <li>Обидва працюють усередині Claude Code — Datarim як команди, SpecScore через SpecStudio Skills.</li>
+          <li>Обидва працюють усередині Claude Code — Datarim як команди, SpecsCore через SpecStudio Skills.</li>
           <li>Обидва зберігають свій стан як Markdown у репозиторії, з контролем версій.</li>
         </ul>
       </div>
@@ -93,12 +93,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Порівняння функцій SpecScore та Datarim">
+          <table class="compare-table" aria-label="Порівняння функцій SpecsCore та Datarim">
             <thead>
               <tr>
                 <th scope="col">Можливість</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -163,19 +163,19 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Що додає SpecScore.</h2>
+        <h2 id="further-title" class="section-title">Що додає SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Результат переживає робочий процес</h3>
             <p class="diff-card__desc">
               Стан Datarim живе у власному беклозі та формі <code>CLAUDE.md</code> —
-              цінний, поки ви запускаєте Datarim. Специфікації SpecScore — це портативний
+              цінний, поки ви запускаєте Datarim. Специфікації SpecsCore — це портативний
               формат, який залишається читабельним, лінтованим та доступним для запитів
-              узагалі без жодного встановленого інструментарію SpecScore. Робочий процес
+              узагалі без жодного встановленого інструментарію SpecsCore. Робочий процес
               може змінитися; специфікації йдуть з вами.
             </p>
           </div>
@@ -184,7 +184,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Специфікації можна лінтувати</h3>
             <p class="diff-card__desc">
               Робочий процес скеровує авторство, але не контролює результат. <code>lint</code>
-              у SpecScore перевіряє, що кожна вимога має критерії приймання,
+              у SpecsCore перевіряє, що кожна вимога має критерії приймання,
               перехресні посилання розв'язуються, а переходи статусів коректні.
             </p>
             <div class="diff-card__example">
@@ -197,7 +197,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Код простежується назад до специфікацій</h3>
             <p class="diff-card__desc">
-              SpecScore додає джерельні анотації <code>specscore:</code> та
+              SpecsCore додає джерельні анотації <code>specscore:</code> та
               трейлери комітів <code>Verifies:</code> — <code>specscore code refs</code>
               детерміновано відповідає «який код реалізує цю вимогу?»,
               незалежно від робочого процесу, що створив специфікацію.
@@ -207,7 +207,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Не прив'язаний до одного агента</h3>
             <p class="diff-card__desc">
-              Datarim створений для Claude Code. SpecScore — це формат, який може читати
+              Datarim створений для Claude Code. SpecsCore — це формат, який може читати
               будь-який агент, та один Go-бінарник, який може запустити будь-який CI — без
               Claude Code, без встановлення в <code>~/.claude/</code>.
             </p>
@@ -232,7 +232,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Використовуйте SpecScore, коли…</h3>
+            <h3 class="when-card__title">Використовуйте SpecsCore, коли…</h3>
             <ul class="when-card__list">
               <li>Вам потрібні специфікації, що переживають будь-який окремий робочий процес чи інструмент.</li>
               <li>Вам потрібні лінт, ідентифікатори, життєвий цикл та простежуваність коду до специфікацій.</li>
@@ -251,13 +251,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Два набори робочих процесів, один відкритий формат.</h2>
         <p class="prose-p">
           Datarim та SpecStudio Skills — обидва виразні робочі процеси поверх Claude
-          Code. SpecScore — це відкритий формат під ними — артефакт, який робочий процес
+          Code. SpecsCore — це відкритий формат під ними — артефакт, який робочий процес
           може створити, щоб специфікації залишалися портативними, лінтованими та
-          простежуваними після завершення конвеєра. Datarim, що видає SpecScore, зберіг
+          простежуваними після завершення конвеєра. Datarim, що видає SpecsCore, зберіг
           би свій UX і отримав би довговічний результат.
         </p>
         <p class="prose-p">
-          Виберіть Datarim для конвеєра. Використовуйте SpecScore для артефакту, який він залишає по собі.
+          Виберіть Datarim для конвеєра. Використовуйте SpecsCore для артефакту, який він залишає по собі.
         </p>
       </div>
     </section>

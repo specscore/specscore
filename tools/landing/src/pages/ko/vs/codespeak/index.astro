@@ -1,5 +1,5 @@
 ---
-// /ko/vs/codespeak/ — SpecScore vs CodeSpeak comparison (ko).
+// /ko/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (ko).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterKo from '../../../../components/SiteFooterKo.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ko"
-  title="SpecScore vs CodeSpeak — 솔직한 비교."
-  description="SpecScore와 CodeSpeak의 사실 기반 나란히 비교: 소스로서의 스펙 vs 계약으로서의 스펙, 코드 생성, 이식성, linting, 추적성."
+  title="SpecsCore vs CodeSpeak — 솔직한 비교."
+  description="SpecsCore와 CodeSpeak의 사실 기반 나란히 비교: 소스로서의 스펙 vs 계약으로서의 스펙, 코드 생성, 이식성, linting, 추적성."
   canonical="https://specscore.md/ko/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ko/vs/" class="xref">비교</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           "스펙은 무엇을 위한 것인가"에 대한 두 가지 답. CodeSpeak은 스펙을
           <strong>소스 코드</strong>로 취급합니다 — LLM이 그것을 컴파일하고, 당신은
-          코드 대신 스펙을 유지합니다. SpecScore는 스펙을 <strong>지속적이고 개방적인
+          코드 대신 스펙을 유지합니다. SpecsCore는 스펙을 <strong>지속적이고 개방적인
           계약</strong>으로 취급합니다 — 당신은 코드를 그대로 유지하고, 어떤
           에이전트든(또는 아무것도 없이) 그것을 읽고, lint하고, 추적할 수 있습니다.
         </p>
@@ -93,12 +93,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs CodeSpeak 기능 비교">
+          <table class="compare-table" aria-label="SpecsCore vs CodeSpeak 기능 비교">
             <thead>
               <tr>
                 <th scope="col">기능</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -163,17 +163,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore가 다른 부분.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore가 다른 부분.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">당신은 코드를 그대로 유지합니다</h3>
             <p class="diff-card__desc">
               CodeSpeak은 구현을 생성하고 재생성합니다; 코드는 산출물이지 자산이
-              아닙니다. SpecScore는 코드를 있어야 할 곳에 둡니다 — 당신의 손에,
+              아닙니다. SpecsCore는 코드를 있어야 할 곳에 둡니다 — 당신의 손에,
               당신의 언어로, 한 줄 한 줄 리뷰 가능하게요. 스펙은 코드를 가져가지 않고
               명확성과 추적성을 더합니다.
             </p>
@@ -183,8 +183,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">당신의 스펙은 이식 가능합니다</h3>
             <p class="diff-card__desc">
               CodeSpeak 스펙은 CodeSpeak이 그것을 컴파일하기 때문에 가치가 있습니다.
-              SpecScore 스펙은 그 자체로 가치가 있습니다 — 어떤 에이전트든 읽을 수
-              있는 잘 구조화된 Markdown이며, SpecScore 툴이 전혀 설치되지 않아도
+              SpecsCore 스펙은 그 자체로 가치가 있습니다 — 어떤 에이전트든 읽을 수
+              있는 잘 구조화된 Markdown이며, SpecsCore 툴이 전혀 설치되지 않아도
               유용합니다. 어떤 도구로든, 또는 아무것도 없이 도입하세요. 언제든 떠나세요.
             </p>
           </div>
@@ -193,7 +193,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">모호함은 비용이 되기 전에 잡힙니다</h3>
             <p class="diff-card__desc">
               LLM 컴파일러에서는 모호한 스펙이 빌드 시점에 틀린 코드가 됩니다.
-              SpecScore의 <code>lint</code>는 에이전트가 행동하기 <em>전에</em>
+              SpecsCore의 <code>lint</code>는 에이전트가 행동하기 <em>전에</em>
               막연한 동사, 누락된 인수 기준, 끊어진 참조를 드러냅니다.
             </p>
             <div class="diff-card__example">
@@ -207,7 +207,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">결정성과 추적성</h3>
             <p class="diff-card__desc">
               "어떤 코드가 이것을 구현하는가?"에 대한 CodeSpeak의 답은 "전부,
-              재생성됨"입니다. SpecScore의 답은 특정 파일과 라인입니다 —
+              재생성됨"입니다. SpecsCore의 답은 특정 파일과 라인입니다 —
               <code>specscore code refs</code>와 <code>Verifies:</code> 커밋
               트레일러를 통해 — 결정적이고, 감사 가능하며, diff 가능합니다.
             </p>
@@ -216,7 +216,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">구조화된 아티팩트 그래프</h3>
             <p class="diff-card__desc">
-              CodeSpeak의 단위는 산문으로 된 스펙 파일입니다. SpecScore는 타입이
+              CodeSpeak의 단위는 산문으로 된 스펙 파일입니다. SpecsCore는 타입이
               지정된 계층 구조를 가집니다 — 아이디어가 기능으로 승격되고, 기능은
               ID가 있는 요구사항과 인수 기준을 담고, 플랜은 인수 기준을 참조하고,
               태스크는 플랜을 참조합니다 — 모두 기계로 탐색 가능합니다.
@@ -226,7 +226,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">빌드 경로에 벤더 없음</h3>
             <p class="diff-card__desc">
-              SpecScore는 단일 Go 바이너리입니다. Lint는 CI와 pre-commit 훅에서
+              SpecsCore는 단일 Go 바이너리입니다. Lint는 CI와 pre-commit 훅에서
               실행되며, 계정도, 서비스 호출도, 빌드 중 LLM 왕복도 없습니다.
             </p>
           </div>
@@ -250,7 +250,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore를 사용하세요…</h3>
+            <h3 class="when-card__title">SpecsCore를 사용하세요…</h3>
             <ul class="when-card__list">
               <li>어떤 단일 도구보다 오래 살아남는 스펙을 원하는 경우 — 구조상 이식 가능.</li>
               <li>코드를 당신의 언어로, 리뷰 가능하고 소유한 상태로 유지하고 싶은 경우.</li>
@@ -269,7 +269,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">두 가지 다른 베팅.</h2>
         <p class="prose-p">
           CodeSpeak은 컴파일러에 대한 베팅입니다: 스펙을 건네면, 코드를 생성하고
-          재생성하리라 믿는 것이죠. SpecScore는 형식에 대한 베팅입니다: 스펙을
+          재생성하리라 믿는 것이죠. SpecsCore는 형식에 대한 베팅입니다: 스펙을
           개방적이고 이식 가능하게 유지하고, 코드를 당신의 것으로 유지하며, 어떤
           에이전트든 그것을 대상으로 작업하게 합니다.
         </p>

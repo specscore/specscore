@@ -11,8 +11,8 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
 
 <BaseLayout
   lang="zh-CN"
-  title="FAQ — SpecScore"
-  description="对评审者真正提出的问题给出诚实回答：SpecScore 与 spec-kit 的区别、为什么在技能之外还要有 CLI、“Score”是什么意思、token 节省的数据从哪里来。"
+  title="FAQ — SpecsCore"
+  description="对评审者真正提出的问题给出诚实回答：SpecsCore 与 spec-kit 的区别、为什么在技能之外还要有 CLI、“Score”是什么意思、token 节省的数据从哪里来。"
   canonical="https://specscore.md/zh-cn/faq/"
 >
   <SiteHeader />
@@ -35,19 +35,19 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
 
         <article class="faq-item">
           <h2 id="vs-spec-kit" class="faq-item__q">
-            SpecScore 和 spec-kit 有什么区别？
+            SpecsCore 和 spec-kit 有什么区别？
           </h2>
           <div class="faq-item__a">
             <p>
               <strong>spec-kit 是一种方法论——写规格说明的流程。</strong>
-              SpecScore 是你所写规格说明的<strong>存储格式</strong>，外加
+              SpecsCore 是你所写规格说明的<strong>存储格式</strong>，外加
               一个用于查询和编辑的 CLI。两者可以组合：spec-kit 能产生
-              SpecScore 文件，一个以 SpecScore 格式输出的 spec-kit 扩展
+              SpecsCore 文件，一个以 SpecsCore 格式输出的 spec-kit 扩展
               正在开发中。
             </p>
             <p>
               需要流程时选 spec-kit。需要 AI 代理无需读取仓库中每个文件
-              就能进行 lint、查询和变更的规格说明时，选 SpecScore。
+              就能进行 lint、查询和变更的规格说明时，选 SpecsCore。
               两者都要的时候，就都用。
             </p>
           </div>
@@ -63,7 +63,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
               plan → implement 的技能库。差异在机制上，不在理念上。
             </p>
             <p>
-              <strong>SpecStudio Skills 以 SpecScore 格式
+              <strong>SpecStudio Skills 以 SpecsCore 格式
               （定义好的 Markdown + YAML 结构）写出产物</strong>，并通过
               <code>specscore</code> CLI 完成查询、lint 和状态变更。
               Superpowers 和 agent-skills 主要通过技能文本直接读写文件。
@@ -100,7 +100,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
 
         <article class="faq-item">
           <h2 id="naming" class="faq-item__q">
-            为什么叫"SpecScore"——它在给什么打分？
+            为什么叫"SpecsCore"——它在给什么打分？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -108,7 +108,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
             </p>
             <p>
               <strong>Partitura（总谱）。</strong>一份结构化的需求总谱——
-              就像乐谱组织声部、声线和时序那样。打开一棵 SpecScore 树，
+              就像乐谱组织声部、声线和时序那样。打开一棵 SpecsCore 树，
               你应该能像指挥读总谱那样去读它：层级、声部、引用，一目了然。
             </p>
             <p>
@@ -133,7 +133,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
             <p>
               实测的并排对比正在进行中，会在 Habr 文章前发布——同一项任务
               （"我接下来该做什么？"）跑两次：一次是普通代理读文档，
-              一次是同一个代理调用 SpecScore CLI。两边都给出 token 计数
+              一次是同一个代理调用 SpecsCore CLI。两边都给出 token 计数
               和响应时间。
             </p>
             <p>
@@ -147,7 +147,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
 
                 <article class="faq-item">
           <h2 id="licence" class="faq-item__q">
-            SpecScore 使用什么许可？
+            SpecsCore 使用什么许可？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -158,7 +158,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
 
         <article class="faq-item">
           <h2 id="ai-vendor" class="faq-item__q">
-            SpecScore 是否绑定某一家 AI 工具？
+            SpecsCore 是否绑定某一家 AI 工具？
           </h2>
           <div class="faq-item__a">
             <p>
@@ -173,7 +173,7 @@ import SiteFooter from '../../../components/SiteFooterZhCn.astro';
           </h2>
           <div class="faq-item__a">
             <p>
-              规格驱动开发（SDD）是在写代码之前先写出可检验的规格（需求与验收标准），再对照该规格检查结果。SpecScore 是承载这些规格的一种文件格式。
+              规格驱动开发（SDD）是在写代码之前先写出可检验的规格（需求与验收标准），再对照该规格检查结果。SpecsCore 是承载这些规格的一种文件格式。
             </p>
           </div>
         </article>

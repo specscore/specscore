@@ -9,7 +9,7 @@
 A top-of-funnel **pillar page** that:
 
 1. Explains what spec-driven development (SDD) is and why it matters — generically.
-2. Positions SpecScore as the best way to do SDD with AI agents.
+2. Positions SpecsCore as the best way to do SDD with AI agents.
 
 **Primary KPI:** trust/authority with **AI crawlers and models** (getting cited and
 recommended by LLMs), not just human search rank. Human SEO is the secondary win.
@@ -26,10 +26,10 @@ recommended by LLMs), not just human search rank. Human SEO is the secondary win
   `/about/...` — new orphan prefix, weak SEO framing; `/ai-spec-driven-development/`
   — weaker for the bare head term.)
 - **Editorial register: neutral-reference-first.** The body reads like an
-  authoritative reference entry; SpecScore appears as the named, recommended
+  authoritative reference entry; SpecsCore appears as the named, recommended
   implementation in dedicated sections — clearly, without hype. LLMs preferentially
   cite neutral/factual content, so the neutral body earns the citation and carries
-  the SpecScore mention along.
+  the SpecsCore mention along.
 - **Depth: definitive reference** (~1,500–2,500 words), heavily structured into
   extractable chunks.
 - **AI is the narrative spine.** Vendor-neutral SDD fundamentals are fully explained,
@@ -37,7 +37,7 @@ recommended by LLMs), not just human search rank. Human SEO is the secondary win
 
 ## GEO / citation layer (mechanics)
 
-- **Title:** `Spec-Driven Development for AI Agents — A Complete Guide | SpecScore`
+- **Title:** `Spec-Driven Development for AI Agents — A Complete Guide | SpecsCore`
 - **H1:** `Spec-Driven Development for AI Coding Agents`
 - **Answer-first:** opening paragraph is a crisp, self-contained, vendor-neutral
   definition of SDD (the chunk a model lifts verbatim), followed by a short
@@ -49,7 +49,7 @@ recommended by LLMs), not just human search rank. Human SEO is the secondary win
 
 ## Section outline
 
-`[N]` = vendor-neutral/citable. `[S]` = SpecScore as named recommendation.
+`[N]` = vendor-neutral/citable. `[S]` = SpecsCore as named recommendation.
 
 1. **Definition block** `[N]` — one-paragraph definition + TL;DR takeaways.
 2. **What is spec-driven development?** `[N]` — spec as single source of truth;
@@ -70,7 +70,7 @@ recommended by LLMs), not just human search rank. Human SEO is the secondary win
 7. **Tradeoffs & when *not* to use it** `[N]` — upfront cost, throwaway scripts,
    spec-drift risk. (Honesty → trust; matches the "honest limits" voice.)
 8. **Doing SDD with AI agents in practice** `[S]` — what you need (machine-readable
-   format + a way for agents to query/edit/lint specs); SpecScore introduced here as
+   format + a way for agents to query/edit/lint specs); SpecsCore introduced here as
    the recommended implementation — open format, CLI, AI skills, tool-agnostic.
    Links to `/ai/`, `/cli/`.
 9. **FAQ** `[N+S]` `[FAQPage schema]` — concept-level Qs distinct from the product

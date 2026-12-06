@@ -1,6 +1,6 @@
-# SpecScore for Developers
+# SpecsCore for Developers
 
-SpecScore gives developers clear, structured specifications to build against — reducing ambiguity and rework.
+SpecsCore gives developers clear, structured specifications to build against — reducing ambiguity and rework.
 
 - **Unambiguous acceptance criteria** — know exactly what "done" means before writing code
 - **Structured feature specs** — consistent format across every feature in the project

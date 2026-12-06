@@ -25,8 +25,8 @@ const alternativeHref = (id: string) => `${prefix}/alternatives/${id}/`;
 const title = !ru && slug === 'bmad-method'
   ? bmadEnTitle
   : ru
-    ? `Аналоги ${target.name} в 2026: SpecScore и другие`
-    : `${target.name} Alternatives in 2026: SpecScore, OpenSpec and more`;
+    ? `Аналоги ${target.name} в 2026: SpecsCore и другие`
+    : `${target.name} Alternatives in 2026: SpecsCore, OpenSpec and more`;
 const examples = ['specscore', ...alternatives.filter((id) => id !== 'specscore' && !(ru && id === 'openspec')).slice(0, 2)]
   .map((id) => page.tools[id].name).join(', ');
 const description = !ru && slug === 'bmad-method'
@@ -37,7 +37,7 @@ const description = !ru && slug === 'bmad-method'
 const headline = !ru && slug === 'bmad-method'
   ? bmadEnTitle
   : ru
-    ? `Аналоги ${target.name} в 2026: SpecScore и другие`
+    ? `Аналоги ${target.name} в 2026: SpecsCore и другие`
     : `${target.name} alternatives in 2026`;
 
 const source: Record<AlternativeSlug, string> = {
@@ -88,11 +88,11 @@ const definition = angle.intro.split(/(?<=\.)\s/)[0];
 const faqs = ru ? [
   { q: `Что такое ${target.name}?`, a: definition },
   { q: `Какие есть аналоги ${target.name}?`, a: `${alternativeNames} решают разные части работы со спецификациями. Таблица выше показывает формат, работу с агентами и лицензию каждого варианта.` },
-  { q: `${target.name} или SpecScore: что выбрать?`, a: angle.specscore },
+  { q: `${target.name} или SpecsCore: что выбрать?`, a: angle.specscore },
 ] : [
   { q: `What is ${target.name}?`, a: definition },
   { q: `What are the alternatives to ${target.name}?`, a: `${alternativeNames} cover different parts of spec-driven development. The table above compares format, agent integration and licence.` },
-  { q: `${target.name} vs SpecScore: which should I choose?`, a: angle.specscore },
+  { q: `${target.name} vs SpecsCore: which should I choose?`, a: angle.specscore },
 ];
 const Footer = ru ? SiteFooterRu : SiteFooter;
 ---
@@ -110,7 +110,7 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       <h2 class="section-title">{ru ? `Зачем искать альтернативы ${target.name}` : `Why look for a ${target.name} alternative`}</h2>
       <p class="prose-p">{angle.why}</p>
       {slug === 'bmad-method' && !ru && <p class="prose-p"><a href="/articles/bmad-method/" class="xref">What is the BMAD Method?</a> explains its agents, workflow and documents.</p>}
-      {slug === 'spec-kit' && !ru && <p class="prose-p"><a href="/articles/spec-kit/" class="xref">A spec kit for specifications</a> explains why a format is not enough, and how SpecScore's linter and CLI close the gap.</p>}
+      {slug === 'spec-kit' && !ru && <p class="prose-p"><a href="/articles/spec-kit/" class="xref">A spec kit for specifications</a> explains why a format is not enough, and how SpecsCore's linter and CLI close the gap.</p>}
       {slug === 'task-master-ai' && !ru && <p class="prose-p"><a href="/articles/task-master-ai/" class="xref">What is Task Master AI?</a> explains how it turns a PRD into tasks and runs as an MCP server.</p>}
       {slug === 'tessl' && !ru && <p class="prose-p"><a href="/articles/tessl/" class="xref">What is Tessl?</a> explains the platform, its docs and GitHub, and its spec-driven development tile.</p>}
       {slug === 'codespeak' && !ru && <p class="prose-p"><a href="/articles/codespeak/" class="xref">What is CodeSpeak?</a> explains the toolkit, its spec, and how a CI-validated spec format differs.</p>}
@@ -145,7 +145,7 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       <h2 class="section-title">{ru ? 'Как выбрать' : 'How to choose'}</h2>
       <p class="prose-p">{angle.choose}</p>
       {slug === 'bmad-method' && ru && <p class="prose-p">Сравнение аналогов OpenSpec — в отдельной статье: <a href="/ru/alternatives/openspec/" class="xref">Аналоги OpenSpec</a>.</p>}
-      <p class="prose-p">{ru ? 'Подробнее: ' : 'Read more: '}<a href={vs(slug)} class="xref">SpecScore vs {target.name}</a>, <a href={`${prefix}/spec-driven-development/tools/`} class="xref">{ru ? 'все инструменты разработки по спецификациям' : 'spec-driven development tools'}</a>, <a href={`${prefix}/alternatives/`} class="xref">{ru ? 'все статьи об аналогах' : 'all alternatives guides'}</a>, <a href={`${prefix}/#what-is-title`} class="xref">{ru ? 'что такое SpecScore' : 'what SpecScore is'}</a>.</p>
+      <p class="prose-p">{ru ? 'Подробнее: ' : 'Read more: '}<a href={vs(slug)} class="xref">SpecsCore vs {target.name}</a>, <a href={`${prefix}/spec-driven-development/tools/`} class="xref">{ru ? 'все инструменты разработки по спецификациям' : 'spec-driven development tools'}</a>, <a href={`${prefix}/alternatives/`} class="xref">{ru ? 'все статьи об аналогах' : 'all alternatives guides'}</a>, <a href={`${prefix}/#what-is-title`} class="xref">{ru ? 'что такое SpecsCore' : 'what SpecsCore is'}</a>.</p>
     </div></section>
 
     <section class="section"><div class="section-inner section-inner--prose">
@@ -166,9 +166,9 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
     </div></section>}
 
     <section class="section recommendation"><div class="section-inner section-inner--prose">
-      <h2 class="section-title">{ru ? `Почему выбрать SpecScore вместо ${target.name}` : `Why choose SpecScore over ${target.name}`}</h2>
+      <h2 class="section-title">{ru ? `Почему выбрать SpecsCore вместо ${target.name}` : `Why choose SpecsCore over ${target.name}`}</h2>
       <p class="prose-p">{angle.specscore}</p>
-      <p class="prose-p"><a href={`${prefix}/cli/install/`} class="xref">{ru ? 'Установить SpecScore CLI' : 'Install the SpecScore CLI'}</a>.</p>
+      <p class="prose-p"><a href={`${prefix}/cli/install/`} class="xref">{ru ? 'Установить SpecsCore CLI' : 'Install the SpecsCore CLI'}</a>.</p>
     </div></section>
   </main>
   <Footer />

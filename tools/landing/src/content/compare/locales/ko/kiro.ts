@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Kiro 대안: SpecScore와 Kiro 명세.',
+  metaTitle: 'Kiro 대안: SpecsCore와 Kiro 명세.',
   metaDescription:
-    'SpecScore와 Kiro. Kiro는 Amazon Web Services(AWS)의 에이전트형 IDE로, EARS 요구사항을 작성합니다. SpecScore는 CI가 검사할 수 있는 오픈 명세 형식입니다. 2026년 10월 30일에 확인.',
-  h1: 'SpecScore vs Kiro',
+    'SpecsCore와 Kiro. Kiro는 Amazon Web Services(AWS)의 에이전트형 IDE로, EARS 요구사항을 작성합니다. SpecsCore는 CI가 검사할 수 있는 오픈 명세 형식입니다. 2026년 10월 30일에 확인.',
+  h1: 'SpecsCore vs Kiro',
   hero: [
     { a: '명세 기반 개발', href: '/ko/spec-driven-development/' },
     '(SDD)은 AI 에이전트가 코드를 쓰기 전에, 소프트웨어가 무엇을 해야 하는지를 글로 남겨 두는 것입니다. Amazon Web Services(AWS)의 ',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     '(CLI), 웹 앱으로 이루어지며, 프롬프트를 Kiro 명세, 곧 요구사항, 설계, 작업으로 바꿉니다. 그 요구사항은 ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     '(요구사항 구문에 대한 쉬운 접근)을 씁니다. 「WHEN(무언가가 일어나면), THE SYSTEM SHALL(시스템은 무언가를 해야 한다)」 형태의 문장입니다. ',
-    { a: 'SpecScore', href: '/ko/' },
+    { a: 'SpecsCore', href: '/ko/' },
     '는 명세 자체를 위한 ',
     { a: '오픈 소스', href: repo, kind: 'us' },
     ' 형식이며, 파일을 검사하는 CLI가 함께 있습니다. ',
     { a: '지속적 통합', href: '/ko/validators/' },
-    '(CI), 곧 제안된 변경마다 도는 자동 검사는, 형식을 깨뜨린 SpecScore 명세를 거부할 수 있습니다.',
+    '(CI), 곧 제안된 변경마다 도는 자동 검사는, 형식을 깨뜨린 SpecsCore 명세를 거부할 수 있습니다.',
   ],
   shared: [
     ['둘 다, 에이전트가 만들어야 할 근거를 채팅 기록이 아니라 글로 된 명세에 둡니다.'],
     ['둘 다, 그 명세를 프로젝트 안의 Markdown으로 남기므로, 코드처럼 리뷰할 수 있습니다.'],
-    ['둘 다, 일을 요구사항, 설계, 작업으로 나눕니다. Kiro는 그 세 파일을 생성합니다. SpecScore는 세션이 끝난 뒤에도 팀이 남겨 둘 수 있는 형식입니다.'],
+    ['둘 다, 일을 요구사항, 설계, 작업으로 나눕니다. Kiro는 그 세 파일을 생성합니다. SpecsCore는 세션이 끝난 뒤에도 팀이 남겨 둘 수 있는 형식입니다.'],
   ],
   creditTitle: 'Kiro가 잘하는 것.',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro는 명세 초안을 만드는 제품입니다. SpecScore는 저장소가 검사할 수 있는 형식입니다. 표는 그 역할을 비교합니다.',
-  tableLabel: 'SpecScore와 Kiro 기능 비교',
+  tableNote: 'Kiro는 명세 초안을 만드는 제품입니다. SpecsCore는 저장소가 검사할 수 있는 형식입니다. 표는 그 역할을 비교합니다.',
+  tableLabel: 'SpecsCore와 Kiro 기능 비교',
   rows: [
     {
       cap: '주요 역할',
@@ -137,7 +137,7 @@ export const kiro: ComparePage = {
       title: '형식은 그것만으로 CI를 실패시킨다',
       terminal: true,
       body: [
-        'Kiro의 분석은 Kiro 안에서 돕니다. SpecScore의 검사는 하나의 명령입니다. 이 저장소의 ',
+        'Kiro의 분석은 Kiro 안에서 돕니다. SpecsCore의 검사는 하나의 명령입니다. 이 저장소의 ',
         { a: 'dogfood 워크플로', href: dogfood, kind: 'us' },
         '는 모든 풀 리퀘스트와 main에서 ',
         { c: 'specscore spec lint' },
@@ -149,13 +149,13 @@ export const kiro: ComparePage = {
     {
       title: '명세는 하나의 IDE에 묶이지 않는다',
       body: [
-        'Kiro 명세는 Markdown이므로 제품 없이도 읽을 수 있습니다. 그것을 만들고 실행하는 워크플로는 Kiro의 것입니다. SpecScore 트리는 Claude Code, Cursor, Copilot, 또는 에이전트가 전혀 없는 경우에도 같은 파일입니다. CLI는 lint를 위해 모델을 호출하지 않습니다.',
+        'Kiro 명세는 Markdown이므로 제품 없이도 읽을 수 있습니다. 그것을 만들고 실행하는 워크플로는 Kiro의 것입니다. SpecsCore 트리는 Claude Code, Cursor, Copilot, 또는 에이전트가 전혀 없는 경우에도 같은 파일입니다. CLI는 lint를 위해 모델을 호출하지 않습니다.',
       ],
     },
     {
       title: '요구사항에는 ID가 남는다',
       body: [
-        'Kiro 문서는 추적성을, 요구사항을 구현까지 따라가는 것으로 설명합니다. 다시 써도 남는 안정된 ID는 설명하지 않습니다. SpecScore는 요구사항을 ',
+        'Kiro 문서는 추적성을, 요구사항을 구현까지 따라가는 것으로 설명합니다. 다시 써도 남는 안정된 ID는 설명하지 않습니다. SpecsCore는 요구사항을 ',
         { c: 'REQ: slug' },
         '로 가리키고, 인수 기준은 그 자신의 ID로 가리킵니다.',
       ],
@@ -163,7 +163,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS와 Given/When/Then은 다른 질문에 답한다',
       body: [
-        'Kiro가 문서화한 EARS는 시스템 동작을 한 문장으로 적은 것입니다. SpecScore 인수 기준은 요구사항 ID에 묶인 Given/When/Then 시나리오입니다. 산문 안에 EARS 한 줄을 쓰고, 린터가 검사하는 SpecScore 파일에는 시나리오를 남겨 둘 수 있습니다.',
+        'Kiro가 문서화한 EARS는 시스템 동작을 한 문장으로 적은 것입니다. SpecsCore 인수 기준은 요구사항 ID에 묶인 Given/When/Then 시나리오입니다. 산문 안에 EARS 한 줄을 쓰고, 린터가 검사하는 SpecsCore 파일에는 시나리오를 남겨 둘 수 있습니다.',
         ' 문장 패턴은 ',
         { a: 'EARS 요구사항 구문', href: '/articles/ears-requirements/' },
         '.',
@@ -181,15 +181,15 @@ export const kiro: ComparePage = {
     ['요구사항 ID, 생애주기 상태, 결정적인 lint 결과가 필요할 때.'],
     ['형식을 ', { a: '오픈 소스', href: repo, kind: 'us' }, '로 두고, 검사기를 단일 바이너리로 두고 싶을 때.'],
   ],
-  bridgeTitle: 'Kiro는 초안을 쓸 수 있다. SpecScore는 관문이 될 수 있다.',
+  bridgeTitle: 'Kiro는 초안을 쓸 수 있다. SpecsCore는 관문이 될 수 있다.',
   bridge: [
     [
-      '여기의 내용은 Kiro 편집기를 대체하지 않습니다. 팀이 프롬프트하는 곳이 Kiro라면, 초안은 Kiro에 맡기세요. 명세가 리뷰되는 파일로 남아야 한다면, 그 계약을 SpecScore로 쓰고, 구조가 깨질 때 ',
+      '여기의 내용은 Kiro 편집기를 대체하지 않습니다. 팀이 프롬프트하는 곳이 Kiro라면, 초안은 Kiro에 맡기세요. 명세가 리뷰되는 파일로 남아야 한다면, 그 계약을 SpecsCore로 쓰고, 구조가 깨질 때 ',
       { c: 'specscore spec lint' },
       '가 풀 리퀘스트를 실패시키게 하세요. 두 파일은 같은 저장소에 둘 수 있습니다.',
     ],
     [
-      '세션에는 Kiro를. CI 작업이 거부할 수 있는 산출물에는 SpecScore를.',
+      '세션에는 Kiro를. CI 작업이 거부할 수 있는 산출물에는 SpecsCore를.',
     ],
   ],
   sources: [

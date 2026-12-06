@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'SpecScore 与 Kiro：规格能否进 CI',
+  metaTitle: 'SpecsCore 与 Kiro：规格能否进 CI',
   metaDescription:
-    'SpecScore 与 Kiro。Kiro 是亚马逊云服务的智能体 IDE，会写出 EARS 需求。SpecScore 是开放的规格格式，CI 可以检查它。查阅于 2026年10月30日。',
-  h1: 'SpecScore 与 Kiro',
+    'SpecsCore 与 Kiro。Kiro 是亚马逊云服务的智能体 IDE，会写出 EARS 需求。SpecsCore 是开放的规格格式，CI 可以检查它。查阅于 2026年10月30日。',
+  h1: 'SpecsCore 与 Kiro',
   hero: [
     { a: '规范驱动开发', href: '/zh-cn/spec-driven-development/' },
     '（SDD）的意思是：在 AI 代理动笔写代码之前，先把软件该做什么写下来。',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     '（CLI）和网页应用都在里面——它把一条提示词变成 Kiro 规格：需求、设计和任务。这些需求使用 ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     '（简易需求语法，Easy Approach to Requirements Syntax），句子写成“WHEN 某事发生，THE SYSTEM SHALL 做某事”。',
-    { a: 'SpecScore', href: '/zh-cn/' },
+    { a: 'SpecsCore', href: '/zh-cn/' },
     ' 是规格本身的一种',
     { a: '开源', href: repo, kind: 'us' },
     '格式，外加一支检查这些文件的 CLI。',
     { a: '持续集成', href: '/zh-cn/validators/' },
-    '（CI）——每一次提议的变更都会自动查一遍——可以拒绝一份把格式写坏的 SpecScore 规格。',
+    '（CI）——每一次提议的变更都会自动查一遍——可以拒绝一份把格式写坏的 SpecsCore 规格。',
   ],
   shared: [
     ['两边都把写下来的规格当作代理该照着做的东西，而不是一份聊天记录。'],
     ['两边都把这份规格以 Markdown 放进项目，因此可以像审代码一样审它。'],
-    ['两边都把工作拆成需求、设计和任务。Kiro 会生成这三个文件。SpecScore 则是团队在会话结束之后还能留住的格式。'],
+    ['两边都把工作拆成需求、设计和任务。Kiro 会生成这三个文件。SpecsCore 则是团队在会话结束之后还能留住的格式。'],
   ],
   creditTitle: 'Kiro 做得好的地方。',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro 是负责起草规格的产品。SpecScore 是仓库可以拿来检查的格式。下表比较的是这两种角色。',
-  tableLabel: 'SpecScore 与 Kiro 的功能对比',
+  tableNote: 'Kiro 是负责起草规格的产品。SpecsCore 是仓库可以拿来检查的格式。下表比较的是这两种角色。',
+  tableLabel: 'SpecsCore 与 Kiro 的功能对比',
   rows: [
     {
       cap: '主要角色',
@@ -136,7 +136,7 @@ export const kiro: ComparePage = {
       title: '格式自己就能让 CI 失败',
       terminal: true,
       body: [
-        'Kiro 的分析跑在 Kiro 里面。SpecScore 的检查是一条命令。本仓库的',
+        'Kiro 的分析跑在 Kiro 里面。SpecsCore 的检查是一条命令。本仓库的',
         { a: 'dogfood 工作流', href: dogfood, kind: 'us' },
         '会在每一个拉取请求上、以及在 main 上运行 ',
         { c: 'specscore spec lint' },
@@ -148,13 +148,13 @@ export const kiro: ComparePage = {
     {
       title: '规格不绑在某一个 IDE 上',
       body: [
-        'Kiro 规格是 Markdown，所以没有这款产品也能读。创建并执行它们的工作流是 Kiro 的。一棵 SpecScore 目录树，给 Claude Code、Cursor、Copilot 用，或者根本不用代理，都是同一批文件——CLI 做检查时不会调用模型。',
+        'Kiro 规格是 Markdown，所以没有这款产品也能读。创建并执行它们的工作流是 Kiro 的。一棵 SpecsCore 目录树，给 Claude Code、Cursor、Copilot 用，或者根本不用代理，都是同一批文件——CLI 做检查时不会调用模型。',
       ],
     },
     {
       title: '需求留着标识',
       body: [
-        'Kiro 的文档把可追溯性写成：顺着一条需求跟到实现。文档没有写一种改写之后仍然稳定的标识。SpecScore 用 ',
+        'Kiro 的文档把可追溯性写成：顺着一条需求跟到实现。文档没有写一种改写之后仍然稳定的标识。SpecsCore 用 ',
         { c: 'REQ: slug' },
         ' 来称呼一条需求，验收标准则各自有标识。',
       ],
@@ -162,7 +162,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS 和给定/当/那么问的不是同一件事',
       body: [
-        '按 Kiro 文档的写法，EARS 是一句系统行为。SpecScore 的验收标准是挂在需求标识上的给定/当/那么场景。你可以在散文里写一行 EARS，同时把场景留在检查器会检查的那份 SpecScore 文件里。',
+        '按 Kiro 文档的写法，EARS 是一句系统行为。SpecsCore 的验收标准是挂在需求标识上的给定/当/那么场景。你可以在散文里写一行 EARS，同时把场景留在检查器会检查的那份 SpecsCore 文件里。',
         ' 句式见',
         { a: 'EARS 需求语法', href: '/articles/ears-requirements/' },
         '.',
@@ -180,14 +180,14 @@ export const kiro: ComparePage = {
     ['你需要需求标识、生命周期状态，以及每次都确定的检查结果。'],
     ['你希望这份格式', { a: '开源', href: repo, kind: 'us' }, '，检查器则是单个二进制文件。'],
   ],
-  bridgeTitle: 'Kiro 负责起草。SpecScore 负责设门。',
+  bridgeTitle: 'Kiro 负责起草。SpecsCore 负责设门。',
   bridge: [
     [
-      '这里没有东西要换掉 Kiro 的编辑器。团队若是在 Kiro 里写提示词，就让它起草。规格若必须作为一份审过的文件留下来，就把这份契约写成 SpecScore，并让 ',
+      '这里没有东西要换掉 Kiro 的编辑器。团队若是在 Kiro 里写提示词，就让它起草。规格若必须作为一份审过的文件留下来，就把这份契约写成 SpecsCore，并让 ',
       { c: 'specscore spec lint' },
       ' 在结构坏掉时让拉取请求失败。这两份文件可以放在同一个仓库里。',
     ],
-    ['这一次会话，选 Kiro。那份 CI 作业可以拒绝的产物，选 SpecScore。'],
+    ['这一次会话，选 Kiro。那份 CI 作业可以拒绝的产物，选 SpecsCore。'],
   ],
   sources: [
     { href: 'https://kiro.dev/docs/specs/', label: 'Kiro 文档——规格' },

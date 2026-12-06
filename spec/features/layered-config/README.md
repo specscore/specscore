@@ -5,18 +5,18 @@ status: In Review
 
 # Feature: Layered Config
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/layered-config?op=request-change) |
 
 **Status:** In Review
 **Source Ideas:** —
 
 ## Summary
 
-**Layered config** resolves SpecScore configuration from four origins — `specscore.local.yaml` (repo, uncommitted) → `specscore.yaml` (repo, committed) → organization `.specscore.yaml` → `~/.specscore.yaml` (user/machine) — with the most specific origin winning per key and maps deep-merged. It also introduces **machine-scoped keys** whose filesystem paths MUST NOT be committed into shared project config. Plan routing uses the same origins with field-specific shapes: local/project `plans_repo`, organization/user `plan_repos`, and machine-local `repo_checkouts`.
+**Layered config** resolves SpecsCore configuration from four origins — `specscore.local.yaml` (repo, uncommitted) → `specscore.yaml` (repo, committed) → organization `.specscore.yaml` → `~/.specscore.yaml` (user/machine) — with the most specific origin winning per key and maps deep-merged. It also introduces **machine-scoped keys** whose filesystem paths MUST NOT be committed into shared project config. Plan routing uses the same origins with field-specific shapes: local/project `plans_repo`, organization/user `plan_repos`, and machine-local `repo_checkouts`.
 
 ## Problem
 
-Today SpecScore reads exactly one config file: the committed `specscore.yaml`. That is correct for project-shared settings but wrong for anything per-user or per-machine. A developer who wants their drift/verify/session recaps and activity journal aggregated into a personal hub repo (`~/work-log`, `~/specscore-hub`) has nowhere to put that path: committing it into the shared `specscore.yaml` is hostile to teammates, and there is no per-user override layer. Multiple Features ([journal-and-summary](../journal-and-summary/README.md) Phase 2, [session-recap](../session-recap/README.md), [repo-config](../repo-config/README.md)) already declare keys they must reject until a layered resolver exists — `recaps.repo`, `recaps.user`, `journal.repo`, `journal.stream`. This Feature provides the one resolver they all consume, plus the rule that keeps machine-scoped keys out of the shared file.
+Today SpecsCore reads exactly one config file: the committed `specscore.yaml`. That is correct for project-shared settings but wrong for anything per-user or per-machine. A developer who wants their drift/verify/session recaps and activity journal aggregated into a personal hub repo (`~/work-log`, `~/specscore-hub`) has nowhere to put that path: committing it into the shared `specscore.yaml` is hostile to teammates, and there is no per-user override layer. Multiple Features ([journal-and-summary](../journal-and-summary/README.md) Phase 2, [session-recap](../session-recap/README.md), [repo-config](../repo-config/README.md)) already declare keys they must reject until a layered resolver exists — `recaps.repo`, `recaps.user`, `journal.repo`, `journal.stream`. This Feature provides the one resolver they all consume, plus the rule that keeps machine-scoped keys out of the shared file.
 
 ## Behavior
 
@@ -63,7 +63,7 @@ Once this Feature lands, the previously documented-but-rejected keys (`journal.r
 
 #### REQ: local-gitignored
 
-`specscore.local.yaml` MUST be gitignored. SpecScore MUST ensure this: when it scaffolds or first resolves config, it MUST add `specscore.local.yaml` to the repo's `.gitignore` if absent, and if `specscore.local.yaml` is already tracked by git it MUST warn that the file is committed (defeating its per-user purpose) with instructions to untrack it.
+`specscore.local.yaml` MUST be gitignored. SpecsCore MUST ensure this: when it scaffolds or first resolves config, it MUST add `specscore.local.yaml` to the repo's `.gitignore` if absent, and if `specscore.local.yaml` is already tracked by git it MUST warn that the file is committed (defeating its per-user purpose) with instructions to untrack it.
 
 ### Introspection
 
@@ -78,7 +78,7 @@ Once this Feature lands, the previously documented-but-rejected keys (`journal.r
 **Requirements:** layered-config#req:layer-set
 
 **Given** a git repo containing `specscore.local.yaml` and `specscore.yaml` at its root, an organization `.specscore.yaml` inside the organization directory containing the canonical source clone, and a `~/.specscore.yaml` in the user's home
-**When** SpecScore resolves config from anywhere inside the repo
+**When** SpecsCore resolves config from anywhere inside the repo
 **Then** all four files are discovered, linked worktrees use the canonical-clone organization origin, and a missing file is treated as an empty layer rather than erroring.
 
 ### AC: most-specific-wins
@@ -126,8 +126,8 @@ Once this Feature lands, the previously documented-but-rejected keys (`journal.r
 **Requirements:** layered-config#req:local-gitignored
 
 **Given** a repo whose `.gitignore` does not list `specscore.local.yaml`
-**When** SpecScore scaffolds or first resolves config
-**Then** `specscore.local.yaml` is added to `.gitignore`; and given a repo where `specscore.local.yaml` is already git-tracked, SpecScore warns that the file is committed with instructions to untrack it.
+**When** SpecsCore scaffolds or first resolves config
+**Then** `specscore.local.yaml` is added to `.gitignore`; and given a repo where `specscore.local.yaml` is already git-tracked, SpecsCore warns that the file is committed with instructions to untrack it.
 
 ### AC: config-show-reports-origins
 
@@ -147,7 +147,7 @@ Every AC above is testable through fixture config trees (combinations of `specsc
 - **A system-wide layer** — local, project, organization, and user origins cover the required scopes; a host-global origin needs a separate use case.
 - **Network-fetched or remote config layers** — all layers are local files.
 - **Encryption / secret management for config values** — machine-scoped keys hold paths and identities, not secrets; secret handling is out of scope.
-- **Auto-creating `~/.specscore.yaml` or `specscore.local.yaml`** — SpecScore reads them when present and ensures `.gitignore` hygiene; it does not fabricate them (the `specscore config` surface / init flows may scaffold templates separately).
+- **Auto-creating `~/.specscore.yaml` or `specscore.local.yaml`** — SpecsCore reads them when present and ensures `.gitignore` hygiene; it does not fabricate them (the `specscore config` surface / init flows may scaffold templates separately).
 - **Migrating existing `specscore.yaml` keys** — adopting layers is opt-in; nothing is moved automatically.
 
 ## Open Questions

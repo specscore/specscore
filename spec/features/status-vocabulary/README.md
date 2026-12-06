@@ -4,13 +4,13 @@ status: Approved
 ---
 # Feature: Status Vocabulary
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/status-vocabulary?op=request-change) |
 **Status:** Approved
 **Source Ideas:** —
 
 ## Summary
 
-A single canonical definition of the lifecycle status values used by every status-bearing SpecScore artifact (Idea, Feature, Plan, Decision, sidekick Seed). Status values are organized by **lifecycle role**; each role has **one shared term** reused across artifacts, and every deviation from the shared term is an **explicitly documented conscious divergence** with a rationale (not silent drift). This Feature also establishes that **archival is orthogonal to status** — an axis of storage/visibility, never a status value. It is the source of truth the per-artifact Features ([idea](../idea/README.md), [feature](../feature/README.md), [plan](../plan/README.md), [decision](../decision/README.md)) conform to, complementing [artifact-frontmatter-convention](../artifact-frontmatter-convention/README.md), which governs *where* status is carried (body-canonical + frontmatter mirror) while this Feature governs *which values are legal*.
+A single canonical definition of the lifecycle status values used by every status-bearing SpecsCore artifact (Idea, Feature, Plan, Decision, sidekick Seed). Status values are organized by **lifecycle role**; each role has **one shared term** reused across artifacts, and every deviation from the shared term is an **explicitly documented conscious divergence** with a rationale (not silent drift). This Feature also establishes that **archival is orthogonal to status** — an axis of storage/visibility, never a status value. It is the source of truth the per-artifact Features ([idea](../idea/README.md), [feature](../feature/README.md), [plan](../plan/README.md), [decision](../decision/README.md)) conform to, complementing [artifact-frontmatter-convention](../artifact-frontmatter-convention/README.md), which governs *where* status is carried (body-canonical + frontmatter mirror) while this Feature governs *which values are legal*.
 
 ## Problem
 
@@ -21,7 +21,7 @@ Each artifact type historically defined its own status enum, with no shared refe
 - Plans in the wild carried `Completed`, a value no spec defined (the intended `Implemented`).
 - `Archived` was used as a *status* for Idea and Seed, conflating two orthogonal axes — *why the lifecycle ended* (rejected? shipped? abandoned?) with *whether the artifact is filed away*. An `Archived` artifact had lost its real terminal outcome.
 
-The [plan](../plan/README.md) Feature already gestured at "the SpecScore-wide status vocabulary used by Features and Ideas," but no such shared definition existed — each spec was its own authority, so the vocabularies diverged silently. This Feature creates the missing shared authority so divergence becomes a deliberate, documented choice rather than an accident.
+The [plan](../plan/README.md) Feature already gestured at "the SpecsCore-wide status vocabulary used by Features and Ideas," but no such shared definition existed — each spec was its own authority, so the vocabularies diverged silently. This Feature creates the missing shared authority so divergence becomes a deliberate, documented choice rather than an accident.
 
 ## Behavior
 

@@ -39,9 +39,9 @@ export function buildLlmsIndex(config) {
   });
 
   const header = [
-    '# SpecScore',
+    '# SpecsCore',
     '',
-    '> SpecScore is a Markdown-based specification language for AI-assisted development. Specs are versioned files that humans author, AI agents read and write, and lint tooling validates. Every URL on this site has a raw-Markdown sibling at `/{slug}.md` for agent consumption.',
+    '> SpecsCore is a Markdown-based specification language for AI-assisted development. Specs are versioned files that humans author, AI agents read and write, and lint tooling validates. Every URL on this site has a raw-Markdown sibling at `/{slug}.md` for agent consumption.',
     '',
     '',
   ].join('\n');
@@ -61,9 +61,9 @@ export async function buildLlmsFull(config, rootDir) {
   const entries = config.pages.filter((p) => p.llmsFull && p.source);
 
   const header = [
-    '# SpecScore — Full Documentation',
+    '# SpecsCore — Full Documentation',
     '',
-    '> Concatenated source Markdown of every SpecScore specification plus install and demo guides. Intended as a one-shot context warm-up for AI agents. Canonical, rendered HTML and per-page raw Markdown live at https://specscore.md/.',
+    '> Concatenated source Markdown of every SpecsCore specification plus install and demo guides. Intended as a one-shot context warm-up for AI agents. Canonical, rendered HTML and per-page raw Markdown live at https://specscore.md/.',
     '',
     '',
   ].join('\n');

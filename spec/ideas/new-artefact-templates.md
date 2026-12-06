@@ -53,7 +53,7 @@ A two-week slice that proves the publish→fetch→scaffold contract end-to-end 
 | Might-be-true | A `/new/` namespace improves discoverability and becomes an onboarding entry point that drives CLI adoption. | Post-launch: track `/new/*` traffic and whether those sessions convert to CLI installs. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a "New-Artefact Template Gallery" site feature (`spec/new/` authoring + site-generator routing for `/new/` and `/new/<type>(.md)`); and a "CLI template runtime-fetch" feature (fetch + extract + cache + offline fallback across the `… new` verbs). Exact split TBD at spec time.
 - **Existing Features affected:** site-generator (`tools/site-generator/` routing + `site-config.json`); the CLI scaffolders (`idea new`, `feature new`, `decision`, `issue`, `task create`); possibly the adherence-footer convention (add a sibling `/new/<type>` reference).

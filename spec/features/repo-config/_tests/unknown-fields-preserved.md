@@ -10,7 +10,7 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 project:
   title: My Project
   custom_orchestrator_field: value-A
@@ -22,7 +22,7 @@ modules:
     path: backend
     custom_module_field: value-B
 ```
-WHEN SpecScore reads the file
+WHEN SpecsCore reads the file
 THEN validation MUST succeed without warnings
 AND `state_repo`, `planning`, `project.custom_orchestrator_field`, and the module-level `custom_module_field` MUST round-trip unchanged on write
 

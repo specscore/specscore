@@ -76,12 +76,12 @@ The next phase is not yet committed; the deferred items below are the candidates
 
 ### Phase 4 — OpenVaultDB standalone-consumption validation
 
-Exercise ModelSpec end-to-end with its primary non-SpecScore consumer: publish a
+Exercise ModelSpec end-to-end with its primary non-SpecsCore consumer: publish a
 pilot ModelSpec module and confirm OpenVaultDB can consume it (schema validation,
-backend mapping) without any GraphSpec or SpecScore dependency. Guards the
+backend mapping) without any GraphSpec or SpecsCore dependency. Guards the
 independence promise of ModelSpec decision 0012. *(Distinct from the OpenVaultDB
 GraphSpec pilot shipped 2026-07-08, which validated GraphSpec reusability inside
-a SpecScore-managed tree — this phase validates the opposite seam and remains
+a SpecsCore-managed tree — this phase validates the opposite seam and remains
 open.)*
 
 ### Phase 6 — Wider consumer graph
@@ -95,7 +95,7 @@ URL-based reference rules of decision 0010, per decision 0005's deferral).
 
 Freeze the core vocabulary; separate normative rules from rationale; evaluate
 self-hosting against the milestones in [BOOTSTRAP.md](BOOTSTRAP.md). GraphSpec stays
-in this repository permanently as a SpecScore component — the previously planned
+in this repository permanently as a SpecsCore component — the previously planned
 extraction to its own repository was dropped by
 [decision 0008](../../decisions/archived/0008-graphspec-is-a-specscore-component.md).
 

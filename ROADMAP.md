@@ -1,7 +1,7 @@
-# SpecScore Roadmap — the road to v1 and beyond
+# SpecsCore Roadmap — the road to v1 and beyond
 
-The SpecScore ecosystem: **SpecScore** (the spec format and process), **GraphSpec** (the
-domain-semantics layer — a component of SpecScore), **ModelSpec** (the
+The SpecsCore ecosystem: **SpecsCore** (the spec format and process), **GraphSpec** (the
+domain-semantics layer — a component of SpecsCore), **ModelSpec** (the
 independent structural language), and the **reference CLI**.
 
 Where we are: the language design phase is over. Three consumer pilots (booking,
@@ -29,7 +29,7 @@ Publish the ecosystem openly, labeled experimental, and invite feedback.
   normative history is durably auditable.
 - The PolyModel public footprint is archived with supersession records.
 - No public surface overclaims: aspirational features labeled planned; GraphSpec
-  framed as a SpecScore component; the policy kind labeled provisional; only
+  framed as a SpecsCore component; the policy kind labeled provisional; only
   live domains referenced.
 - The CLI's Stable contracts hold (the `change-status` false-success defect is
   fixed); licensing and CONTRIBUTING exist across all repositories.
@@ -51,7 +51,7 @@ second maintainer.**
   exist; a second implementation could be built from spec text alone.
 - **Value proven end-to-end.** At least one real generator produces a working
   artifact from ModelSpec sources (resolving the deferred lifecycle-vs-status
-  seam); a consumer ingests ModelSpec with no SpecScore/GraphSpec dependency
+  seam); a consumer ingests ModelSpec with no SpecsCore/GraphSpec dependency
   (the independence promise, executed).
 - **Validated beyond the designer.** At least one independent author has modeled
   a domain from the public docs alone and filed a friction report; the policy
@@ -59,7 +59,7 @@ second maintainer.**
 - **Governed for more than one person.** GOVERNANCE.md with defined decision
   authority; CODEOWNERS on normative paths; a second named maintainer;
   namespaced decision citations; pinnable spec versions.
-- **Frozen, deliberately.** The v1 freeze set: SpecScore artifact kinds,
+- **Frozen, deliberately.** The v1 freeze set: SpecsCore artifact kinds,
   requirement/AC grammar, status vocabulary; GraphSpec's ID/reference/ownership
   core and kind minimum shapes plus `rules:` blocks; ModelSpec's reference
   grammar, serialization boundary, and migration scoping. Explicitly *not*

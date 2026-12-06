@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Kiro 對照 SpecScore：CI 能不能擋下這份規範',
+  metaTitle: 'Kiro 對照 SpecsCore：CI 能不能擋下這份規範',
   metaDescription:
-    '把 SpecScore 和 Kiro 放在一起看。Kiro 是亞馬遜網路服務做出的代理式 IDE，需求用 EARS 來寫。SpecScore 是一種開放規範格式，CI 可以擋下不合格的檔案。核對日期：2026年10月30日。',
-  h1: 'SpecScore 對照 Kiro',
+    '把 SpecsCore 和 Kiro 放在一起看。Kiro 是亞馬遜網路服務做出的代理式 IDE，需求用 EARS 來寫。SpecsCore 是一種開放規範格式，CI 可以擋下不合格的檔案。核對日期：2026年10月30日。',
+  h1: 'SpecsCore 對照 Kiro',
   hero: [
     { a: '規範驅動開發', href: '/zh-tw/spec-driven-development/' },
     '（SDD）指的是這件事：AI 代理還沒開始寫程式碼，軟體該做的事就先寫好。',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     '（CLI）以及網頁應用程式。一段提示詞進去，出來的是 Kiro 規範：需求、設計、任務。那些需求採用 ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     '（簡易需求語法，Easy Approach to Requirements Syntax），句子的形狀是「WHEN 有某件事發生，THE SYSTEM SHALL 做某件事」。',
-    { a: 'SpecScore', href: '/zh-tw/' },
+    { a: 'SpecsCore', href: '/zh-tw/' },
     ' 則是規範本體的',
     { a: '開源', href: repo, kind: 'us' },
     '格式，另外附一支專門檢查這些檔案的 CLI。',
     { a: '持續整合', href: '/zh-tw/validators/' },
-    '（CI）——每一項提議中的變更都會自動查一次——可以把一份寫壞格式的 SpecScore 規範退回去。',
+    '（CI）——每一項提議中的變更都會自動查一次——可以把一份寫壞格式的 SpecsCore 規範退回去。',
   ],
   shared: [
     ['兩邊都認定：代理該照著一份寫下來的規範來打造，而不是照著聊天紀錄。'],
     ['兩邊都把那份規範以 Markdown 留在專案裡，所以審查方式可以比照程式碼。'],
-    ['兩邊都把工作拆開，分成需求、設計與任務。Kiro 會把這三個檔案生出來。SpecScore 則是工作階段結束以後，團隊還留得住的格式。'],
+    ['兩邊都把工作拆開，分成需求、設計與任務。Kiro 會把這三個檔案生出來。SpecsCore 則是工作階段結束以後，團隊還留得住的格式。'],
   ],
   creditTitle: 'Kiro 擅長什麼。',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro 這項產品負責把規範起草出來。SpecScore 是儲存庫可以拿來檢查的格式。這張表對照的是這兩種角色。',
-  tableLabel: 'SpecScore 對 Kiro 的功能對照',
+  tableNote: 'Kiro 這項產品負責把規範起草出來。SpecsCore 是儲存庫可以拿來檢查的格式。這張表對照的是這兩種角色。',
+  tableLabel: 'SpecsCore 對 Kiro 的功能對照',
   rows: [
     {
       cap: '主要角色',
@@ -136,7 +136,7 @@ export const kiro: ComparePage = {
       title: '格式本身就足以讓 CI 失敗',
       terminal: true,
       body: [
-        'Kiro 的分析是在 Kiro 裡面跑的。SpecScore 的檢查則是一則命令。這個儲存庫的',
+        'Kiro 的分析是在 Kiro 裡面跑的。SpecsCore 的檢查則是一則命令。這個儲存庫的',
         { a: 'dogfood 工作流程', href: dogfood, kind: 'us' },
         '會在每一則拉取請求上、也在 main 上執行 ',
         { c: 'specscore spec lint' },
@@ -148,13 +148,13 @@ export const kiro: ComparePage = {
     {
       title: '規範並不拴在某一個 IDE',
       body: [
-        'Kiro 規範是 Markdown，所以沒有那套產品也能讀。把它們生出來、再執行下去的工作流程，是 Kiro 的。一棵 SpecScore 目錄樹，不論交給 Claude Code、Cursor、Copilot，或根本沒有代理，都是同一批檔案——CLI 做檢查時不會呼叫模型。',
+        'Kiro 規範是 Markdown，所以沒有那套產品也能讀。把它們生出來、再執行下去的工作流程，是 Kiro 的。一棵 SpecsCore 目錄樹，不論交給 Claude Code、Cursor、Copilot，或根本沒有代理，都是同一批檔案——CLI 做檢查時不會呼叫模型。',
       ],
     },
     {
       title: '需求留有識別碼',
       body: [
-        'Kiro 的文件把可追溯性寫成：沿著一條需求追到實作。文件裡沒有寫一種改寫之後仍然穩得住的識別碼。SpecScore 以 ',
+        'Kiro 的文件把可追溯性寫成：沿著一條需求追到實作。文件裡沒有寫一種改寫之後仍然穩得住的識別碼。SpecsCore 以 ',
         { c: 'REQ: slug' },
         ' 稱呼一條需求，驗收標準則各自帶著自己的識別碼。',
       ],
@@ -162,7 +162,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS 與給定／當／那麼問的不是同一件事',
       body: [
-        '依 Kiro 文件的寫法，EARS 就是一句系統行為。SpecScore 的驗收標準，是綁在需求識別碼上的給定／當／那麼情境。你可以在散文裡寫一行 EARS，同時把情境留在檢查器會檢查的那份 SpecScore 檔案裡。',
+        '依 Kiro 文件的寫法，EARS 就是一句系統行為。SpecsCore 的驗收標準，是綁在需求識別碼上的給定／當／那麼情境。你可以在散文裡寫一行 EARS，同時把情境留在檢查器會檢查的那份 SpecsCore 檔案裡。',
         ' 句式見',
         { a: 'EARS 需求語法', href: '/articles/ears-requirements/' },
         '.',
@@ -180,14 +180,14 @@ export const kiro: ComparePage = {
     ['你需要需求識別碼、生命週期狀態，以及每次都一樣的檢查結果。'],
     ['你希望這份格式', { a: '開源', href: repo, kind: 'us' }, '，而且檢查器是一支二進位檔。'],
   ],
-  bridgeTitle: '起草交給 Kiro。把關交給 SpecScore。',
+  bridgeTitle: '起草交給 Kiro。把關交給 SpecsCore。',
   bridge: [
     [
-      '這裡沒有任何東西要取代 Kiro 的編輯器。若團隊是在 Kiro 裡下提示詞，就讓它起草。若規範必須以一份審過的檔案留下來，就把這份契約寫成 SpecScore，並讓 ',
+      '這裡沒有任何東西要取代 Kiro 的編輯器。若團隊是在 Kiro 裡下提示詞，就讓它起草。若規範必須以一份審過的檔案留下來，就把這份契約寫成 SpecsCore，並讓 ',
       { c: 'specscore spec lint' },
       ' 在結構壞掉時讓拉取請求失敗。這兩份檔案可以放進同一個儲存庫。',
     ],
-    ['這一輪工作階段選 Kiro。那份 CI 作業可以拒絕的產物，選 SpecScore。'],
+    ['這一輪工作階段選 Kiro。那份 CI 作業可以拒絕的產物，選 SpecsCore。'],
   ],
   sources: [
     { href: 'https://kiro.dev/docs/specs/', label: 'Kiro 文件——規範' },

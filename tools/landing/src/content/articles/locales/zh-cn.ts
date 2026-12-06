@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS 需求语法详解与示例 | SpecScore',
+    metaTitle: 'EARS 需求语法详解与示例 | SpecsCore',
     metaDescription:
-      'EARS 需求记法（Easy Approach to Requirements Syntax）：句式、示例、常见错误、Kiro 如何使用 EARS，以及能通过检查器的 SpecScore REQ。',
+      'EARS 需求记法（Easy Approach to Requirements Syntax）：句式、示例、常见错误、Kiro 如何使用 EARS，以及能通过检查器的 SpecsCore REQ。',
     h1: 'EARS 需求语法详解与示例',
     updated: '最近更新：2026年11月2日',
     breadcrumb: '文章',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       '（Easy Approach to Requirements Syntax）是一种需求记法：一小套英语句式，也叫 EARS 语法，把条件、触发和系统响应固定在同一顺序里。需求是系统必须满足的一条可检验义务。',
       t('规范驱动开发', earsHref.sdd),
       '（SDD，spec-driven development）是在写代码之前把这条义务写进规范，并把规范当作事实来源。产品需求文档（PRD，product requirements document）是在把工作拆成任务之前，用散文说明问题和范围。在 ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ' 里，需求（REQ）是功能内部一条有名字的规则，验收准则（AC，acceptance criterion）是可选的抽象条件，指向其中一条或多条规则。',
       t('持续集成', earsHref.validators),
       '（CI，continuous integration）是对每一项提议变更的自动检查。这项检查是',
@@ -112,7 +112,7 @@ const ears: EarsArticleCopy = {
         title: '一句话里有多项义务',
         body: [
           '论文把复合句当作复杂问题并拆开。',
-          t('SpecScore 需求规范', earsHref.requirement),
+          t('SpecsCore 需求规范', earsHref.requirement),
           '用自己的话说了同一件事：每个 ',
           { c: 'REQ' },
           ' 必须表达恰好一条可检验义务。',
@@ -189,14 +189,14 @@ const ears: EarsArticleCopy = {
         '这项分析是 Kiro 内部的一步。功能规格页面没有把它写成你可以加进自己 CI 的格式检查器。其他工具如何检查规范，见',
         t('工具指南', earsHref.tools),
         '。两个产品的比较是 ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '。',
       ],
     ],
-    mapTitle: '同一条需求写成 SpecScore',
+    mapTitle: '同一条需求写成 SpecsCore',
     map: [
       [
-        'SpecScore 不检查一句话是否符合 EARS 模板。来自 ',
+        'SpecsCore 不检查一句话是否符合 EARS 模板。来自 ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
         ' 仓库的 ',
         { c: 'specscore spec lint' },
@@ -283,11 +283,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScore 会校验 EARS 语法吗？',
+        q: 'SpecsCore 会校验 EARS 语法吗？',
         a: [
           '不会。',
           { c: 'specscore spec lint' },
-          ' 校验 SpecScore 文件结构。一句 EARS 可以是 ',
+          ' 校验 SpecsCore 文件结构。一句 EARS 可以是 ',
           { c: 'REQ' },
           ' 的散文。检查器不给英语打分。',
         ],
@@ -321,7 +321,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "怎样写出 AI 代理能够验证的验收标准" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: '规范驱动开发工具' },
       { href: earsHref.sdd, label: '规范驱动开发' },
       { href: earsHref.requirement, label: '需求规范' },
@@ -354,7 +354,7 @@ const acceptance: AcceptanceArticleCopy = {
       t('EARS', acceptanceHref.ears, 'them'),
       '（Easy Approach to Requirements Syntax）用来约束一条需求句子，让其中的子句保持固定顺序。持续集成（CI，continuous integration）是对每一次提议的变更所做的自动检查；本站在 ',
       t('验证器页面', acceptanceHref.validators),
-      ' 上说明 SpecScore 的两项检查。本页说明如何写出人工智能（AI）编程代理能够验证的验收标准，并给出验收标准示例，以及 SpecScore 命令行界面（CLI，command-line interface）实际检查什么。',
+      ' 上说明 SpecsCore 的两项检查。本页说明如何写出人工智能（AI）编程代理能够验证的验收标准，并给出验收标准示例，以及 SpecsCore 命令行界面（CLI，command-line interface）实际检查什么。',
     ],
     whatTitle: '验收标准是什么',
     what: [
@@ -362,7 +362,7 @@ const acceptance: AcceptanceArticleCopy = {
         '一条验收标准回答的是“必须满足什么”。它点出一个审阅者、一项测试或一个代理能够接受或拒绝的条件。它不点出要调用的函数，也不点出要改的文件。那些选择属于实现。',
       ],
       [
-        '需求是规则。在 SpecScore 的 ',
+        '需求是规则。在 SpecsCore 的 ',
         t('需求规格', acceptanceHref.requirementRepo, 'us'),
         ' 里，需求是功能中的一个 ',
         { c: '#### REQ:' },
@@ -420,7 +420,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber 的 ',
         t('Gherkin 参考', acceptanceHref.gherkin, 'them'),
-        ' 给步骤配上关键字 Given、When、Then、And 和 But。这份参考用英文；Gherkin 也有这些关键字的译文。关键字后面的文字，会在 Cucumber 运行文件时对上称为步骤定义（step definition）的代码。SpecScore 不用那一层。下面的例子是 Gherkin，好让这种形态看起来眼熟。它不是 SpecScore 文件。',
+        ' 给步骤配上关键字 Given、When、Then、And 和 But。这份参考用英文；Gherkin 也有这些关键字的译文。关键字后面的文字，会在 Cucumber 运行文件时对上称为步骤定义（step definition）的代码。SpecsCore 不用那一层。下面的例子是 Gherkin，好让这种形态看起来眼熟。它不是 SpecsCore 文件。',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -448,7 +448,7 @@ const acceptance: AcceptanceArticleCopy = {
         '那句话是义务：系统应当满足的规则。验收标准是这项义务要算作已满足时必须为真的条件。一个 Given/When/Then 场景是这个条件的一个具体案例。需求可以写成 EARS 句子，标准仍然可以不含示例输入。',
       ],
       [
-        '在 SpecScore 的功能里，需求可以是 ',
+        '在 SpecsCore 的功能里，需求可以是 ',
         { c: '#### REQ:' },
         ' 标题下的一句 EARS 风格的话。标准保持为抽象条件。场景带着示例。EARS 并不取代这两者。它只约束需求那一句。',
       ],
@@ -482,10 +482,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'SpecScore 如何保存它们，以及 CI 检查什么',
+    specscoreTitle: 'SpecsCore 如何保存它们，以及 CI 检查什么',
     specscore: [
       [
-        'SpecScore 在 ',
+        'SpecsCore 在 ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' 仓库发布格式，在 ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -642,13 +642,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '什么是验收标准？',
         a: [
-          '验收标准（AC）是一项变更要算作完成之前必须为真的条件。在 SpecScore 的验收标准规格里，它们是抽象的：说明必须满足什么，把具体步骤留给场景。',
+          '验收标准（AC）是一项变更要算作完成之前必须为真的条件。在 SpecsCore 的验收标准规格里，它们是抽象的：说明必须满足什么，把具体步骤留给场景。',
         ],
       },
       {
         q: '什么是 Given/When/Then？',
         a: [
-          'Given/When/Then 是 Gherkin 里的步骤形态：Given 是起始状态，When 是发生一个动作，Then 是随后出现的可观察结果。Cucumber 在 Gherkin 参考里记录这些关键字。SpecScore 的场景规格使用大写关键字 GIVEN、WHEN、THEN 和 AND，每个场景文件恰好一个 WHEN。',
+          'Given/When/Then 是 Gherkin 里的步骤形态：Given 是起始状态，When 是发生一个动作，Then 是随后出现的可观察结果。Cucumber 在 Gherkin 参考里记录这些关键字。SpecsCore 的场景规格使用大写关键字 GIVEN、WHEN、THEN 和 AND，每个场景文件恰好一个 WHEN。',
         ],
       },
       {
@@ -660,7 +660,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '验收标准和测试用例是一回事吗？',
         a: [
-          '不是。标准陈述条件。测试用例，或 SpecScore 场景，是带具体输入的一次运行，用来表明条件成立或失败。多个场景可以支撑同一条标准。',
+          '不是。标准陈述条件。测试用例，或 SpecsCore 场景，是带具体输入的一次运行，用来表明条件成立或失败。多个场景可以支撑同一条标准。',
         ],
       },
       {
@@ -672,7 +672,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Given/When/Then 步骤在 SpecScore 里放在哪里？',
+        q: 'Given/When/Then 步骤在 SpecsCore 里放在哪里？',
         a: [
           '放在场景里，不放在验收标准里。验收标准规格禁止在标准内部写 Given/When/Then 步骤。场景规格把它们放在 _tests/ 下的 ## Steps 里。Rehearse 运行一种相关形态：_tests/ 下的标题和围栏命令，记录在 Rehearse 指南里。检查器不强制这些步骤关键字。',
         ],
@@ -685,14 +685,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — 行为驱动开发',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS 需求语法详解与示例",
-      acceptance: 'SpecScore — 验收标准规格',
+      acceptance: 'SpecsCore — 验收标准规格',
       acceptanceRepo: 'specscore/specscore — 验收标准功能',
       scenarioRepo: 'specscore/specscore — 场景功能',
       requirementRepo: 'specscore/specscore — 需求功能',
-      feature: 'SpecScore — 功能规格',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — 登录示例',
-      questions: 'SpecScore — 提出好问题',
+      feature: 'SpecsCore — 功能规格',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — 登录示例',
+      questions: 'SpecsCore — 提出好问题',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'dogfood 工作流（CLI v0.39.1）',
@@ -710,7 +710,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: '提出好问题' },
       { href: acceptanceHref.example, label: '以示例看一个登录功能' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'SpecScore 验证什么' },
+      { href: acceptanceHref.validators, label: 'SpecsCore 验证什么' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: '检查你已有的规格。',
@@ -727,15 +727,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: '文章 | SpecScore',
-    metaDescription: "关于需求记法与规范驱动开发的文章，包括 EARS 需求语法，以及如何写成 SpecScore 需求。 SpecScore 的文章：如何写验收标准、Given/When/Then，以及面向 AI 编程代理的可验证验收标准。",
+    metaTitle: '文章 | SpecsCore',
+    metaDescription: "关于需求记法与规范驱动开发的文章，包括 EARS 需求语法，以及如何写成 SpecsCore 需求。 SpecsCore 的文章：如何写验收标准、Given/When/Then，以及面向 AI 编程代理的可验证验收标准。",
     h1: '文章',
     hero: [
 '这里的文章解释一种需求记法或一种规范驱动开发（SDD，spec-driven development）做法，然后把同一个想法写成 ',
       { c: 'specscore spec lint' },
-      ' 能在持续集成（CI，continuous integration）里检查的 SpecScore 需求（REQ）。',
+      ' 能在持续集成（CI，continuous integration）里检查的 SpecsCore 需求（REQ）。',
       ' ',
-'SpecScore 的文章用平实的话说明规格。',
+'SpecsCore 的文章用平实的话说明规格。',
       t('验收标准', acceptanceHref.acceptance),
       '（AC，acceptance criteria）是一项变更要算作完成之前必须为真的条件。',
       t('规范驱动开发', acceptanceHref.sdd),
@@ -754,7 +754,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS 需求语法详解与示例',
-        summary: 'EARS（Easy Approach to Requirements Syntax）是什么、句式、Kiro 如何使用 EARS 记法，以及一条能通过检查器的 SpecScore 需求。',
+        summary: 'EARS（Easy Approach to Requirements Syntax）是什么、句式、Kiro 如何使用 EARS 记法，以及一条能通过检查器的 SpecsCore 需求。',
       },
     ],
   },

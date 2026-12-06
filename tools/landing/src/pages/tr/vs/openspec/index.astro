@@ -1,5 +1,5 @@
 ---
-// /tr/vs/openspec/ — SpecScore vs OpenSpec comparison (Turkish).
+// /tr/vs/openspec/ — SpecsCore vs OpenSpec comparison (Turkish).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterTr from '../../../../components/SiteFooterTr.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="tr"
-  title="SpecScore vs OpenSpec — Dürüst Karşılaştırma."
-  description="SpecScore ve OpenSpec'in objektif ve yan yana karşılaştırması: spesifikasyon formatı, linting, yaşam döngüsü, izlenebilirlik, CLI ve ajan desteği. Her ikisi konusunda da dürüst."
+  title="SpecsCore vs OpenSpec — Dürüst Karşılaştırma."
+  description="SpecsCore ve OpenSpec'in objektif ve yan yana karşılaştırması: spesifikasyon formatı, linting, yaşam döngüsü, izlenebilirlik, CLI ve ajan desteği. Her ikisi konusunda da dürüst."
   canonical="https://specscore.md/tr/vs/openspec/"
 >
   <SiteHeader />
@@ -21,10 +21,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/tr/vs/" class="xref">Karşılaştırmalar</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec
+          SpecsCore vs OpenSpec
         </h1>
         <p class="hero__sub">
-          Her ikisi de spesifikasyonları Markdown olarak, kodunuzun yanına, yapay zeka ajanlarının okuyabileceği şekilde koyar. Farklı soruları yanıtlarlar: OpenSpec spesifikasyonları düzenler ve ajanlar için komutlar üretir. SpecScore ise spesifikasyon içeriğini doğrular, yaşam döngüsünü uygular ve kodu gereksinimlere geri izler.
+          Her ikisi de spesifikasyonları Markdown olarak, kodunuzun yanına, yapay zeka ajanlarının okuyabileceği şekilde koyar. Farklı soruları yanıtlarlar: OpenSpec spesifikasyonları düzenler ve ajanlar için komutlar üretir. SpecsCore ise spesifikasyon içeriğini doğrular, yaşam döngüsünü uygular ve kodu gereksinimlere geri izler.
         </p>
       </div>
     </section>
@@ -76,12 +76,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">Özellik karşılaştırması.</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs OpenSpec özellik karşılaştırması">
+          <table class="compare-table" aria-label="SpecsCore vs OpenSpec özellik karşılaştırması">
             <thead>
               <tr>
                 <th scope="col">Yetenek</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,16 +161,16 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore'un daha ileri gittiği alanlar.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore'un daha ileri gittiği alanlar.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Doğrulama, dosya yapısının ötesine geçer</h3>
             <p class="diff-card__desc">
-              OpenSpec'in <code>validate</code> komutu dosya yapısını doğrular — dosyanın var olup olmadığını, doğru bölümlere sahip olup olmadığını. SpecScore ise iki katmanda daha fazlasını doğrular: <code>lint</code>, içerik ilişkilerini deterministik olarak denetler — her gereksinimin kabul kriterleri vardır, çapraz referanslar çözümlenir, durum geçişleri geçerlidir — ve bir yapay zeka denetçisi (<code>/review</code>, <code>/score</code>) hiçbir linter'ın yakalayamayacağı şeyleri yakalar: belirsiz kriterler ve muğlak fiiller.
+              OpenSpec'in <code>validate</code> komutu dosya yapısını doğrular — dosyanın var olup olmadığını, doğru bölümlere sahip olup olmadığını. SpecsCore ise iki katmanda daha fazlasını doğrular: <code>lint</code>, içerik ilişkilerini deterministik olarak denetler — her gereksinimin kabul kriterleri vardır, çapraz referanslar çözümlenir, durum geçişleri geçerlidir — ve bir yapay zeka denetçisi (<code>/review</code>, <code>/score</code>) hiçbir linter'ın yakalayamayacağı şeyleri yakalar: belirsiz kriterler ve muğlak fiiller.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore lint checkout/apply-discount.md
@@ -182,35 +182,35 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Her gereksinim makine tarafından okunabilir bir kimliğe sahiptir</h3>
             <p class="diff-card__desc">
-              OpenSpec gereksinimlere başlıkla referans verir — bu da yeniden adlandırmalara karşı kırılgandır. SpecScore, yeniden adlandırmalara, yeniden düzenlemelere ve ajanlar arası devirlere karşı hayatta kalan slug tabanlı kimlikler (<code>REQ: slug-format</code>) ve AC kimlikleri atar.
+              OpenSpec gereksinimlere başlıkla referans verir — bu da yeniden adlandırmalara karşı kırılgandır. SpecsCore, yeniden adlandırmalara, yeniden düzenlemelere ve ajanlar arası devirlere karşı hayatta kalan slug tabanlı kimlikler (<code>REQ: slug-format</code>) ve AC kimlikleri atar.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Yaşam döngüsü çıkarılmaz, zorunlu kılınır</h3>
             <p class="diff-card__desc">
-              OpenSpec'te bir spesifikasyonun yaşam döngüsü dosya konumudur: <code>specs/</code> (mevcut), <code>changes/</code> (önerilen), <code>archive/</code> (tamamlanan). SpecScore'da ise yaşam döngüsü zorunlu bir durum alanıdır — Draft → Under Review → Approved → Implementing → Stable → Deprecated — lint tarafından doğrulanır, git kancalarından veya CI'dan <code>specscore change-status</code> ile geçişi sağlanır.
+              OpenSpec'te bir spesifikasyonun yaşam döngüsü dosya konumudur: <code>specs/</code> (mevcut), <code>changes/</code> (önerilen), <code>archive/</code> (tamamlanan). SpecsCore'da ise yaşam döngüsü zorunlu bir durum alanıdır — Draft → Under Review → Approved → Implementing → Stable → Deprecated — lint tarafından doğrulanır, git kancalarından veya CI'dan <code>specscore change-status</code> ile geçişi sağlanır.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Kod, spesifikasyonlara geri izlenir</h3>
             <p class="diff-card__desc">
-              OpenSpec'in izlenebilirlik mekanizması yoktur. SpecScore, kod yorumlarında <code>specscore:</code> açıklamalarına ve commit'lerde <code>Verifies:</code> fragmanlarına sahiptir. <code>specscore code refs</code> komutunu çalıştırın ve "bu gereksinimi hangi kod uyguluyor?" sorusuna deterministik bir yanıt alın.
+              OpenSpec'in izlenebilirlik mekanizması yoktur. SpecsCore, kod yorumlarında <code>specscore:</code> açıklamalarına ve commit'lerde <code>Verifies:</code> fragmanlarına sahiptir. <code>specscore code refs</code> komutunu çalıştırın ve "bu gereksinimi hangi kod uyguluyor?" sorusuna deterministik bir yanıt alın.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Çalışma zamanı bağımlılığı yok</h3>
             <p class="diff-card__desc">
-              OpenSpec, Node.js 20.19+ gerektirir. SpecScore ise tek bir Go ikili dosyasıdır — çalışma zamanı yok, <code>node_modules</code> yok. Araç zincirine Node eklemeden Go, Rust, Python, Java projelerinde çalışır.
+              OpenSpec, Node.js 20.19+ gerektirir. SpecsCore ise tek bir Go ikili dosyasıdır — çalışma zamanı yok, <code>node_modules</code> yok. Araç zincirine Node eklemeden Go, Rust, Python, Java projelerinde çalışır.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Bileştirilebilir yapay nesne hiyerarşisi</h3>
             <p class="diff-card__desc">
-              OpenSpec spesifikasyonları etki alanına göre düzdür. SpecScore tipli bir hiyerarşiye sahiptir: Fikirler (Ideas) Özelliklere (Features) yükseltilir, Özellikler gereksinimleri ve AC'leri içerir, Planlar AC'lere referans verir, Görevler (Tasks) Planlara referans verir. Tüm ilişkiler CLI üzerinden makine tarafından gezilebilir.
+              OpenSpec spesifikasyonları etki alanına göre düzdür. SpecsCore tipli bir hiyerarşiye sahiptir: Fikirler (Ideas) Özelliklere (Features) yükseltilir, Özellikler gereksinimleri ve AC'leri içerir, Planlar AC'lere referans verir, Görevler (Tasks) Planlara referans verir. Tüm ilişkiler CLI üzerinden makine tarafından gezilebilir.
             </p>
           </div>
         </div>
@@ -233,7 +233,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Şu durumlarda SpecScore'u kullanın…</h3>
+            <h3 class="when-card__title">Şu durumlarda SpecsCore'u kullanın…</h3>
             <ul class="when-card__list">
               <li>Spesifikasyon kalite kontrolüne ihtiyacınız varsa — lint, ajanlar üzerinde token israf etmeden önce belirsizlikleri yakalar.</li>
               <li>Koddan spesifikasyona izlenebilirliğe ihtiyacınız varsa — "bu gereksinimi hangi kod uyguluyor?" deterministik bir yanıt döndürür.</li>
@@ -251,10 +251,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">Birbirini dışlamazlar.</h2>
         <p class="prose-p">
-          SpecScore, OpenSpec'in <code>spec.md</code> dosyalarını lint edebilir. OpenSpec ile başlayan ekipler, geçiş yapmadan SpecScore'un kalite katmanını ekleyebilir — halihazırda sahip olduğunuz spesifikasyonları doğrulayın, ihtiyaç duyduğunuzda izlenebilirlik ekleyin, ekibiniz büyüdüğünde yaşam döngüsünü uygulayın.
+          SpecsCore, OpenSpec'in <code>spec.md</code> dosyalarını lint edebilir. OpenSpec ile başlayan ekipler, geçiş yapmadan SpecsCore'un kalite katmanını ekleyebilir — halihazırda sahip olduğunuz spesifikasyonları doğrulayın, ihtiyaç duyduğunuzda izlenebilirlik ekleyin, ekibiniz büyüdüğünde yaşam döngüsünü uygulayın.
         </p>
         <p class="prose-p">
-          OpenSpec iyi bir giriş rampasıdır. SpecScore ise güvenlik korkuluklarıdır.
+          OpenSpec iyi bir giriş rampasıdır. SpecsCore ise güvenlik korkuluklarıdır.
         </p>
       </div>
     </section>

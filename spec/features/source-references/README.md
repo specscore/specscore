@@ -5,14 +5,14 @@ status: Amending
 
 # Feature: Source References
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/source-references?op=request-change) |
 
 **Status:** Amending
 **Source Ideas:** spec-code-linking-via-codegraph
 
 ## Summary
 
-Source references are inline annotations in any source file that link code to SpecScore resources. Untyped references record general context. Typed `implements` and `verifies` directives distinguish code that implements a requirement from executable tests that verify an acceptance criterion or requirement. Every committed target remains a clickable canonical `specscore.org` URL.
+Source references are inline annotations in any source file that link code to SpecsCore resources. Untyped references record general context. Typed `implements` and `verifies` directives distinguish code that implements a requirement from executable tests that verify an acceptance criterion or requirement. Every committed target remains a clickable canonical `specscore.org` URL.
 
 ## Problem
 
@@ -25,7 +25,7 @@ Two concrete gaps exist:
 
 ## Design Philosophy
 
-- **Language-agnostic semantics** — the notation works in any language's comment syntax. SpecScore owns the reference and relation grammar. A code-intelligence provider may attach a directive to the nearest symbol using language-aware parsing.
+- **Language-agnostic semantics** — the notation works in any language's comment syntax. SpecsCore owns the reference and relation grammar. A code-intelligence provider may attach a directive to the nearest symbol using language-aware parsing.
 - **Strict validation** — following Go's philosophy, references that point to non-existent resources are errors, not warnings. Invalid references are caught by linter, pre-commit hook, or PR check.
 - **Single prefix** — `specscore:` covers all resource types (features, plans, docs). One prefix to search, one parser to maintain, one convention to learn.
 - **Graceful cross-repo** — same-repo references omit host/org/repo for brevity. Cross-repo references use the URL authority form `specscore://{host}/{org}/{repo}/{reference}` ([decision 0010](../../decisions/0010-references-are-urls.md)). Host, org, and repo for the current context are inferred from git remote and can be overridden in `specscore.yaml`.
@@ -56,7 +56,7 @@ func TestDiscountedTotal(t *testing.T) { ... }
 |---|---|---|---|
 | `implements` | implementation symbol | REQ | The symbol participates in implementing the requirement |
 | `verifies` | executable test symbol | AC, or a REQ that has no useful AC grouping | The test is executable evidence for the target |
-| `references` | any source location or symbol | any SpecScore resource | The source depends on or provides context for the resource without claiming implementation or verification |
+| `references` | any source location or symbol | any SpecsCore resource | The source depends on or provides context for the resource without claiming implementation or verification |
 
 An existing unqualified source reference has `references` semantics. `implements` and `verifies` are accepted traceability claims and MUST be explicit in committed source. Inferred or agent-suggested pairs MUST NOT be reported as accepted claims until the corresponding directive is committed.
 
@@ -66,7 +66,7 @@ The relation set MUST be exactly `implements`, `verifies`, and `references`. An 
 
 #### REQ: relation-targets
 
-An `implements` directive MUST target a REQ. A `verifies` directive MUST target an AC or a directly verified REQ. A `references` directive MAY target any valid SpecScore resource.
+An `implements` directive MUST target a REQ. A `verifies` directive MUST target an AC or a directly verified REQ. A `references` directive MAY target any valid SpecsCore resource.
 
 #### REQ: verification-source
 
@@ -91,7 +91,7 @@ Both forms are valid URIs: the single-colon form is an opaque URI, and the `//` 
 
 #### REQ: specscore-prefix
 
-Every source reference MUST begin with the `specscore:` prefix followed by a reference string. No other prefix is permitted for SpecScore annotations.
+Every source reference MUST begin with the `specscore:` prefix followed by a reference string. No other prefix is permitted for SpecsCore annotations.
 
 #### REQ: cross-repo-authority
 
@@ -322,13 +322,13 @@ This enables bidirectional traceability: spec-to-spec via dependency sections, a
 
 ### Code-intelligence provider boundary
 
-SpecScore owns artifact parsing, stable IDs, reference resolution, relation semantics, and validation rules. A code-intelligence provider owns language parsing, symbol identity, incremental indexing, and graph traversal. Integration MUST use a versioned CLI or service contract; SpecScore MUST NOT depend on a provider's private database format.
+SpecsCore owns artifact parsing, stable IDs, reference resolution, relation semantics, and validation rules. A code-intelligence provider owns language parsing, symbol identity, incremental indexing, and graph traversal. Integration MUST use a versioned CLI or service contract; SpecsCore MUST NOT depend on a provider's private database format.
 
-The provider SHOULD expose queries for accepted links, dangling targets, missing links, inferred candidate pairs, and exact-revision backlinks. Results MUST state the repository and revision they describe. SpecScore Studio MAY render these dynamic backlinks, but generated file and line locations MUST NOT be committed into the specification as if they were durable identifiers.
+The provider SHOULD expose queries for accepted links, dangling targets, missing links, inferred candidate pairs, and exact-revision backlinks. Results MUST state the repository and revision they describe. SpecsCore Studio MAY render these dynamic backlinks, but generated file and line locations MUST NOT be committed into the specification as if they were durable identifiers.
 
 #### REQ: provider-boundary
 
-SpecScore integrations with a code-intelligence provider MUST use a versioned public contract and MUST NOT read the provider's private storage format. Accepted and inferred links MUST remain distinguishable in every response.
+SpecsCore integrations with a code-intelligence provider MUST use a versioned public contract and MUST NOT read the provider's private storage format. Accepted and inferred links MUST remain distinguishable in every response.
 
 #### REQ: exact-revision-results
 
@@ -414,7 +414,7 @@ An implementation symbol can explicitly link to the REQ it implements, and an ex
 
 **Requirements:** source-references#req:provider-boundary, source-references#req:exact-revision-results
 
-A SpecScore client can query a code-intelligence provider through a versioned contract and receive accepted and suggested backlinks for an exact repository revision. Stale results are visible and cannot satisfy current-revision validation.
+A SpecsCore client can query a code-intelligence provider through a versioned contract and receive accepted and suggested backlinks for an exact repository revision. Stale results are visible and cannot satisfy current-revision validation.
 
 ### AC: attributed-coverage
 

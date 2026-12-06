@@ -15,9 +15,9 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const codeSpeak: CodeSpeakArticleCopy = {
-  metaTitle: 'What is CodeSpeak? Spec-as-source explained | SpecScore',
+  metaTitle: 'What is CodeSpeak? Spec-as-source explained | SpecsCore',
   metaDescription:
-    'What is CodeSpeak? CodeSpeak turns agent-chat intent into structured requirements. This explains how it works, and how SpecScore\'s CI-linted spec differs.',
+    'What is CodeSpeak? CodeSpeak turns agent-chat intent into structured requirements. This explains how it works, and how SpecsCore\'s CI-linted spec differs.',
   h1: 'What is CodeSpeak? Spec-as-source explained',
   updated:
     'Last updated: 2 December 2026. CodeSpeak facts checked against codespeak.dev and the codespeak-dev GitHub organization on 2 December 2026.',
@@ -31,7 +31,7 @@ export const codeSpeak: CodeSpeakArticleCopy = {
     ' is the longer guide. A large language model (LLM) is software that drafts text, including code, from a prompt. Continuous integration (CI) is an automatic check on every proposed change. ',
     page('Lint specs in CI', '/articles/lint-specs-in-ci/'),
     ' shows that check for a specification. Spec-as-source means the specification is the artifact you change, and the implementation follows from that specification. ',
-    page('SpecScore vs CodeSpeak', '/vs/codespeak/'),
+    page('SpecsCore vs CodeSpeak', '/vs/codespeak/'),
     ' is the full comparison. ',
     page('CodeSpeak alternatives', '/alternatives/codespeak/'),
     ' lists other tools.',
@@ -144,7 +144,7 @@ export const codeSpeak: CodeSpeakArticleCopy = {
       title: 'How a CI-validated spec format differs',
       paragraphs: [
         [
-          page('SpecScore', '/'),
+          page('SpecsCore', '/'),
           ' is a Markdown and YAML format for features, requirements, and acceptance criteria, plus a ',
           page('command-line interface', '/cli/'),
           ' whose ',
@@ -161,13 +161,13 @@ export const codeSpeak: CodeSpeakArticleCopy = {
           us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
           ' installs a pinned CLI release and runs ',
           { c: 'specscore spec lint' },
-          ' on every pull request. That job checks the SpecScore format. The code stays the deliverable the team writes and reviews.',
+          ' on every pull request. That job checks the SpecsCore format. The code stays the deliverable the team writes and reviews.',
         ],
         [
-          'CodeSpeak’s July 2026 post puts the product in the living-spec camp: you change the spec, and that edit is meant to become a change in the system. The homepage says requirements are mapped to the code and enforced on every change. SpecScore keeps the specification as a contract a CI job can reject when ',
+          'CodeSpeak’s July 2026 post puts the product in the living-spec camp: you change the spec, and that edit is meant to become a change in the system. The homepage says requirements are mapped to the code and enforced on every change. SpecsCore keeps the specification as a contract a CI job can reject when ',
           { c: 'specscore spec lint' },
           ' reports a violation, including in a repository that does not install CodeSpeak. ',
-          page('SpecScore vs CodeSpeak', '/vs/codespeak/'),
+          page('SpecsCore vs CodeSpeak', '/vs/codespeak/'),
           ' has the full comparison.',
         ],
       ],
@@ -228,16 +228,16 @@ export const codeSpeak: CodeSpeakArticleCopy = {
       ],
     },
     {
-      q: 'How is CodeSpeak different from SpecScore?',
+      q: 'How is CodeSpeak different from SpecsCore?',
       a: [
         'CodeSpeak’s ',
         them('July 2026 post', announcement),
         ' treats a living spec as the artifact you change so the system changes with it. The ',
         them('homepage', home),
-        ' says requirements are mapped to the code and enforced on every change. SpecScore is a specification format that ',
+        ' says requirements are mapped to the code and enforced on every change. SpecsCore is a specification format that ',
         { c: 'specscore spec lint' },
         ' can check in CI. See ',
-        page('SpecScore vs CodeSpeak', '/vs/codespeak/'),
+        page('SpecsCore vs CodeSpeak', '/vs/codespeak/'),
         ' and ',
         page('CodeSpeak alternatives', '/alternatives/codespeak/'),
         '.',
@@ -253,15 +253,15 @@ export const codeSpeak: CodeSpeakArticleCopy = {
     { href: terms, label: 'CodeSpeak — Terms of service (effective 3 March 2026)' },
     { href: org, label: 'codespeak-dev GitHub organization' },
     { href: plugins, label: 'codespeak-dev/codespeak-claude-plugins-marketplace' },
-    { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
-    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecScore format licence (Creative Commons Attribution 4.0)' },
-    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
-    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'SpecScore CLI licence (Apache-2.0)' },
+    { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
+    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecsCore format licence (Creative Commons Attribution 4.0)' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
+    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'SpecsCore CLI licence (Apache-2.0)' },
     { href: 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml', label: 'specscore/specscore — dogfood CI workflow' },
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/vs/codespeak/', label: 'SpecScore vs CodeSpeak' },
+    { href: '/vs/codespeak/', label: 'SpecsCore vs CodeSpeak' },
     { href: '/alternatives/codespeak/', label: 'CodeSpeak alternatives' },
     { href: '/alternatives/', label: 'Alternatives' },
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },

@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const lint: LintArticleCopy = {
-  metaTitle: 'Лінтувати специфікації в CI лінтером специфікацій | SpecScore',
+  metaTitle: 'Лінтувати специфікації в CI лінтером специфікацій | SpecsCore',
   metaDescription:
-    'Лінтуйте специфікації в CI лінтером специфікацій SpecScore: перевірки якості вимог, які виконує specscore spec lint, приклад GitHub Actions і його текстовий вивід, і як це зіставляється з інструментами, які не перевіряють специфікації в CI/CD.',
+    'Лінтуйте специфікації в CI лінтером специфікацій SpecsCore: перевірки якості вимог, які виконує specscore spec lint, приклад GitHub Actions і його текстовий вивід, і як це зіставляється з інструментами, які не перевіряють специфікації в CI/CD.',
   h1: 'Лінтувати специфікації в CI лінтером специфікацій',
   updated: 'Оновлено: 4 листопада 2026',
   breadcrumb: 'Статті',
@@ -20,7 +20,7 @@ export const lint: LintArticleCopy = {
     ' (CI, continuous integration) — автоматична перевірка кожної запропонованої зміни. Безперервна інтеграція і безперервна доставка (CI/CD, continuous integration and continuous delivery) — це пайплайн, який виконує цю перевірку і зберігає зміну, що пройшла, готовою до випуску. ',
     t('Розробка за специфікаціями', lintHref.sdd),
     ' (SDD, spec-driven development) — практика писати специфікацію до коду і вважати специфікацію джерелом правди. Документ вимог до продукту (PRD, product requirements document) — проза, яка називає проблему і межі. У ',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     ' вимога (REQ) — іменоване правило всередині функції, а критерій приймання (AC, acceptance criterion) — необов’язкова абстрактна умова, яка вказує на одне або кілька таких правил. Перевірка — команда ',
     t('інтерфейсу командного рядка', lintHref.cli),
     ' (CLI, command-line interface), ',
@@ -242,7 +242,7 @@ export const lint: LintArticleCopy = {
       t('Довідник агентного SDD', lintHref.specKitSdd, 'them'),
       ' описує ',
       { c: '/speckit.analyze' },
-      ' як звіт про неузгодженості між специфікацією, планом і завданнями, без редагування файлів. Його запускають в агенті. Домашня сторінка документації також називає розширення спільноти, включно з одним на ім’я CI Guard, які додають ворота відповідності. Це не команда, яка лінтує README функції SpecScore.',
+      ' як звіт про неузгодженості між специфікацією, планом і завданнями, без редагування файлів. Його запускають в агенті. Домашня сторінка документації також називає розширення спільноти, включно з одним на ім’я CI Guard, які додають ворота відповідності. Це не команда, яка лінтує README функції SpecsCore.',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -252,7 +252,7 @@ export const lint: LintArticleCopy = {
       t('довіднику CLI', lintHref.openSpecCli, 'them'),
       ', перевіряє структуру зміни і специфікації OpenSpec, завершується ненульовим кодом, коли перевірка не минає, і довідник містить фрагмент shell, який може виконати job CI. Ця перевірка — форма OpenSpec, а не заголовки ',
       { c: '### AC:' },
-      ' і не індекс SpecScore.',
+      ' і не індекс SpecsCore.',
     ],
     [
       t('Сторінка специфікацій функцій Kiro', lintHref.kiroSpecs, 'them'),
@@ -269,7 +269,7 @@ export const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' описує розбір PRD на завдання командою ',
       { c: 'task-master parse-prd' },
-      '. Він не описує лінтер для цього PRD. PRD і далі може бути входом функції SpecScore, і ',
+      '. Він не описує лінтер для цього PRD. PRD і далі може бути входом функції SpecsCore, і ',
       { c: 'specscore spec lint' },
       ' — це те, що потім перевіряє файл функції.',
     ],
@@ -281,7 +281,7 @@ export const lint: LintArticleCopy = {
       a: [
         'Лінтер специфікацій читає файли специфікації і повідомляє про структурні порушення. ',
         { c: 'specscore spec lint' },
-        ' — ця команда для дерева SpecScore. Вона завершується з кодом 0, коли нічого не знаходить на обраній серйозності, і з кодом 1, коли знаходить порушення.',
+        ' — ця команда для дерева SpecsCore. Вона завершується з кодом 0, коли нічого не знаходить на обраній серйозності, і з кодом 1, коли знаходить порушення.',
       ],
     },
     {
@@ -327,9 +327,9 @@ export const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' може звалити job CI, і вона перевіряє власну структуру зміни OpenSpec. ',
         { c: '/speckit.analyze' },
-        ' Spec Kit виконується в сесії агента. Analyze Requirements у Kiro виконується всередині Kiro. README BMAD Method і Task Master не документують лінтер формату для CI. Воркфлоу dogfood у SpecScore виконує ',
+        ' Spec Kit виконується в сесії агента. Analyze Requirements у Kiro виконується всередині Kiro. README BMAD Method і Task Master не документують лінтер формату для CI. Воркфлоу dogfood у SpecsCore виконує ',
         { c: 'specscore spec lint' },
-        ' по дереву SpecScore.',
+        ' по дереву SpecsCore.',
       ],
     },
   ],
@@ -348,7 +348,7 @@ export const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'Що перевіряє SpecScore',
+    validators: 'Що перевіряє SpecsCore',
     acceptanceArticle: 'Як писати критерії приймання, які перевірить ШІ-агент',
     earsArticle: 'Синтаксис вимог EARS з поясненням і прикладами',
     specKitDocs: 'Документація GitHub Spec Kit (дата сторінки 28 вересня 2026)',
@@ -367,7 +367,7 @@ export const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: 'Як писати критерії приймання, які перевірить ШІ-агент' },
     { href: lintHref.earsArticle, label: 'Синтаксис вимог EARS з поясненням і прикладами' },
-    { href: lintHref.validators, label: 'Що перевіряє SpecScore' },
+    { href: lintHref.validators, label: 'Що перевіряє SpecsCore' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: 'Встановити CLI' },
     { href: lintHref.sdd, label: 'Розробка за специфікаціями' },

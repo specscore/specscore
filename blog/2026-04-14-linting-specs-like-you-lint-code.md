@@ -1,6 +1,6 @@
 ---
 title: Linting Specs Like You Lint Code
-description: How SpecScore's CLI catches structural problems in your specifications the same way ESLint catches bugs in your JavaScript.
+description: How SpecsCore's CLI catches structural problems in your specifications the same way ESLint catches bugs in your JavaScript.
 date: 2026-04-14
 ---
 
@@ -10,11 +10,11 @@ You lint your code. You lint your CSS. You lint your commit messages. Why aren't
 
 Specifications are the upstream input to everything an AI agent builds. If the spec is ambiguous, the output is unpredictable. If the spec has missing fields, the agent fills in blanks with assumptions. If the spec structure is inconsistent, every agent interaction starts with "what format is this in?"
 
-SpecScore brings the same discipline to specifications that ESLint brought to JavaScript.
+SpecsCore brings the same discipline to specifications that ESLint brought to JavaScript.
 
 ## What the Linter Catches
 
-The `specscore spec lint` command validates your specification files against the SpecScore conventions:
+The `specscore spec lint` command validates your specification files against the SpecsCore conventions:
 
 ```bash
 $ specscore spec lint
@@ -39,11 +39,11 @@ Judging whether an acceptance criterion is vague is not a lint rule; that is wha
 
 ## Pluggable Rules
 
-The linting engine is designed for extension. The core rules ship with SpecScore. Teams can add custom rules for their own conventions — naming patterns, required metadata fields, domain-specific validation.
+The linting engine is designed for extension. The core rules ship with SpecsCore. Teams can add custom rules for their own conventions — naming patterns, required metadata fields, domain-specific validation.
 
 ## In Your Editor
 
-The SpecScore LSP (coming soon) brings linting into your editor. Write a spec, see violations inline, fix them before you commit. The same feedback loop you have for code, applied to specifications.
+The SpecsCore LSP (coming soon) brings linting into your editor. Write a spec, see violations inline, fix them before you commit. The same feedback loop you have for code, applied to specifications.
 
 ## In CI/CD
 

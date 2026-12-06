@@ -49,7 +49,7 @@ export function renderCompareMarkdown(page: ComparePage, ui: CompareChrome, cano
     '',
     page.tableNote,
     '',
-    `| ${ui.colCapability} | ${page.competitor} | ${ui.colSpecScore} |`,
+    `| ${ui.colCapability} | ${page.competitor} | ${ui.colSpecsCore} |`,
     '| --- | --- | --- |',
     ...page.rows.map((row) => `| ${row.cap} | ${tableCell(row.them)} | ${tableCell(row.us)} |`),
     '',

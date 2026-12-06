@@ -25,7 +25,7 @@ describe('renderMarkdownToHtml', () => {
 
 describe('injectIntoTemplate', () => {
   const template =
-    '<title>{{title}} - SpecScore</title>' +
+    '<title>{{title}} - SpecsCore</title>' +
     '{{alternateLink}}' +
     '<aside>{{sidebar}}</aside>' +
     '{{eyebrow}}' +
@@ -57,7 +57,7 @@ describe('injectIntoTemplate', () => {
       eyebrow: 'Feature Specs',
     });
 
-    assert.ok(result.includes('<title>Feature Specification - SpecScore</title>'));
+    assert.ok(result.includes('<title>Feature Specification - SpecsCore</title>'));
     assert.ok(result.includes('<h1>Feature</h1>'));
   });
 
@@ -105,7 +105,7 @@ describe('injectIntoTemplate', () => {
 
   it('omits eyebrow div when eyebrow is empty', () => {
     const result = injectIntoTemplate(template, {
-      title: 'SpecScore',
+      title: 'SpecsCore',
       content: '',
       slug: 'index',
       sidebarGroups,
@@ -130,7 +130,7 @@ describe('injectIntoTemplate', () => {
 
   it('omits view-markdown link when showViewMarkdown is false', () => {
     const result = injectIntoTemplate(template, {
-      title: 'SpecScore',
+      title: 'SpecsCore',
       content: '',
       slug: 'index',
       sidebarGroups,
@@ -157,7 +157,7 @@ describe('injectIntoTemplate', () => {
 
   it('omits <link rel="alternate"> when showViewMarkdown is false', () => {
     const result = injectIntoTemplate(template, {
-      title: 'SpecScore',
+      title: 'SpecsCore',
       content: '',
       slug: 'index',
       sidebarGroups,

@@ -1,5 +1,5 @@
 ---
-// /zh-tw/vs/codespeak/ — SpecScore vs CodeSpeak comparison (zh-TW).
+// /zh-tw/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (zh-TW).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterZhTw from '../../../../components/SiteFooterZhTw.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="zh-TW"
-  title="SpecScore vs CodeSpeak — 客觀對比"
-  description="SpecScore 與 CodeSpeak 基於事實的逐項對比：規範即原始碼 vs 規範即契約、程式碼生成、可攜性、linting 和可追溯性。"
+  title="SpecsCore vs CodeSpeak — 客觀對比"
+  description="SpecsCore 與 CodeSpeak 基於事實的逐項對比：規範即原始碼 vs 規範即契約、程式碼生成、可攜性、linting 和可追溯性。"
   canonical="https://specscore.md/zh-tw/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/zh-tw/vs/" class="xref">對比列表</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           對於「規範應當用來做什麼」的兩種答案。CodeSpeak 把規範當作
           <strong>原始碼</strong>——由 LLM 編譯它，你維護規範而非程式碼。
-          SpecScore 把規範當作一份<strong>持久、開放的契約</strong>——
+          SpecsCore 把規範當作一份<strong>持久、開放的契約</strong>——
           你保留你的程式碼，任何代理（或不用代理）都能讀取、lint 並追溯它。
         </p>
       </div>
@@ -92,12 +92,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore 與 CodeSpeak 功能對比">
+          <table class="compare-table" aria-label="SpecsCore 與 CodeSpeak 功能對比">
             <thead>
               <tr>
                 <th scope="col">能力</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,17 +162,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore 的不同之處。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore 的不同之處。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">你保留你的程式碼</h3>
             <p class="diff-card__desc">
               CodeSpeak 產生並重新產生實現；程式碼是一種輸出，而非一項資產。
-              SpecScore 把程式碼留在它該在的地方——在你手中、用你的語言、
+              SpecsCore 把程式碼留在它該在的地方——在你手中、用你的語言、
               可逐行審查。規範在不帶走程式碼的前提下，增添清晰度
               和可追溯性。
             </p>
@@ -181,9 +181,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">你的規範是可攜的</h3>
             <p class="diff-card__desc">
-              一份 CodeSpeak 規範之所以有價值，是因為 CodeSpeak 編譯它。一份 SpecScore
+              一份 CodeSpeak 規範之所以有價值，是因為 CodeSpeak 編譯它。一份 SpecsCore
               規範本身就有價值——它是結構良好的 Markdown，任何
-              代理都能讀取，而且即便完全沒有安裝任何 SpecScore 工具，它依然有用。
+              代理都能讀取，而且即便完全沒有安裝任何 SpecsCore 工具，它依然有用。
               用任意工具採用它，或不用工具。隨時離開。
             </p>
           </div>
@@ -192,7 +192,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">歧義在產生代價之前被捕捉</h3>
             <p class="diff-card__desc">
               使用 LLM 編譯器時，一份有歧義的規範會在構建時變成錯誤的程式碼。
-              SpecScore 的 <code>lint</code> 會<em>在</em>代理據此行動<em>之前</em>，
+              SpecsCore 的 <code>lint</code> 會<em>在</em>代理據此行動<em>之前</em>，
               浮現出模糊動詞、缺失的驗收標準和懸空引用。
             </p>
             <div class="diff-card__example">
@@ -206,7 +206,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">確定性與可追溯性</h3>
             <p class="diff-card__desc">
               CodeSpeak 對「哪些程式碼實現了這個？」的回答是「全部，重新產生」。
-              SpecScore 的回答是一個具體的檔案和行號，透過
+              SpecsCore 的回答是一個具體的檔案和行號，透過
               <code>specscore code refs</code> 和 <code>Verifies:</code> 提交
               尾註——確定性、可稽核、可 diff。
             </p>
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">結構化的產物圖譜</h3>
             <p class="diff-card__desc">
-              CodeSpeak 的單元是一份散文形式的規範檔案。SpecScore 擁有具型別的
+              CodeSpeak 的單元是一份散文形式的規範檔案。SpecsCore 擁有具型別的
               階層結構——Idea 晉升為 Feature，Feature 攜帶帶 ID 的 Requirement 和
               Acceptance Criteria，Plan 引用 AC，Task 引用 Plan——
               所有這些都可機器導覽。
@@ -225,7 +225,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">構建路徑中沒有廠商</h3>
             <p class="diff-card__desc">
-              SpecScore 是單一 Go 二進位檔案。Lint 在 CI 和 pre-commit 鉤子中執行，
+              SpecsCore 是單一 Go 二進位檔案。Lint 在 CI 和 pre-commit 鉤子中執行，
               無需帳號、無需服務呼叫、構建中沒有 LLM 往返。
             </p>
           </div>
@@ -249,7 +249,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">以下場景適合使用 SpecScore……</h3>
+            <h3 class="when-card__title">以下場景適合使用 SpecsCore……</h3>
             <ul class="when-card__list">
               <li>你想要比任何單一工具都更長久的規範——在構造上即可攜。</li>
               <li>你想保留你的程式碼，用你的語言，可審查、可擁有。</li>
@@ -268,7 +268,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bets-title" class="section-title">兩種不同的賭注。</h2>
         <p class="prose-p">
           CodeSpeak 押注於編譯器：把規範交給它，並信任它產出
-          並重現程式碼。SpecScore 押注於格式：讓規範保持開放
+          並重現程式碼。SpecsCore 押注於格式：讓規範保持開放
           且可攜，讓程式碼歸你所有，並讓任何代理基於它工作。
         </p>
         <p class="prose-p">

@@ -8,7 +8,7 @@ format: https://specscore.md/scenario-specification
 
 ## Steps
 
-GIVEN the canonical SpecScore user config file contains:
+GIVEN the canonical SpecsCore user config file contains:
 ```yaml
 publication:
   events:

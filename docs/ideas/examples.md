@@ -63,7 +63,7 @@ None really.
 | Should-be-true | Users will like the dashboard | Ask them |
 | Might-be-true | AI summaries will be accurate | See what happens |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 TBD.
 
@@ -104,7 +104,7 @@ Three problems stacked in one sentence:
 - **The user is unspecified.** "Users" is everyone; therefore no one. Is this the solo user running `specscore` locally? The stakeholder reviewing Ideas at a weekly meeting? Synchestra dashboards consumed by a PM? Each implies a different artifact.
 - **"Visibility" is a vitamin, not a painkiller.** No one is bleeding. The Problem Statement does not name a moment where the lack of visibility costs someone something concrete.
 
-A repaired Problem Statement would sound like: *"How might we let a solo SpecScore user see, at a glance, which Ideas have gone stale — so that weekly Idea review takes minutes instead of a manual sweep of every file?"* It names the user (solo SpecScore user), the outcome (see stale Ideas at a glance), and the cost being paid today (manual sweep).
+A repaired Problem Statement would sound like: *"How might we let a solo SpecsCore user see, at a glance, which Ideas have gone stale — so that weekly Idea review takes minutes instead of a manual sweep of every file?"* It names the user (solo SpecsCore user), the outcome (see stale Ideas at a glance), and the cost being paid today (manual sweep).
 
 ### What's wrong with the Context
 
@@ -160,7 +160,7 @@ Two failures:
 - **No Must-be-true row.** `idea-must-be-true-present` rejects this. Must-be-true assumptions are *dealbreakers* — the assumption whose falsification kills the whole direction. Without one, the Idea has not been stress-tested. The author has not asked "what single fact, if I learned it tomorrow, would make this Idea not worth pursuing?"
 - **Validation plans that are not plans.** "Ask them" and "See what happens" are verbal shrugs. A real validation plan names an instrument (a metric, a prototype, an experiment, a pair of design-partner repos) and a threshold ("if fewer than half the Ideas it surfaces are ones the partner would have flagged manually, the direction is wrong").
 
-### What's wrong with the SpecScore Integration
+### What's wrong with the SpecsCore Integration
 
 > TBD.
 
@@ -188,13 +188,13 @@ Same author, same afternoon, same underlying impulse — thought through. This f
 
 ## Problem Statement
 
-How might we let a solo SpecScore user see, at a glance, which Ideas in their
+How might we let a solo SpecsCore user see, at a glance, which Ideas in their
 repo have gone stale — so that weekly Idea review takes minutes instead of a
 manual sweep of every file?
 
 ## Context
 
-Two design partners running SpecScore on 40+ active Ideas each report spending
+Two design partners running SpecsCore on 40+ active Ideas each report spending
 ~30 minutes every Monday re-reading Idea files to find ones that have drifted:
 `Under Review` for more than a week, `Approved` with no `Promotes To` after a
 fortnight, or `Draft` untouched for a month. The data is already in the header
@@ -241,7 +241,7 @@ by the two design partners within one week of work.
 | Should-be-true | Default thresholds (Draft 30d, Under Review 7d, Approved 14d) fit most teams without tuning. | Ship the defaults; measure how many teams override them after one month. |
 | Might-be-true | Users will also want a `--json` mode for piping into other tools. | Offer it; count invocations with `--json` versus default text. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `ideas-stale-command`.
 - **Existing Features affected:** `repo-config` gains an optional
@@ -265,7 +265,7 @@ by the two design partners within one week of work.
 - **MVP Scope is one sentence, timeboxed.** The seven-item wishlist is gone. The deferred items live in Not Doing.
 - **Not Doing has three explicit exclusions with reasons.** Each is a commitment; later Ideas can lift them with deliberate intent.
 - **Assumptions table has a Must-be-true row** naming a dealbreaker, plus real validation plans with thresholds.
-- **SpecScore Integration names the Feature** that would be created and the existing Feature it touches.
+- **SpecsCore Integration names the Feature** that would be created and the existing Feature it touches.
 - **Open Questions carries a genuine blocker** — a scope decision the author is deferring to review, not a design question.
 
 ## Finding good Ideas
@@ -296,7 +296,7 @@ Scan this before sending an Idea for review. If you can answer "yes" to any of t
 - **Not Doing is empty or contains only one throwaway item.** Name three things you are giving up to ship.
 - **Assumptions table has no Must-be-true row.** You have not stress-tested the direction.
 - **Validation plans are verbal shrugs** ("ask them", "see what happens"). Name an instrument and a threshold.
-- **SpecScore Integration is `TBD` with no detail.** At minimum, name the Features this would create or mark them `TBD at design time` with a reason.
+- **SpecsCore Integration is `TBD` with no detail.** At minimum, name the Features this would create or mark them `TBD at design time` with a reason.
 - **Open Questions contain design questions instead of promotion blockers.** Move design questions to the downstream Feature.
 
 If every check passes and `specscore spec lint` is clean, send for review.

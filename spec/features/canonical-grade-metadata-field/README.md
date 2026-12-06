@@ -5,14 +5,14 @@ status: Approved
 
 # Feature: Grade body-metadata field
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/canonical-grade-metadata-field?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** canonical-grade-metadata-field
 
 ## Summary
 
-Defines an optional, single-value quality **Grade** as a canonical body-metadata field on gradeable SpecScore artifacts. The value is validated by `specscore spec lint` against a value set that defaults to `A, B, C, D, F` and is configurable per repository in `specscore.yaml`. The field is defined generically — it is not coupled to any reviewer-gate workflow or to an artifact's `Status`.
+Defines an optional, single-value quality **Grade** as a canonical body-metadata field on gradeable SpecsCore artifacts. The value is validated by `specscore spec lint` against a value set that defaults to `A, B, C, D, F` and is configurable per repository in `specscore.yaml`. The field is defined generically — it is not coupled to any reviewer-gate workflow or to an artifact's `Status`.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Defines an optional, single-value quality **Grade** as a canonical body-metadata
 
 ## Problem
 
-Some SpecScore workflows want to record a quality grade on an artifact. In `specstudio-skills`, reviewer-gates already do this: producers write a `**Grade:** <letter>` body-metadata line on an approved artifact (its `grade-recording` requirement). Today that line is only lint-tolerated as a repo-local convention — it is not part of the canonical SpecScore schema, so the meaning, allowed values, and placement differ from repo to repo and lint cannot catch a typo or a rogue scale.
+Some SpecsCore workflows want to record a quality grade on an artifact. In `specstudio-skills`, reviewer-gates already do this: producers write a `**Grade:** <letter>` body-metadata line on an approved artifact (its `grade-recording` requirement). Today that line is only lint-tolerated as a repo-local convention — it is not part of the canonical SpecsCore schema, so the meaning, allowed values, and placement differ from repo to repo and lint cannot catch a typo or a rogue scale.
 
 Promoting `**Grade:**` into the canonical schema makes grade recording uniform across repositories. Defining it generically (a quality letter, decoupled from how or when it is assigned) lets workflow-driven repos keep their existing convention while repos that never grade anything simply omit the field.
 
@@ -46,7 +46,7 @@ When present, `**Grade:**` MUST appear inside the header block, after `**Status:
 
 #### REQ: grade-artifact-scope
 
-Any SpecScore artifact kind that has a body-metadata header block (e.g. Feature, Plan, Idea, Decision, Task) MAY carry a `**Grade:**` line. There is no per-kind allow-list and no opt-in: the field, its validation, and its placement rules apply uniformly wherever a header block exists.
+Any SpecsCore artifact kind that has a body-metadata header block (e.g. Feature, Plan, Idea, Decision, Task) MAY carry a `**Grade:**` line. There is no per-kind allow-list and no opt-in: the field, its validation, and its placement rules apply uniformly wherever a header block exists.
 
 #### REQ: grade-generic-definition
 

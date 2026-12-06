@@ -18,8 +18,8 @@ interface Props {
 }
 
 const {
-  title = 'SpecScore (Spec Score): a lintable spec format, validated in CI',
-  description = 'A spec score is how SpecScore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.',
+  title = 'SpecsCore (Specs Core): a lintable spec format, validated in CI',
+  description = 'A spec score is how SpecsCore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.',
   canonical = 'https://specscore.md/',
   lang = 'en',
   markdownHref,
@@ -61,7 +61,7 @@ const currentLocale = localeFromPath(Astro.url.pathname);
       rel="stylesheet"
     />
 
-    {/* Force light on the landing page. The rest of the SpecScore site
+    {/* Force light on the landing page. The rest of the SpecsCore site
         supports a dark toggle via localStorage 'specscore-theme'. The
         landing must ignore that; the brand register is paper-and-ink only. */}
     <script is:inline>

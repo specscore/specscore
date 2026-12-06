@@ -1,6 +1,6 @@
 import type { Block, DriftArticleCopy } from '../../types.ts';
 
-// SpecScore facts checked 30 November 2026 against specscore-cli v0.59.5
+// SpecsCore facts checked 30 November 2026 against specscore-cli v0.59.5
 // (published 28 November 2026) and dogfood.yml in specscore/specscore.
 // Competitor pages were read the same day.
 const formatRepo = 'https://github.com/specscore/specscore';
@@ -28,7 +28,7 @@ export const drift: DriftArticleCopy = {
     'Spec drift is when the spec says one thing and the code does another. Keep specs and code in sync with repo files, pull-request review, and a CI lint.',
   h1: 'Spec drift: how to keep specs and code in sync',
   updated:
-    'Last updated: 30 November 2026. SpecScore commands checked against specscore-cli v0.59.5 (published 28 November 2026) and against dogfood.yml in this repository. OpenSpec, Spec Kit, and Kiro pages were read on 30 November 2026.',
+    'Last updated: 30 November 2026. SpecsCore commands checked against specscore-cli v0.59.5 (published 28 November 2026) and against dogfood.yml in this repository. OpenSpec, Spec Kit, and Kiro pages were read on 30 November 2026.',
   updatedDate: '2026-11-30',
   breadcrumb: 'Articles',
   hero: [
@@ -72,7 +72,7 @@ export const drift: DriftArticleCopy = {
         ],
         [
           'Lint the specification format in CI. A structural failure — a missing section, a broken reference, a status the format does not allow, an index row that does not match its feature file — fails the pull request before merge. That check does not prove a sentence still matches the code. It does catch the specification becoming internally inconsistent while the code moves. ',
-          page('What SpecScore validates', '/validators/'),
+          page('What SpecsCore validates', '/validators/'),
           ' lists both halves.',
         ],
         [
@@ -84,7 +84,7 @@ export const drift: DriftArticleCopy = {
     },
     {
       id: 'specscore',
-      title: 'What SpecScore checks today',
+      title: 'What SpecsCore checks today',
       paragraphs: [
         [
           'The format is Markdown in the public repository ',
@@ -280,7 +280,7 @@ export const drift: DriftArticleCopy = {
   ],
   sourcesTitle: 'Sources',
   sourcesNote:
-    'SpecScore commands read 30 November 2026 from the specscore-cli v0.59.5 README (release published 28 November 2026) and from dogfood.yml in specscore/specscore. OpenSpec, Spec Kit, and Kiro pages were read the same day. The Kiro best-practices page prints “Page updated: September 25, 2026”. The Introducing Kiro post is dated 14 July 2025.',
+    'SpecsCore commands read 30 November 2026 from the specscore-cli v0.59.5 README (release published 28 November 2026) and from dogfood.yml in specscore/specscore. OpenSpec, Spec Kit, and Kiro pages were read the same day. The Kiro best-practices page prints “Page updated: September 25, 2026”. The Introducing Kiro post is dated 14 July 2025.',
   sources: [
     { href: formatRepo, label: 'specscore/specscore' },
     { href: formatLicense, label: 'specscore/specscore — CC BY 4.0 licence' },
@@ -304,7 +304,7 @@ export const drift: DriftArticleCopy = {
     { href: '/articles/acceptance-criteria/', label: 'How to write acceptance criteria AI agents can verify' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/alternatives/openspec/', label: 'OpenSpec alternatives' },
-    { href: '/validators/', label: 'What SpecScore validates' },
+    { href: '/validators/', label: 'What SpecsCore validates' },
     { href: '/cli/', label: 'CLI' },
     { href: '/articles/ears-requirements/', label: 'EARS requirements syntax explained, with examples' },
   ],

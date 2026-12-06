@@ -1,8 +1,8 @@
-# SpecScore Marketing Website Implementation Plan
+# SpecsCore Marketing Website Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Transform the SpecScore website from a documentation-only static site into a marketing-ready website at specscore.md — with updated branding, a redesigned landing page, blog infrastructure, an ecosystem page, and initial launch content.
+**Goal:** Transform the SpecsCore website from a documentation-only static site into a marketing-ready website at specscore.md — with updated branding, a redesigned landing page, blog infrastructure, an ecosystem page, and initial launch content.
 
 **Architecture:** The existing Node.js site generator (`tools/site-generator/`) converts Markdown to HTML via `markdown-it` and injects into `template.html`. We extend it with blog support (date-prefixed Markdown files rendered as posts with an index page) and new content pages, while updating all branding references from `specscore.org` to `specscore.md`. No new frameworks or dependencies — extend what exists.
 
@@ -26,10 +26,10 @@ In `tools/site-generator/template.html`, change line 24:
 
 ```html
 <!-- Before -->
-<a href="/" class="wordmark"><span class="wordmark-clef">𝄞</span> SpecScore.org</a>
+<a href="/" class="wordmark"><span class="wordmark-clef">𝄞</span> SpecsCore.org</a>
 
 <!-- After -->
-<a href="/" class="wordmark"><span class="wordmark-clef">𝄞</span> SpecScore.md</a>
+<a href="/" class="wordmark"><span class="wordmark-clef">𝄞</span> SpecsCore.md</a>
 ```
 
 - [x] **Step 2: Update template.html footer**
@@ -93,7 +93,7 @@ Replace the entire contents of `tools/site-generator/landing.html`:
 ```html
 <div class="landing-hero">
   <h1>The open specification standard for AI-driven development</h1>
-  <p class="landing-tagline">SpecScore is an open specification format that makes requirements machine-readable without making them human-unreadable. Markdown and YAML — version-controlled, portable, no vendor lock-in. A linter catches ambiguity before your agents do.</p>
+  <p class="landing-tagline">SpecsCore is an open specification format that makes requirements machine-readable without making them human-unreadable. Markdown and YAML — version-controlled, portable, no vendor lock-in. A linter catches ambiguity before your agents do.</p>
   <div class="landing-cta">
     <a href="/specifications" class="btn-primary">Read the Spec</a>
     <a href="/install" class="btn-secondary">Install the CLI</a>
@@ -182,7 +182,7 @@ Replace the entire contents of `tools/site-generator/landing.html`:
 
 <div class="landing-specs">
   <div class="landing-section-label">Ecosystem</div>
-  <p class="landing-prose">SpecScore defines <em>what</em> gets built. When you're ready to test specs automatically or orchestrate agents across them, the ecosystem is there. But SpecScore works beautifully on its own.</p>
+  <p class="landing-prose">SpecsCore defines <em>what</em> gets built. When you're ready to test specs automatically or orchestrate agents across them, the ecosystem is there. But SpecsCore works beautifully on its own.</p>
   <ul class="spec-list">
     <li>
       <a href="https://rehearse.ink" target="_blank" rel="noopener noreferrer">Rehearse</a>
@@ -248,9 +248,9 @@ Create `docs/ecosystem.md`:
 ```markdown
 # The Ecosystem
 
-SpecScore is the specification layer in a broader ecosystem of tools for AI-driven development. Each tool works independently but is designed to complement the others.
+SpecsCore is the specification layer in a broader ecosystem of tools for AI-driven development. Each tool works independently but is designed to complement the others.
 
-## SpecScore — The Score
+## SpecsCore — The Score
 
 Defines *what* gets built. An open specification format with validation tooling.
 
@@ -264,7 +264,7 @@ Tests specifications automatically *before* implementation begins.
 
 - Validates that specs are complete, consistent, and testable
 - Catches ambiguity and gaps before agents start building
-- Works with any project that uses the SpecScore format
+- Works with any project that uses the SpecsCore format
 
 [rehearse.ink](https://rehearse.ink)
 
@@ -272,7 +272,7 @@ Tests specifications automatically *before* implementation begins.
 
 Orchestrates multi-agent work *across* specifications.
 
-- Coordinates AI agents claiming and executing tasks from SpecScore specs
+- Coordinates AI agents claiming and executing tasks from SpecsCore specs
 - Schema-validated state at every commit — git is the protocol
 - Scales from a single developer to distributed teams
 
@@ -281,25 +281,25 @@ Orchestrates multi-agent work *across* specifications.
 ## How They Fit Together
 
 ```
-Write specs with SpecScore
+Write specs with SpecsCore
          ↓
 Validate with Rehearse
          ↓
 Orchestrate with Synchestra
          ↓
-Agents coordinate using SpecScore as the shared protocol
+Agents coordinate using SpecsCore as the shared protocol
 ```
 
 ## Each Tool Standalone, Better Together
 
-You don't need the full ecosystem. SpecScore works with any orchestration tool — Jira, Linear, your own scripts. Rehearse works in any project that uses SpecScore-formatted specs. Synchestra is optimized for SpecScore but is not required.
+You don't need the full ecosystem. SpecsCore works with any orchestration tool — Jira, Linear, your own scripts. Rehearse works in any project that uses SpecsCore-formatted specs. Synchestra is optimized for SpecsCore but is not required.
 
-The recommended path: start with SpecScore. Add Rehearse when you want automated validation. Add Synchestra when you need multi-agent coordination.
+The recommended path: start with SpecsCore. Add Rehearse when you want automated validation. Add Synchestra when you need multi-agent coordination.
 ```
 
 - [x] **Step 2: Add ecosystem page to site-config.json**
 
-Add a new page entry to the `pages` array in `tools/site-generator/site-config.json`, after the last "SpecScore for" entry:
+Add a new page entry to the `pages` array in `tools/site-generator/site-config.json`, after the last "SpecsCore for" entry:
 
 ```json
 {
@@ -325,7 +325,7 @@ Verify: `public/ecosystem.html` exists. Open it — content renders correctly. S
 
 ```bash
 git add docs/ecosystem.md tools/site-generator/site-config.json
-git commit -m "content: add ecosystem page describing SpecScore, Rehearse, Synchestra"
+git commit -m "content: add ecosystem page describing SpecsCore, Rehearse, Synchestra"
 ```
 
 ---
@@ -700,7 +700,7 @@ git commit -m "feat: add blog infrastructure to site generator"
 **Files:**
 - Create: `blog/2026-04-14-what-is-spec-driven-development.md`
 
-This is the flagship methodology article — establishes the term "spec-driven development" and positions SpecScore as its reference implementation.
+This is the flagship methodology article — establishes the term "spec-driven development" and positions SpecsCore as its reference implementation.
 
 - [x] **Step 1: Write the blog post**
 
@@ -709,7 +709,7 @@ Create `blog/2026-04-14-what-is-spec-driven-development.md`:
 ```markdown
 ---
 title: What Is Spec-Driven Development?
-description: Why AI agents need formal specifications — and how SpecScore makes it practical.
+description: Why AI agents need formal specifications — and how SpecsCore makes it practical.
 date: 2026-04-14
 ---
 
@@ -744,7 +744,7 @@ The specification is the source of truth. Not the ticket. Not the conversation. 
 
 ## What This Looks Like in Practice
 
-A SpecScore feature specification is Markdown with structure:
+A SpecsCore feature specification is Markdown with structure:
 
 ```yaml
 title: User Authentication
@@ -788,7 +788,7 @@ Spec-driven development is what test-driven development was for code quality —
 
 ## Getting Started
 
-SpecScore is the open specification framework for spec-driven development:
+SpecsCore is the open specification framework for spec-driven development:
 
 - [Read the spec](/specifications) — understand the format
 - [Install the CLI](/install) — start validating your specifications
@@ -814,7 +814,7 @@ git commit -m "content: add flagship blog post on spec-driven development"
 
 ---
 
-## Task 6: Write Launch Blog Post — "SpecScore vs. No Specs"
+## Task 6: Write Launch Blog Post — "SpecsCore vs. No Specs"
 
 **Files:**
 - Create: `blog/2026-04-14-specscore-vs-no-specs.md`
@@ -827,14 +827,14 @@ Create `blog/2026-04-14-specscore-vs-no-specs.md`:
 
 ```markdown
 ---
-title: "SpecScore vs. No Specs: What You're Actually Losing"
+title: "SpecsCore vs. No Specs: What You're Actually Losing"
 description: What happens when AI agents work without formal specifications — and what changes when they have them.
 date: 2026-04-14
 ---
 
-# SpecScore vs. No Specs: What You're Actually Losing
+# SpecsCore vs. No Specs: What You're Actually Losing
 
-You don't need SpecScore to build software with AI agents. Plenty of teams ship without formal specifications. The agents are smart enough to figure it out, right?
+You don't need SpecsCore to build software with AI agents. Plenty of teams ship without formal specifications. The agents are smart enough to figure it out, right?
 
 Sometimes. Here's what happens when they don't.
 
@@ -848,7 +848,7 @@ With multiple agents working on interconnected tasks, misinterpretation compound
 
 ## What Formal Specs Change
 
-| Without specs | With SpecScore |
+| Without specs | With SpecsCore |
 |---|---|
 | Agent guesses what "login should work" means | Agent reads structured acceptance criteria with pass/fail conditions |
 | Requirements live in Jira, Notion, Slack, and someone's head | Requirements live in the repo, version-controlled, next to the code |
@@ -858,15 +858,15 @@ With multiple agents working on interconnected tasks, misinterpretation compound
 
 ## The Adoption Path
 
-SpecScore is designed for incremental adoption:
+SpecsCore is designed for incremental adoption:
 
-1. **Start with one feature.** Pick your next feature. Write a SpecScore spec for it. Use the CLI to lint it. See if it catches anything your Jira ticket missed.
+1. **Start with one feature.** Pick your next feature. Write a SpecsCore spec for it. Use the CLI to lint it. See if it catches anything your Jira ticket missed.
 2. **Add source references.** When you implement the feature, add `specscore:` annotations. See if traceability helps during code review.
 3. **Expand to the team.** If it helped, write specs for the next sprint. Show your PM the role-based guide.
 
-You don't need to convert your entire backlog. You don't need to change your tools. SpecScore specs are Markdown files in your repo — they work with whatever you already use.
+You don't need to convert your entire backlog. You don't need to change your tools. SpecsCore specs are Markdown files in your repo — they work with whatever you already use.
 
-## What SpecScore Is Not
+## What SpecsCore Is Not
 
 - **Not a project management tool.** It doesn't replace Jira or Linear. It makes what's in them more precise.
 - **Not a testing framework.** It defines what should be tested, not how to test it. (That's what [Rehearse](https://rehearse.ink) is for.)
@@ -894,7 +894,7 @@ Verify: `public/blog/specscore-vs-no-specs.html` exists. Blog index now lists tw
 
 ```bash
 git add blog/2026-04-14-specscore-vs-no-specs.md
-git commit -m "content: add comparison blog post — SpecScore vs. no specs"
+git commit -m "content: add comparison blog post — SpecsCore vs. no specs"
 ```
 
 ---
@@ -913,7 +913,7 @@ Create `blog/2026-04-14-linting-specs-like-you-lint-code.md`:
 ```markdown
 ---
 title: Linting Specs Like You Lint Code
-description: How SpecScore's CLI catches ambiguity in your specifications the same way ESLint catches bugs in your JavaScript.
+description: How SpecsCore's CLI catches ambiguity in your specifications the same way ESLint catches bugs in your JavaScript.
 date: 2026-04-14
 ---
 
@@ -923,11 +923,11 @@ You lint your code. You lint your CSS. You lint your commit messages. Why aren't
 
 Specifications are the upstream input to everything an AI agent builds. If the spec is ambiguous, the output is unpredictable. If the spec has missing fields, the agent fills in blanks with assumptions. If the spec structure is inconsistent, every agent interaction starts with "what format is this in?"
 
-SpecScore brings the same discipline to specifications that ESLint brought to JavaScript.
+SpecsCore brings the same discipline to specifications that ESLint brought to JavaScript.
 
 ## What the Linter Catches
 
-The `specscore lint` command validates your specification files against the SpecScore schema:
+The `specscore lint` command validates your specification files against the SpecsCore schema:
 
 ```bash
 $ specscore lint ./spec
@@ -952,11 +952,11 @@ The linter checks for:
 
 ## Pluggable Rules
 
-The linting engine is designed for extension. The core rules ship with SpecScore. Teams can add custom rules for their own conventions — naming patterns, required metadata fields, domain-specific validation.
+The linting engine is designed for extension. The core rules ship with SpecsCore. Teams can add custom rules for their own conventions — naming patterns, required metadata fields, domain-specific validation.
 
 ## In Your Editor
 
-The SpecScore LSP (coming soon) brings linting into your editor. Write a spec, see violations inline, fix them before you commit. The same feedback loop you have for code, applied to specifications.
+The SpecsCore LSP (coming soon) brings linting into your editor. Write a spec, see violations inline, fix them before you commit. The same feedback loop you have for code, applied to specifications.
 
 ## In CI/CD
 
@@ -1009,11 +1009,11 @@ Read the current `README.md` first, then rewrite to match the marketing position
 
 Structure:
 1. One-line description matching the tagline
-2. What SpecScore is (elevator pitch)
+2. What SpecsCore is (elevator pitch)
 3. Quick start (install + first lint)
 4. Spec format overview (link to docs)
 5. Role-based guides (links)
-6. Ecosystem (SpecScore → Rehearse → Synchestra)
+6. Ecosystem (SpecsCore → Rehearse → Synchestra)
 7. Contributing link
 8. License
 
@@ -1024,9 +1024,9 @@ Keep it under 120 lines. Lead with the value proposition, not the technical arch
 Create `CONTRIBUTING.md`:
 
 ```markdown
-# Contributing to SpecScore
+# Contributing to SpecsCore
 
-SpecScore is an open-source specification framework. Contributions are welcome — whether that's improving the spec format, adding linter rules, fixing bugs, improving documentation, or writing guides.
+SpecsCore is an open-source specification framework. Contributions are welcome — whether that's improving the spec format, adding linter rules, fixing bugs, improving documentation, or writing guides.
 
 ## Getting Started
 
@@ -1097,10 +1097,10 @@ git commit -m "docs: rewrite README and add CONTRIBUTING for public launch"
 |---|---|
 | 1 | Domain updated from specscore.org to specscore.md |
 | 2 | Landing page with marketing positioning |
-| 3 | Ecosystem page (SpecScore / Rehearse / Synchestra) |
+| 3 | Ecosystem page (SpecsCore / Rehearse / Synchestra) |
 | 4 | Blog infrastructure in site generator |
 | 5 | Flagship blog post: "What Is Spec-Driven Development?" |
-| 6 | Comparison blog post: "SpecScore vs. No Specs" |
+| 6 | Comparison blog post: "SpecsCore vs. No Specs" |
 | 7 | Tooling blog post: "Linting Specs Like You Lint Code" |
 | 8 | Public-facing README and CONTRIBUTING.md |
 

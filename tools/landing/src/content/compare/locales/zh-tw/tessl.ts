@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Tessl 對照 SpecScore：源頭是規範，還是平台',
+  metaTitle: 'Tessl 對照 SpecsCore：源頭是規範，還是平台',
   metaDescription:
-    '把 SpecScore 和 Tessl 放在一起看。Tessl 是讓代理載入技能的平台；它的 tile 與 2025 年的文章主張規範才是源頭。SpecScore 則在 CI 裡檢查一種可以帶走的格式。核對日期：2026年10月30日。',
-  h1: 'SpecScore 對照 Tessl',
+    '把 SpecsCore 和 Tessl 放在一起看。Tessl 是讓代理載入技能的平台；它的 tile 與 2025 年的文章主張規範才是源頭。SpecsCore 則在 CI 裡檢查一種可以帶走的格式。核對日期：2026年10月30日。',
+  h1: 'SpecsCore 對照 Tessl',
   hero: [
     { a: '規範驅動開發', href: '/zh-tw/spec-driven-development/' },
     '（SDD）的意思是：預期行為的規範，要先於程式碼寫好。',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     '（Tessl AI Ltd）截至 2026年10月30日，是一個讓代理能用起來的平台：替程式設計代理所載入的技能、規則與外掛，提供登錄庫與管控層。「把規範當成源頭」是 Tessl ',
     { a: '2025年6月那篇文章', href: essay, kind: 'them' },
     '裡更重的主張：規範才是會一直留著的產物，程式碼是從它衍生出來的。',
-    { a: 'SpecScore', href: '/zh-tw/' },
+    { a: 'SpecsCore', href: '/zh-tw/' },
     ' 是這種規範的',
     { a: '開源', href: repo, kind: 'us' },
     '檔案格式，由',
@@ -75,8 +75,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '「把規範當成源頭」是 Tessl 的文章。tile 是疊在目前這套平台上的一套技能組合。SpecScore 是有版本號的檢查器所檢查的格式。',
-  tableLabel: 'SpecScore 對 Tessl 的功能對照',
+  tableNote: '「把規範當成源頭」是 Tessl 的文章。tile 是疊在目前這套平台上的一套技能組合。SpecsCore 是有版本號的檢查器所檢查的格式。',
+  tableLabel: 'SpecsCore 對 Tessl 的功能對照',
   rows: [
     {
       cap: '主要角色',
@@ -104,7 +104,7 @@ export const tessl: ComparePage = {
       them: ['tile 隨附的 shell 指令稿，只檢查這個 tile 自己的前置資料與連結'],
       us: [
         { s: 'specscore spec lint' },
-        '，針對 SpecScore 格式，在這個儲存庫的 CI 裡執行。',
+        '，針對 SpecsCore 格式，在這個儲存庫的 CI 裡執行。',
         { c: '/score' },
         ' 是要手動跑的 AI 評分。',
       ],
@@ -140,7 +140,7 @@ export const tessl: ComparePage = {
       body: [
         'tile 的 shell 指令稿檢查的，是這個 tile 請代理去寫的 ',
         { c: '.spec.md' },
-        ' 檔案。SpecScore 檢查的，是本站寫下來的格式。',
+        ' 檔案。SpecsCore 檢查的，是本站寫下來的格式。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' 會安裝一個釘選版本的 ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -154,7 +154,7 @@ export const tessl: ComparePage = {
     {
       title: '程式碼兩邊都還是你的——文章走得更遠',
       body: [
-        '2025 年的文章認為，程式碼應該依規範重新產生。2026年10月30日讀到的 tile 頁面，是讓代理對照一份已核准的規範去實作，並沒有描述一個會把你的原始碼樹換掉的編譯器。SpecScore 不會把程式碼收走。規範是審過的契約；程式碼還是你的。',
+        '2025 年的文章認為，程式碼應該依規範重新產生。2026年10月30日讀到的 tile 頁面，是讓代理對照一份已核准的規範去實作，並沒有描述一個會把你的原始碼樹換掉的編譯器。SpecsCore 不會把程式碼收走。規範是審過的契約；程式碼還是你的。',
       ],
     },
     {
@@ -164,7 +164,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' 與 ',
         { c: '[@test]' },
-        ' 把一條需求指向檔案。SpecScore 把需求命名為 ',
+        ' 把一條需求指向檔案。SpecsCore 把需求命名為 ',
         { c: 'REQ: slug' },
         '，於是計畫、任務和提交結尾註記在檔案搬家之後仍能引用它。',
       ],
@@ -184,9 +184,9 @@ export const tessl: ComparePage = {
   bridgeTitle: '規範可以當源頭，也要經得起檢查。',
   bridge: [
     [
-      'Tessl 的文章說得對：過時的 PRD 會輸給程式碼。格式檢查，就是讓規範繼續成為你信得過的那一份的辦法。SpecScore 不會照規範去產生你的應用程式。結構、連結或狀態有誤時，它會讓規範在 CI 裡失敗。',
+      'Tessl 的文章說得對：過時的 PRD 會輸給程式碼。格式檢查，就是讓規範繼續成為你信得過的那一份的辦法。SpecsCore 不會照規範去產生你的應用程式。結構、連結或狀態有誤時，它會讓規範在 CI 裡失敗。',
     ],
-    ['平台和 tile 選 Tessl。git 裡那份產物若必須由拉取請求來證明，選 SpecScore。'],
+    ['平台和 tile 選 Tessl。git 裡那份產物若必須由拉取請求來證明，選 SpecsCore。'],
   ],
   sources: [
     { href: 'https://docs.tessl.io/', label: 'Tessl 文件——Tessl 這項產品是什麼？' },

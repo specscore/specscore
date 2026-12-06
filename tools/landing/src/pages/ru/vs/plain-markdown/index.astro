@@ -1,5 +1,5 @@
 ---
-// /ru/vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (ru).
+// /ru/vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (ru).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterRu from '../../../../components/SiteFooterRu.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ru"
-  title="SpecScore vs Plain Markdown — Честное сравнение."
-  description="Фактологическое сравнение SpecScore и варианта по умолчанию: разрозненный Markdown, Notion и тикеты в Jira. Тот же Markdown плюс структура, которую агенты могут линтовать, запрашивать и прослеживать."
+  title="SpecsCore vs Plain Markdown — Честное сравнение."
+  description="Фактологическое сравнение SpecsCore и варианта по умолчанию: разрозненный Markdown, Notion и тикеты в Jira. Тот же Markdown плюс структура, которую агенты могут линтовать, запрашивать и прослеживать."
   canonical="https://specscore.md/ru/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ru/vs/" class="xref">Сравнения</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           У большинства команд уже есть «спецификации» — в виде разрозненного Markdown
           в папке с документацией, страниц Notion или тикетов Jira. Это бесплатно, это
-          уже на месте и это работает. SpecScore — это <strong>тот же Markdown</strong>,
+          уже на месте и это работает. SpecsCore — это <strong>тот же Markdown</strong>,
           плюс структура, которую ИИ-агент может линтовать, запрашивать и прослеживать
           обратно к коду.
         </p>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>В любом случае это Markdown — простой текст, читаемый человеком, удобный для diff.</li>
           <li>Спецификации могут жить в репозитории — с контролем версий и ревью через PR.</li>
           <li>Нет проприетарного формата, нет привязки — вы можете читать их в любом редакторе.</li>
-          <li>Вы продолжаете писать прозу; SpecScore добавляет структуру вокруг неё, а не вместо неё.</li>
+          <li>Вы продолжаете писать прозу; SpecsCore добавляет структуру вокруг неё, а не вместо неё.</li>
         </ul>
       </div>
     </section>
@@ -75,8 +75,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <div class="credit-card">
           <h3 class="credit-card__title">Универсально переносим</h3>
           <p class="credit-card__desc">
-            Plain Markdown открывается где угодно и переживёт любой инструмент. SpecScore
-            построен именно на этом свойстве — поэтому SpecScore тоже Markdown, а не база данных.
+            Plain Markdown открывается где угодно и переживёт любой инструмент. SpecsCore
+            построен именно на этом свойстве — поэтому SpecsCore тоже Markdown, а не база данных.
           </p>
         </div>
       </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение возможностей SpecScore и Plain Markdown">
+          <table class="compare-table" aria-label="Сравнение возможностей SpecsCore и Plain Markdown">
             <thead>
               <tr>
                 <th scope="col">Возможность</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,10 +161,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">В чём SpecScore идёт дальше.</h2>
+        <h2 id="further-title" class="section-title">В чём SpecsCore идёт дальше.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -172,7 +172,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               При свободных спецификациях каждое взаимодействие с агентом начинается с
               интерпретации — «логин должен работать» — это подброс монетки между «верно»
-              и «правдоподобно, но неверно». <code>spec lint</code> в SpecScore помечает структурные пробелы и битые ссылки, а проверка ИИ — расплывчатый глагол, до того как агент начнёт действовать.
+              и «правдоподобно, но неверно». <code>spec lint</code> в SpecsCore помечает структурные пробелы и битые ссылки, а проверка ИИ — расплывчатый глагол, до того как агент начнёт действовать.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -198,7 +198,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Код прослеживается до спецификации</h3>
             <p class="diff-card__desc">
-              У обычной документации нет связи с кодом, который её реализует. SpecScore
+              У обычной документации нет связи с кодом, который её реализует. SpecsCore
               добавляет аннотации <code>specscore:</code> в исходниках и трейлеры
               <code>Verifies:</code> в коммитах — <code>specscore code refs</code> отвечает
               на вопрос «какой код реализует это требование?» детерминированно.
@@ -218,7 +218,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Агенты запрашивают, а не перечитывают</h3>
             <p class="diff-card__desc">
               В папке с документацией поиск «что в работе?» означает открытие файлов.
-              В SpecScore это <code>specscore feature list</code> — граф спецификаций
+              В SpecsCore это <code>specscore feature list</code> — граф спецификаций
               отвечает из CLI, так что агенты не сжигают контекст на перечитывание репозитория.
             </p>
           </div>
@@ -251,7 +251,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Берите SpecScore, когда…</h3>
+            <h3 class="when-card__title">Берите SpecsCore, когда…</h3>
             <ul class="when-card__list">
               <li>ИИ-агент строит по спецификации — неоднозначность превращается в неверный код.</li>
               <li>Несколько агентов или людей зависят от одних и тех же требований.</li>
@@ -270,13 +270,13 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bridge-title" class="section-title">Дорастите спецификации, которые у вас уже есть.</h2>
         <p class="prose-p">
           Вы не конвертируете свой бэклог и не меняете инструменты. Выберите следующую
-          функцию, напишите для неё спецификацию SpecScore и запустите
+          функцию, напишите для неё спецификацию SpecsCore и запустите
           <code>specscore spec lint</code> — посмотрите, поймает ли он то, что упустил ваш
           тикет. Добавьте аннотации <code>specscore:</code>, когда будете реализовывать.
           Расширяйтесь на следующий спринт только если это помогло.
         </p>
         <p class="prose-p">
-          Plain Markdown — это въезд на эстакаду. SpecScore — это то, во что он вырастает.
+          Plain Markdown — это въезд на эстакаду. SpecsCore — это то, во что он вырастает.
         </p>
       </div>
     </section>

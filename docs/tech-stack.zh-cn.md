@@ -1,6 +1,6 @@
-# SpecScore 的技术栈
+# SpecsCore 的技术栈
 
-技术栈是构建和运行产品所用工具的集合。SpecScore 是用于软件规格的开放 Markdown 和 YAML 格式；本站将这些规格以便于人和工具阅读的方式发布。
+技术栈是构建和运行产品所用工具的集合。SpecsCore 是用于软件规格的开放 Markdown 和 YAML 格式；本站将这些规格以便于人和工具阅读的方式发布。
 
 ## 这个网站
 
@@ -8,11 +8,11 @@
 
 ## 产品
 
-[SpecScore 格式](https://github.com/specscore/specscore)把功能、需求、计划和验收标准保存在可版本化的文件中；规格与文档使用 [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) 许可。独立的[参考 CLI](https://github.com/specscore/specscore-cli)负责检查和浏览这些文件，使用 [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) 许可。
+[SpecsCore 格式](https://github.com/specscore/specscore)把功能、需求、计划和验收标准保存在可版本化的文件中；规格与文档使用 [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) 许可。独立的[参考 CLI](https://github.com/specscore/specscore-cli)负责检查和浏览这些文件，使用 [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) 许可。
 
 ## 这里使用的自有工具
 
-我们使用 SpecScore CLI 检查这个仓库自身的规格目录。网站生成器同时提供 HTML 和原始 Markdown，让读者与代理都能使用同一份内容。
+我们使用 SpecsCore CLI 检查这个仓库自身的规格目录。网站生成器同时提供 HTML 和原始 Markdown，让读者与代理都能使用同一份内容。
 
 ## 相关项目
 

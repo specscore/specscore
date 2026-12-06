@@ -2,7 +2,7 @@
 // Traditional Chinese variant of WhatSpecScoreIs.astro.
 // HTML structure + CSS classes match the English original exactly.
 // Tab labels translated (構想 / 功能 / 計畫); artifact example content stays
-// English because that IS the SpecScore format (Markdown + English keywords).
+// English because that IS the SpecsCore format (Markdown + English keywords).
 ---
 
 <section class="what-is section" aria-labelledby="what-is-title">
@@ -13,11 +13,11 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore 是一種基於 Markdown + YAML 的格式</strong>，用於描述功能、
+          <strong>SpecsCore 是一種基於 Markdown + YAML 的格式</strong>，用於描述功能、
           需求和驗收標準。它定義了一種你的團隊和 AI 代理都能理解的結構——而它只是儲存庫中的檔案。
         </p>
         <p class="what-is__intro">
-          一個 SpecScore 專案包含三種生命週期產物：
+          一個 SpecsCore 專案包含三種生命週期產物：
           <strong>Idea（構想）</strong>捕捉一個半成形的方向；
           <strong>Feature（功能）</strong>凍結已達成共識的行為；
           <strong>Plan（計畫）</strong>將功能分解為循序任務，
@@ -34,7 +34,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="SpecScore 階層結構。Feature 包含需求（R1, R2, R3）。每個需求包含驗收標準（AC）。情境位於最底層。"
+          aria-label="SpecsCore 階層結構。Feature 包含需求（R1, R2, R3）。每個需求包含驗收標準（AC）。情境位於最底層。"
         >
           <svg
             viewBox="0 0 760 320"
@@ -85,7 +85,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="SpecScore 產物生命週期">
+        <div class="wi-tabs" role="tablist" aria-label="SpecsCore 產物生命週期">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">構想</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">功能</button>

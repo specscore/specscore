@@ -1,7 +1,7 @@
-# SpecScore Ecosystem — Public Readiness Review — 2026-07
+# SpecsCore Ecosystem — Public Readiness Review — 2026-07
 
 **Date:** 2026-07-09
-**Scope:** the whole ecosystem — SpecScore core, GraphSpec (six kinds, including the
+**Scope:** the whole ecosystem — SpecsCore core, GraphSpec (six kinds, including the
 policy kind), ModelSpec, and the reference CLI — reviewed for public-adoption
 readiness. Hosted here because `reviews/` is the established review
 archive; the scope is wider than GraphSpec.
@@ -47,7 +47,7 @@ consumers do not exist yet; the layer above GraphSpec has never consumed it.
 **Weaknesses.** Two live structural surfaces (the frozen-but-undeprecated legacy
 entity/property Doc-Kinds beside ModelSpec, with no migration bridge and the
 legacy surface more expressive in spots); GraphSpec publicly framed as "a
-specification language" while deliberately welded to SpecScore
+specification language" while deliberately welded to SpecsCore
 ([0008](../../../decisions/archived/0008-graphspec-is-a-specscore-component.md) is the
 right call — the framing must be blunt about it); the `spec/features/` tree
 conflating the meta-model, product features, and an embedded language ("Feature:
@@ -58,7 +58,7 @@ left live public repositories and zero supersession records in either direction.
 
 | Standard | Verdict | Freeze for v1 | Gate items |
 |---|---|---|---|
-| SpecScore core | Mature (beta-grade) | Artifact kinds, requirement/AC grammar, status vocabulary | `repo-config` out of Draft; decisions-index `Accepted` drift |
+| SpecsCore core | Mature (beta-grade) | Artifact kinds, requirement/AC grammar, status vocabulary | `repo-config` out of Draft; decisions-index `Accepted` drift |
 | GraphSpec | Experimental, well-governed | ID/reference/ownership core (after amendment banners), four kind minimum shapes, `rules:` blocks | Amendment banners on 0003/0005/0007; conformance corpus; cardinality + `sources` closure; lifecycle stays unfrozen |
 | Policy kind | Experimental — do not freeze | Only `rules:` blocks + enum-value fragments | Second-domain pilot; conjunction/evaluation semantics (currently the one hand-waved deferral); `is-role` validation rule |
 | ModelSpec | Mature skeleton, experimental typing | Reference grammar (0014/0015), serialization boundary, migration scoping | Publish the JSON Schema; admit `index` to the grammar; cardinality decision |
@@ -144,7 +144,7 @@ summarized:
   content-addressed immutability; decommission the PolyModel public footprint
   with supersession records; fix the `change-status` false-success defect;
   resolve ModelSpec's license; mark aspirational claims as planned and verify
-  domain liveness; frame GraphSpec as a SpecScore component and the policy kind
+  domain liveness; frame GraphSpec as a SpecsCore component and the policy kind
   as provisional on every public surface; CONTRIBUTING for modelspec and the CLI.
 - **Should resolve before v1:** implementation-neutral conformance corpus and a
   normative rule catalog with MUST/SHOULD separation from rationale; execute the

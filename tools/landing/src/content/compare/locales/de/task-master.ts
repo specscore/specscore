@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Alternative zu Task Master AI: SpecScore gegen Task Master.',
+  metaTitle: 'Alternative zu Task Master AI: SpecsCore gegen Task Master.',
   metaDescription:
-    'SpecScore gegen Task Master AI. Task Master zerlegt ein Product Requirements Document in Aufgaben für Coding-Agenten. SpecScore ist das Spezifikationsformat, das die CI linten kann. Geprüft am 30. Oktober 2026.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore gegen Task Master AI. Task Master zerlegt ein Product Requirements Document in Aufgaben für Coding-Agenten. SpecsCore ist das Spezifikationsformat, das die CI linten kann. Geprüft am 30. Oktober 2026.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     ' (das Paket ',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' abzulegen und in Aufgaben zu zerlegen. ',
     { a: 'Spezifikationsgetriebene Entwicklung', href: '/de/spec-driven-development/' },
     ' (SDD) ist die Praxis, Verhalten vor dem Code zu spezifizieren. ',
-    { a: 'SpecScore', href: '/de/' },
+    { a: 'SpecsCore', href: '/de/' },
     ' ist ein ',
     { a: 'quelloffenes', href: repo, kind: 'us' },
     ' Format für diese Spezifikation, plus eine ',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master verwaltet Aufgaben. SpecScore ist die Spezifikation, die diese Aufgaben zitieren können. Die Tabelle vergleicht diese Rollen.',
-  tableLabel: 'Feature-Vergleich SpecScore vs Task Master AI',
+  tableNote: 'Task Master verwaltet Aufgaben. SpecsCore ist die Spezifikation, die diese Aufgaben zitieren können. Die Tabelle vergleicht diese Rollen.',
+  tableLabel: 'Feature-Vergleich SpecsCore vs Task Master AI',
   rows: [
     {
       cap: 'Hauptrolle',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'Ein PRD ist keine lintbare Spezifikation',
       terminal: true,
       body: [
-        'Die Qualität von Task Master hängt davon ab, wie ausführlich das PRD ist — die README sagt das. Nichts in dieser README prüft die Struktur des PRD, bevor das Modell es zerlegt. SpecScore weist ein Feature zurück, dem ein Pflichtabschnitt fehlt. ',
+        'Die Qualität von Task Master hängt davon ab, wie ausführlich das PRD ist — die README sagt das. Nichts in dieser README prüft die Struktur des PRD, bevor das Modell es zerlegt. SpecsCore weist ein Feature zurück, dem ein Pflichtabschnitt fehlt. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' führt ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Aufgaben können eine Anforderung zitieren',
       body: [
-        'Task Master gibt Aufgaben numerische IDs und Abhängigkeiten. SpecScore gibt Anforderungen stabile IDs (',
+        'Task Master gibt Aufgaben numerische IDs und Abhängigkeiten. SpecsCore gibt Anforderungen stabile IDs (',
         { c: 'REQ: slug' },
         '). Eine Planaufgabe kann das Kriterium nennen, das sie erfüllt, und ein Commit-Trailer kann es erneut nennen. Aufgabenliste und Spezifikation sind dann keine zwei beziehungslosen Dokumente mehr.',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Lint braucht keinen API-Schlüssel',
       body: [
-        'Ein PRD in Task Master zu zerlegen ruft ein Modell auf. Einen SpecScore-Baum zu prüfen nicht. Das CLI ist eine Go-Binärdatei aus ',
+        'Ein PRD in Task Master zu zerlegen ruft ein Modell auf. Einen SpecsCore-Baum zu prüfen nicht. Das CLI ist eine Go-Binärdatei aus ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ', die CI kann es also ohne Anbieterkonto ausführen.',
       ],
@@ -169,14 +169,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'Aufgaben aus einer Spezifikation zerlegen, die schon lintet.',
   bridge: [
     [
-      'Task Master ist ein starkes Aufgabenboard. Es ist keine Spezifikationssprache. Schreiben Sie das Verhalten in SpecScore, lassen Sie die CI es linten und richten Sie die Aufgabenliste auf ',
+      'Task Master ist ein starkes Aufgabenboard. Es ist keine Spezifikationssprache. Schreiben Sie das Verhalten in SpecsCore, lassen Sie die CI es linten und richten Sie die Aufgabenliste auf ',
       { c: 'REQ: slug' },
       '-IDs. Wenn Sie die Editorwerkzeuge von Task Master trotzdem wollen, geben Sie ihm ein PRD, das Sie aus einer Spezifikation erzeugt haben, die ',
       { c: 'specscore spec lint' },
       ' bereits bestanden hat.',
     ],
     [
-      'Nutzen Sie Task Master AI, um Arbeit zu reihen. Nutzen Sie SpecScore, damit die Arbeit einen Vertrag hat.',
+      'Nutzen Sie Task Master AI, um Arbeit zu reihen. Nutzen Sie SpecsCore, damit die Arbeit einen Vertrag hat.',
     ],
   ],
   sources: [

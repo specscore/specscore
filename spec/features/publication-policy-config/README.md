@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Publication Policy Config
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/publication-policy-config?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-06-01
@@ -15,7 +15,7 @@ status: Approved
 
 ## Summary
 
-Defines durable project and user configuration for SpecScore publication policy: ordered action lists, event and command scopes, branch safety, precedence, and validation rules. This Feature owns the schema consumed by SpecStudio skills and the `specscore` CLI; it intentionally does not define conversational prompts or perform git operations.
+Defines durable project and user configuration for SpecsCore publication policy: ordered action lists, event and command scopes, branch safety, precedence, and validation rules. This Feature owns the schema consumed by SpecStudio skills and the `specscore` CLI; it intentionally does not define conversational prompts or perform git operations.
 
 ## Contents
 
@@ -25,7 +25,7 @@ Defines durable project and user configuration for SpecScore publication policy:
 
 ## Problem
 
-SpecScore projects need a standard way to express how generated or edited artifacts should be published: left unstaged, staged, committed, or pushed. Without a shared schema, each skill or tool will invent its own flags and prose, making it impossible for a user to set one preference that applies consistently across artifact lifecycle events.
+SpecsCore projects need a standard way to express how generated or edited artifacts should be published: left unstaged, staged, committed, or pushed. Without a shared schema, each skill or tool will invent its own flags and prose, making it impossible for a user to set one preference that applies consistently across artifact lifecycle events.
 
 The schema also needs to preserve safety. Push policy must be branch-aware, project-level branch denials must constrain personal automation preferences, and commit/push actions must be represented as explicit steps rather than overloaded booleans.
 
@@ -39,9 +39,9 @@ Project-level publication policy MUST live under a top-level `publication:` key 
 
 #### REQ: user-config-location
 
-User-level publication policy MUST use the same schema shape as project-level policy and live in the canonical SpecScore user config file. The exact path is owned by the SpecScore user-config contract; until that contract is finalized, consumers MUST treat the path as an implementation detail surfaced by the `specscore` CLI.
+User-level publication policy MUST use the same schema shape as project-level policy and live in the canonical SpecsCore user config file. The exact path is owned by the SpecsCore user-config contract; until that contract is finalized, consumers MUST treat the path as an implementation detail surfaced by the `specscore` CLI.
 
-The canonical user config path is intentionally not defined by this Feature because no broader SpecScore user-config contract exists yet. The durable type defined here is the reusable `publication` policy payload; a future user-config contract MUST embed that payload under a `publication:` key without changing its shape.
+The canonical user config path is intentionally not defined by this Feature because no broader SpecsCore user-config contract exists yet. The durable type defined here is the reusable `publication` policy payload; a future user-config contract MUST embed that payload under a `publication:` key without changing its shape.
 
 ### Policy Shape
 
@@ -105,7 +105,7 @@ The `publication.events` map MAY define policies keyed by artifact lifecycle eve
 
 #### REQ: command-policy
 
-The `publication.commands` map MAY define command defaults and command-scoped event or milestone overrides. Command names SHOULD use the same bare command names used by other SpecScore config blocks, such as `ideate`, `specify`, `plan`, `implement`, `verify`, and `recap`.
+The `publication.commands` map MAY define command defaults and command-scoped event or milestone overrides. Command names SHOULD use the same bare command names used by other SpecsCore config blocks, such as `ideate`, `specify`, `plan`, `implement`, `verify`, and `recap`.
 
 Each `publication.commands.<command>` entry MAY contain:
 
@@ -135,7 +135,7 @@ Branch denial rules are safety constraints. A user-level or session-level action
 
 #### REQ: unknown-fields-preserved
 
-SpecScore tooling that reads and writes `specscore.yaml` or user config MUST preserve unknown fields under `publication:` unless a CLI command is explicitly replacing that subtree. This includes unknown fields inside `publication.default`, `publication.events.*`, `publication.commands.*`, nested command-scoped policies, and `publication.push`. This preserves forward compatibility for new actions and policy scopes.
+SpecsCore tooling that reads and writes `specscore.yaml` or user config MUST preserve unknown fields under `publication:` unless a CLI command is explicitly replacing that subtree. This includes unknown fields inside `publication.default`, `publication.events.*`, `publication.commands.*`, nested command-scoped policies, and `publication.push`. This preserves forward compatibility for new actions and policy scopes.
 
 ## Acceptance Criteria
 
@@ -147,7 +147,7 @@ SpecScore tooling that reads and writes `specscore.yaml` or user config MUST pre
 
 ### AC: user-config-shape-matches-project (verifies REQ: user-config-location)
 
-**Given** the canonical SpecScore user config file contains `publication.events.idea.approved.actions: [stage, commit]`,
+**Given** the canonical SpecsCore user config file contains `publication.events.idea.approved.actions: [stage, commit]`,
 **When** a consumer loads user-level publication preferences through the `specscore` CLI,
 **Then** the `publication:` subtree has the same schema shape and validation rules as project-level `specscore.yaml`.
 
@@ -184,7 +184,7 @@ SpecScore tooling that reads and writes `specscore.yaml` or user config MUST pre
 ### AC: unknown-publication-fields-preserved (verifies REQ: unknown-fields-preserved)
 
 **Given** `publication:` contains an unknown future field,
-**When** a SpecScore tool updates an unrelated config key,
+**When** a SpecsCore tool updates an unrelated config key,
 **Then** the unknown publication field remains unchanged.
 
 ## Open Questions

@@ -1,6 +1,6 @@
 # Artifact Templates
 
-Canonical scaffolding templates for SpecScore artifacts, published to the website at
+Canonical scaffolding templates for SpecsCore artifacts, published to the website at
 `https://specscore.md/new/<type>.md`.
 
 These files are the live source of truth for the `specscore … new` scaffolders: the

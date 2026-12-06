@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Unify Task Status Vocabulary
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/unify-task-status-vocabulary?op=request-change) |
 **Status:** Approved
 **Source Ideas:** unify-task-status-vocabulary
 
@@ -15,7 +15,7 @@ The 7-value Task status enum — `planning`, `queued`, `in_progress`, `blocked`,
 
 ## Problem
 
-SpecScore has two divergent task-status vocabularies, and they silently disagree. The **canonical** 7-value enum is defined by the [Task entity](../task/task.entity.md) (and enumerated by the [status-vocabulary](../status-vocabulary/README.md) Feature as the execution-layer Task set it leaves to the Task Feature to own), and the plan execution-band rollup reads it ([plan#req:status-rollup](../plan/README.md#req-status-rollup): a task `in_progress` → plan `Executing`; all tasks `complete` → plan `Implemented`). But the `specscore plan new` scaffold and the specstudio `implement` skill instead write a **4-token** set — `pending`, `in-progress`, `done`, `blocked` — onto plan-inline task blocks.
+SpecsCore has two divergent task-status vocabularies, and they silently disagree. The **canonical** 7-value enum is defined by the [Task entity](../task/task.entity.md) (and enumerated by the [status-vocabulary](../status-vocabulary/README.md) Feature as the execution-layer Task set it leaves to the Task Feature to own), and the plan execution-band rollup reads it ([plan#req:status-rollup](../plan/README.md#req-status-rollup): a task `in_progress` → plan `Executing`; all tasks `complete` → plan `Implemented`). But the `specscore plan new` scaffold and the specstudio `implement` skill instead write a **4-token** set — `pending`, `in-progress`, `done`, `blocked` — onto plan-inline task blocks.
 
 So `done` ≠ `complete`: a plan whose tasks the implement skill marked `done` never rolls up to `Implemented`, because the rollup is looking for `complete`. The misalignment is silent and pre-exists any single feature. It also blocks the plan-inline path of [cli/task/change-status](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/task/change-status/README.md): a `task change-status` verb operating on the canonical enum cannot coherently target plan-inline blocks that carry non-enum tokens.
 

@@ -5,20 +5,20 @@ status: Draft
 
 # Feature: Scenarios Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/scenarios-index?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** —
 
 ## Summary
 
-The scenarios index is the per-feature aggregation of test scenarios living under `{feature}/_tests/`. One scenarios index exists per feature that has scenarios, at the path `{feature-path}/_tests/README.md`. It inherits the shared shape of every SpecScore index from the [Index feature](../index/README.md) and declares only scenario-specific overrides: a compact Scenario / Validates column pair that traces each scenario back to the requirements and acceptance criteria it exercises.
+The scenarios index is the per-feature aggregation of test scenarios living under `{feature}/_tests/`. One scenarios index exists per feature that has scenarios, at the path `{feature-path}/_tests/README.md`. It inherits the shared shape of every SpecsCore index from the [Index feature](../index/README.md) and declares only scenario-specific overrides: a compact Scenario / Validates column pair that traces each scenario back to the requirements and acceptance criteria it exercises.
 
 Unlike the other Index-Kind features (plans-index, ideas-index, features-index), scenarios indexes are **per-parent-feature** rather than repo-wide. Each feature that carries scenarios owns its own scenarios index inside its `_tests/` directory.
 
 ## Problem
 
-A feature with ten scenarios is hard to navigate without an index: readers opening `_tests/` see a directory of markdown files with no hint of which scenario validates what. Reviewers checking coverage cannot answer "does every REQ have a scenario?" without opening each file. Across the SpecScore meta-spec, nine features already maintain an informal `_tests/README.md` with the same shape — a Scenario / Validates table. This feature pins that convention down, adds the adherence footer every other Index-Kind carries, and makes the index a lint-checkable artifact.
+A feature with ten scenarios is hard to navigate without an index: readers opening `_tests/` see a directory of markdown files with no hint of which scenario validates what. Reviewers checking coverage cannot answer "does every REQ have a scenario?" without opening each file. Across the SpecsCore meta-spec, nine features already maintain an informal `_tests/README.md` with the same shape — a Scenario / Validates table. This feature pins that convention down, adds the adherence footer every other Index-Kind carries, and makes the index a lint-checkable artifact.
 
 ## Behavior
 
