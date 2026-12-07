@@ -1132,7 +1132,7 @@ export const locale: ArticleLocale = {
         href: '/articles/openspec/',
         title: 'What is OpenSpec? Change folders explained',
         summary:
-          'What OpenSpec is, how its change folders, delta specs, and skills work, and how a CI-validated spec format like SpecScore differs.',
+          'What OpenSpec is, how its change folders, delta specs, and skills work, and how a CI-validated spec format like SpecsCore differs.',
       },
       {
         href: '/articles/codespeak/',

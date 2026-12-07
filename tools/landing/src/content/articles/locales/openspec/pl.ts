@@ -17,9 +17,9 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const openSpec: OpenSpecArticleCopy = {
-  metaTitle: 'OpenSpec co to? Pliki i polecenia | SpecScore',
+  metaTitle: 'OpenSpec co to? Pliki i polecenia | SpecsCore',
   metaDescription:
-    'OpenSpec co to? Lekka warstwa specyfikacji dla asystentów AI: pliki zmiany, polecenia i czym różni się od SpecScore.',
+    'OpenSpec co to? Lekka warstwa specyfikacji dla asystentów AI: pliki zmiany, polecenia i czym różni się od SpecsCore.',
   h1: 'OpenSpec co to? Pliki i polecenia',
   updated:
     'Ostatnia aktualizacja: 4 grudnia 2026. Fakty o OpenSpec sprawdzone z README repozytorium Fission-AI/OpenSpec, licencją MIT i openspec.dev/docs 4 grudnia 2026.',
@@ -33,7 +33,7 @@ export const openSpec: OpenSpecArticleCopy = {
     '. Asystent kodowania AI to program, który na polecenie szkicuje i poprawia kod. Ciągła integracja (continuous integration, CI) to automatyczne sprawdzenie każdej proponowanej zmiany. Artykuł ',
     page('lintowanie specyfikacji w CI', '/articles/lint-specs-in-ci/'),
     ' pokazuje takie sprawdzenie dla pliku specyfikacji. Pełne porównanie jest na stronie ',
-    page('SpecScore vs OpenSpec', '/vs/openspec/'),
+    page('SpecsCore vs OpenSpec', '/vs/openspec/'),
     '. Inne narzędzia zbiera przewodnik ',
     page('alternatywy dla OpenSpec', '/alternatives/openspec/'),
     '.',
@@ -236,7 +236,7 @@ export const openSpec: OpenSpecArticleCopy = {
       title: 'Czym różni się format sprawdzany w CI',
       paragraphs: [
         [
-          page('SpecScore', '/pl/'),
+          page('SpecsCore', '/pl/'),
           ' to format Markdown i YAML na funkcje, wymagania i kryteria akceptacji oraz ',
           page('interfejs wiersza poleceń', '/cli/'),
           ', którego polecenie ',
@@ -253,16 +253,16 @@ export const openSpec: OpenSpecArticleCopy = {
           us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
           ' instaluje przypięte wydanie CLI i uruchamia ',
           { c: 'specscore spec lint' },
-          ' przy każdym pull requeście. To zadanie sprawdza format SpecScore.',
+          ' przy każdym pull requeście. To zadanie sprawdza format SpecsCore.',
         ],
         [
           them('Opis CLI', cli),
           ' OpenSpec mówi, że ',
           { c: 'openspec validate' },
-          ' sprawdza zmiany i specyfikacje OpenSpec pod kątem problemów ze strukturą i kończy się kodem 1, gdy element nie przejdzie. To sprawdzenie własnych folderów OpenSpec. SpecScore zostawia specyfikację jako kontrakt, który zadanie CI może odrzucić, gdy ',
+          ' sprawdza zmiany i specyfikacje OpenSpec pod kątem problemów ze strukturą i kończy się kodem 1, gdy element nie przejdzie. To sprawdzenie własnych folderów OpenSpec. SpecsCore zostawia specyfikację jako kontrakt, który zadanie CI może odrzucić, gdy ',
           { c: 'specscore spec lint' },
           ' zgłosi naruszenie. Pełne porównanie jest na stronie ',
-          page('SpecScore vs OpenSpec', '/vs/openspec/'),
+          page('SpecsCore vs OpenSpec', '/vs/openspec/'),
           '.',
         ],
       ],
@@ -306,14 +306,14 @@ export const openSpec: OpenSpecArticleCopy = {
       ],
     },
     {
-      q: 'Czym OpenSpec różni się od SpecScore?',
+      q: 'Czym OpenSpec różni się od SpecsCore?',
       a: [
         'OpenSpec trzyma propozycję zmiany w folderze i sprawdza tę strukturę poleceniem ',
         { c: 'openspec validate' },
-        '. SpecScore to format specyfikacji, który ',
+        '. SpecsCore to format specyfikacji, który ',
         { c: 'specscore spec lint' },
         ' może sprawdzić w CI. Zobacz ',
-        page('SpecScore vs OpenSpec', '/vs/openspec/'),
+        page('SpecsCore vs OpenSpec', '/vs/openspec/'),
         ' i ',
         page('alternatywy dla OpenSpec', '/alternatives/openspec/'),
         '.',
@@ -334,15 +334,15 @@ export const openSpec: OpenSpecArticleCopy = {
     { href: glossary, label: 'OpenSpec — słownik' },
     { href: schema, label: 'OpenSpec — schemat spec-driven' },
     { href: stores, label: 'OpenSpec — stores (beta)' },
-    { href: 'https://github.com/specscore/specscore', label: 'Repozytorium formatu SpecScore' },
-    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'Licencja formatu SpecScore (Creative Commons Attribution 4.0)' },
-    { href: 'https://github.com/specscore/specscore-cli', label: 'Repozytorium CLI SpecScore' },
-    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'Licencja CLI SpecScore (Apache-2.0)' },
+    { href: 'https://github.com/specscore/specscore', label: 'Repozytorium formatu SpecsCore' },
+    { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'Licencja formatu SpecsCore (Creative Commons Attribution 4.0)' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'Repozytorium CLI SpecsCore' },
+    { href: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE', label: 'Licencja CLI SpecsCore (Apache-2.0)' },
     { href: 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml', label: 'specscore/specscore — przepływ CI dogfood' },
   ],
   relatedTitle: 'Powiązane',
   related: [
-    { href: '/vs/openspec/', label: 'SpecScore vs OpenSpec' },
+    { href: '/vs/openspec/', label: 'SpecsCore vs OpenSpec' },
     { href: '/alternatives/openspec/', label: 'Alternatywy dla OpenSpec' },
     { href: '/alternatives/', label: 'Alternatywy' },
     { href: '/spec-driven-development/tools/', label: 'Narzędzia rozwoju sterowanego specyfikacją' },

@@ -80,13 +80,13 @@ describe('OpenSpec explainer SEO copy', () => {
   it('asks the three FAQ questions and links the public repository for the licence', () => {
     assert.match(en, /q: 'What is OpenSpec\?'/);
     assert.match(en, /q: 'Is OpenSpec open source\?'/);
-    assert.match(en, /q: 'How is OpenSpec different from SpecScore\?'/);
+    assert.match(en, /q: 'How is OpenSpec different from SpecsCore\?'/);
     assert.match(ru, /q: 'Что такое OpenSpec\?'/);
     assert.match(ru, /q: 'OpenSpec — это открытый исходный код\?'/);
-    assert.match(ru, /q: 'Чем OpenSpec отличается от SpecScore\?'/);
+    assert.match(ru, /q: 'Чем OpenSpec отличается от SpecsCore\?'/);
     assert.match(pl, /q: 'OpenSpec co to\?'/);
     assert.match(pl, /q: 'Czy OpenSpec jest open source\?'/);
-    assert.match(pl, /q: 'Czym OpenSpec różni się od SpecScore\?'/);
+    assert.match(pl, /q: 'Czym OpenSpec różni się od SpecsCore\?'/);
     for (const source of [en, ru, pl]) {
       assert.match(source, /https:\/\/github.com\/Fission-AI\/OpenSpec'/);
       assert.match(source, /https:\/\/github.com\/Fission-AI\/OpenSpec\/blob\/main\/LICENSE'/);
