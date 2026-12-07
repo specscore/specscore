@@ -7,10 +7,14 @@ import { specKit } from './locales/spec-kit/en.ts';
 import { taskMaster } from './locales/task-master/en.ts';
 import { tessl } from './locales/tessl/en.ts';
 import { codeSpeak } from './locales/codespeak/en.ts';
+import { openSpec as openSpecEn } from './locales/openspec/en.ts';
+import { openSpec as openSpecRu } from './locales/openspec/ru.ts';
+import { openSpec as openSpecPl } from './locales/openspec/pl.ts';
 import type {
   AcceptanceArticleCopy,
   BmadArticleCopy,
   CodeSpeakArticleCopy,
+  OpenSpecArticleCopy,
   DriftArticleCopy,
   SpecKitArticleCopy,
   TaskMasterArticleCopy,
@@ -112,6 +116,19 @@ export function tesslCopy(): TesslArticleCopy {
 /** The CodeSpeak explainer is English only. */
 export function codeSpeakCopy(): CodeSpeakArticleCopy {
   return codeSpeak;
+}
+
+const openSpecByLocale: Partial<Record<LangCode, OpenSpecArticleCopy>> = {
+  en: openSpecEn,
+  ru: openSpecRu,
+  pl: openSpecPl,
+};
+
+/** OpenSpec explainer. English, Russian, and Polish. */
+export function openSpecCopy(locale: LangCode): OpenSpecArticleCopy {
+  const found = openSpecByLocale[locale];
+  if (!found) throw new Error(`Missing OpenSpec article copy for ${locale}`);
+  return found;
 }
 
 /** The spec-drift explainer is English only. */

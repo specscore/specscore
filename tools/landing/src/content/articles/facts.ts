@@ -28,6 +28,10 @@ export const tesslArticleMdHref = '/articles/tessl.md';
 export const codeSpeakSlug = 'codespeak';
 export const codeSpeakArticleHref = '/articles/codespeak/';
 export const codeSpeakArticleMdHref = '/articles/codespeak.md';
+/** What is OpenSpec? English, Russian, and Polish. */
+export const openSpecSlug = 'openspec';
+export const openSpecArticleHref = '/articles/openspec/';
+export const openSpecArticleMdHref = '/articles/openspec.md';
 /** English only: Spec drift explainer at /articles/spec-drift/. */
 export const driftSlug = 'spec-drift';
 export const driftArticleHref = '/articles/spec-drift/';
