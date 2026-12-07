@@ -200,9 +200,11 @@ export const openSpec: OpenSpecArticleCopy = {
         [
           'The README’s phrase for assistant support is “30+ tools and growing.” The ',
           them('supported-tools page', tools),
-          ', read the same day, is the matrix. It includes Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline, and Codex, plus an Other / Universal row. Skills for a new project go in ',
+          ', read the same day, is the matrix. It includes Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline, and Codex, plus an Other / Universal row. That page says new projects use machine-wide skills by default. With ',
+          { c: '--scope project' },
+          ', the installer writes the shared copy to ',
           { c: '.agents/skills/' },
-          ' by default. Codex’s row uses ',
+          '. Codex’s row uses ',
           { c: '$openspec-apply-change' },
           ' rather than a slash command. Coming from 1.x and its ',
           { c: '/opsx:*' },
