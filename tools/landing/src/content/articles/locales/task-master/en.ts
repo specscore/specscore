@@ -272,6 +272,7 @@ export const taskMaster: TaskMasterArticleCopy = {
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/articles/spec-kit/', label: 'A spec kit for specifications' },
     { href: '/articles/feature-spec-template/', label: 'PRD and feature spec template in Markdown' },
+    { href: '/articles/openspec/', label: 'What is OpenSpec?' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
   ],
   ctaTitle: 'Keep the specification checkable.',

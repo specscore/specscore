@@ -742,6 +742,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Opublikowane',
     articles: [
+      {
+        href: '/articles/openspec/',
+        title: 'OpenSpec co to? Pliki i polecenia',
+        summary:
+          'OpenSpec co to: lekka warstwa specyfikacji dla asystentów AI, foldery zmian, polecenia i czym różni się od formatu SpecsCore sprawdzanego w CI.',
+      },
       agentsCard,
       templateCard,
       indexCard,
