@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Альтернатива Task Master AI: SpecScore vs Task Master.',
+  metaTitle: 'Альтернатива Task Master AI: SpecsCore vs Task Master.',
   metaDescription:
-    'SpecScore vs Task Master AI. Task Master разбирает документ требований к продукту на задачи для агентов, пишущих код. SpecScore — формат спецификации, который CI может линтить. Проверено 30 октября 2026.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore vs Task Master AI. Task Master разбирает документ требований к продукту на задачи для агентов, пишущих код. SpecsCore — формат спецификации, который CI может линтить. Проверено 30 октября 2026.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     ' (пакет ',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' и разобрать на задачи. ',
     { a: 'Разработка по спецификациям', href: '/ru/spec-driven-development/' },
     ' (SDD) — практика задавать поведение до кода. ',
-    { a: 'SpecScore', href: '/ru/' },
+    { a: 'SpecsCore', href: '/ru/' },
     ' — это формат ',
     { a: 'с открытым исходным кодом', href: repo, kind: 'us' },
     ' для этой спецификации плюс ',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master управляет задачами. SpecScore — спецификация, на которую эти задачи могут ссылаться. Таблица сравнивает эти роли.',
-  tableLabel: 'Сравнение возможностей SpecScore и Task Master AI',
+  tableNote: 'Task Master управляет задачами. SpecsCore — спецификация, на которую эти задачи могут ссылаться. Таблица сравнивает эти роли.',
+  tableLabel: 'Сравнение возможностей SpecsCore и Task Master AI',
   rows: [
     {
       cap: 'Основная роль',
@@ -128,7 +128,7 @@ export const taskMaster: ComparePage = {
       title: 'PRD — не спецификация, которую можно линтить',
       terminal: true,
       body: [
-        'Качество Task Master зависит от того, насколько подробен PRD — README так и говорит. Ничто в том README не проверяет структуру PRD до того, как модель его разберёт. SpecScore отказывает фиче, у которой нет обязательного раздела. ',
+        'Качество Task Master зависит от того, насколько подробен PRD — README так и говорит. Ничто в том README не проверяет структуру PRD до того, как модель его разберёт. SpecsCore отказывает фиче, у которой нет обязательного раздела. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' запускает ',
         { c: 'specscore spec lint' },
@@ -140,7 +140,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Задачи могут цитировать требование',
       body: [
-        'Task Master даёт задачам числовые идентификаторы и зависимости. SpecScore даёт требованиям устойчивые идентификаторы (',
+        'Task Master даёт задачам числовые идентификаторы и зависимости. SpecsCore даёт требованиям устойчивые идентификаторы (',
         { c: 'REQ: slug' },
         '). Задача плана может назвать критерий, который она выполняет, а трейлер коммита может назвать его ещё раз. Список задач и спецификация перестают быть двумя несвязанными документами.',
       ],
@@ -148,7 +148,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Линту не нужен ключ API',
       body: [
-        'Разбор PRD в Task Master вызывает модель. Проверка дерева SpecScore — нет. CLI — бинарник Go из ',
+        'Разбор PRD в Task Master вызывает модель. Проверка дерева SpecsCore — нет. CLI — бинарник Go из ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ', поэтому CI может запустить его без аккаунта поставщика.',
       ],
@@ -168,14 +168,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'Разбирайте задачи из спецификации, которая уже проходит линт.',
   bridge: [
     [
-      'Task Master — сильная доска задач. Это не язык спецификаций. Запишите поведение в SpecScore, пусть CI его линтит, и направьте список задач на идентификаторы ',
+      'Task Master — сильная доска задач. Это не язык спецификаций. Запишите поведение в SpecsCore, пусть CI его линтит, и направьте список задач на идентификаторы ',
       { c: 'REQ: slug' },
       '. Если вам всё ещё нужны инструменты редактора Task Master, передайте ему PRD, порождённый из спецификации, которая уже прошла ',
       { c: 'specscore spec lint' },
       '.',
     ],
     [
-      'Используйте Task Master AI, чтобы выстраивать порядок работы. Используйте SpecScore, чтобы у работы был контракт.',
+      'Используйте Task Master AI, чтобы выстраивать порядок работы. Используйте SpecsCore, чтобы у работы был контракт.',
     ],
   ],
   sources: [

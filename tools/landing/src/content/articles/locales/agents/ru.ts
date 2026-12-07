@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Разработка по спецификациям с Claude Code и Cursor | SpecScore',
+  metaTitle: 'Разработка по спецификациям с Claude Code и Cursor | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development: храните Cursor specs в функции SpecScore и запускайте specscore spec lint в цикле агента и в непрерывной интеграции (CI).',
+    'Claude Code spec-driven development: храните Cursor specs в функции SpecsCore и запускайте specscore spec lint в цикле агента и в непрерывной интеграции (CI).',
   h1: 'Разработка по спецификациям с Claude Code и Cursor',
   updated: 'Последнее обновление: 6 ноября 2026',
   breadcrumb: 'Статьи',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     '. ',
     t('Разработка по спецификациям', agentsHref.sdd),
     ' (SDD, spec-driven development) — практика писать спецификацию до кода и считать спецификацию источником правды. Документ требований к продукту (PRD, product requirements document) — проза, которая называет проблему и рамки до того, как работу делят на задачи. В ',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     ' ',
     t('спецификация функции', agentsHref.feature),
     ' — файл одной возможности продукта, ',
@@ -80,7 +80,7 @@ export const agents: AgentsArticleCopy = {
       t('README CLI', agentsHref.cliReadme, 'us'),
       ' говорит, что ',
       { c: 'specscore agent setup' },
-      ' пишет файл инструкций каждого агента и, если у этого агента есть каталог навыков, копирует в него пакеты навыков SpecScore. Команда пропускает существующий файл, если не передать ',
+      ' пишет файл инструкций каждого агента и, если у этого агента есть каталог навыков, копирует в него пакеты навыков SpecsCore. Команда пропускает существующий файл, если не передать ',
       { c: '--force' },
       '. Контракт — ',
       t('функция agent-setup', agentsHref.agentSetup, 'us'),
@@ -320,7 +320,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       ' и ',
       { c: 'specstudio:specify' },
-      '. Эти навыки пишут артефакты SpecScore. Они не заменяют ',
+      '. Эти навыки пишут артефакты SpecsCore. Они не заменяют ',
       { c: 'specscore spec lint' },
       '.',
     ],
@@ -363,7 +363,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'openspec validate' },
       ' в своём ',
       t('справочнике CLI', agentsHref.openSpecCli, 'them'),
-      '. Эта команда проверяет структуру изменений и спецификаций OpenSpec. Она не проверяет заголовок SpecScore ',
+      '. Эта команда проверяет структуру изменений и спецификаций OpenSpec. Она не проверяет заголовок SpecsCore ',
       { c: '### AC:' },
       '.',
     ],
@@ -376,7 +376,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      ' описывает агентный воркфлоу, фазы которого пишут артефакты Markdown. Эта домашняя страница документации не описывает команду, которая линтует README функции SpecScore в CI.',
+      ' описывает агентный воркфлоу, фазы которого пишут артефакты Markdown. Эта домашняя страница документации не описывает команду, которая линтует README функции SpecsCore в CI.',
     ],
   ],
   faqTitle: 'Вопросы и ответы',
@@ -384,7 +384,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: 'Что такое разработка по спецификациям с Claude Code?',
       a: [
-        'Это запись функции SpecScore до того, как Claude Code напишет код, а затем сохранение ',
+        'Это запись функции SpecsCore до того, как Claude Code напишет код, а затем сохранение ',
         { c: 'CLAUDE.md' },
         ' как файла инструкций, который указывает на эту функцию. Функция хранит требования (REQ) и критерии приёмки (AC). ',
         { c: 'specscore spec lint' },
@@ -517,7 +517,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: 'Разработка по спецификациям с Claude Code и Cursor',
   summary:
-    'Claude Code spec-driven development и спецификации Cursor: что принадлежит функции SpecScore, что пишет specscore agent setup и как specscore spec lint запускается в цикле и в непрерывной интеграции (CI).',
+    'Claude Code spec-driven development и спецификации Cursor: что принадлежит функции SpecsCore, что пишет specscore agent setup и как specscore spec lint запускается в цикле и в непрерывной интеграции (CI).',
 };
 
 export const relatedLabel = 'Разработка по спецификациям с Claude Code и Cursor';

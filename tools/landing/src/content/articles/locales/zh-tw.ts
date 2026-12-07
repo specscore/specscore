@@ -9,9 +9,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS 格式與需求記法：句式與範例 | SpecScore',
+    metaTitle: 'EARS 格式與需求記法：句式與範例 | SpecsCore',
     metaDescription:
-      'EARS 格式（Easy Approach to Requirements Syntax）是一種需求記法。句式、範例，以及一條能通過檢查器的 SpecScore 需求。',
+      'EARS 格式（Easy Approach to Requirements Syntax）是一種需求記法。句式、範例，以及一條能通過檢查器的 SpecsCore 需求。',
     h1: 'EARS 格式與需求記法：句式與範例',
     updated: '最近更新：2026年11月2日',
     breadcrumb: '文章',
@@ -20,7 +20,7 @@ const ears: EarsArticleCopy = {
       '（Easy Approach to Requirements Syntax）是一種需求記法（EARS 格式）：一小套英語句式，也叫 EARS 記法或 EARS 語法，把條件、觸發和系統回應固定在同一順序裡。需求是系統必須滿足的一條可檢驗義務。',
       t('規範驅動開發', earsHref.sdd),
       '（SDD，spec-driven development）是在寫程式之前把這條義務寫進規範，並把規範當作事實來源。產品需求文件（PRD，product requirements document）是在把工作拆成任務之前，用散文說明問題和範圍。在 ',
-      t('SpecScore', earsHref.home),
+      t('SpecsCore', earsHref.home),
       ' 裡，需求（REQ）是功能內部一條有名字的規則，驗收準則（AC，acceptance criterion）是可選的抽象條件，指向其中一條或多條規則。',
       t('持續整合', earsHref.validators),
       '（CI，continuous integration）是對每一項提議變更的自動檢查。這項檢查是',
@@ -30,7 +30,7 @@ const ears: EarsArticleCopy = {
       '。',
       t('如何在 CI 中檢查規格說明', lintHref.article),
       '。',
-      t('SpecScore 是什麼', '/what-is-specscore/'),
+      t('SpecsCore 是什麼', '/what-is-specscore/'),
       '。',
       t('Kiro', earsHref.kiro, 'them'),
       ' 是 Amazon Web Services（AWS）的代理式整合開發環境（IDE，integrated development environment），它寫這些句式中的一種。該記法由 Alistair Mavin 與 Rolls-Royce 的同事在 2009 年 Institute of Electrical and Electronics Engineers（IEEE）需求工程會議上首次發表。',
@@ -116,7 +116,7 @@ const ears: EarsArticleCopy = {
         title: '一句話裡有多項義務',
         body: [
           '論文把複合句當作複雜問題並拆開。',
-          t('SpecScore 需求規範', earsHref.requirement),
+          t('SpecsCore 需求規範', earsHref.requirement),
           '用自己的話說了同一件事：每個 ',
           { c: 'REQ' },
           ' 必須表達恰好一條可檢驗義務。',
@@ -193,14 +193,14 @@ const ears: EarsArticleCopy = {
         '這項分析是 Kiro 內部的一步。功能規格頁面沒有把它寫成你可以加進自己 CI 的格式檢查器。其他工具如何檢查規範，見',
         t('工具指南', earsHref.tools),
         '。兩個產品的比較是 ',
-        t('SpecScore vs Kiro', earsHref.kiroVs),
+        t('SpecsCore vs Kiro', earsHref.kiroVs),
         '。',
       ],
     ],
-    mapTitle: '同一條需求寫成 SpecScore',
+    mapTitle: '同一條需求寫成 SpecsCore',
     map: [
       [
-        'SpecScore 不檢查一句話是否符合 EARS 模板。來自 ',
+        'SpecsCore 不檢查一句話是否符合 EARS 模板。來自 ',
         t('specscore-cli', earsHref.cliRepo, 'us'),
         ' 儲存庫的 ',
         { c: 'specscore spec lint' },
@@ -287,11 +287,11 @@ const ears: EarsArticleCopy = {
         ],
       },
       {
-        q: 'SpecScore 會校驗 EARS 語法嗎？',
+        q: 'SpecsCore 會校驗 EARS 語法嗎？',
         a: [
           '不會。',
           { c: 'specscore spec lint' },
-          ' 校驗 SpecScore 檔案結構。一句 EARS 可以是 ',
+          ' 校驗 SpecsCore 檔案結構。一句 EARS 可以是 ',
           { c: 'REQ' },
           ' 的散文。檢查器不給英語打分。',
         ],
@@ -325,7 +325,7 @@ const ears: EarsArticleCopy = {
       { href: templateHref.article, label: templateLabel },
       { href: lintHref.article, label: relatedLabel },
       { href: earsHref.acceptanceArticle, label: "寫出 AI 代理驗得過的驗收標準" },
-      { href: earsHref.kiroVs, label: 'SpecScore vs Kiro' },
+      { href: earsHref.kiroVs, label: 'SpecsCore vs Kiro' },
       { href: earsHref.tools, label: '規範驅動開發工具' },
       { href: earsHref.sdd, label: '規範驅動開發' },
       { href: earsHref.requirement, label: '需求規範' },
@@ -358,7 +358,7 @@ const acceptance: AcceptanceArticleCopy = {
       t('EARS', acceptanceHref.ears, 'them'),
       '（Easy Approach to Requirements Syntax）用來約束一條需求句子，讓其中的子句維持固定順序。持續整合（CI，continuous integration）會對每一項提議中的變更自動做一次檢查；本站在 ',
       t('驗證器頁面', acceptanceHref.validators),
-      ' 說明 SpecScore 的兩項檢查。本頁說明如何寫出人工智慧（AI）程式開發代理驗得過的驗收標準，並給出驗收標準範例，以及 SpecScore 命令列介面（CLI，command-line interface）實際檢查什麼。',
+      ' 說明 SpecsCore 的兩項檢查。本頁說明如何寫出人工智慧（AI）程式開發代理驗得過的驗收標準，並給出驗收標準範例，以及 SpecsCore 命令列介面（CLI，command-line interface）實際檢查什麼。',
     ],
     whatTitle: '驗收標準是什麼',
     what: [
@@ -366,7 +366,7 @@ const acceptance: AcceptanceArticleCopy = {
         '一條驗收標準回答的是「什麼必須為真」。它點出審閱者、測試或代理能夠接受或拒絕的條件。它不點出要呼叫的函式，也不點出要改的檔案。那些選擇屬於實作。',
       ],
       [
-        '需求是規則。在 SpecScore 的 ',
+        '需求是規則。在 SpecsCore 的 ',
         t('需求規範', acceptanceHref.requirementRepo, 'us'),
         ' 裡，需求是功能中的一個 ',
         { c: '#### REQ:' },
@@ -424,7 +424,7 @@ const acceptance: AcceptanceArticleCopy = {
       [
         'Cucumber 的 ',
         t('Gherkin 參考', acceptanceHref.gherkin, 'them'),
-        ' 給步驟配上關鍵字 Given、When、Then、And 和 But。這份參考使用英文；Gherkin 也有這些關鍵字的譯文。關鍵字後面的文字，會在 Cucumber 執行檔案時對上稱為步驟定義（step definition）的程式碼。SpecScore 不用那一層。下面的例子是 Gherkin，好讓形態看起來眼熟。它不是 SpecScore 檔案。',
+        ' 給步驟配上關鍵字 Given、When、Then、And 和 But。這份參考使用英文；Gherkin 也有這些關鍵字的譯文。關鍵字後面的文字，會在 Cucumber 執行檔案時對上稱為步驟定義（step definition）的程式碼。SpecsCore 不用那一層。下面的例子是 Gherkin，好讓形態看起來眼熟。它不是 SpecsCore 檔案。',
       ],
     ],
     gwtCaption: 'Given/When/Then',
@@ -452,7 +452,7 @@ const acceptance: AcceptanceArticleCopy = {
         '那句話是義務：系統應當滿足的規則。驗收標準是這項義務要算作已滿足時必須為真的條件。一個 Given/When/Then 情境是這個條件的一個具體案例。需求可以寫成 EARS 句子，標準仍然可以不含範例輸入。',
       ],
       [
-        '在 SpecScore 的功能裡，需求可以是 ',
+        '在 SpecsCore 的功能裡，需求可以是 ',
         { c: '#### REQ:' },
         ' 標題下的一句 EARS 風格的話。標準維持抽象條件。情境帶著範例。EARS 兩者都不取代。它只約束需求那一句。',
       ],
@@ -486,10 +486,10 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
     ],
-    specscoreTitle: 'SpecScore 如何儲存它們，以及 CI 檢查什麼',
+    specscoreTitle: 'SpecsCore 如何儲存它們，以及 CI 檢查什麼',
     specscore: [
       [
-        'SpecScore 在 ',
+        'SpecsCore 在 ',
         t('specscore/specscore', acceptanceHref.formatRepo, 'us'),
         ' 儲存庫發布格式，在 ',
         t('specscore/specscore-cli', acceptanceHref.cliRepo, 'us'),
@@ -646,13 +646,13 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '什麼是驗收標準？',
         a: [
-          '驗收標準（AC）是一項變更要算作完成之前必須為真的條件。在 SpecScore 的驗收標準規範裡，它們是抽象的：說明什麼必須為真，把具體步驟留給情境。',
+          '驗收標準（AC）是一項變更要算作完成之前必須為真的條件。在 SpecsCore 的驗收標準規範裡，它們是抽象的：說明什麼必須為真，把具體步驟留給情境。',
         ],
       },
       {
         q: '什麼是 Given/When/Then？',
         a: [
-          'Given/When/Then 是 Gherkin 裡的步驟寫法：Given 是起始狀態，When 是發生一個動作，Then 是接著出現、可以觀察到的結果。Cucumber 在 Gherkin 參考裡記錄這些關鍵字。SpecScore 的情境規範使用大寫關鍵字 GIVEN、WHEN、THEN 和 AND，每個情境檔案恰好一個 WHEN。',
+          'Given/When/Then 是 Gherkin 裡的步驟寫法：Given 是起始狀態，When 是發生一個動作，Then 是接著出現、可以觀察到的結果。Cucumber 在 Gherkin 參考裡記錄這些關鍵字。SpecsCore 的情境規範使用大寫關鍵字 GIVEN、WHEN、THEN 和 AND，每個情境檔案恰好一個 WHEN。',
         ],
       },
       {
@@ -664,7 +664,7 @@ const acceptance: AcceptanceArticleCopy = {
       {
         q: '驗收標準和測試案例是同一回事嗎？',
         a: [
-          '不是。標準陳述條件。測試案例，或 SpecScore 情境，是帶具體輸入的一次執行，用來表明條件成立或失敗。多個情境可以支撐同一條標準。',
+          '不是。標準陳述條件。測試案例，或 SpecsCore 情境，是帶具體輸入的一次執行，用來表明條件成立或失敗。多個情境可以支撐同一條標準。',
         ],
       },
       {
@@ -676,7 +676,7 @@ const acceptance: AcceptanceArticleCopy = {
         ],
       },
       {
-        q: 'Given/When/Then 步驟在 SpecScore 裡放在哪裡？',
+        q: 'Given/When/Then 步驟在 SpecsCore 裡放在哪裡？',
         a: [
           '放在情境裡，不放在驗收標準裡。驗收標準規範禁止在標準內部寫 Given/When/Then 步驟。情境規範把它們放在 _tests/ 下的 ## Steps 裡。Rehearse 執行一種相關形態：_tests/ 下的標題和圍欄命令，記錄在 Rehearse 指南裡。檢查器不強制這些步驟關鍵字。',
         ],
@@ -689,14 +689,14 @@ const acceptance: AcceptanceArticleCopy = {
       bdd: 'Cucumber — 行為驅動開發',
       ears: 'Alistair Mavin — EARS',
       earsArticle: "EARS 格式與需求記法：句式與範例",
-      acceptance: 'SpecScore — 驗收標準規範',
+      acceptance: 'SpecsCore — 驗收標準規範',
       acceptanceRepo: 'specscore/specscore — 驗收標準功能',
       scenarioRepo: 'specscore/specscore — 情境功能',
       requirementRepo: 'specscore/specscore — 需求功能',
-      feature: 'SpecScore — 功能規範',
-      rehearse: 'SpecScore — Rehearse',
-      example: 'SpecScore — 登入範例',
-      questions: 'SpecScore — 提出好問題',
+      feature: 'SpecsCore — 功能規範',
+      rehearse: 'SpecsCore — Rehearse',
+      example: 'SpecsCore — 登入範例',
+      questions: 'SpecsCore — 提出好問題',
       cli: 'specscore/specscore-cli',
       formatRepo: 'specscore/specscore',
       dogfood: 'dogfood 工作流程（CLI v0.39.1）',
@@ -714,7 +714,7 @@ const acceptance: AcceptanceArticleCopy = {
       { href: acceptanceHref.questions, label: '提出好問題' },
       { href: acceptanceHref.example, label: '以範例看一個登入功能' },
       { href: acceptanceHref.rehearse, label: 'Rehearse' },
-      { href: acceptanceHref.validators, label: 'SpecScore 驗證什麼' },
+      { href: acceptanceHref.validators, label: 'SpecsCore 驗證什麼' },
       { href: acceptanceHref.cli, label: 'CLI' },
     ],
     ctaTitle: '檢查你手上的規範。',
@@ -731,15 +731,15 @@ export const locale: ArticleLocale = {
   agents,
   manage,
   index: {
-    metaTitle: '文章 | SpecScore',
-    metaDescription: "關於需求記法與規範驅動開發的文章，包括 EARS 需求語法，以及如何寫成 SpecScore 需求。 SpecScore 的文章：如何寫驗收標準、Given/When/Then，以及給 AI 程式開發代理用的可驗證驗收標準。",
+    metaTitle: '文章 | SpecsCore',
+    metaDescription: "關於需求記法與規範驅動開發的文章，包括 EARS 需求語法，以及如何寫成 SpecsCore 需求。 SpecsCore 的文章：如何寫驗收標準、Given/When/Then，以及給 AI 程式開發代理用的可驗證驗收標準。",
     h1: '文章',
     hero: [
 '這裡的文章解釋一種需求記法或一種規範驅動開發（SDD，spec-driven development）做法，然後把同一個想法寫成 ',
       { c: 'specscore spec lint' },
-      ' 能在持續整合（CI，continuous integration）裡檢查的 SpecScore 需求（REQ）。',
+      ' 能在持續整合（CI，continuous integration）裡檢查的 SpecsCore 需求（REQ）。',
       ' ',
-'SpecScore 的文章用平實的話說明規範。',
+'SpecsCore 的文章用平實的話說明規範。',
       t('驗收標準', acceptanceHref.acceptance),
       '（AC，acceptance criteria）是一項變更要算作完成之前必須為真的條件。',
       t('規範驅動開發', acceptanceHref.sdd),
@@ -758,7 +758,7 @@ export const locale: ArticleLocale = {
       {
         href: '/articles/ears-requirements/',
         title: 'EARS 格式與需求記法：句式與範例',
-        summary: 'EARS（Easy Approach to Requirements Syntax）是什麼、句式、Kiro 如何使用 EARS 記法，以及一條能通過檢查器的 SpecScore 需求。',
+        summary: 'EARS（Easy Approach to Requirements Syntax）是什麼、句式、Kiro 如何使用 EARS 記法，以及一條能通過檢查器的 SpecsCore 需求。',
       },
     ],
   },

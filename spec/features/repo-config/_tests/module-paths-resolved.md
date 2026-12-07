@@ -10,7 +10,7 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 modules:
   - name: Backend
     path: backend
@@ -19,7 +19,7 @@ modules:
       - go.mod
       - go.sum
 ```
-WHEN SpecScore resolves module paths
+WHEN SpecsCore resolves module paths
 THEN the specs directory for `Backend` MUST resolve to `./backend/specs/`
 AND the docs directory for `Backend` MUST resolve to `./backend/docs/`
 AND each `code` entry MUST resolve relative to `./backend/`:
@@ -31,12 +31,12 @@ AND each `code` entry MUST resolve relative to `./backend/`:
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 modules:
   - name: Highlevel
 ```
 (no `path:`)
-WHEN SpecScore resolves module paths
+WHEN SpecsCore resolves module paths
 THEN the specs directory MUST resolve to `./specs/`
 AND the docs directory MUST resolve to `./docs/`
 

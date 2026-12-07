@@ -5,7 +5,7 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const manage: ManageArticleCopy = {
-  metaTitle: 'Gestion des spécifications dans git | SpecScore',
+  metaTitle: 'Gestion des spécifications dans git | SpecsCore',
   metaDescription:
     'Gestion des spécifications : ce que c’est, comment gérer des spécifications dans git, et quels outils les stockent, les versionnent et les vérifient.',
   h1: 'Gestion des spécifications dans git',
@@ -23,7 +23,7 @@ export const manage: ManageArticleCopy = {
       ' (EARS) est un patron de phrase pour une exigence. Une ',
       t('interface en ligne de commande', manageHref.cli),
       ' (CLI, command-line interface) est un programme que vous lancez dans un terminal. ',
-      t('SpecScore', manageHref.whatIs),
+      t('SpecsCore', manageHref.whatIs),
       ' est un format de fichier ouvert pour ces spécifications.',
     ],
     [
@@ -33,10 +33,10 @@ export const manage: ManageArticleCopy = {
     t('intégration continue', manageHref.validators),
     ' (CI, continuous integration) est un contrôle automatique à chaque changement proposé. Un document d’exigences produit (PRD, product requirements document) est la prose qui énonce le problème et le périmètre ; le ',
     t('modèle de PRD en Markdown', manageHref.templateArticle),
-    ' est un fichier de fonctionnalité SpecScore de cette forme. ',
+    ' est un fichier de fonctionnalité SpecsCore de cette forme. ',
     t('Easy Approach to Requirements Syntax', manageHref.earsArticle),
     ' (EARS) est un patron de phrase pour une exigence. Dans ',
-    t('SpecScore', manageHref.home),
+    t('SpecsCore', manageHref.home),
     ', une exigence (REQ) est une règle nommée dans une fonctionnalité, et un ',
     t('critère d’acceptation', manageHref.acceptanceArticle),
     ' (AC, acceptance criterion) est une condition abstraite facultative qui pointe vers une ou plusieurs de ces règles. Le contrôle est une commande de l’',
@@ -62,10 +62,10 @@ export const manage: ManageArticleCopy = {
       'La gestion des spécifications est la pratique d’écrire une spécification, de la stocker là où l’équipe la trouve, de versionner chaque changement, de relire ce changement et de tenir le document à jour. C’est le même travail pour plus d’une spécification.',
     ],
     [
-      'Dans un dépôt git, la spécification est un fichier, la version est le commit, la relecture est la pull request, et l’intégration continue peut vérifier que le fichier correspond encore au format. SpecScore fait cette vérification avec ', { c: 'specscore spec lint' }, '. Les étapes ci-dessous montrent comment la mettre en place.',
+      'Dans un dépôt git, la spécification est un fichier, la version est le commit, la relecture est la pull request, et l’intégration continue peut vérifier que le fichier correspond encore au format. SpecsCore fait cette vérification avec ', { c: 'specscore spec lint' }, '. Les étapes ci-dessous montrent comment la mettre en place.',
     ],
   ],
-  howTitle: 'Comment gérer des spécifications dans un dépôt avec SpecScore',
+  howTitle: 'Comment gérer des spécifications dans un dépôt avec SpecsCore',
   how: [
     [
       'Ces étapes utilisent des commandes de la ',
@@ -154,7 +154,7 @@ export const manage: ManageArticleCopy = {
       store: ['Un dossier sous ', { c: 'openspec/changes/' }, ' avec ', { c: 'proposal.md' }, ', un dossier ', { c: 'specs/' }, ', ', { c: 'design.md' }, ' et ', { c: 'tasks.md' }, '. La README, lue le 30 octobre 2026, montre ', { c: 'openspec/changes/add-dark-mode/' }, '.'],
       version: ['Ces fichiers, si vous les commitez.'],
       review: ['Une pull request, si les fichiers sont dans le dépôt.'],
-      check: [{ c: 'openspec validate' }, ' vérifie les changements et les specs pour des problèmes de structure et peut sortir avec un code non nul, y compris depuis un script de CI. Ce contrôle est la forme d’OpenSpec, pas un titre ', { c: '### AC:' }, ' de SpecScore.'],
+      check: [{ c: 'openspec validate' }, ' vérifie les changements et les specs pour des problèmes de structure et peut sortir avec un code non nul, y compris depuis un script de CI. Ce contrôle est la forme d’OpenSpec, pas un titre ', { c: '### AC:' }, ' de SpecsCore.'],
     },
     {
       name: [t('Kiro', manageHref.kiroSpecs, 'them'), '. ', t('Comparaison', manageHref.vsKiro), '. ', t('Alternatives', manageHref.altKiro), '.'],
@@ -192,9 +192,9 @@ export const manage: ManageArticleCopy = {
       check: ['Le site dit qu’il fait respecter ces exigences à chaque changement, dans le produit.'],
     },
     {
-      name: [t('SpecScore', manageHref.whatIs), '. ', t('Format', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
+      name: [t('SpecsCore', manageHref.whatIs), '. ', t('Format', manageHref.formatRepo, 'us'), '. ', t('CLI', manageHref.cliRepo, 'us'), '.'],
       store: ['Du Markdown sous ', { c: 'spec/' }, ', plus ', { c: 'specscore.yaml' }, '.'],
-      version: ['Le commit git, plus la ligne de statut du document. SpecScore n’ajoute pas un second numéro de version sur une fonctionnalité.'],
+      version: ['Le commit git, plus la ligne de statut du document. SpecsCore n’ajoute pas un second numéro de version sur une fonctionnalité.'],
       review: ['Le diff de la pull request. Le linter n’enregistre pas qu’une personne a accepté la prose.'],
       check: [{ c: 'dogfood.yml' }, ' lance ', { c: 'specscore spec lint' }, ' sur les pull requests et sur les push vers main.'],
     },
@@ -254,7 +254,7 @@ export const manage: ManageArticleCopy = {
   versionTitle: 'Versionnage des spécifications',
   version: [
     [
-      'Le versionnage des spécifications, pour les fichiers commités dans git, est l’historique des commits de ces fichiers. SpecScore n’ajoute pas un second numéro de version sur une fonctionnalité. La révision qu’un relecteur regarde est le commit sur la branche. La ligne de statut du document dit où cette fonctionnalité en est dans son cycle de vie, ce qui est un fait distinct du hash git.',
+      'Le versionnage des spécifications, pour les fichiers commités dans git, est l’historique des commits de ces fichiers. SpecsCore n’ajoute pas un second numéro de version sur une fonctionnalité. La révision qu’un relecteur regarde est le commit sur la branche. La ligne de statut du document dit où cette fonctionnalité en est dans son cycle de vie, ce qui est un fait distinct du hash git.',
     ],
     [
       'La ',
@@ -421,7 +421,7 @@ export const manage: ManageArticleCopy = {
       { c: 'tasks.md' },
       '. Il signale les conflits, les lacunes et les ambiguïtés, il ne modifie jamais les fichiers, et vous l’exécutez dans l’agent avant l’implémentation. La liste de commandes de cette même page ne décrit pas un job de CI qui exécute ',
       { c: 'specscore spec lint' },
-      ' contre un arbre SpecScore.',
+      ' contre un arbre SpecsCore.',
     ],
     [
       t('OpenSpec', manageHref.openSpecRepo, 'them'),
@@ -431,7 +431,7 @@ export const manage: ManageArticleCopy = {
       t('openspec validate', manageHref.openSpecCli, 'them'),
       ' vérifie les changements et les spécifications à la recherche de problèmes de structure. La référence dit que le code de sortie 0 signifie que chaque élément validé a réussi, et que le code 1 signifie qu’un élément a échoué, que la demande de rapport n’est pas valide, que la configuration ne peut pas être lue, ou que l’exécution a échoué. Ce contrôle est la forme d’OpenSpec, y compris ses blocs d’exigence et de scénario, pas un titre ',
       { c: '### AC:' },
-      ' de SpecScore. Sur une autre commande, ',
+      ' de SpecsCore. Sur une autre commande, ',
       { c: 'openspec status' },
       ', la même référence dit qu’un lot qui ne peut pas charger un changement se termine quand même par 1, « so CI doesn’t accept an incomplete report as successful. ». Cette phrase porte sur ',
       { c: 'openspec status' },
@@ -445,7 +445,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Qu’est-ce que la gestion des spécifications ?',
       a: [
-        'La gestion des spécifications est stocker une spécification logicielle, enregistrer chaque changement, réviser ce changement et tenir la spécification à jour. Dans SpecScore les fichiers sont en Markdown dans le dépôt git, et ',
+        'La gestion des spécifications est stocker une spécification logicielle, enregistrer chaque changement, réviser ce changement et tenir la spécification à jour. Dans SpecsCore les fichiers sont en Markdown dans le dépôt git, et ',
         { c: 'specscore spec lint' },
         ' est le contrôle structurel qu’un job de CI peut faire échouer.',
       ],
@@ -499,7 +499,7 @@ export const manage: ManageArticleCopy = {
     {
       q: 'Quels outils servent à la gestion des spécifications ?',
       a: [
-        'On utilise des documents et des wikis, des outils de gestion des exigences et des outils de développement piloté par les spécifications. Parmi les outils dont ce site a lu les pages publiques, GitHub Spec Kit, OpenSpec, Kiro, Tessl, la BMAD Method, Task Master AI et CodeSpeak stockent ou rédigent des spécifications comme le décrit le tableau. SpecScore les stocke en Markdown dans le dépôt git et les vérifie avec ',
+        'On utilise des documents et des wikis, des outils de gestion des exigences et des outils de développement piloté par les spécifications. Parmi les outils dont ce site a lu les pages publiques, GitHub Spec Kit, OpenSpec, Kiro, Tessl, la BMAD Method, Task Master AI et CodeSpeak stockent ou rédigent des spécifications comme le décrit le tableau. SpecsCore les stocke en Markdown dans le dépôt git et les vérifie avec ',
         { c: 'specscore spec lint' },
         '. Le tableau est au-dessus. La ',
         t('synthèse des outils', manageHref.tools),
@@ -523,7 +523,7 @@ export const manage: ManageArticleCopy = {
     lintRules39: 'specscore-cli v0.39.1 — catalogue des règles de lint',
     lintRules55: 'specscore-cli v0.55.1 — catalogue des règles de lint',
     dogfood: 'specscore/specscore — dogfood.yml (CLI v0.39.1)',
-    validators: 'Ce que SpecScore valide',
+    validators: 'Ce que SpecsCore valide',
     lintArticle: 'Linter des spécifications en CI avec un linter de spécifications',
     earsArticle: 'Syntaxe des exigences EARS expliquée, avec exemples',
     acceptanceArticle: "Comment écrire des critères d'acceptation qu'un agent d'IA peut vérifier",
@@ -558,7 +558,7 @@ export const manage: ManageArticleCopy = {
     { href: manageHref.feature, label: 'Spécification de fonctionnalité' },
     { href: manageHref.plan, label: 'Spécification de plan' },
     { href: manageHref.cli, label: 'CLI' },
-    { href: manageHref.validators, label: 'Ce que SpecScore valide' },
+    { href: manageHref.validators, label: 'Ce que SpecsCore valide' },
   ],
   ctaTitle: 'Gardez la spécification dans le dépôt.',
   ctaInstall: 'Installer la CLI',

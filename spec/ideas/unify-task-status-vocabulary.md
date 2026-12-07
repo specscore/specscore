@@ -18,7 +18,7 @@ How might we make one task-status vocabulary authoritative across the Task entit
 
 ## Context
 
-Discovered while implementing the implementation-commit-provenance plan: SpecScore has two divergent task-status vocabularies. The canonical 7-value enum (planning, queued, in_progress, blocked, complete, failed, aborted) is defined by the Task entity AND the status-vocabulary feature (which explicitly lists it as the execution-layer Task set), and the plan execution-band rollup reads it (a task in_progress -> plan Executing; all tasks complete -> plan Implemented). But the specscore plan new CLI scaffold and the specstudio implement skill instead write a 4-token set (pending, in-progress, done, blocked) onto plan-inline ### Task N: blocks. So done != complete: plan-inline task status and the Implemented rollup are silently misaligned today, independent of any one feature. A task change-status verb operating on the canonical enum cannot coherently target plan-inline tasks. This blocks the plan-inline path of the cli/task/change-status feature (its provenance capture rolls up to plan Implemented).
+Discovered while implementing the implementation-commit-provenance plan: SpecsCore has two divergent task-status vocabularies. The canonical 7-value enum (planning, queued, in_progress, blocked, complete, failed, aborted) is defined by the Task entity AND the status-vocabulary feature (which explicitly lists it as the execution-layer Task set), and the plan execution-band rollup reads it (a task in_progress -> plan Executing; all tasks complete -> plan Implemented). But the specscore plan new CLI scaffold and the specstudio implement skill instead write a 4-token set (pending, in-progress, done, blocked) onto plan-inline ### Task N: blocks. So done != complete: plan-inline task status and the Implemented rollup are silently misaligned today, independent of any one feature. A task change-status verb operating on the canonical enum cannot coherently target plan-inline tasks. This blocks the plan-inline path of the cli/task/change-status feature (its provenance capture rolls up to plan Implemented).
 
 ## Recommended Direction
 
@@ -51,7 +51,7 @@ The canonical 7-value enum documented as the sole task-status vocabulary (plan f
 | Might-be-true | The implement skill benefits from adopting `queued` (deps-met-but-not-started) as a distinct state rather than collapsing it into `planning`. | Decide during specify whether the skill's batch-eligibility maps cleanly onto `queued`; defer if it adds churn without value. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** likely none — revisions to existing Features plus a CLI/scaffold fix and a skill alignment. Settled at specify time.
 - **Existing Features affected:** [plan](../features/plan/README.md) (clarify plan-inline task `**Status:**` uses the Task enum; the rollup already does); [task](../features/task/README.md) (the canonical enum source — confirm/anchor); [status-vocabulary](../features/status-vocabulary/README.md) (cross-check the Task set is the single source); in `specscore-cli`, the `plan new` scaffold (emit `planning`), the rollup (`lint --fix`), and the in-flight `cli/task/change-status` verb; in `ai-plugin-specscore`/specstudio, the `implement` skill's status-write state machine.

@@ -5,20 +5,20 @@ status: Approved
 
 # Feature: Decision
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/decision?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** decision-and-decisions-index
 
 ## Summary
 
-A decision is a **durable, lintable record of a choice made between two or more options** — what was chosen, why, what was declined, and what consequences were predicted and then observed. Decisions are SpecScore's Architecture-Decision-Record primitive, adapted to SpecScore conventions (markdown-body metadata, REQ blocks, AC blocks, adherence footer).
+A decision is a **durable, lintable record of a choice made between two or more options** — what was chosen, why, what was declined, and what consequences were predicted and then observed. Decisions are SpecsCore's Architecture-Decision-Record primitive, adapted to SpecsCore conventions (markdown-body metadata, REQ blocks, AC blocks, adherence footer).
 
 A decision artifact is a single file at `spec/decisions/<NNNN>-<slug>.md` with fixed header fields and a fixed section schema. Decisions are **immutable once Approved** — the body is frozen and further change requires a successor decision that supersedes the prior one. One section — `Observed Consequences` — is append-only and remains mutable for post-hoc observations.
 
 ## Problem
 
-SpecScore already has artifacts for what will be built (`feature`), how it will be built (`plan`), and whether it is worth building (`idea`). It has no artifact for **which of several paths was chosen and why, captured at the moment of choice, preserved forever**. This creates three problems:
+SpecsCore already has artifacts for what will be built (`feature`), how it will be built (`plan`), and whether it is worth building (`idea`). It has no artifact for **which of several paths was chosen and why, captured at the moment of choice, preserved forever**. This creates three problems:
 
 - **Rationale dies in chat.** The reasoning for "why Postgres and not Mongo?" lives in an hour-long Slack thread that no future engineer will find, or in a commit message that nobody cites two years later. When the choice needs to be revisited, the original reasoning is reconstructed from memory — badly.
 - **Superseded choices lose their audit chain.** When a team reverses course, the prior reasoning vanishes. Future reviewers cannot tell the difference between "we tried it and it failed" and "we never considered it in the first place."

@@ -214,7 +214,7 @@ export function jsonLdScript(opts) {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'SpecScore.md',
+          name: 'SpecsCore.md',
           item: locale === 'en' ? `${ORIGIN}/` : `${ORIGIN}/${locale}/`,
         },
         {

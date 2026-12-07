@@ -2,8 +2,8 @@
 // Turkish variant of WhatSpecScoreIs.astro.
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
-// Tab labels stay (idea / feature / plan because they ARE the SpecScore artifact type names);
-// the artifact example content stays English because that IS the SpecScore format (Markdown
+// Tab labels stay (idea / feature / plan because they ARE the SpecsCore artifact type names);
+// the artifact example content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 //
 // JS for the tab strip queries `.wi-tab` and `.wi-track` — same class
@@ -18,12 +18,12 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore, özellikler (features), gereksinimler ve kabul kriterleri için bir Markdown + YAML formatıdır</strong>.
+          <strong>SpecsCore, özellikler (features), gereksinimler ve kabul kriterleri için bir Markdown + YAML formatıdır</strong>.
           Ekibinizin ve yapay zeka ajanlarınızın aynı şekilde anladığı bir yapı tanımlar — ve bunlar
           reponuzdaki sıradan dosyalardır.
         </p>
         <p class="what-is__intro">
-          Bir SpecScore projesi, bir yaşam döngüsü boyunca üç tür yapı taşından (artifact) oluşur:
+          Bir SpecsCore projesi, bir yaşam döngüsü boyunca üç tür yapı taşından (artifact) oluşur:
           bir <strong>Idea</strong> henüz olgunlaşmamış bir yönü yakalar; bir <strong>Feature</strong>
           spesifikasyonu üzerinde anlaşılan davranışı dondurur; bir <strong>Plan</strong> ise
           özelliği, her biri karşıladığı kabul kriterlerine atıfta bulunan sıralı görevlere böler.
@@ -39,7 +39,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="SpecScore hiyerarşisi. Bir Feature; Gereksinimleri (R1, R2, R3) içerir. Her Gereksinim; Kabul Kriterlerini (AC) içerir. Senaryolar bunların altında yer alır."
+          aria-label="SpecsCore hiyerarşisi. Bir Feature; Gereksinimleri (R1, R2, R3) içerir. Her Gereksinim; Kabul Kriterlerini (AC) içerir. Senaryolar bunların altında yer alır."
         >
           <svg
             viewBox="0 0 760 320"
@@ -90,7 +90,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="SpecScore yapı taşı yaşam döngüsü">
+        <div class="wi-tabs" role="tablist" aria-label="SpecsCore yapı taşı yaşam döngüsü">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">idea</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">feature</button>

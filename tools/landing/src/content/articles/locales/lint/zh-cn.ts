@@ -8,9 +8,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const lint: LintArticleCopy = {
-  metaTitle: '在 CI 中用规格检查器检查规格 | SpecScore',
+  metaTitle: '在 CI 中用规格检查器检查规格 | SpecsCore',
   metaDescription:
-    '用 SpecScore 的规格检查器，在持续集成（CI，continuous integration）里检查规格：specscore spec lint 实际运行的需求质量检查、一个 GitHub Actions 示例及其文本输出，以及和不在 CI/CD 中验证规格的工具相比如何。',
+    '用 SpecsCore 的规格检查器，在持续集成（CI，continuous integration）里检查规格：specscore spec lint 实际运行的需求质量检查、一个 GitHub Actions 示例及其文本输出，以及和不在 CI/CD 中验证规格的工具相比如何。',
   h1: '在 CI 中用规格检查器检查规格',
   updated: '最近更新：2026年11月4日',
   breadcrumb: '文章',
@@ -20,7 +20,7 @@ export const lint: LintArticleCopy = {
     '（CI，continuous integration）是对每一项提议变更的自动检查。持续集成与持续交付（CI/CD，continuous integration and continuous delivery）是运行这项检查、并让通过的变更保持可发布的流水线。',
     t('规范驱动开发', lintHref.sdd),
     '（SDD，spec-driven development）是在写代码之前写下规格，并把规格当作事实来源。产品需求文档（PRD，product requirements document）是陈述问题和范围的散文。在 ',
-    t('SpecScore', lintHref.home),
+    t('SpecsCore', lintHref.home),
     ' 里，需求（REQ）是功能内部一条有名字的规则，验收标准（AC，acceptance criterion）是可选的抽象条件，指向其中一条或多条规则。这项检查是',
     t('命令行界面', lintHref.cli),
     '（CLI，command-line interface）命令 ',
@@ -242,7 +242,7 @@ export const lint: LintArticleCopy = {
       t('代理式 SDD 参考', lintHref.specKitSdd, 'them'),
       ' 把 ',
       { c: '/speckit.analyze' },
-      ' 描述为跨规格、计划和任务的不一致报告，并且不编辑文件。你在代理里运行它。文档首页还点名社区扩展，其中包括一个叫 CI Guard 的扩展，它们加上合规门禁。那不是一条会检查 SpecScore 功能 README 的命令。',
+      ' 描述为跨规格、计划和任务的不一致报告，并且不编辑文件。你在代理里运行它。文档首页还点名社区扩展，其中包括一个叫 CI Guard 的扩展，它们加上合规门禁。那不是一条会检查 SpecsCore 功能 README 的命令。',
     ],
     [
       t('OpenSpec', lintHref.openSpecRepo, 'them'),
@@ -252,7 +252,7 @@ export const lint: LintArticleCopy = {
       t('CLI 参考', lintHref.openSpecCli, 'them'),
       '，检查 OpenSpec 的变更和规格结构，验证失败时以非零退出，参考里还包含一段 CI 作业可以运行的 shell 片段。那项检查是 OpenSpec 的形态，不是 ',
       { c: '### AC:' },
-      ' 标题，也不是 SpecScore 的索引。',
+      ' 标题，也不是 SpecsCore 的索引。',
     ],
     [
       t('Kiro 的功能规格页', lintHref.kiroSpecs, 'them'),
@@ -268,7 +268,7 @@ export const lint: LintArticleCopy = {
       t('Task Master', lintHref.tmRepo, 'them'),
       ' 的 README 描述用 ',
       { c: 'task-master parse-prd' },
-      ' 把 PRD 解析成任务。它没有描述那个 PRD 的检查器。PRD 仍然可以是 SpecScore 功能的输入，而随后检查该功能文件的是 ',
+      ' 把 PRD 解析成任务。它没有描述那个 PRD 的检查器。PRD 仍然可以是 SpecsCore 功能的输入，而随后检查该功能文件的是 ',
       { c: 'specscore spec lint' },
       '。',
     ],
@@ -280,7 +280,7 @@ export const lint: LintArticleCopy = {
       a: [
         '规格检查器读取规格文件并报告结构违规。',
         { c: 'specscore spec lint' },
-        ' 就是针对 SpecScore 树的那条命令。在所选严重级别下什么都没发现时以 0 退出，发现违规时以 1 退出。',
+        ' 就是针对 SpecsCore 树的那条命令。在所选严重级别下什么都没发现时以 0 退出，发现违规时以 1 退出。',
       ],
     },
     {
@@ -326,7 +326,7 @@ export const lint: LintArticleCopy = {
         { c: 'openspec validate' },
         ' 可以让 CI 作业失败，它检查的是 OpenSpec 自己的变更结构。Spec Kit 的 ',
         { c: '/speckit.analyze' },
-        ' 在代理会话里运行。Kiro 的需求分析（Analyze Requirements）在 Kiro 内部运行。BMAD Method 和 Task Master 的 README 没有记载用于 CI 的格式检查器。SpecScore 的 dogfood 工作流在 SpecScore 树上运行 ',
+        ' 在代理会话里运行。Kiro 的需求分析（Analyze Requirements）在 Kiro 内部运行。BMAD Method 和 Task Master 的 README 没有记载用于 CI 的格式检查器。SpecsCore 的 dogfood 工作流在 SpecsCore 树上运行 ',
         { c: 'specscore spec lint' },
         '。',
       ],
@@ -347,7 +347,7 @@ export const lint: LintArticleCopy = {
     oqSection: 'specscore-cli v0.55.1 — oq-section',
     readmeExists: 'specscore-cli v0.55.1 — readme-exists',
     indexEntries: 'specscore-cli v0.55.1 — index-entries',
-    validators: 'SpecScore 验证什么',
+    validators: 'SpecsCore 验证什么',
     acceptanceArticle: '怎样写出 AI 代理能够验证的验收标准',
     earsArticle: 'EARS 需求语法详解与示例',
     specKitDocs: 'GitHub Spec Kit 文档（页面日期 2026年9月28日）',
@@ -366,7 +366,7 @@ export const lint: LintArticleCopy = {
     { href: templateHref.article, label: templateLabel },
     { href: lintHref.acceptanceArticle, label: '怎样写出 AI 代理能够验证的验收标准' },
     { href: lintHref.earsArticle, label: 'EARS 需求语法详解与示例' },
-    { href: lintHref.validators, label: 'SpecScore 验证什么' },
+    { href: lintHref.validators, label: 'SpecsCore 验证什么' },
     { href: lintHref.cli, label: 'CLI' },
     { href: lintHref.cliInstall, label: '安装 CLI' },
     { href: lintHref.sdd, label: '规范驱动开发' },

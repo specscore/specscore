@@ -1,7 +1,7 @@
 ---
 // /zh-tw/spec-driven-development/ — pillar page (Traditional Chinese).
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 // Design: docs/superpowers/specs/2026-05-29-spec-driven-development-pillar-page-design.md
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -22,8 +22,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/zh-tw/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: '規範驅動開發',
@@ -72,12 +72,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "SpecScore 是什麼？",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScore 是一種用 Markdown 和 YAML 寫成的、開放且可 lint 的規格檔案格式，並帶有查詢、編輯和 lint 這些檔案的命令列介面（CLI）。格式在公開儲存庫 specscore/specscore (https://github.com/specscore/specscore)。" },
+          name: "SpecsCore 是什麼？",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCore 是一種用 Markdown 和 YAML 寫成的、開放且可 lint 的規格檔案格式，並帶有查詢、編輯和 lint 這些檔案的命令列介面（CLI）。格式在公開儲存庫 specscore/specscore (https://github.com/specscore/specscore)。" },
         },
         {
           '@type': 'Question',
-          name: "SpecScore 使用什麼授權？",
+          name: "SpecsCore 使用什麼授權？",
           acceptedAnswer: { '@type': 'Answer', text: "公開儲存庫 specscore/specscore (https://github.com/specscore/specscore) 中的規範與文件是 CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE)。specscore/specscore-cli (https://github.com/specscore/specscore-cli) 中的參考命令列介面（CLI）是 Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE)。" },
         },
         {
@@ -95,7 +95,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/zh-tw/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/zh-tw/' },
         { '@type': 'ListItem', position: 2, name: "面向 AI 編碼代理的規範驅動開發", item: 'https://specscore.md/zh-tw/spec-driven-development/' },
       ],
     },
@@ -105,7 +105,7 @@ const ld = {
 
 <BaseLayout
   lang="zh-TW"
-  title="面向 AI 代理的規範驅動開發 — 完整指南 | SpecScore"
+  title="面向 AI 代理的規範驅動開發 — 完整指南 | SpecsCore"
   description="規範驅動開發意味著在寫程式碼之前先寫一份可測試的規範，讓 AI 編碼代理構建正確的東西。它是什麼、如何運作，以及它與 TDD 和僅靠提示詞的編碼相比有何不同。"
   canonical="https://specscore.md/zh-tw/spec-driven-development/"
   markdownHref="/zh-tw/spec-driven-development.md"
@@ -122,7 +122,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">面向 AI 編碼代理的規範驅動開發</h1>
         <p class="sdd-hero__lede">
-          SpecScore 是一種用於規格說明的開放、可 lint 的檔案格式，用 Markdown 和 YAML（YAML Ain't Markup Language）寫成，並由命令列介面（CLI）檢查這些檔案。          <strong>規範驅動開發（SDD）是一種實踐，其中一份書面、可測試的規範——需求與驗收標準——
+          SpecsCore 是一種用於規格說明的開放、可 lint 的檔案格式，用 Markdown 和 YAML（YAML Ain't Markup Language）寫成，並由命令列介面（CLI）檢查這些檔案。          <strong>規範驅動開發（SDD）是一種實踐，其中一份書面、可測試的規範——需求與驗收標準——
           是構建程式碼並據以驗證程式碼的唯一可信來源。</strong> 與其直接從提示詞或工單走向程式碼，
           你先就軟體必須做什麼達成一致，然後按照這份規範來構建。如今 AI 代理已經在編寫大量程式碼，
           規範正是讓它們持續構建正確東西的關鍵。
@@ -229,7 +229,7 @@ const ld = {
           </table>
         </div>
         <p>
-          要檢視 SpecScore 與其他規範工具的詳細對比，請參見
+          要檢視 SpecsCore 與其他規範工具的詳細對比，請參見
           <a href="/zh-tw/vs/">對比頁面</a>。
         </p>
         <p>
@@ -274,7 +274,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">在實踐中與 AI 代理一起做規範驅動開發</h2>
@@ -283,7 +283,7 @@ const ld = {
           規範格式</strong>，以及一種讓代理<strong>讀取、寫入和驗證</strong>這些規範的方式。
         </p>
         <p>
-          <strong>SpecScore</strong> 正是這樣的一種實現。它是一種面向特性、需求和驗收標準的開放
+          <strong>SpecsCore</strong> 正是這樣的一種實現。它是一種面向特性、需求和驗收標準的開放
           Markdown + YAML 格式——你儲存庫中的純檔案——並配有一個 CLI，供你的代理呼叫以查詢、
           編輯和 lint 它們。由於結構是機器可讀的，代理可以問「我接下來該構建什麼？」，
           得到未完成的需求及其驗收標準，然後對照它們檢查自己的工作。它與工具無關，且<a href="https://github.com/specscore/specscore">開源</a>。
@@ -316,12 +316,12 @@ const ld = {
           <p class="sdd-faq__a">當規範可被機器讀取時，代理會向它查詢與當前任務相關的需求和驗收標準，而不是載入整個程式碼庫，然後對照這些標準檢查自己的輸出——這是對看似合理卻錯誤的程式碼的一道防護。</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">SpecScore 是什麼？</p>
-          <p class="sdd-faq__a">SpecScore 是一種用 Markdown 和 YAML 寫成的、開放且可 lint 的規格檔案格式，並帶有查詢、編輯和 lint 這些檔案的命令列介面（CLI）。格式在公開儲存庫 <a href="https://github.com/specscore/specscore">specscore/specscore</a>。</p>
+          <p class="sdd-faq__q">SpecsCore 是什麼？</p>
+          <p class="sdd-faq__a">SpecsCore 是一種用 Markdown 和 YAML 寫成的、開放且可 lint 的規格檔案格式，並帶有查詢、編輯和 lint 這些檔案的命令列介面（CLI）。格式在公開儲存庫 <a href="https://github.com/specscore/specscore">specscore/specscore</a>。</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">SpecScore 使用什麼授權？</p>
+          <p class="sdd-faq__q">SpecsCore 使用什麼授權？</p>
           <p class="sdd-faq__a">公開儲存庫 <a href="https://github.com/specscore/specscore">specscore/specscore</a> 中的規範與文件是 <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a>。<a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> 中的參考命令列介面（CLI）是 <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a>。</p>
         </div>
 
@@ -342,7 +342,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">與你的 AI 代理一起開始規範驅動的構建</h2>
-      <p>SpecScore 為你的代理提供一種開放的規範格式，以及一個用於查詢和 lint 它的 CLI。</p>
+      <p>SpecsCore 為你的代理提供一種開放的規範格式，以及一個用於查詢和 lint 它的 CLI。</p>
       <div class="sdd-cta__buttons">
         <a href="/zh-tw/ai/" class="btn btn--primary">為你的代理取得 AI 技能</a>
         <a href="/zh-tw/cli/" class="btn btn--secondary">安裝 CLI</a>

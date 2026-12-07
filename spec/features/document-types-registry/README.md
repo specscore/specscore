@@ -5,20 +5,20 @@ status: Draft
 
 # Feature: Document Types Registry
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/document-types-registry?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** adherence-footer-and-doc-type-registry, entity-and-property-definitions
 
 ## Summary
 
-The document types registry is the single canonical list of every document type SpecScore defines — Features, Plans, Ideas, Tasks, Scenarios, Indexes, and the Meta features that define SpecScore itself. The registry is a **Meta overlay on the [features-index](../features-index/README.md)**: in the SpecScore meta-spec repository, `spec/features/README.md` serves simultaneously as the features-index (base shape) AND the registry (four additional columns capturing the doc type taxonomy). This feature specifies the overlay — the additional columns, the Kind taxonomy, and the lint cross-check that prevents drift between registry rows and feature-declared URLs.
+The document types registry is the single canonical list of every document type SpecsCore defines — Features, Plans, Ideas, Tasks, Scenarios, Indexes, and the Meta features that define SpecsCore itself. The registry is a **Meta overlay on the [features-index](../features-index/README.md)**: in the SpecsCore meta-spec repository, `spec/features/README.md` serves simultaneously as the features-index (base shape) AND the registry (four additional columns capturing the doc type taxonomy). This feature specifies the overlay — the additional columns, the Kind taxonomy, and the lint cross-check that prevents drift between registry rows and feature-declared URLs.
 
-Consumer repos that use SpecScore carry a features-index following the [features-index specification](../features-index/README.md), but do NOT carry the registry overlay — the registry describes SpecScore's own internal taxonomy, not the consumer's features.
+Consumer repos that use SpecsCore carry a features-index following the [features-index specification](../features-index/README.md), but do NOT carry the registry overlay — the registry describes SpecsCore's own internal taxonomy, not the consumer's features.
 
 ## Problem
 
-Without a registry, the set of SpecScore document types is implicit and scattered. A reviewer who wants to answer "what are all the document types?" must walk `spec/features/` directory by directory, reading each README to infer whether it describes a standalone document, an embedded structure, an index, or SpecScore meta. Lint has no machine-readable target to cross-check adherence-footer URLs against — the URLs live only in prose inside each feature, so drift between a feature's declared URL and any other declaration is invisible. As SpecScore grows and consumer repos proliferate, the taxonomy needs a first-class home.
+Without a registry, the set of SpecsCore document types is implicit and scattered. A reviewer who wants to answer "what are all the document types?" must walk `spec/features/` directory by directory, reading each README to infer whether it describes a standalone document, an embedded structure, an index, or SpecsCore meta. Lint has no machine-readable target to cross-check adherence-footer URLs against — the URLs live only in prose inside each feature, so drift between a feature's declared URL and any other declaration is invisible. As SpecsCore grows and consumer repos proliferate, the taxonomy needs a first-class home.
 
 ## Behavior
 
@@ -28,9 +28,9 @@ The registry IS the root features-index, extended. It is not a separate file.
 
 #### REQ: registry-location
 
-In the SpecScore meta-spec repository, the document types registry MUST live at `spec/features/README.md` — co-located with the [features-index](../features-index/README.md). The registry is the features-index's Contents table extended with the four overlay columns defined below. A separate registry file (e.g., `spec/document-types.md`) MUST NOT be created — duplication would reintroduce the drift problem this feature exists to solve.
+In the SpecsCore meta-spec repository, the document types registry MUST live at `spec/features/README.md` — co-located with the [features-index](../features-index/README.md). The registry is the features-index's Contents table extended with the four overlay columns defined below. A separate registry file (e.g., `spec/document-types.md`) MUST NOT be created — duplication would reintroduce the drift problem this feature exists to solve.
 
-Consumer repos do NOT carry the registry overlay. Their `spec/features/README.md` follows the features-index specification alone; the registry applies only to SpecScore's own meta-spec.
+Consumer repos do NOT carry the registry overlay. Their `spec/features/README.md` follows the features-index specification alone; the registry applies only to SpecsCore's own meta-spec.
 
 ### Required columns
 
@@ -38,7 +38,7 @@ The registry overlay adds four columns to the features-index base (Feature, Stat
 
 #### REQ: required-columns
 
-The Contents table in SpecScore's `spec/features/README.md` MUST include, at minimum, the features-index base columns AND the four registry overlay columns, in this combined order:
+The Contents table in SpecsCore's `spec/features/README.md` MUST include, at minimum, the features-index base columns AND the four registry overlay columns, in this combined order:
 
 | Column | Origin | Meaning |
 |---|---|---|
@@ -63,7 +63,7 @@ The `Kind` column MUST be one of:
 - **`Document`** — Consumers write standalone files of this type. Has a non-empty `URL` and a non-empty `Consumer Path`. Examples: `feature`, `plan`, `idea`, `task`, `scenario`, `repo-config`.
 - **`Index`** — A canonical aggregation README for a Document Kind. Lives at a well-known consumer path (e.g. `spec/plans/README.md`). Has a non-empty `URL` and a non-empty `Consumer Path`. The Document-Kind feature the Index aggregates MUST cross-reference the Index via the `Index` column. Example: `plans-index`.
 - **`Structure`** — Embedded inside another Document; not a standalone file. `Consumer Path` is `—`. `URL` MAY be present (for educational linking) or `—`. Examples: `requirement`, `acceptance-criteria`, `source-references`.
-- **`Meta`** — Defines SpecScore itself. Not authored by consumers. `Consumer Path` is `—`. `URL` is `—`. Examples: `adherence-footer`, `document-types-registry`.
+- **`Meta`** — Defines SpecsCore itself. Not authored by consumers. `Consumer Path` is `—`. `URL` is `—`. Examples: `adherence-footer`, `document-types-registry`.
 
 #### REQ: url-per-kind
 
@@ -112,7 +112,7 @@ A Document-Kind or Index-Kind feature MUST have a `REQ: adherence-footer` in its
 
 | Feature | Interaction |
 |---|---|
-| [Features Index](../features-index/README.md) | The registry is a Meta overlay on the features-index document at `spec/features/README.md`. Features-index specifies the base shape (Feature, Status, Description columns); this registry adds the four overlay columns (Kind, URL, Consumer Path, Index) that only the SpecScore meta-spec needs. |
+| [Features Index](../features-index/README.md) | The registry is a Meta overlay on the features-index document at `spec/features/README.md`. Features-index specifies the base shape (Feature, Status, Description columns); this registry adds the four overlay columns (Kind, URL, Consumer Path, Index) that only the SpecsCore meta-spec needs. |
 | [Feature](../feature/README.md) | Every feature has a row in the combined features-index + registry table. Cross-checks between each feature's declared specification URL and its registry row catch drift. |
 | [Adherence Footer](../adherence-footer/README.md) | The registry's `URL` column is cross-checked against each Document/Index-Kind feature's local `REQ: adherence-footer` URL. Drift is a lint error. |
 | [Plans Index](../plans-index/README.md) | Plans-Index is an `Index` Kind whose `URL` is `https://specscore.md/plans-index-specification` and whose `Consumer Path` is `spec/plans/README.md`. Its row in the registry demonstrates the Index Kind conventions. |

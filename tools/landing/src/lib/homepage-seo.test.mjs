@@ -8,9 +8,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const landingSrc = join(here, '..');
 const repoRoot = join(landingSrc, '../../..');
 
-const EN_TITLE = 'SpecScore (Spec Score): a lintable spec format, validated in CI';
+const EN_TITLE = 'SpecsCore (Specs Core): a lintable spec format, validated in CI';
 const EN_DESCRIPTION =
-  'A spec score is how SpecScore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.';
+  'A spec score is how SpecsCore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.';
 
 const LOCALES = ['de', 'es', 'fr', 'it', 'pl', 'pt-br', 'ru', 'tr', 'uk', 'ja', 'zh-cn', 'zh-tw', 'ko'];
 
@@ -37,18 +37,18 @@ describe('homepage title and meta', () => {
     assert.match(layout, new RegExp(`description = '${EN_DESCRIPTION.replace(/[()]/g, '\\$&')}'`));
     assert.ok(EN_TITLE.length <= 70, `title is ${EN_TITLE.length} characters`);
     assert.ok(EN_DESCRIPTION.length <= 155, `description is ${EN_DESCRIPTION.length} characters`);
-    assert.match(EN_TITLE, /SpecScore \(Spec Score\)/);
+    assert.match(EN_TITLE, /SpecsCore \(Specs Core\)/);
     assert.match(EN_DESCRIPTION, /spec score/i);
     assert.match(EN_TITLE, /\bCI\b/);
     assert.match(EN_DESCRIPTION, /\bCI\b/);
   });
 
-  it('gives each locale homepage an equivalent SpecScore title and meta', () => {
+  it('gives each locale homepage an equivalent SpecsCore title and meta', () => {
     for (const loc of LOCALES) {
       const src = read(join(landingSrc, 'pages', loc, 'index.astro'));
       const title = attr(src, 'title');
       const description = attr(src, 'description');
-      assert.match(title, /SpecScore/, `${loc} title`);
+      assert.match(title, /SpecsCore/, `${loc} title`);
       assert.match(title, /CI/, `${loc} title mentions CI`);
       assert.ok(title.length <= 70, `${loc} title is ${title.length} characters`);
       assert.match(description, /spec score/i, `${loc} description`);
@@ -76,9 +76,9 @@ describe('homepage intro and internal links', () => {
     'zh-tw': 'HeroZhTw.astro',
   };
 
-  it('defines SpecScore in the English hero and links what a spec score means', () => {
+  it('defines SpecsCore in the English hero and links what a spec score means', () => {
     const sub = heroSub(read(join(landingSrc, 'components', heroes.en)));
-    assert.match(sub, /SpecScore is an open, lintable file format for specifications/);
+    assert.match(sub, /SpecsCore is an open, lintable file format for specifications/);
     assert.match(sub, /YAML Ain't Markup Language/);
     assert.match(sub, /command-line interface \(CLI\)/);
     assert.match(sub, /CI \(continuous integration\)/);
@@ -101,13 +101,13 @@ describe('homepage intro and internal links', () => {
 
   it('links /what-is-specscore/ from the English and locale FAQ naming answers and from /docs/', () => {
     const enFaq = read(join(landingSrc, 'pages/faq/index.astro'));
-    assert.match(enFaq, /<a href="\/what-is-specscore\/">What is SpecScore\? What a spec score means<\/a>/);
+    assert.match(enFaq, /<a href="\/what-is-specscore\/">What is SpecsCore\? What a spec score means<\/a>/);
     for (const loc of LOCALES) {
       const faq = read(join(landingSrc, 'pages', loc, 'faq/index.astro'));
       assert.match(faq, /id="naming"/, `${loc} FAQ naming item`);
       assert.match(faq, /href="\/what-is-specscore\/"/, `${loc} FAQ what-is link`);
     }
     const docs = read(join(repoRoot, 'docs/docs-index.md'));
-    assert.match(docs, /\[What is SpecScore\? What a spec score means\]\(\/what-is-specscore\/\)/);
+    assert.match(docs, /\[What is SpecsCore\? What a spec score means\]\(\/what-is-specscore\/\)/);
   });
 });

@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Projenizin şartnamesi hazır. Bu hafta neyi bitireceksiniz?',
   description: 'Şartnameyi haftalık bir taahhüde dönüştürün: kullanıcı sonucunu seçin, zaman ayırın ve sonraki karardan önce kanıtları inceleyin.',
   promoTitle: 'Başarıyı tanımlayın. Sonra ona yer açın.',
-  promoBody: 'SpecScore projenizin ne zaman tamamlandığını tanımlar. Haftalık taahhüt, sıradaki adımı seçmenize yardımcı olur. İkisini kısa bir kanıt değerlendirmesiyle birleştirin.',
+  promoBody: 'SpecsCore projenizin ne zaman tamamlandığını tanımlar. Haftalık taahhüt, sıradaki adımı seçmenize yardımcı olur. İkisini kısa bir kanıt değerlendirmesiyle birleştirin.',
   readArticle: 'Bitireceğiniz bir sonraki sonucu seçin', explore: 'CommittedMe’yi tanıyın (İngilizce)', breadcrumb: 'Makaleler',
   relatedTitle: 'Sonucu doğrulanabilir kılın', relatedLink: 'Doğrulanabilir kabul kriterleri yazmak',
   intro: 'Şartname tamamlanmış olsa da proje yerinde sayabilir. Gereksinimler açıktır, ajanın bir planı vardır ve iş listesi büyür. Eksik olan daha küçük bir karar olabilir: Bu hafta hangi yararlı sonucu bitireceksiniz ve ona yer açmak için neyi bırakacaksınız? Bu değerlendirmeyi bir meslektaş, mentor veya not defteriyle yapabilirsiniz.',
   sections: [
     { title: 'Görev yığını değil, kullanıcı için bir sonuç seçin', paragraphs: [
       'Bir kabul kriterini kısa bir gösterime dönüştürün. CSV içe aktarma için “ayrıştırıcıyı uygulamak” işi anlatır. “Kullanıcı geçerli dosyayı içe aktarır, kayıtları görür ve geçersiz satır için yararlı bir hata alır” ise incelenebilir bir sonuçtur. Hata yolunu koruyun: Tarihe yetişmek için onu kaldırmak verdiğiniz sözü değiştirir.',
-      'SpecScore, gereksinimlerle kabul kriterlerini ekibinizin ve ajanlarınızın okuyabileceği dosyalarda düzenler. Haftalık notunuzda bu kriterlere atıf yapın. Doğru davranışı şartname tanımlamaya devam eder; not, bunun yönetilebilir bir bölümünü seçer. Şartnamenin ikinci bir kopyasına veya yeni bir proje yönetim sistemine gerek yoktur.'
+      'SpecsCore, gereksinimlerle kabul kriterlerini ekibinizin ve ajanlarınızın okuyabileceği dosyalarda düzenler. Haftalık notunuzda bu kriterlere atıf yapın. Doğru davranışı şartname tanımlamaya devam eder; not, bunun yönetilebilir bir bölümünü seçer. Şartnamenin ikinci bir kopyasına veya yeni bir proje yönetim sistemine gerek yoktur.'
     ] },
     { title: 'Gerçek takviminize göre planlayın', paragraphs: [
       'İnceleme ve entegrasyon dahil gerçekten sahip olduğunuz odaklanmış çalışma sürelerini yazın. İki akşam, beş iş günü değildir. Tam kullanıcı yolculuğunu test etmek ve beklenmedik bir sorunu çözmek için zaman bırakın. Sonuç bu zamana sığmıyorsa başlamadan önce daha küçük, bütünlüklü bir yolculuk seçin.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Bu notu, ne olduğunu soracak ve sonraki seçimi değerlendirmenize yardımcı olacak biriyle kullanın. CommittedMe, insan mentorluğu ve taahhütlerin takibine odaklanır. Geliştiriciler ve kurucular için sayfası bu yaklaşımı tanıtır. Şartname deponuzda kalsın; gizli çalışmaları açığa çıkarmadan konuşabileceğiniz bir hedef getirin.',
   mentorBody: "YouTube, TikTok, Instagram veya bir blogda geliştiricilere zaten bir şeyler öğretiyor musunuz? Tercihleri ve testleri anlatmak kendi varsayımlarınızı ortaya çıkarabilir. Başkalarının soruları, onlar ilerlerken sizin de öğrenmenize yardımcı olabilir. Bu tür konuşmalar ilginizi çekiyorsa mentor olmayı okuyun.",
   mentorLink: "Mentor olma hakkında okuyun (İngilizce)",
-  disclosure: 'CommittedMe, ekosistemimizdeki başka bir üründür. Bu makale bir değerlendirme pratiği anlatır; SpecScore ile teknik entegrasyon olduğu anlamına gelmez.'
+  disclosure: 'CommittedMe, ekosistemimizdeki başka bir üründür. Bu makale bir değerlendirme pratiği anlatır; SpecsCore ile teknik entegrasyon olduğu anlamına gelmez.'
 };

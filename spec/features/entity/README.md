@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Entity
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/entity?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** entity-and-property-definitions
@@ -14,15 +14,15 @@ status: Approved
 
 > **Frozen.** This Doc-Kind is feature-frozen per [decision 0003 — One Structural Language](../../decisions/0003-one-structural-language.md): its contract, lint rules, and `specscore entity` CLI remain supported unchanged, but it accepts no new capabilities. New structural modelling work uses [ModelSpec](https://github.com/specscore/modelspec); a legacy-to-ModelSpec migration path will be specified before formal deprecation.
 
-An entity is a typed, machine-readable definition of a business object — a `User`, an `Order`, a `Money` value object — that one or more SpecScore [features](../feature/README.md) consume or produce. Entities live as single markdown files at `spec/features/**/<slug>.entity.md`, with YAML frontmatter as the **source of truth** for the singular/plural noun, optional inheritance, and the full structured `properties` list (including nested checks and embedded JSON Schemas).
+An entity is a typed, machine-readable definition of a business object — a `User`, an `Order`, a `Money` value object — that one or more SpecsCore [features](../feature/README.md) consume or produce. Entities live as single markdown files at `spec/features/**/<slug>.entity.md`, with YAML frontmatter as the **source of truth** for the singular/plural noun, optional inheritance, and the full structured `properties` list (including nested checks and embedded JSON Schemas).
 
 An entity's body has three sections: a hand-written `## Description`, a machine-rendered `## Properties` table (managed view over the frontmatter), and a machine-maintained `## Referenced by` (back-references to features and descendant entities). Properties are either inlined inside the entity's frontmatter or referenced from a standalone [Property](../property/README.md) file by URL or relative path.
 
 ## Problem
 
-SpecScore features today reference business data in prose: a sign-up feature mentions "users" and "emails"; an orders feature mentions "orders" and "line items"; nothing links these mentions, validates them, or lets a reviewer answer "which features touch `User`?" Without a typed entity layer, specs cannot be strongly typed, cross-feature data flow is invisible, and downstream tooling (validators, code generators, datatug.io UI, third-party surfaces over the spec graph) has no canonical shape to consume.
+SpecsCore features today reference business data in prose: a sign-up feature mentions "users" and "emails"; an orders feature mentions "orders" and "line items"; nothing links these mentions, validates them, or lets a reviewer answer "which features touch `User`?" Without a typed entity layer, specs cannot be strongly typed, cross-feature data flow is invisible, and downstream tooling (validators, code generators, datatug.io UI, third-party surfaces over the spec graph) has no canonical shape to consume.
 
-The Entity feature fills that gap: a typed, lintable, frontmatter-as-source-of-truth artifact that defines a business object once, lets every feature reference it, and exposes a machine-queryable graph from `specscore entity refs <id>`. Combined with the [Property](../property/README.md) feature for reusable fields, entities give SpecScore the data-modelling vocabulary that prose features alone cannot provide.
+The Entity feature fills that gap: a typed, lintable, frontmatter-as-source-of-truth artifact that defines a business object once, lets every feature reference it, and exposes a machine-queryable graph from `specscore entity refs <id>`. Combined with the [Property](../property/README.md) feature for reusable fields, entities give SpecsCore the data-modelling vocabulary that prose features alone cannot provide.
 
 ## Design Philosophy
 
@@ -283,7 +283,7 @@ Every entity document MUST end with an adherence footer per the [Adherence Foote
 
 ### Tooling Support
 
-SpecScore entities are queryable programmatically by the `specscore` CLI and any spec-aware tool. The Feature spec defines the surface; implementation lives in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
+SpecsCore entities are queryable programmatically by the `specscore` CLI and any spec-aware tool. The Feature spec defines the surface; implementation lives in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
 
 The MVP surface is:
 

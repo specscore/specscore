@@ -1,5 +1,5 @@
 ---
-// /fr/vs/openspec/ — SpecScore vs OpenSpec comparison (French).
+// /fr/vs/openspec/ — SpecsCore vs OpenSpec comparison (French).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterFr from '../../../../components/SiteFooterFr.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="fr"
-  title="SpecScore vs OpenSpec — Comparatif honnête."
-  description="Une comparaison objective et côte à côte de SpecScore et OpenSpec : format de spécification, linting, cycle de vie, traçabilité, CLI et support des agents. Honnête pour les deux."
+  title="SpecsCore vs OpenSpec — Comparatif honnête."
+  description="Une comparaison objective et côte à côte de SpecsCore et OpenSpec : format de spécification, linting, cycle de vie, traçabilité, CLI et support des agents. Honnête pour les deux."
   canonical="https://specscore.md/fr/vs/openspec/"
 >
   <SiteHeader />
@@ -21,10 +21,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/fr/vs/" class="xref">Comparaisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec
+          SpecsCore vs OpenSpec
         </h1>
         <p class="hero__sub">
-          Tous deux placent les spécifications en Markdown, aux côtés de votre code, lisibles par les agents d'IA. Ils répondent à des problématiques différentes : OpenSpec organise les spécifications et génère des commandes pour les agents. SpecScore valide le contenu des spécifications, applique le cycle de vie et relie le code aux exigences.
+          Tous deux placent les spécifications en Markdown, aux côtés de votre code, lisibles par les agents d'IA. Ils répondent à des problématiques différentes : OpenSpec organise les spécifications et génère des commandes pour les agents. SpecsCore valide le contenu des spécifications, applique le cycle de vie et relie le code aux exigences.
         </p>
         <p class="hero__sub"><a href="/articles/openspec/" class="xref">Qu’est-ce qu’OpenSpec ?</a> explique le déroulement, les fichiers et en quoi un format de spécification validé en CI diffère.</p>
       </div>
@@ -77,12 +77,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">Comparaison des fonctionnalités.</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecScore vs OpenSpec">
+          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecsCore vs OpenSpec">
             <thead>
               <tr>
                 <th scope="col">Capacité</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,10 +162,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Où SpecScore va plus loin.</h2>
+        <h2 id="further-title" class="section-title">Où SpecsCore va plus loin.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -173,7 +173,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               La commande <code>validate</code> d'OpenSpec vérifie la structure
               des fichiers — si le fichier existe, s'il a les bonnes sections.
-              SpecScore vérifie plus, en deux couches : <code>lint</code> vérifie
+              SpecsCore vérifie plus, en deux couches : <code>lint</code> vérifie
               de manière déterministe les relations de contenu — chaque exigence
               a des critères d'acceptation, les références croisées sont
               résolues, les transitions d'état sont valides — et un réviseur par
@@ -190,35 +190,35 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Chaque exigence a un ID lisible par machine</h3>
             <p class="diff-card__desc">
-              OpenSpec référence les exigences par leur titre — fragile face aux renommages. SpecScore attribue des IDs basés sur le slug (<code>REQ: slug-format</code>) et des IDs d'AC qui résistent aux renommages, refactorisations et passages de relais entre agents.
+              OpenSpec référence les exigences par leur titre — fragile face aux renommages. SpecsCore attribue des IDs basés sur le slug (<code>REQ: slug-format</code>) et des IDs d'AC qui résistent aux renommages, refactorisations et passages de relais entre agents.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Le cycle de vie est appliqué, non déduit</h3>
             <p class="diff-card__desc">
-              Dans OpenSpec, le cycle de vie d'une spécification se résume à son emplacement : <code>specs/</code> (actuel), <code>changes/</code> (proposé), <code>archive/</code> (terminé). Dans SpecScore, le cycle de vie est un champ d'état appliqué — Draft → Under Review → Approved → Implementing → Stable → Deprecated — validé par le lint, transité via <code>specscore change-status</code> depuis les git hooks ou la CI.
+              Dans OpenSpec, le cycle de vie d'une spécification se résume à son emplacement : <code>specs/</code> (actuel), <code>changes/</code> (proposé), <code>archive/</code> (terminé). Dans SpecsCore, le cycle de vie est un champ d'état appliqué — Draft → Under Review → Approved → Implementing → Stable → Deprecated — validé par le lint, transité via <code>specscore change-status</code> depuis les git hooks ou la CI.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Le code remonte jusqu'aux spécifications</h3>
             <p class="diff-card__desc">
-              OpenSpec n'a aucun mécanisme de traçabilité. SpecScore propose des annotations <code>specscore:</code> dans les commentaires du code et des trailers <code>Verifies:</code> dans les commits. Exécutez <code>specscore code refs</code> et obtenez une réponse déterministe à « quel code implémente cette exigence ? »
+              OpenSpec n'a aucun mécanisme de traçabilité. SpecsCore propose des annotations <code>specscore:</code> dans les commentaires du code et des trailers <code>Verifies:</code> dans les commits. Exécutez <code>specscore code refs</code> et obtenez une réponse déterministe à « quel code implémente cette exigence ? »
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Aucune dépendance de runtime</h3>
             <p class="diff-card__desc">
-              OpenSpec nécessite Node.js 20.19+. SpecScore est un binaire Go unique — sans runtime, sans <code>node_modules</code>. Fonctionne dans les projets Go, Rust, Python, Java sans ajouter Node à votre chaîne d'outils.
+              OpenSpec nécessite Node.js 20.19+. SpecsCore est un binaire Go unique — sans runtime, sans <code>node_modules</code>. Fonctionne dans les projets Go, Rust, Python, Java sans ajouter Node à votre chaîne d'outils.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Hiérarchie d'artefacts composable</h3>
             <p class="diff-card__desc">
-              Les spécifications d'OpenSpec sont plates par domaine. SpecScore propose une hiérarchie typée : les Ideas se promeuvent en Features, les Features contiennent des exigences et des AC, les Plans référencent les AC, les Tasks référencent les Plans. Toutes les relations sont navigables par machine via le CLI.
+              Les spécifications d'OpenSpec sont plates par domaine. SpecsCore propose une hiérarchie typée : les Ideas se promeuvent en Features, les Features contiennent des exigences et des AC, les Plans référencent les AC, les Tasks référencent les Plans. Toutes les relations sont navigables par machine via le CLI.
             </p>
           </div>
         </div>
@@ -241,7 +241,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Utilisez SpecScore quand…</h3>
+            <h3 class="when-card__title">Utilisez SpecsCore quand…</h3>
             <ul class="when-card__list">
               <li>Vous avez besoin d'un contrôle qualité des spécifications — le lint détecte les ambiguïtés avant que les agents ne gaspillent des tokens.</li>
               <li>Vous avez besoin de traçabilité code-vers-spécification — « quel code implémente cette exigence ? » renvoie une réponse déterministe.</li>
@@ -259,10 +259,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">Ils ne s'excluent pas mutuellement.</h2>
         <p class="prose-p">
-          SpecScore peut linter les fichiers <code>spec.md</code> d'OpenSpec. Les équipes qui démarrent avec OpenSpec peuvent ajouter la couche de qualité de SpecScore sans migrer — validez les spécifications que vous avez déjà, ajoutez la traçabilité quand vous en avez besoin, appliquez le cycle de vie quand votre équipe grandit.
+          SpecsCore peut linter les fichiers <code>spec.md</code> d'OpenSpec. Les équipes qui démarrent avec OpenSpec peuvent ajouter la couche de qualité de SpecsCore sans migrer — validez les spécifications que vous avez déjà, ajoutez la traçabilité quand vous en avez besoin, appliquez le cycle de vie quand votre équipe grandit.
         </p>
         <p class="prose-p">
-          OpenSpec est une bonne rampe de lancement. SpecScore apporte les garde-fous.
+          OpenSpec est une bonne rampe de lancement. SpecsCore apporte les garde-fous.
         </p>
       </div>
     </section>

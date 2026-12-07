@@ -13,7 +13,7 @@ status: Draft
 
 ## Summary
 
-Implements the `artifact-frontmatter-convention` Feature: every SpecScore artifact carries a frontmatter `format:` field (the canonical spec URL for its type) and, for status-bearing types, a `status:` field mirroring the body `**Status:**` line. Lint enforces both, `--fix` reconciles the derivatives (frontmatter `status:` from the body; the footer URL from frontmatter `format:`), the create/change-status verbs emit and dual-write the fields (including a new `specscore plan new` verb so plans are scaffolded with frontmatter, not hand-authored without it), and a graced migration flips the rules to error once repos are converted. Work lands entirely in `specscore-cli`; the convention contract is already published by the source Feature.
+Implements the `artifact-frontmatter-convention` Feature: every SpecsCore artifact carries a frontmatter `format:` field (the canonical spec URL for its type) and, for status-bearing types, a `status:` field mirroring the body `**Status:**` line. Lint enforces both, `--fix` reconciles the derivatives (frontmatter `status:` from the body; the footer URL from frontmatter `format:`), the create/change-status verbs emit and dual-write the fields (including a new `specscore plan new` verb so plans are scaffolded with frontmatter, not hand-authored without it), and a graced migration flips the rules to error once repos are converted. Work lands entirely in `specscore-cli`; the convention contract is already published by the source Feature.
 
 ## Approach
 

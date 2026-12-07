@@ -9,7 +9,7 @@ const LOCALES = ['es', 'de', 'fr', 'it', 'pl', 'pt-br', 'ru', 'tr', 'uk', 'ja', 
 const ALTERNATIVE_SLUGS = ['openspec', 'spec-kit', 'kiro', 'tessl', 'bmad-method', 'task-master-ai', 'datarim', 'codespeak'];
 
 const SUMMARY = [
-  '> SpecScore is an open, lintable Markdown and YAML file format for specifications — features, requirements, and acceptance criteria — plus a command-line interface (CLI) that AI agents call to query, edit, and lint those files.',
+  '> SpecsCore is an open, lintable Markdown and YAML file format for specifications — features, requirements, and acceptance criteria — plus a command-line interface (CLI) that AI agents call to query, edit, and lint those files.',
   '> The format and this website are in the public repository https://github.com/specscore/specscore (Creative Commons Attribution 4.0). The reference CLI is in https://github.com/specscore/specscore-cli (Apache-2.0).',
 ].join('\n');
 
@@ -52,7 +52,7 @@ export function composeLlmsTxt(specIndex, groups) {
   const curated = groups.map(([title, entries]) => section(title, entries)).filter(Boolean);
   const specAt = specIndex.indexOf('\n## ');
   const specBody = specAt >= 0 ? specIndex.slice(specAt + 1).trim() : '';
-  return ['# SpecScore', '', SUMMARY, '', curated.join('\n\n'), '', specBody, ''].join('\n').replace(/\n{3,}/g, '\n\n');
+  return ['# SpecsCore', '', SUMMARY, '', curated.join('\n\n'), '', specBody, ''].join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
 /**
@@ -61,9 +61,9 @@ export function composeLlmsTxt(specIndex, groups) {
  */
 export function composeLlmsFull(parts, specFull) {
   const header = [
-    '# SpecScore — Full documentation',
+    '# SpecsCore — Full documentation',
     '',
-    '> Concatenated Markdown for AI agents. The first part is the English homepage, what SpecScore is, the spec-driven development guide, the tools roundup, the articles, the comparison pages, the documentation index (getting started), and the CLI install page. The second part is the specification corpus.',
+    '> Concatenated Markdown for AI agents. The first part is the English homepage, what SpecsCore is, the spec-driven development guide, the tools roundup, the articles, the comparison pages, the documentation index (getting started), and the CLI install page. The second part is the specification corpus.',
     '',
   ].join('\n');
   const blocks = parts.map((part) => [
@@ -130,7 +130,7 @@ export async function readEnglishArticles(dist) {
   const records = [{
     title: indexTitle,
     url: `${ORIGIN}/articles.md`,
-    description: articleDescription(indexRaw, 'SpecScore articles.'),
+    description: articleDescription(indexRaw, 'SpecsCore articles.'),
     body: indexRaw,
   }];
   let names = [];
@@ -179,7 +179,7 @@ export async function writeLlmsFiles(dir, rootDir) {
     const { file } = routeFile(dist, route);
     const title = firstBlock(html, 'h1', 'hero__headline')
       || firstBlock(html, 'h1', 'sdd-hero__headline')
-      || 'SpecScore';
+      || 'SpecsCore';
     const body = htmlToMarkdown(html);
     const canonical = `Canonical: ${ORIGIN}${route}`;
     const headed = body.startsWith('# ')
@@ -195,7 +195,7 @@ export async function writeLlmsFiles(dir, rootDir) {
   if (!definition || !whatIs) throw new Error('llms: could not extract the homepage definition');
   const whatFile = join(dist, 'what-specscore-is.md');
   const whatBody = [
-    '# What SpecScore is',
+    '# What SpecsCore is',
     '',
     `Canonical: ${ORIGIN}/#what-is-title`,
     '',
@@ -277,22 +277,22 @@ export async function writeLlmsFiles(dir, rootDir) {
       {
         title: 'Home',
         url: `${ORIGIN}/index.md`,
-        description: oneLineDescription(definition, 'SpecScore is an open, lintable file format for specifications.'),
+        description: oneLineDescription(definition, 'SpecsCore is an open, lintable file format for specifications.'),
       },
       {
-        title: 'What SpecScore is',
+        title: 'What SpecsCore is',
         url: `${ORIGIN}/what-specscore-is.md`,
-        description: oneLineDescription(whatIs, 'What the SpecScore format contains.'),
+        description: oneLineDescription(whatIs, 'What the SpecsCore format contains.'),
       },
       {
-        title: 'What is SpecScore? What a spec score means',
+        title: 'What is SpecsCore? What a spec score means',
         url: `${ORIGIN}/what-is-specscore.md`,
-        description: oneLineDescription(explainer.body, 'What SpecScore is and what a spec score means.'),
+        description: oneLineDescription(explainer.body, 'What SpecsCore is and what a spec score means.'),
       },
       {
         title: 'Spec-driven development',
         url: `${ORIGIN}/spec-driven-development.md`,
-        description: oneLineDescription(sdd.body, 'What spec-driven development is and how SpecScore implements it.'),
+        description: oneLineDescription(sdd.body, 'What spec-driven development is and how SpecsCore implements it.'),
       },
       {
         title: 'Spec-driven development tools',
@@ -321,9 +321,9 @@ export async function writeLlmsFiles(dir, rootDir) {
     ]],
     ['Comparisons', [
       {
-        title: 'How SpecScore compares',
+        title: 'How SpecsCore compares',
         url: `${ORIGIN}/vs.md`,
-        description: 'Side-by-side comparisons of SpecScore and other spec-driven development tools.',
+        description: 'Side-by-side comparisons of SpecsCore and other spec-driven development tools.',
       },
       ...vsEntries,
     ]],
@@ -331,13 +331,13 @@ export async function writeLlmsFiles(dir, rootDir) {
 
   const fullParts = [
     { title: 'Home', url: `${ORIGIN}/index.md`, body: home.body },
-    { title: 'What SpecScore is', url: `${ORIGIN}/what-specscore-is.md`, body: whatBody },
-    { title: 'What is SpecScore? What a spec score means', url: `${ORIGIN}/what-is-specscore.md`, body: explainer.body },
+    { title: 'What SpecsCore is', url: `${ORIGIN}/what-specscore-is.md`, body: whatBody },
+    { title: 'What is SpecsCore? What a spec score means', url: `${ORIGIN}/what-is-specscore.md`, body: explainer.body },
     { title: 'Spec-driven development', url: `${ORIGIN}/spec-driven-development.md`, body: sdd.body },
     { title: 'Spec-driven development tools', url: `${ORIGIN}/spec-driven-development/tools.md`, body: toolsRaw },
     ...articles.map(({ title, url, body }) => ({ title, url, body })),
     ...alternatives.map((item) => ({ title: (item.body.match(/^#\s+(.+)$/m) || [])[1] || item.url, url: item.url, body: item.body })),
-    { title: 'How SpecScore compares', url: vsIndex.url, body: vsIndex.body },
+    { title: 'How SpecsCore compares', url: vsIndex.url, body: vsIndex.body },
     ...vsPages.map((page) => ({ title: page.name.replace(/\.md$/, ''), url: page.url, body: page.body })),
     { title: 'Documentation (getting started)', url: `${ORIGIN}/docs.md`, body: docsRaw },
     { title: 'Install the CLI', url: `${ORIGIN}/cli/install.md`, body: install.body },

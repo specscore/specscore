@@ -1,6 +1,6 @@
 ---
-// /tr/vs/datarim/ — SpecScore vs Datarim comparison.
-// Datarim is a Claude Code workflow pack; SpecScore is the open format
+// /tr/vs/datarim/ — SpecsCore vs Datarim comparison.
+// Datarim is a Claude Code workflow pack; SpecsCore is the open format
 // a workflow can target. No public attack — two packs, one open format.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="tr"
-  title="SpecScore vs Datarim — Dürüst Karşılaştırma."
-  description="SpecScore ve Datarim'in objektif bir karşılaştırması: Claude Code için bir iş akışı paketi ile açık ve taşınabilir bir spesifikasyon formatı. Farklı katmanlar — ve birlikte çalışabilirler."
+  title="SpecsCore vs Datarim — Dürüst Karşılaştırma."
+  description="SpecsCore ve Datarim'in objektif bir karşılaştırması: Claude Code için bir iş akışı paketi ile açık ve taşınabilir bir spesifikasyon formatı. Farklı katmanlar — ve birlikte çalışabilirler."
   canonical="https://specscore.md/tr/vs/datarim/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/tr/vs/" class="xref">Karşılaştırmalar</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Farklı katmanlar. Datarim, Claude Code için kararlı bir <strong>iş akışı paketidir</strong> —
           bir projeyi gereksinimlerden tamamlanmaya kadar taşıyan eğik çizgi komutlarıdır (slash commands).
-          SpecScore ise spesifikasyonların yazıldığı <strong>açık format</strong> ile bunları lint eden,
+          SpecsCore ise spesifikasyonların yazıldığı <strong>açık format</strong> ile bunları lint eden,
           sorgulayan ve izleyen bir CLI'dır. Bir iş akışı bu formatı hedefleyebilir.
         </p>
       </div>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Her ikisi de yapay zeka destekli geliştirmeye yapılandırılmış metodoloji getirir.</li>
           <li>Her ikisi de MIT lisansı altında açık kaynaklıdır.</li>
-          <li>Her ikisi de Claude Code içinde çalışır — Datarim komutlar olarak, SpecScore ise SpecStudio Skills aracılığıyla.</li>
+          <li>Her ikisi de Claude Code içinde çalışır — Datarim komutlar olarak, SpecsCore ise SpecStudio Skills aracılığıyla.</li>
           <li>Her ikisi de durumlarını depoda Markdown olarak sürüm kontrolünde tutar.</li>
         </ul>
       </div>
@@ -94,12 +94,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Datarim özellik karşılaştırması">
+          <table class="compare-table" aria-label="SpecsCore vs Datarim özellik karşılaştırması">
             <thead>
               <tr>
                 <th scope="col">Yetenek</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -164,17 +164,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore'un daha ileri gittiği alanlar.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore'un daha ileri gittiği alanlar.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Çıktı, iş akışından daha uzun yaşar</h3>
             <p class="diff-card__desc">
               Datarim'in durumu kendi birikiminde ve <code>CLAUDE.md</code> biçiminde yaşar —
-              Datarim'i çalıştırdığınız sürece değerlidir. SpecScore spesifikasyonları, hiçbir SpecScore aracı
+              Datarim'i çalıştırdığınız sürece değerlidir. SpecsCore spesifikasyonları, hiçbir SpecsCore aracı
               yüklü olmasa bile okunabilir, lint edilebilir ve sorgulanabilir kalan taşınabilir bir formattır.
               İş akışı değişebilir; spesifikasyonlar sizinle kalır.
             </p>
@@ -183,7 +183,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Spesifikasyonlar lint edilebilir</h3>
             <p class="diff-card__desc">
-              Bir iş akışı yazmaya rehberlik eder ancak sonucu denetlemez. SpecScore'un
+              Bir iş akışı yazmaya rehberlik eder ancak sonucu denetlemez. SpecsCore'un
               <code>lint</code> komutu, her gereksinimin kabul kriterlerine sahip olduğunu,
               çapraz referansların çözümlendiğini ve durum geçişlerinin geçerli olduğunu doğrular.
             </p>
@@ -197,7 +197,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Kod, spesifikasyonlara geri izlenir</h3>
             <p class="diff-card__desc">
-              SpecScore kaynakta <code>specscore:</code> açıklamaları ve commit'te
+              SpecsCore kaynakta <code>specscore:</code> açıklamaları ve commit'te
               <code>Verifies:</code> fragmanları ekler — <code>specscore code refs</code>
               spesifikasyonu hangi iş akışının ürettiğinden bağımsız olarak
               "bu gereksinimi hangi kod uyguluyor?" sorusunu deterministik şekilde yanıtlar.
@@ -207,7 +207,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Tek bir ajana bağlı değildir</h3>
             <p class="diff-card__desc">
-              Datarim, Claude Code için inşa edilmiştir. SpecScore ise herhangi bir ajanın okuyabileceği bir format
+              Datarim, Claude Code için inşa edilmiştir. SpecsCore ise herhangi bir ajanın okuyabileceği bir format
               ve herhangi bir CI'ın çalıştırabileceği tek bir Go ikili dosyasıdır — Claude Code veya
               <code>~/.claude/</code> kurulumu gerektirmez.
             </p>
@@ -232,7 +232,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Şu durumlarda SpecScore'u kullanın…</h3>
+            <h3 class="when-card__title">Şu durumlarda SpecsCore'u kullanın…</h3>
             <ul class="when-card__list">
               <li>Herhangi bir bireysel iş akışından veya araçtan daha uzun yaşayan spesifikasyonlar istiyorsanız.</li>
               <li>Linting, kimlikler, yaşam döngüsü ve koddan spesifikasyona izlenebilirliğe ihtiyacınız varsa.</li>
@@ -251,12 +251,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">İki iş akışı paketi, bir açık format.</h2>
         <p class="prose-p">
           Datarim ve SpecStudio Skills, Claude Code üzerinde çalışan iki kararlı iş akışıdır.
-          SpecScore ise temel açık formattır — bir iş akışının üretebileceği yapay nesnedir; böylece
+          SpecsCore ise temel açık formattır — bir iş akışının üretebileceği yapay nesnedir; böylece
           işlem hattı bittikten sonra da spesifikasyonlar taşınabilir, lint edilebilir ve izlenebilir kalır.
-          SpecScore çıktısı veren bir Datarim, kendi kullanım kolaylığını korurken kalıcı bir çıktı kazanır.
+          SpecsCore çıktısı veren bir Datarim, kendi kullanım kolaylığını korurken kalıcı bir çıktı kazanır.
         </p>
         <p class="prose-p">
-          İşlem hattı için Datarim'i seçin. Arkasında bıraktığı kalıcı yapay nesne için SpecScore'u kullanın.
+          İşlem hattı için Datarim'i seçin. Arkasında bıraktığı kalıcı yapay nesne için SpecsCore'u kullanın.
         </p>
       </div>
     </section>

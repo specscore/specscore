@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add an expandable "SpecScore for" sidebar section with role-specific landing pages.
+**Goal:** Add an expandable "SpecsCore for" sidebar section with role-specific landing pages.
 
 **Architecture:** Six lightweight markdown pages under `docs/for/`, registered in `site-config.json`. The sidebar renderer gets a special collapsible group that shows a comma-separated role summary by default and expands into individual links. A small JS toggle in `template.html` handles expand/collapse.
 
@@ -24,9 +24,9 @@
 
 ```markdown
 <!-- docs/for/developers.md -->
-# SpecScore for Developers
+# SpecsCore for Developers
 
-SpecScore gives developers clear, structured specifications to build against — reducing ambiguity and rework.
+SpecsCore gives developers clear, structured specifications to build against — reducing ambiguity and rework.
 
 - **Unambiguous acceptance criteria** — know exactly what "done" means before writing code
 - **Structured feature specs** — consistent format across every feature in the project
@@ -36,9 +36,9 @@ SpecScore gives developers clear, structured specifications to build against —
 
 ```markdown
 <!-- docs/for/product-owners.md -->
-# SpecScore for Product Owners
+# SpecsCore for Product Owners
 
-SpecScore helps product owners translate business needs into specifications that development teams can execute on confidently.
+SpecsCore helps product owners translate business needs into specifications that development teams can execute on confidently.
 
 - **Project definitions** — capture vision, goals, and constraints in a standard format
 - **Feature specifications** — describe what you need built, clearly and completely
@@ -48,9 +48,9 @@ SpecScore helps product owners translate business needs into specifications that
 
 ```markdown
 <!-- docs/for/business-analysts.md -->
-# SpecScore for Business Analysts
+# SpecsCore for Business Analysts
 
-SpecScore provides a structured framework for capturing and organizing requirements that bridges business stakeholders and technical teams.
+SpecsCore provides a structured framework for capturing and organizing requirements that bridges business stakeholders and technical teams.
 
 - **Source references** — document where each requirement originated
 - **Feature specifications** — formalize analysis into actionable specs
@@ -60,9 +60,9 @@ SpecScore provides a structured framework for capturing and organizing requireme
 
 ```markdown
 <!-- docs/for/qas.md -->
-# SpecScore for QAs
+# SpecsCore for QAs
 
-SpecScore gives QA teams the specification clarity they need to build comprehensive test strategies and catch issues early.
+SpecsCore gives QA teams the specification clarity they need to build comprehensive test strategies and catch issues early.
 
 - **Acceptance criteria** — structured, testable conditions for every feature
 - **Feature specifications** — complete context for what each feature should do
@@ -72,9 +72,9 @@ SpecScore gives QA teams the specification clarity they need to build comprehens
 
 ```markdown
 <!-- docs/for/project-managers.md -->
-# SpecScore for Project Managers
+# SpecsCore for Project Managers
 
-SpecScore helps project managers maintain visibility into what's being built, why, and how — with a consistent specification format across the project.
+SpecsCore helps project managers maintain visibility into what's being built, why, and how — with a consistent specification format across the project.
 
 - **Project definitions** — standardized scope and goals documentation
 - **Development plans** — structured task breakdowns for estimation and tracking
@@ -84,9 +84,9 @@ SpecScore helps project managers maintain visibility into what's being built, wh
 
 ```markdown
 <!-- docs/for/architects.md -->
-# SpecScore for Architects
+# SpecsCore for Architects
 
-SpecScore gives architects a structured specification format that captures technical requirements alongside business context.
+SpecsCore gives architects a structured specification format that captures technical requirements alongside business context.
 
 - **Feature specifications** — detailed enough to inform architectural decisions
 - **Development plans** — validate that implementation approach aligns with system design
@@ -121,55 +121,55 @@ Add these entries to the `pages` array, after the existing "Getting Started" ent
 {
   "source": "docs/for/developers.md",
   "slug": "for/developers",
-  "title": "SpecScore for Developers",
+  "title": "SpecsCore for Developers",
   "nav": true,
   "navLabel": "Developers",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 10
 },
 {
   "source": "docs/for/product-owners.md",
   "slug": "for/product-owners",
-  "title": "SpecScore for Product Owners",
+  "title": "SpecsCore for Product Owners",
   "nav": true,
   "navLabel": "Product Owners",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 11
 },
 {
   "source": "docs/for/business-analysts.md",
   "slug": "for/business-analysts",
-  "title": "SpecScore for Business Analysts",
+  "title": "SpecsCore for Business Analysts",
   "nav": true,
   "navLabel": "Business Analysts",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 12
 },
 {
   "source": "docs/for/qas.md",
   "slug": "for/qas",
-  "title": "SpecScore for QAs",
+  "title": "SpecsCore for QAs",
   "nav": true,
   "navLabel": "QAs",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 13
 },
 {
   "source": "docs/for/project-managers.md",
   "slug": "for/project-managers",
-  "title": "SpecScore for Project Managers",
+  "title": "SpecsCore for Project Managers",
   "nav": true,
   "navLabel": "Project Managers",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 14
 },
 {
   "source": "docs/for/architects.md",
   "slug": "for/architects",
-  "title": "SpecScore for Architects",
+  "title": "SpecsCore for Architects",
   "nav": true,
   "navLabel": "Architects",
-  "navGroup": "SpecScore for",
+  "navGroup": "SpecsCore for",
   "navOrder": 15
 }
 ```
@@ -199,10 +199,10 @@ git commit -m "feat(site): register role pages in site config"
 Add this test to `tools/site-generator/lib/load-config.test.js`:
 
 ```js
-it('marks "SpecScore for" sidebar group as collapsible', async () => {
+it('marks "SpecsCore for" sidebar group as collapsible', async () => {
   const config = await loadConfig(new URL('../site-config.json', import.meta.url));
-  const forGroup = config.sidebarGroups.find((g) => g.label === 'SpecScore for');
-  assert.ok(forGroup, '"SpecScore for" group should exist');
+  const forGroup = config.sidebarGroups.find((g) => g.label === 'SpecsCore for');
+  assert.ok(forGroup, '"SpecsCore for" group should exist');
   assert.equal(forGroup.collapsible, true);
 });
 ```
@@ -217,7 +217,7 @@ Expected: FAIL — `forGroup.collapsible` is `undefined`.
 In `tools/site-generator/lib/load-config.js`, replace the `sidebarGroups` mapping at the end:
 
 ```js
-const COLLAPSIBLE_GROUPS = new Set(['SpecScore for']);
+const COLLAPSIBLE_GROUPS = new Set(['SpecsCore for']);
 
 const sidebarGroups = Array.from(groupMap.entries()).map(([label, items]) => ({
   label,
@@ -386,7 +386,7 @@ Add this script before the closing `</body>` tag, after the existing theme-toggl
 - [ ] **Step 2: Build and manually verify**
 
 Run: `node tools/site-generator/build.js`
-Expected: Build succeeds. Open `public/specifications.html` in a browser — the "SpecScore for" section should show a comma-separated list with a "Show all" button that expands into individual links.
+Expected: Build succeeds. Open `public/specifications.html` in a browser — the "SpecsCore for" section should show a comma-separated list with a "Show all" button that expands into individual links.
 
 - [ ] **Step 3: Commit**
 

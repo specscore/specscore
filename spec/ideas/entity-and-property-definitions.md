@@ -14,11 +14,11 @@ status: Specifying
 
 ## Problem Statement
 
-How might we let SpecScore specs declare the business data they consume and produce — entities and reusable properties, with cross-references, machine-readable shape, and CLI-queryable graph — so specs become strongly typed and downstream tooling (datatug, code generation, lint) can rely on a single source of truth?
+How might we let SpecsCore specs declare the business data they consume and produce — entities and reusable properties, with cross-references, machine-readable shape, and CLI-queryable graph — so specs become strongly typed and downstream tooling (datatug, code generation, lint) can rely on a single source of truth?
 
 ## Context
 
-SpecScore today has no first-class way to describe the business data a feature touches. Feature READMEs reference 'users', 'emails', and 'orders' in prose; nothing links those mentions, validates them, or lets a reviewer ask 'which features touch User?'. Without structured data definitions, specs cannot be strongly typed, AI agents and human reviewers cannot trace data flow across the feature graph, and downstream tooling (datatug.io, generators, validators) has no canonical shape to consume. The existing document-types-registry, adherence-footer, and CLI subcommands (feature, code, spec) give us the substrate to introduce new Document-Kind features without inventing new infrastructure — only the data-definition Doc-Kinds themselves are missing.
+SpecsCore today has no first-class way to describe the business data a feature touches. Feature READMEs reference 'users', 'emails', and 'orders' in prose; nothing links those mentions, validates them, or lets a reviewer ask 'which features touch User?'. Without structured data definitions, specs cannot be strongly typed, AI agents and human reviewers cannot trace data flow across the feature graph, and downstream tooling (datatug.io, generators, validators) has no canonical shape to consume. The existing document-types-registry, adherence-footer, and CLI subcommands (feature, code, spec) give us the substrate to introduce new Document-Kind features without inventing new infrastructure — only the data-definition Doc-Kinds themselves are missing.
 
 ## Recommended Direction
 
@@ -32,7 +32,7 @@ Introduce two new Document-Kind features — `entity` and `property` — that sl
 
 **Inheritance in MVP is additive only**: an entity with `inherits: <id-or-path>` carries every parent property and may append new ones; redefining or removing a parent property is a lint error. Override semantics, recordset/field Doc-Kinds, cross-repo `@import` / `@from`, feature-level `consumes` / `produces` declarations, and i18n for `singular` / `plural` are explicitly out of MVP — named in Not Doing and Open Questions for follow-on Ideas.
 
-**Frontmatter-as-source-of-truth is a deliberate departure** from the prose-heavy style of existing Doc-Kinds: entity files will have substantially longer frontmatter than any current feature README. The win is that every YAML parser in every language can consume the definition directly, no Markdown-table grammar required — which is what makes downstream tooling (validators, generators, third-party UI surfaces over the spec graph) viable on top of SpecScore.
+**Frontmatter-as-source-of-truth is a deliberate departure** from the prose-heavy style of existing Doc-Kinds: entity files will have substantially longer frontmatter than any current feature README. The win is that every YAML parser in every language can consume the definition directly, no Markdown-table grammar required — which is what makes downstream tooling (validators, generators, third-party UI surfaces over the spec graph) viable on top of SpecsCore.
 
 ## Alternatives Considered
 
@@ -40,11 +40,11 @@ Introduce two new Document-Kind features — `entity` and `property` — that sl
 
 **Inline-only properties (no separate Property Doc-Kind)** — properties live only inside their owning entity, with no standalone reusable form. Rejected because real cross-entity reuse (`email` across `User`, `Customer`, `Contact`; `id` across every entity in the system) is the stated MVP requirement, and inline-only would force copy-paste duplication that drifts. Property as a Doc-Kind costs one extra README in the meta-spec; the payoff is reuse with a single point of update.
 
-**YAML sidecar files (`<slug>.entity.yaml`)** — the original sketch. Rejected because (a) it introduces a parallel doc-and-lint pipeline alongside SpecScore's Markdown story, (b) it breaks the adherence-footer contract that every existing SpecScore document carries, (c) it doesn't render inline in GitHub or in any Markdown viewer that treats the spec repo as a readable artifact. Markdown-with-YAML-frontmatter captures every parsing benefit of YAML without any of the dual-pipeline cost.
+**YAML sidecar files (`<slug>.entity.yaml`)** — the original sketch. Rejected because (a) it introduces a parallel doc-and-lint pipeline alongside SpecsCore's Markdown story, (b) it breaks the adherence-footer contract that every existing SpecsCore document carries, (c) it doesn't render inline in GitHub or in any Markdown viewer that treats the spec repo as a readable artifact. Markdown-with-YAML-frontmatter captures every parsing benefit of YAML without any of the dual-pipeline cost.
 
 ## MVP Scope
 
-One cycle. Two new top-level Document-Kind features in spec/features/ (entity and property), each with full README per existing Feature schema and a worked example. The specscore CLI gains entity and property subcommands (list, refs, tree as applicable) and feature refs learns to surface entity references. specscore lint --fix renders the ## Properties body table from frontmatter and maintains the ## Referenced by section in every entity and property file. The document-types-registry feature is amended to allow multiple consumer-path globs per Kind (one-time relaxation to support both <slug>.entity.md and <slug>.property.md naming under spec/features/**). One real entity (e.g. a User entity used by an existing SpecScore feature) is authored and committed as a smoke test for the full pipeline. No work on recordset, override semantics, cross-repo imports, code generation, or datatug integration in this cycle.
+One cycle. Two new top-level Document-Kind features in spec/features/ (entity and property), each with full README per existing Feature schema and a worked example. The specscore CLI gains entity and property subcommands (list, refs, tree as applicable) and feature refs learns to surface entity references. specscore lint --fix renders the ## Properties body table from frontmatter and maintains the ## Referenced by section in every entity and property file. The document-types-registry feature is amended to allow multiple consumer-path globs per Kind (one-time relaxation to support both <slug>.entity.md and <slug>.property.md naming under spec/features/**). One real entity (e.g. a User entity used by an existing SpecsCore feature) is authored and committed as a smoke test for the full pipeline. No work on recordset, override semantics, cross-repo imports, code generation, or datatug integration in this cycle.
 
 ## Not Doing (and Why)
 
@@ -52,7 +52,7 @@ One cycle. Two new top-level Document-Kind features in spec/features/ (entity an
 - Override semantics for inherited properties — child entities cannot redefine, tighten, or remove parent properties in MVP. Override rules (which checks compose, which replace, transitive override behavior) are a tar pit; defer until real reuse patterns demand it.
 - Cross-repo @import / @from for property reuse — supply-chain, freshness, and versioning concerns are out of scope. v1 supports only same-repo references by URL or relative path.
 - Feature-level consumes / produces declarations — letting a feature declare its input/output entities in frontmatter is the natural next step but a separate Idea. Need entities to exist before declaring what consumes them.
-- i18n for singular / plural / description — every other SpecScore Doc-Kind is English-only. Adding multilingual metadata here forces the question for the whole spec system. Defer until a real consumer needs it.
+- i18n for singular / plural / description — every other SpecsCore Doc-Kind is English-only. Adding multilingual metadata here forces the question for the whole spec system. Defer until a real consumer needs it.
 - Central spec/entities/ directory — entities are owned by features and modules, not by a global namespace. A central dir creates ownership ambiguity in multi-team projects.
 - Code generation, datatug.io UI integration, validation runtime — downstream consumers of the definition format. MVP delivers the spec and the lint contract; downstream tooling is out of scope and can iterate independently.
 
@@ -69,7 +69,7 @@ One cycle. Two new top-level Document-Kind features in spec/features/ (entity an
 | Might-be-true | The CLI surface (`entity list/refs/tree`, `property list/refs`) is the right minimum — no additional verbs (`validate`, `diff`, `graph`) are blocking for v1. | Ship MVP and collect verb requests from the first 3 months of usage. Acceptance: any verb requested by ≥2 independent users is added; otherwise the minimum surface holds. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `entity` (Document Kind, top-level under `spec/features/`), `property` (Document Kind, top-level under `spec/features/`).
 - **Existing Features affected:**

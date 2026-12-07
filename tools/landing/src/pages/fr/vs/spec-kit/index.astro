@@ -1,7 +1,7 @@
 ---
-// /fr/vs/spec-kit/ — Comparaison SpecScore vs GitHub Spec Kit.
+// /fr/vs/spec-kit/ — Comparaison SpecsCore vs GitHub Spec Kit.
 // Honnête, factuelle, côte à côte. Spec Kit est un flux de travail/une méthodologie ;
-// SpecScore est le format d'artefact qu'il peut cibler. Ils se composent.
+// SpecsCore est le format d'artefact qu'il peut cibler. Ils se composent.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterFr from '../../../../components/SiteFooterFr.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="fr"
-  title="SpecScore vs Spec Kit — Comparaison honnête."
-  description="Une comparaison objective et côte à côte de SpecScore et GitHub Spec Kit : flux de travail vs format, linting, cycle de vie, traçabilité et CLI. Ils se composent — voici comment."
+  title="SpecsCore vs Spec Kit — Comparaison honnête."
+  description="Une comparaison objective et côte à côte de SpecsCore et GitHub Spec Kit : flux de travail vs format, linting, cycle de vie, traçabilité et CLI. Ils se composent — voici comment."
   canonical="https://specscore.md/fr/vs/spec-kit/"
 >
   <SiteHeader />
@@ -23,13 +23,13 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/fr/vs/" class="xref">Comparaisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Spec Kit
+          SpecsCore vs Spec Kit
         </h1>
         <p class="hero__sub">
           Ils opèrent à des niveaux distincts. Spec Kit est un <strong>flux de travail</strong> —
           un processus guidé qui mène un agent de l'idée à l'implémentation.
-          SpecScore est le <strong>format</strong> dans lequel les spécifications sont rédigées, assorti d'un CLI
-          qui les linte, les interroge et les trace. Spec Kit peut générer des fichiers SpecScore.
+          SpecsCore est le <strong>format</strong> dans lequel les spécifications sont rédigées, assorti d'un CLI
+          qui les linte, les interroge et les trace. Spec Kit peut générer des fichiers SpecsCore.
         </p>
       </div>
     </section>
@@ -94,12 +94,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecScore vs Spec Kit">
+          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecsCore vs Spec Kit">
             <thead>
               <tr>
                 <th scope="col">Capacité</th>
                 <th scope="col">Spec Kit</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -150,7 +150,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
               </tr>
               <tr>
                 <td>Relation</td>
-                <td colspan="2"><strong>Ils se composent</strong> — Spec Kit peut générer des fichiers SpecScore</td>
+                <td colspan="2"><strong>Ils se composent</strong> — Spec Kit peut générer des fichiers SpecsCore</td>
               </tr>
               <tr>
                 <td>Licence</td>
@@ -163,17 +163,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Ce que SpecScore apporte en plus.</h2>
+        <h2 id="further-title" class="section-title">Ce que SpecsCore apporte en plus.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">La sortie est vérifiable par linter</h3>
             <p class="diff-card__desc">
               Spec Kit produit du Markdown libre — qu'il soit rigoureux ou incomplet, il est livré tel quel.
-              SpecScore vérifie le résultat sur deux plans : <code>lint</code>
+              SpecsCore vérifie le résultat sur deux plans : <code>lint</code>
               contrôle de manière déterministe que chaque exigence comporte des critères d'acceptation,
               que les références croisées sont résolues et que les transitions d'état sont valides — et un réviseur
               IA (<code>/review</code>, <code>/score</code>) détecte les critères ambigus
@@ -189,7 +189,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">La sortie est interrogeable</h3>
             <p class="diff-card__desc">
-              Spec Kit écrit des fichiers ; les relire impose d'ouvrir chaque document. Les spécifications SpecScore
+              Spec Kit écrit des fichiers ; les relire impose d'ouvrir chaque document. Les spécifications SpecsCore
               répondent aux requêtes directement depuis le CLI : <code>specscore feature list</code>,
               <code>feature deps</code>, <code>code refs</code> — permettant à un agent d'explorer
               le graphe de spécifications sans devoir lire l'intégralité du dépôt.
@@ -199,7 +199,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Chaque exigence possède un ID</h3>
             <p class="diff-card__desc">
-              Spec Kit fait référence aux exigences par de la prose textuelle. SpecScore attribue des IDs stables
+              Spec Kit fait référence aux exigences par de la prose textuelle. SpecsCore attribue des IDs stables
               (<code>REQ: slug-format</code>) et des identifiants d'ACs qui survivent aux renommages,
               aux réorganisations et aux passages de relais entre agents.
             </p>
@@ -209,7 +209,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Le cycle de vie est formellement appliqué</h3>
             <p class="diff-card__desc">
               Dans Spec Kit, l'étape d'une spécification correspond simplement à l'endroit où vous en êtes dans le processus.
-              Dans SpecScore, le cycle de vie est un champ d'état appliqué — Draft → Approved
+              Dans SpecsCore, le cycle de vie est un champ d'état appliqué — Draft → Approved
               → Implementing → Stable → Deprecated — validé par le linter et transitionné
               par <code>specscore change-status</code> depuis vos hooks git ou votre CI.
             </p>
@@ -218,7 +218,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Le code remonte jusqu'aux spécifications</h3>
             <p class="diff-card__desc">
-              Spec Kit n'embarque aucun mécanisme de traçabilité. SpecScore fournit
+              Spec Kit n'embarque aucun mécanisme de traçabilité. SpecsCore fournit
               des annotations source <code>specscore:</code> et des remorques de commit <code>Verifies:</code>
               — lancez <code>specscore code refs</code> pour obtenir une réponse déterministe
               à la question « quel code implémente cette exigence ? »
@@ -228,7 +228,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Aucune dépendance de runtime</h3>
             <p class="diff-card__desc">
-              SpecScore est un binaire Go autonome unique — aucun interpréteur à installer.
+              SpecsCore est un binaire Go autonome unique — aucun interpréteur à installer.
               Il s'intègre naturellement dans les dépôts Go, Rust, Python, Java ou TypeScript sans
               encombrer votre chaîne d'outils.
             </p>
@@ -253,7 +253,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Utilisez SpecScore quand…</h3>
+            <h3 class="when-card__title">Utilisez SpecsCore quand…</h3>
             <ul class="when-card__list">
               <li>Vous avez besoin de spécifications que les agents peuvent linter, interroger et muter sans relire chaque fichier.</li>
               <li>Vous exigez une traçabilité code-vers-spécification déterministe.</li>
@@ -269,15 +269,15 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
     {/* ── The integration opportunity ── */}
     <section class="section" aria-labelledby="bridge-title">
       <div class="section-inner section-inner--prose">
-        <h2 id="bridge-title" class="section-title">SpecScore prolonge Spec Kit — il ne le remplace pas.</h2>
+        <h2 id="bridge-title" class="section-title">SpecsCore prolonge Spec Kit — il ne le remplace pas.</h2>
         <p class="prose-p">
-          Spec Kit est le processus guidant l'élaboration d'une spécification ; SpecScore est le format
+          Spec Kit est le processus guidant l'élaboration d'une spécification ; SpecsCore est le format
           dans lequel cette spécification peut être enregistrée. Une extension Spec Kit émettant au format
-          SpecScore est en cours de conception — suivez le flux de travail Spec Kit et obtenez des spécifications qui se linent,
+          SpecsCore est en cours de conception — suivez le flux de travail Spec Kit et obtenez des spécifications qui se linent,
           s'interrogent et se tracent automatiquement.
         </p>
         <p class="prose-p">
-          Choisissez Spec Kit pour le processus. Choisissez SpecScore pour l'artefact. Adoptez les deux
+          Choisissez Spec Kit pour le processus. Choisissez SpecsCore pour l'artefact. Adoptez les deux
           pour bénéficier du meilleur des deux mondes.
         </p>
       </div>

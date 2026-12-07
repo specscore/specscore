@@ -53,7 +53,7 @@ Replace the plan status enum with the full lifecycle (draft, in_review, approved
 | Might-be-true | `blocked` and `failed` are coarse enough; no finer sub-states (e.g. partially-implemented-then-failed) are needed in MVP. | Revisit at specify against real implement runs. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** likely none — an amendment to the existing `plan` Feature (status enum, state machine, rollup). It **supersedes the `plan-disposition-statuses` Idea** (merged in).
 - **Existing Features affected:** `plan` (status enum in `plan.entity.md`; `REQ:valid-statuses`, `REQ:no-execution-status`, `REQ:status-rollup`, `AC:status-lifecycle`; the `valid-status-values` test; the state machine); `task` (read-only source of the rollup — unaffected); `artifact-frontmatter-convention` (mirrors `status` + new `tasks_count`); `property`/`source-references` (typing the `superseded` successor ref).

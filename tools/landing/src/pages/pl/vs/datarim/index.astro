@@ -1,6 +1,6 @@
 ---
-// /pl/vs/datarim/ — Porównanie SpecScore i Datarim.
-// Datarim to workflow pack dla Claude Code; SpecScore to otwarty format,
+// /pl/vs/datarim/ — Porównanie SpecsCore i Datarim.
+// Datarim to workflow pack dla Claude Code; SpecsCore to otwarty format,
 // do którego może prowadzić przepływ pracy.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="pl"
-  title="SpecScore vs Datarim — Uczciwe porównanie."
-  description="Rzetelne porównanie SpecScore i Datarim: workflow pack dla Claude Code kontra otwarty, przenośny format specyfikacji. Różne warstwy — i można je łączyć."
+  title="SpecsCore vs Datarim — Uczciwe porównanie."
+  description="Rzetelne porównanie SpecsCore i Datarim: workflow pack dla Claude Code kontra otwarty, przenośny format specyfikacji. Różne warstwy — i można je łączyć."
   canonical="https://specscore.md/pl/vs/datarim/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/pl/vs/" class="xref">Porównania</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Różne warstwy. Datarim to <strong>opinionowany workflow pack</strong> dla
           Claude Code — slash commands prowadzące projekt od wymagań do jego
-          ukończenia. SpecScore to <strong>otwarty format</strong>, w którym zapisywane są specyfikacje,
+          ukończenia. SpecsCore to <strong>otwarty format</strong>, w którym zapisywane są specyfikacje,
           oraz CLI do ich lintowania, odpytywania i śledzenia. Workflow może na niego wskazywać.
         </p>
       </div>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Oba wprowadzają ustrukturyzowaną metodologię do programowania wspomaganego przez AI.</li>
           <li>Oba są open source na licencji MIT.</li>
-          <li>Oba działają wewnątrz Claude Code — Datarim jako polecenia, SpecScore poprzez SpecStudio Skills.</li>
+          <li>Oba działają wewnątrz Claude Code — Datarim jako polecenia, SpecsCore poprzez SpecStudio Skills.</li>
           <li>Oba przechowują swój stan jako Markdown w repozytorium, pod kontrolą wersji.</li>
         </ul>
       </div>
@@ -95,12 +95,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Porównanie możliwości SpecScore vs Datarim">
+          <table class="compare-table" aria-label="Porównanie możliwości SpecsCore vs Datarim">
             <thead>
               <tr>
                 <th scope="col">Możliwość</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -165,18 +165,18 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Co dodaje SpecScore.</h2>
+        <h2 id="further-title" class="section-title">Co dodaje SpecsCore.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Wynik pracy przetrwa zmianę workflow</h3>
             <p class="diff-card__desc">
               Stan Datarim żyje we własnym backlogu i strukturze <code>CLAUDE.md</code> —
-              wartościowe, dopóki używasz Datarim. Specyfikacje SpecScore to przenośny format, który
-              pozostaje czytelny, lintowalny i przeszukiwalny bez jakichkolwiek zainstalowanych narzędzi SpecScore.
+              wartościowe, dopóki używasz Datarim. Specyfikacje SpecsCore to przenośny format, który
+              pozostaje czytelny, lintowalny i przeszukiwalny bez jakichkolwiek zainstalowanych narzędzi SpecsCore.
               Workflow może się zmienić; specyfikacje zostają z Tobą.
             </p>
           </div>
@@ -185,7 +185,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Specyfikacje podlegają lintowaniu</h3>
             <p class="diff-card__desc">
               Workflow prowadzi przez proces pisania, ale nie weryfikuje wyniku.
-              <code>lint</code> w SpecScore sprawdza, czy każde wymaganie ma kryteria akceptacji,
+              <code>lint</code> w SpecsCore sprawdza, czy każde wymaganie ma kryteria akceptacji,
               czy powiązania się rozwiązują i czy przejścia stanów są poprawne.
             </p>
             <div class="diff-card__example">
@@ -198,7 +198,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Kod odsyła bezpośrednio do specyfikacji</h3>
             <p class="diff-card__desc">
-              SpecScore wprowadza adnotacje w kodzie źródłowym <code>specscore:</code> oraz
+              SpecsCore wprowadza adnotacje w kodzie źródłowym <code>specscore:</code> oraz
               trailery w commitach <code>Verifies:</code> — polecenie <code>specscore code refs</code>
               odpowiada deterministycznie na pytanie „jaki kod implementuje to wymaganie?”,
               niezależnie od tego, jaki workflow wygenerował specyfikację.
@@ -208,7 +208,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Brak przywiązania do jednego agenta</h3>
             <p class="diff-card__desc">
-              Datarim jest zbudowany dla Claude Code. SpecScore to format, który może czytać każdy agent,
+              Datarim jest zbudowany dla Claude Code. SpecsCore to format, który może czytać każdy agent,
               oraz pojedynczy plik binarny w Go, który może uruchomić dowolne CI — bez
               wymogu Claude Code czy instalacji w <code>~/.claude/</code>.
             </p>
@@ -233,7 +233,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Wybierz SpecScore, gdy…</h3>
+            <h3 class="when-card__title">Wybierz SpecsCore, gdy…</h3>
             <ul class="when-card__list">
               <li>Chcesz specyfikacji, które przetrwają każdy pojedynczy workflow czy narzędzie.</li>
               <li>Potrzebujesz lintowania, identyfikatorów, cyklu życia i śledzenia powiązań między kodem a specyfikacją.</li>
@@ -252,12 +252,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Dwa pakiety workflow, jeden otwarty format.</h2>
         <p class="prose-p">
           Datarim i SpecStudio Skills to zdefiniowane przepływy pracy oparte na Claude
-          Code. SpecScore to otwarty format bazowy — artefakt, który dany workflow może
+          Code. SpecsCore to otwarty format bazowy — artefakt, który dany workflow może
           generować, aby specyfikacje pozostały przenośne, weryfikowalne i powiązane z kodem po zakończeniu działania
-          pipeline'u. Datarim generujący SpecScore zachowałby swój intuicyjny UX, zyskując trwały rezultat.
+          pipeline'u. Datarim generujący SpecsCore zachowałby swój intuicyjny UX, zyskując trwały rezultat.
         </p>
         <p class="prose-p">
-          Wybierz Datarim dla pipeline'u. Użyj SpecScore dla artefaktu, który po sobie zostawia.
+          Wybierz Datarim dla pipeline'u. Użyj SpecsCore dla artefaktu, który po sobie zostawia.
         </p>
       </div>
     </section>

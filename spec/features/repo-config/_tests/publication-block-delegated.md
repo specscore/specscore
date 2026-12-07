@@ -10,7 +10,7 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 publication:
   events:
     idea.approved:
@@ -25,7 +25,7 @@ publication:
     allow_branches: ["feature/*"]
     deny_branches: ["main"]
 ```
-WHEN SpecScore tooling reads and writes an unrelated config key
+WHEN SpecsCore tooling reads and writes an unrelated config key
 THEN `publication:` remains a top-level project config block
 AND known publication fields are available to consumers under the Publication Policy Config schema
 AND `publication.events.idea.approved.future_event_field` round-trips unchanged

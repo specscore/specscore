@@ -1,10 +1,10 @@
 # Alternatives Considered
 
-## GraphSpec Replaces SpecScore
+## GraphSpec Replaces SpecsCore
 
 Decided: no.
 
-GraphSpec remains a domain modelling specification within the SpecScore ecosystem.
+GraphSpec remains a domain modelling specification within the SpecsCore ecosystem.
 
 ## EntityGraphSpec
 
@@ -93,7 +93,7 @@ Decided: no.
 
 Structure — properties, types, checks — is ModelSpec's job
 ([decision 0003](../../decisions/0003-one-structural-language.md)). The legacy
-SpecScore Property Doc-Kind is frozen; GraphSpec defines no property concept.
+SpecsCore Property Doc-Kind is frozen; GraphSpec defines no property concept.
 
 ## Stored Qualified IDs And Kind-Suffixed Filenames
 

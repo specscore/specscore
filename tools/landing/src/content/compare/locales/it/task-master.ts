@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Alternativa a Task Master AI: SpecScore rispetto a Task Master.',
+  metaTitle: 'Alternativa a Task Master AI: SpecsCore rispetto a Task Master.',
   metaDescription:
-    'SpecScore rispetto a Task Master AI. Task Master scompone un documento dei requisiti di prodotto in attività per agenti di programmazione. SpecScore è il formato di specifica che la CI può sottoporre a lint. Verificato il 30 ottobre 2026.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore rispetto a Task Master AI. Task Master scompone un documento dei requisiti di prodotto in attività per agenti di programmazione. SpecsCore è il formato di specifica che la CI può sottoporre a lint. Verificato il 30 ottobre 2026.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     ' (il pacchetto ',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' e di analizzarlo per ricavarne attività. Lo ',
     { a: 'sviluppo guidato dalle specifiche', href: '/it/spec-driven-development/' },
     ' (SDD) è la pratica di specificare il comportamento prima del codice. ',
-    { a: 'SpecScore', href: '/it/' },
+    { a: 'SpecsCore', href: '/it/' },
     ' è un formato ',
     { a: 'a codice aperto', href: repo, kind: 'us' },
     ' per quella specifica, più un’',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master gestisce attività. SpecScore è la specifica che quelle attività possono citare. La tabella confronta questi ruoli.',
-  tableLabel: 'Confronto delle funzionalità SpecScore vs Task Master AI',
+  tableNote: 'Task Master gestisce attività. SpecsCore è la specifica che quelle attività possono citare. La tabella confronta questi ruoli.',
+  tableLabel: 'Confronto delle funzionalità SpecsCore vs Task Master AI',
   rows: [
     {
       cap: 'Ruolo principale',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'Un PRD non è una specifica sottoponibile a lint',
       terminal: true,
       body: [
-        'La qualità di Task Master dipende da quanto è dettagliato il PRD — il README lo dice. Niente in quel README controlla la struttura del PRD prima che il modello lo analizzi. SpecScore rifiuta una funzionalità a cui manca una sezione obbligatoria. ',
+        'La qualità di Task Master dipende da quanto è dettagliato il PRD — il README lo dice. Niente in quel README controlla la struttura del PRD prima che il modello lo analizzi. SpecsCore rifiuta una funzionalità a cui manca una sezione obbligatoria. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' esegue ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Le attività possono citare un requisito',
       body: [
-        'Task Master dà alle attività id numerici e dipendenze. SpecScore dà ai requisiti id stabili (',
+        'Task Master dà alle attività id numerici e dipendenze. SpecsCore dà ai requisiti id stabili (',
         { c: 'REQ: slug' },
         '). Un’attività del piano può nominare il criterio che soddisfa, e un trailer di commit può nominarlo di nuovo. L’elenco delle attività e la specifica smettono di essere due documenti senza rapporto.',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Il lint non ha bisogno di una chiave API',
       body: [
-        'Analizzare un PRD in Task Master chiama un modello. Controllare un albero SpecScore no. La CLI è un binario Go da ',
+        'Analizzare un PRD in Task Master chiama un modello. Controllare un albero SpecsCore no. La CLI è un binario Go da ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ', quindi la CI può eseguirlo senza un account del fornitore.',
       ],
@@ -169,14 +169,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'Ricava le attività da una specifica che passa già il lint.',
   bridge: [
     [
-      'Task Master è una bacheca di attività solida. Non è un linguaggio di specifica. Scrivi il comportamento in SpecScore, lascia che la CI faccia il lint, e punta l’elenco delle attività agli id ',
+      'Task Master è una bacheca di attività solida. Non è un linguaggio di specifica. Scrivi il comportamento in SpecsCore, lascia che la CI faccia il lint, e punta l’elenco delle attività agli id ',
       { c: 'REQ: slug' },
       '. Se vuoi comunque gli strumenti da editor di Task Master, dagli un PRD generato da una specifica che ha già superato ',
       { c: 'specscore spec lint' },
       '.',
     ],
     [
-      'Usa Task Master AI per mettere in sequenza il lavoro. Usa SpecScore perché il lavoro abbia un contratto.',
+      'Usa Task Master AI per mettere in sequenza il lavoro. Usa SpecsCore perché il lavoro abbia un contratto.',
     ],
   ],
   sources: [

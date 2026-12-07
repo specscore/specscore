@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Alternatywa dla Tessl: SpecScore vs specyfikacja jako źródło.',
+  metaTitle: 'Alternatywa dla Tessl: SpecsCore vs specyfikacja jako źródło.',
   metaDescription:
-    'SpecScore vs Tessl. Tessl to platforma skilli dla agentów; jego tile i esej z 2025 traktują specyfikację jako źródło. SpecScore lintuje przenośny format w CI. Sprawdzono 30 października 2026.',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore vs Tessl. Tessl to platforma skilli dla agentów; jego tile i esej z 2025 traktują specyfikację jako źródło. SpecsCore lintuje przenośny format w CI. Sprawdzono 30 października 2026.',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: 'Rozwój sterowany specyfikacją', href: '/pl/spec-driven-development/' },
     ' (SDD) oznacza, że specyfikacja zamierzonego zachowania powstaje przed kodem. ',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     ' (Tessl AI Ltd) jest, według stanu na 30 października 2026, platformą wyposażania agentów: rejestrem i płaszczyzną kontroli dla skilli, reguł i wtyczek, które ładują agenty kodujące. „Specyfikacja jako źródło” to mocniejsze twierdzenie z ',
     { a: 'eseju Tessl z czerwca 2025', href: essay, kind: 'them' },
     ': specyfikacja jest trwałym artefaktem, a kod jest z niej wyprowadzany. ',
-    { a: 'SpecScore', href: '/pl/' },
+    { a: 'SpecsCore', href: '/pl/' },
     ' to ',
     { a: 'otwartoźródłowy', href: repo, kind: 'us' },
     ' format pliku dla tej specyfikacji, sprawdzany przez ',
@@ -76,8 +76,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '„Specyfikacja jako źródło” to esej Tessl. Tile to paczka skilli na dzisiejszej platformie. SpecScore to format z wersjonowanym linterem.',
-  tableLabel: 'Porównanie funkcji SpecScore i Tessl',
+  tableNote: '„Specyfikacja jako źródło” to esej Tessl. Tile to paczka skilli na dzisiejszej platformie. SpecsCore to format z wersjonowanym linterem.',
+  tableLabel: 'Porównanie funkcji SpecsCore i Tessl',
   rows: [
     {
       cap: 'Rola główna',
@@ -105,7 +105,7 @@ export const tessl: ComparePage = {
       them: ['Skrypty powłoki dostarczane z tile’em, dla frontmatter i odnośników tego tile’a'],
       us: [
         { s: 'specscore spec lint' },
-        ' na formacie SpecScore, w CI tego repozytorium. ',
+        ' na formacie SpecsCore, w CI tego repozytorium. ',
         { c: '/score' },
         ' to ręczna ocena AI.',
       ],
@@ -140,7 +140,7 @@ export const tessl: ComparePage = {
       body: [
         'Skrypty powłoki tile’a sprawdzają pliki ',
         { c: '.spec.md' },
-        ', które ten tile kazał napisać agentowi. SpecScore sprawdza format udokumentowany na tej stronie. ',
+        ', które ten tile kazał napisać agentowi. SpecsCore sprawdza format udokumentowany na tej stronie. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' instaluje przypięte wydanie ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -154,7 +154,7 @@ export const tessl: ComparePage = {
     {
       title: 'Kod zostaje u ciebie w obu wypadkach — esej idzie dalej',
       body: [
-        'Esej z 2025 mówi, że kod należy regenerować ze specyfikacji. Tile, na stronie odczytanej 30 października 2026, każe agentowi implementować względem zatwierdzonej specyfikacji i nie opisuje kompilatora, który zastępuje drzewo źródeł. SpecScore nigdy nie odbiera kodu. Specyfikacja jest przejrzanym kontraktem; kod zostaje twój.',
+        'Esej z 2025 mówi, że kod należy regenerować ze specyfikacji. Tile, na stronie odczytanej 30 października 2026, każe agentowi implementować względem zatwierdzonej specyfikacji i nie opisuje kompilatora, który zastępuje drzewo źródeł. SpecsCore nigdy nie odbiera kodu. Specyfikacja jest przejrzanym kontraktem; kod zostaje twój.',
       ],
     },
     {
@@ -164,7 +164,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' i ',
         { c: '[@test]' },
-        '. SpecScore nazywa wymaganie ',
+        '. SpecsCore nazywa wymaganie ',
         { c: 'REQ: slug' },
         ', więc plan, zadanie i trailer commita mogą się na nie powołać, gdy pliki się przesuną.',
       ],
@@ -184,10 +184,10 @@ export const tessl: ComparePage = {
   bridgeTitle: 'Specyfikacja jako źródło i specyfikacja, którą da się lintować.',
   bridge: [
     [
-      'Esej Tessl ma rację, że nieaktualny PRD przegrywa z kodem. Sprawdzenie formatu jest sposobem, by specyfikacja została tym, czemu ufasz. SpecScore nie generuje aplikacji ze specyfikacji. Sprawia, że specyfikacja pada w CI, gdy struktura, odnośniki albo status są błędne.',
+      'Esej Tessl ma rację, że nieaktualny PRD przegrywa z kodem. Sprawdzenie formatu jest sposobem, by specyfikacja została tym, czemu ufasz. SpecsCore nie generuje aplikacji ze specyfikacji. Sprawia, że specyfikacja pada w CI, gdy struktura, odnośniki albo status są błędne.',
     ],
     [
-      'Użyj Tessl, jeśli chcesz platformę i tile. Użyj SpecScore, jeśli artefakt w git jest tym, co pull request musi udowodnić.',
+      'Użyj Tessl, jeśli chcesz platformę i tile. Użyj SpecsCore, jeśli artefakt w git jest tym, co pull request musi udowodnić.',
     ],
   ],
   sources: [

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Unify SpecScore and Synchestra terminology around a single recursive concept: **tasks**. A task with subtasks is a **plan**. This replaces the current split between "development plans" (SpecScore) and "tasks" (Synchestra) with one coherent model that spans both systems.
+Unify SpecsCore and Synchestra terminology around a single recursive concept: **tasks**. A task with subtasks is a **plan**. This replaces the current split between "development plans" (SpecsCore) and "tasks" (Synchestra) with one coherent model that spans both systems.
 
 ## Design Decisions
 
@@ -14,7 +14,7 @@ Unify SpecScore and Synchestra terminology around a single recursive concept: **
 | "Development plan" rename | Plan | Simpler, aligns with the unified model |
 | Plan mutability | Always mutable, snapshots on demand | Real plans change; frozen immutability is a fiction |
 | Snapshot mechanism | Git hash + action + comment | No file duplication; git stores the state |
-| Task concept ownership | SpecScore (methodology) | Synchestra implements; SpecScore defines |
+| Task concept ownership | SpecsCore (methodology) | Synchestra implements; SpecsCore defines |
 
 ## The Unified Model
 
@@ -97,11 +97,11 @@ Plan (shared task queue)
 
 With shared state management and a message bus that crosses machine boundaries, agents are equivalent workers regardless of where they run. The plan owns the **what**; infrastructure handles the **where**.
 
-## Separation of Concerns: SpecScore vs Synchestra
+## Separation of Concerns: SpecsCore vs Synchestra
 
-### SpecScore = methodology (open source)
+### SpecsCore = methodology (open source)
 
-SpecScore defines what things **are** and how they relate:
+SpecsCore defines what things **are** and how they relate:
 
 - What a task is (leaf work item)
 - What a plan is (composite task)
@@ -125,15 +125,15 @@ Synchestra **implements** the methodology with operational tooling:
 
 ### The litmus test
 
-If someone follows SpecScore methodology with just markdown and git (no Synchestra), do they need it? If yes, it belongs in SpecScore. If it's about automation, orchestration, or multi-agent coordination, it belongs in Synchestra.
+If someone follows SpecsCore methodology with just markdown and git (no Synchestra), do they need it? If yes, it belongs in SpecsCore. If it's about automation, orchestration, or multi-agent coordination, it belongs in Synchestra.
 
-The analogy: SpecScore is the HTTP spec. Synchestra is Nginx. The spec is public and open — that's how people understand and adopt the methodology. The product adds the operational layer.
+The analogy: SpecsCore is the HTTP spec. Synchestra is Nginx. The spec is public and open — that's how people understand and adopt the methodology. The product adds the operational layer.
 
-Synchestra's value proposition: "You **could** follow SpecScore manually with markdown and git. Synchestra automates it."
+Synchestra's value proposition: "You **could** follow SpecsCore manually with markdown and git. Synchestra automates it."
 
 ## What Changes
 
-### In SpecScore
+### In SpecsCore
 
 | Current | New |
 |---|---|
@@ -149,9 +149,9 @@ Synchestra's value proposition: "You **could** follow SpecScore manually with ma
 
 | Current | New |
 |---|---|
-| Task defined locally | Task definition references SpecScore |
-| Task status board defined locally | Board format references SpecScore; implementation stays local |
-| Independent terminology | Aligned with SpecScore |
+| Task defined locally | Task definition references SpecsCore |
+| Task status board defined locally | Board format references SpecsCore; implementation stays local |
+| Independent terminology | Aligned with SpecsCore |
 
 ## Outstanding Questions
 

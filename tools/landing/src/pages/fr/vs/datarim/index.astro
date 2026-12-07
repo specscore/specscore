@@ -1,6 +1,6 @@
 ---
-// /fr/vs/datarim/ — Comparaison SpecScore vs Datarim.
-// Datarim est un pack de flux de travail pour Claude Code ; SpecScore est le format ouvert
+// /fr/vs/datarim/ — Comparaison SpecsCore vs Datarim.
+// Datarim est un pack de flux de travail pour Claude Code ; SpecsCore est le format ouvert
 // qu'un flux de travail peut cibler. Pas d'attaque publique — deux packs, un format ouvert.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="fr"
-  title="SpecScore vs Datarim — Comparaison honnête."
-  description="Une comparaison objective de SpecScore et Datarim : un pack de flux de travail pour Claude Code vs un format de spécification ouvert et portable. Des couches distinctes — qui peuvent se composer."
+  title="SpecsCore vs Datarim — Comparaison honnête."
+  description="Une comparaison objective de SpecsCore et Datarim : un pack de flux de travail pour Claude Code vs un format de spécification ouvert et portable. Des couches distinctes — qui peuvent se composer."
   canonical="https://specscore.md/fr/vs/datarim/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/fr/vs/" class="xref">Comparaisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Datarim
+          SpecsCore vs Datarim
         </h1>
         <p class="hero__sub">
           Des couches distinctes. Datarim est un <strong>pack de flux de travail</strong> affirmé pour
           Claude Code — des commandes slash qui mènent un projet de l'expression des besoins à sa
-          réalisation. SpecScore est le <strong>format ouvert</strong> dans lequel les spécifications sont rédigées,
+          réalisation. SpecsCore est le <strong>format ouvert</strong> dans lequel les spécifications sont rédigées,
           assorti d'un CLI pour les linter, les interroger et les tracer. Un flux de travail peut le cibler.
         </p>
       </div>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <ul class="shared-list">
           <li>Tous deux apportent une méthodologie structurée au développement assisté par IA.</li>
           <li>Tous deux sont open source sous licence MIT.</li>
-          <li>Tous deux s'exécutent au sein de Claude Code — Datarim sous forme de commandes, SpecScore via les SpecStudio Skills.</li>
+          <li>Tous deux s'exécutent au sein de Claude Code — Datarim sous forme de commandes, SpecsCore via les SpecStudio Skills.</li>
           <li>Tous deux conservent leur état en Markdown dans le dépôt, avec suivi de versions.</li>
         </ul>
       </div>
@@ -95,12 +95,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecScore vs Datarim">
+          <table class="compare-table" aria-label="Comparaison des fonctionnalités SpecsCore vs Datarim">
             <thead>
               <tr>
                 <th scope="col">Capacité</th>
                 <th scope="col">Datarim</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -165,18 +165,18 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Ce que SpecScore apporte en plus.</h2>
+        <h2 id="further-title" class="section-title">Ce que SpecsCore apporte en plus.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">La sortie survit au flux de travail</h3>
             <p class="diff-card__desc">
               L'état de Datarim vit dans son propre backlog et sa structure de <code>CLAUDE.md</code> —
-              utile tant que vous utilisez Datarim. Les spécifications SpecScore reposent sur un format portable qui
-              reste lisible, vérifiable et interrogeable sans aucun outil SpecScore installé.
+              utile tant que vous utilisez Datarim. Les spécifications SpecsCore reposent sur un format portable qui
+              reste lisible, vérifiable et interrogeable sans aucun outil SpecsCore installé.
               Le flux de travail peut évoluer ; les spécifications vous accompagnent.
             </p>
           </div>
@@ -185,7 +185,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Les spécifications sont vérifiables par linter</h3>
             <p class="diff-card__desc">
               Un flux de travail guide la rédaction, mais ne contrôle pas le résultat. Le
-              <code>lint</code> de SpecScore vérifie que chaque exigence comporte des critères d'acceptation,
+              <code>lint</code> de SpecsCore vérifie que chaque exigence comporte des critères d'acceptation,
               que les références croisées se résolvent et que les transitions d'état sont valides.
             </p>
             <div class="diff-card__example">
@@ -198,7 +198,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Le code remonte jusqu'aux spécifications</h3>
             <p class="diff-card__desc">
-              SpecScore ajoute les annotations source <code>specscore:</code> et les
+              SpecsCore ajoute les annotations source <code>specscore:</code> et les
               remorques de commit <code>Verifies:</code> — <code>specscore code refs</code>
               répond déterministement à la question « quel code implémente cette exigence ? »,
               quel que soit le flux de travail ayant produit la spécification.
@@ -208,7 +208,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Aucune dépendance envers un seul agent</h3>
             <p class="diff-card__desc">
-              Datarim est taillé pour Claude Code. SpecScore est un format que n'importe quel agent peut interpréter,
+              Datarim est taillé pour Claude Code. SpecsCore est un format que n'importe quel agent peut interpréter,
               et un binaire Go unique que n'importe quelle CI peut exécuter — aucun Claude Code ni
               installation dans <code>~/.claude/</code> requis.
             </p>
@@ -233,7 +233,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Utilisez SpecScore quand…</h3>
+            <h3 class="when-card__title">Utilisez SpecsCore quand…</h3>
             <ul class="when-card__list">
               <li>Vous voulez des spécifications qui survivent à n'importe quel outil ou flux de travail particulier.</li>
               <li>Vous avez besoin du linting, d'IDs stables, du suivi de cycle de vie et d'une traçabilité code-vers-spécification.</li>
@@ -252,12 +252,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Deux packs de flux de travail, un format ouvert.</h2>
         <p class="prose-p">
           Datarim et SpecStudio Skills sont deux packs de flux de travail affirmés au-dessus de Claude
-          Code. SpecScore constitue le format ouvert sous-jacent — l'artefact qu'un flux de travail peut
+          Code. SpecsCore constitue le format ouvert sous-jacent — l'artefact qu'un flux de travail peut
           produire afin que les spécifications restent portables, lintables et traçables une fois le pipeline
-          terminé. Une version de Datarim émettant du SpecScore conserverait toute son UX tout en bénéficiant d'une sortie pérenne.
+          terminé. Une version de Datarim émettant du SpecsCore conserverait toute son UX tout en bénéficiant d'une sortie pérenne.
         </p>
         <p class="prose-p">
-          Choisissez Datarim pour le pipeline. Utilisez SpecScore pour l'artefact qu'il laisse derrière lui.
+          Choisissez Datarim pour le pipeline. Utilisez SpecsCore pour l'artefact qu'il laisse derrière lui.
         </p>
       </div>
     </section>

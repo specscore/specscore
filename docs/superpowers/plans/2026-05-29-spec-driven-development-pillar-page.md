@@ -125,7 +125,7 @@ Create `src/pages/spec-driven-development/index.astro` with exactly this content
 ---
 // /spec-driven-development/ — pillar page.
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 // Design: docs/superpowers/specs/2026-05-29-spec-driven-development-pillar-page-design.md
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -144,8 +144,8 @@ const ld = {
       dateModified: '2026-05-29',
       mainEntityOfPage: 'https://specscore.md/spec-driven-development/',
       image: 'https://specscore.md/hero-og.webp',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: 'Spec-Driven Development',
@@ -199,7 +199,7 @@ const ld = {
 ---
 
 <BaseLayout
-  title="Spec-Driven Development for AI Agents — A Complete Guide | SpecScore"
+  title="Spec-Driven Development for AI Agents — A Complete Guide | SpecsCore"
   description="Spec-driven development means writing a testable specification before code, so AI coding agents build the right thing. What it is, how it works, and how it compares to TDD and prompt-only coding."
   canonical="https://specscore.md/spec-driven-development/"
 >
@@ -327,7 +327,7 @@ const ld = {
           </table>
         </div>
         <p>
-          For a detailed comparison of SpecScore against other spec tooling, see
+          For a detailed comparison of SpecsCore against other spec tooling, see
           <a href="/vs/">the comparison pages</a>.
         </p>
       </div>
@@ -347,7 +347,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">Doing spec-driven development with AI agents in practice</h2>
@@ -357,7 +357,7 @@ const ld = {
           to read, write, and validate</strong> those specs.
         </p>
         <p>
-          <strong>SpecScore</strong> is one implementation of exactly that. It is an open
+          <strong>SpecsCore</strong> is one implementation of exactly that. It is an open
           Markdown + YAML format for features, requirements, and acceptance criteria — plain files
           in your repo — paired with a CLI your agents call to query, edit, and lint them. Because
           the structure is machine-readable, an agent can ask "what should I build next?" and get
@@ -399,7 +399,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">Start building spec-driven with your AI agent</h2>
-      <p>SpecScore gives your agent an open spec format and a CLI to query and lint it.</p>
+      <p>SpecsCore gives your agent an open spec format and a CLI to query and lint it.</p>
       <div class="sdd-cta__buttons">
         <a href="/ai/" class="btn btn--primary">Get AI skills for your agent</a>
         <a href="/cli/" class="btn btn--secondary">Install the CLI</a>
@@ -410,17 +410,17 @@ const ld = {
   <footer class="page-footer">
     <div class="page-footer__inner">
       <div class="page-footer__col page-footer__brand">
-        <a href="/" class="wordmark" aria-label="SpecScore home">
+        <a href="/" class="wordmark" aria-label="SpecsCore home">
           <span class="wordmark__clef" aria-hidden="true">&#x1D11E;</span>
-          <span class="wordmark__name">SpecScore.md</span>
+          <span class="wordmark__name">SpecsCore.md</span>
         </a>
         <p class="page-footer__tagline">An open standard for specifications, requirements, and acceptance criteria.</p>
-        <p class="page-footer__copyright">&copy; 2026 SpecScore contributors. MIT license.</p>
+        <p class="page-footer__copyright">&copy; 2026 SpecsCore contributors. MIT license.</p>
       </div>
       <div class="page-footer__col">
         <h4 class="page-footer__heading">Product</h4>
         <ul class="page-footer__list">
-          <li><a href="/cli/">SpecScore CLI</a></li>
+          <li><a href="/cli/">SpecsCore CLI</a></li>
           <li><a href="/ai/">AI Skills</a></li>
           <li><a href="/vs/">Compare</a></li>
         </ul>
@@ -428,9 +428,9 @@ const ld = {
       <div class="page-footer__col">
         <h4 class="page-footer__heading">Ecosystem</h4>
         <ul class="page-footer__list">
-          <li><a href="/">SpecScore</a> — the open standard</li>
+          <li><a href="/">SpecsCore</a> — the open standard</li>
           <li><a href="/ai/specstudio-skills/">SpecStudio Skills</a></li>
-          <li><a href="https://specscore.studio">SpecScore Studio</a> — web viewer</li>
+          <li><a href="https://specscore.studio">SpecsCore Studio</a> — web viewer</li>
         </ul>
       </div>
     </div>
@@ -508,7 +508,7 @@ Phase 1 is complete: the English page is live locally and reviewable. **Present 
 
 Each locale page is a **structural copy** of the approved English `index.astro` with: translated visible strings, locale-prefixed same-site links, `lang` + `canonical` set, and `inLanguage` set in the JSON-LD. The CSS in `global.css` is already shared — locale pages add no styles.
 
-> **Translation source of truth:** reuse the terminology already used in the matching existing locale pages (`src/pages/<locale>/ai/index.astro`, `.../cli/index.astro`, `.../vs/index.astro`) so product terms match the rest of the site (e.g. the locale's existing rendering of "spec-driven development", "AI Skills", "CLI"). Keep product names "SpecScore", "SpecStudio Skills", "CLI Skills" untranslated. A fluent reviewer should check each page before it ships.
+> **Translation source of truth:** reuse the terminology already used in the matching existing locale pages (`src/pages/<locale>/ai/index.astro`, `.../cli/index.astro`, `.../vs/index.astro`) so product terms match the rest of the site (e.g. the locale's existing rendering of "spec-driven development", "AI Skills", "CLI"). Keep product names "SpecsCore", "SpecStudio Skills", "CLI Skills" untranslated. A fluent reviewer should check each page before it ships.
 
 ## Per-locale parameter table
 

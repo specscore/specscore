@@ -1,6 +1,6 @@
-# SpecScore 的技術架構
+# SpecsCore 的技術架構
 
-技術架構是建置與運作產品所用工具的組合。SpecScore 是用於軟體規格的開放 Markdown 與 YAML 格式；本站以方便人與工具閱讀的形式發布這些規格。
+技術架構是建置與運作產品所用工具的組合。SpecsCore 是用於軟體規格的開放 Markdown 與 YAML 格式；本站以方便人與工具閱讀的形式發布這些規格。
 
 ## 這個網站
 
@@ -8,11 +8,11 @@
 
 ## 產品
 
-[SpecScore 格式](https://github.com/specscore/specscore)將功能、需求、計畫與驗收標準儲存在可版本管理的檔案中；規格和文件使用 [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) 授權。獨立的[參考 CLI](https://github.com/specscore/specscore-cli)檢查並瀏覽這些檔案，使用 [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) 授權。
+[SpecsCore 格式](https://github.com/specscore/specscore)將功能、需求、計畫與驗收標準儲存在可版本管理的檔案中；規格和文件使用 [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE) 授權。獨立的[參考 CLI](https://github.com/specscore/specscore-cli)檢查並瀏覽這些檔案，使用 [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE) 授權。
 
 ## 這裡使用的自家工具
 
-我們使用 SpecScore CLI 檢查此儲存庫自身的規格目錄。網站產生器同時提供 HTML 和原始 Markdown，讓讀者與代理共用相同內容。
+我們使用 SpecsCore CLI 檢查此儲存庫自身的規格目錄。網站產生器同時提供 HTML 和原始 Markdown，讓讀者與代理共用相同內容。
 
 ## 相關專案
 

@@ -45,7 +45,7 @@ status: Draft
 | Should-be-true | … | … |
 | Might-be-true | … | … |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** <list or "none">
 - **Existing Features affected:** <target feature and any others>

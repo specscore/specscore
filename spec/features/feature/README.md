@@ -5,14 +5,14 @@ status: Stable
 
 # Feature: Feature
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/feature?op=request-change) |
 
 **Status:** Stable
 **Grade:** B
 
 ## Summary
 
-A feature is the atomic unit of product specification in SpecScore. It describes a capability the product should have — what it does, why it matters, and how it behaves. Features live in the spec repository under `spec/features/` as directories with a mandatory `README.md`. They can nest (sub-features), accept change requests via [proposals](../proposals/README.md), trigger [plans](../plan/README.md), and drive execution through task management tools.
+A feature is the atomic unit of product specification in SpecsCore. It describes a capability the product should have — what it does, why it matters, and how it behaves. Features live in the spec repository under `spec/features/` as directories with a mandatory `README.md`. They can nest (sub-features), accept change requests via [proposals](../proposals/README.md), trigger [plans](../plan/README.md), and drive execution through task management tools.
 
 This specification defines the structure, metadata, lifecycle, and conventions that every feature must follow. The typed shape of a single Feature is captured in the co-located [feature entity](feature.entity.md).
 
@@ -77,7 +77,7 @@ Examples of valid slugs: `claim-and-push`, `model-selection`, `ui`, `source-refe
 
 ### Reserved `_` prefix convention
 
-Directories prefixed with `_` are reserved for SpecScore tooling and extensions:
+Directories prefixed with `_` are reserved for SpecsCore tooling and extensions:
 
 | Directory | Purpose | Spec |
 |---|---|---|
@@ -378,7 +378,7 @@ Every feature maintains an [Open Questions](../open-questions/README.md) section
 
 ## Tooling Support
 
-SpecScore features can be queried programmatically by spec-aware tools:
+SpecsCore features can be queried programmatically by spec-aware tools:
 
 - **Feature info** — Retrieve structured metadata (status, parent, children, dependency counts) plus section table-of-contents with line ranges.
 - **Feature list** — Flat listing of all feature IDs.

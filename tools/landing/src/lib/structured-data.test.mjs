@@ -16,7 +16,7 @@ const head = (body, { canonical, lang = 'en' } = {}) => `<!doctype html>
   <title>Example</title>
 </head>
 <body>
-  <a href="${canonical.endsWith('/') && canonical.split('/').length < 5 ? new URL(canonical).pathname : '/'}" class="wordmark">SpecScore.md</a>
+  <a href="${canonical.endsWith('/') && canonical.split('/').length < 5 ? new URL(canonical).pathname : '/'}" class="wordmark">SpecsCore.md</a>
   ${body}
 </body>
 </html>`;
@@ -25,16 +25,16 @@ describe('injectHtml', () => {
   it('adds SoftwareApplication on the home page from the visible hero sentence', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/"></head><body>
-<a href="/" class="wordmark"><span class="wordmark__name">SpecScore.md</span></a>
+<a href="/" class="wordmark"><span class="wordmark__name">SpecsCore.md</span></a>
 <h1 class="hero__headline">Every ambiguity in your spec</h1>
-<p class="hero__sub">SpecScore is an open, lintable file format for specifications — like <code>jq</code> for JSON.</p>
+<p class="hero__sub">SpecsCore is an open, lintable file format for specifications — like <code>jq</code> for JSON.</p>
 <a href="https://github.com/specscore/specscore">Open-source on GitHub</a>
 </body></html>`;
     const data = graph(html);
     const app = data['@graph'].find((node) => node['@type'] === 'SoftwareApplication');
     const org = data['@graph'].find((node) => node['@type'] === 'Organization');
     const code = data['@graph'].find((node) => node['@type'] === 'SoftwareSourceCode');
-    assert.equal(org.name, 'SpecScore');
+    assert.equal(org.name, 'SpecsCore');
     assert.equal(org.url, 'https://specscore.md/');
     assert.deepEqual(org.logo, {
       '@type': 'ImageObject',
@@ -45,9 +45,9 @@ describe('injectHtml', () => {
     });
     const site = data['@graph'].find((node) => node['@type'] === 'WebSite');
     assert.equal(site.url, 'https://specscore.md/');
-    assert.equal(site.name, 'SpecScore');
+    assert.equal(site.name, 'SpecsCore');
     assert.deepEqual(site.publisher, { '@id': org['@id'] });
-    const studio = data['@graph'].find((node) => node.name === 'SpecScore Studio');
+    const studio = data['@graph'].find((node) => node.name === 'SpecsCore Studio');
     assert.equal(studio['@type'], 'SoftwareApplication');
     assert.equal(studio.url, 'https://specscore.studio/');
     assert.deepEqual(studio.publisher, { '@id': 'https://specscore.md/#organization' });
@@ -55,8 +55,8 @@ describe('injectHtml', () => {
     assert.equal(studio.offers, undefined);
     assert.equal(studio.aggregateRating, undefined);
     assert.deepEqual(org.sameAs, ['https://github.com/specscore', 'https://github.com/specscore/specscore']);
-    assert.equal(app.name, 'SpecScore');
-    assert.equal(app.description, 'SpecScore is an open, lintable file format for specifications — like jq for JSON.');
+    assert.equal(app.name, 'SpecsCore');
+    assert.equal(app.description, 'SpecsCore is an open, lintable file format for specifications — like jq for JSON.');
     assert.deepEqual(app.sameAs, org.sameAs);
     assert.equal(code.codeRepository, 'https://github.com/specscore/specscore');
     assert.equal(code.license, 'https://github.com/specscore/specscore/blob/main/LICENSE');
@@ -79,11 +79,11 @@ describe('injectHtml', () => {
 <link rel="canonical" href="https://specscore.md/">
 <link rel="icon" href="/favicon.svg">
 </head><body>
-<h1 class="hero__headline">SpecScore</h1>
-<p class="hero__sub">SpecScore is a Markdown format. Go CLI.</p>
+<h1 class="hero__headline">SpecsCore</h1>
+<p class="hero__sub">SpecsCore is a Markdown format. Go CLI.</p>
 <a href="https://github.com/specscore/specscore">repo</a>
 <a href="https://github.com/specscore/specscore-cli">cli</a>
-<summary class="faq-teaser__q">What licence is SpecScore under?</summary>
+<summary class="faq-teaser__q">What licence is SpecsCore under?</summary>
 <div class="faq-teaser__a"><p>CC BY 4.0.</p><a class="faq-teaser__more" href="/faq/#licence">Full answer</a></div>
 </body></html>`;
     const data = graph(html);
@@ -102,15 +102,15 @@ describe('injectHtml', () => {
   it('builds FAQPage answers from the visible questions', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/faq/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <h1 class="faq-hero__headline">Questions reviewers actually asked.</h1>
-<h2 class="faq-item__q">How is SpecScore different from spec-kit?</h2>
-<div class="faq-item__a"><p>spec-kit is a methodology. SpecScore is a storage format.</p></div>
+<h2 class="faq-item__q">How is SpecsCore different from spec-kit?</h2>
+<div class="faq-item__a"><p>spec-kit is a methodology. SpecsCore is a storage format.</p></div>
 </body></html>`;
     const data = graph(html);
     const faq = data['@graph'].find((node) => node['@type'] === 'FAQPage');
     assert.equal(faq.mainEntity.length, 1);
-    assert.equal(faq.mainEntity[0].name, 'How is SpecScore different from spec-kit?');
+    assert.equal(faq.mainEntity[0].name, 'How is SpecsCore different from spec-kit?');
     assert.match(faq.mainEntity[0].acceptedAnswer.text, /storage format/);
     const crumbs = data['@graph'].find((node) => node['@type'] === 'BreadcrumbList');
     assert.equal(crumbs.itemListElement.at(-1).name, 'Questions reviewers actually asked.');
@@ -118,7 +118,7 @@ describe('injectHtml', () => {
 
   it('gives the OpenSpec alternatives article, FAQ and breadcrumbs', () => {
     const html = `<!doctype html><html lang="ru"><head><link rel="canonical" href="https://specscore.md/ru/alternatives/openspec/"></head><body>
-<a href="/ru/" class="wordmark">SpecScore.md</a>
+<a href="/ru/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/ru/vs/">Сравнения</a></p>
 <h1 class="hero__headline">Аналоги OpenSpec в 2026 году</h1>
 <p class="hero__sub">OpenSpec — фреймворк разработки по спецификациям.</p>
@@ -127,24 +127,24 @@ describe('injectHtml', () => {
     const nodes = graph(html)['@graph'];
     assert.equal(nodes.find((node) => node['@type'] === 'Article').url, 'https://specscore.md/ru/alternatives/openspec/');
     assert.equal(nodes.find((node) => node['@type'] === 'FAQPage').mainEntity[0].name, 'Что такое OpenSpec?');
-    assert.deepEqual(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement.map((item) => item.name), ['SpecScore.md', 'Сравнения', 'Аналоги OpenSpec в 2026 году']);
+    assert.deepEqual(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement.map((item) => item.name), ['SpecsCore.md', 'Сравнения', 'Аналоги OpenSpec в 2026 году']);
   });
 
   it('gives the what-is-specscore explainer an Article with its date, FAQ and breadcrumbs', () => {
     const html = `<!doctype html><html lang="en"><head><link rel="canonical" href="https://specscore.md/what-is-specscore/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/faq/">FAQ</a></p>
-<h1 class="hero__headline">What is SpecScore? What a spec score means</h1>
-<p class="hero__sub">SpecScore is an open file format for software specifications.</p>
+<h1 class="hero__headline">What is SpecsCore? What a spec score means</h1>
+<p class="hero__sub">SpecsCore is an open file format for software specifications.</p>
 <p>Published <time datetime="2026-11-16">16 November 2026</time></p>
-<h2 class="faq-item__q">What is SpecScore?</h2><div class="faq-item__a"><p>An open file format.</p></div>
+<h2 class="faq-item__q">What is SpecsCore?</h2><div class="faq-item__a"><p>An open file format.</p></div>
 </body></html>`;
     const nodes = graph(html)['@graph'];
     const article = nodes.find((node) => node['@type'] === 'Article');
     assert.equal(article.url, 'https://specscore.md/what-is-specscore/');
     assert.equal(article.datePublished, '2026-11-16');
-    assert.equal(nodes.find((node) => node['@type'] === 'FAQPage').mainEntity[0].name, 'What is SpecScore?');
-    assert.deepEqual(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement.map((item) => item.name), ['SpecScore.md', 'FAQ', 'What is SpecScore? What a spec score means']);
+    assert.equal(nodes.find((node) => node['@type'] === 'FAQPage').mainEntity[0].name, 'What is SpecsCore?');
+    assert.deepEqual(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement.map((item) => item.name), ['SpecsCore.md', 'FAQ', 'What is SpecsCore? What a spec score means']);
   });
 
   it('gives each competitor alternatives page Article, FAQ and breadcrumbs', () => {
@@ -152,7 +152,7 @@ describe('injectHtml', () => {
       for (const prefix of ['', '/ru']) {
         const url = `https://specscore.md${prefix}/alternatives/${slug}/`;
         const html = `<!doctype html><html lang="${prefix ? 'ru' : 'en'}"><head><link rel="canonical" href="${url}"></head><body>
-<a href="${prefix}/" class="wordmark">SpecScore.md</a>
+<a href="${prefix}/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="${prefix}/vs/">Comparisons</a></p>
 <h1 class="hero__headline">${slug} alternatives in 2026</h1>
 <p class="hero__sub">A guide to choosing a specification tool.</p>
@@ -169,19 +169,19 @@ describe('injectHtml', () => {
   it('uses the visible comparison heading, lede, and breadcrumb link', () => {
     const html = `<!doctype html>
 <html lang="es"><head><link rel="canonical" href="https://specscore.md/es/vs/spec-kit/"></head><body>
-<a href="/es/" class="wordmark">SpecScore.md</a>
+<a href="/es/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/es/vs/">Comparaciones</a></p>
-<h1 class="hero__headline">SpecScore vs Spec Kit</h1>
+<h1 class="hero__headline">SpecsCore vs Spec Kit</h1>
 <p class="hero__sub">Operan en capas distintas.</p>
 </body></html>`;
     const data = graph(html);
     const article = data['@graph'].find((node) => node['@type'] === 'Article');
-    assert.equal(article.headline, 'SpecScore vs Spec Kit');
+    assert.equal(article.headline, 'SpecsCore vs Spec Kit');
     assert.equal(article.description, 'Operan en capas distintas.');
     assert.equal(article.inLanguage, 'es');
     const names = data['@graph'].find((node) => node['@type'] === 'BreadcrumbList')
       .itemListElement.map((item) => item.name);
-    assert.deepEqual(names, ['SpecScore.md', 'Comparaciones', 'SpecScore vs Spec Kit']);
+    assert.deepEqual(names, ['SpecsCore.md', 'Comparaciones', 'SpecsCore vs Spec Kit']);
     assert.equal(
       data['@graph'].find((node) => node['@type'] === 'BreadcrumbList').itemListElement[0].item,
       'https://specscore.md/es/',
@@ -191,7 +191,7 @@ describe('injectHtml', () => {
   it('treats the spec-driven development tools roundup as an article', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/spec-driven-development/tools/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/spec-driven-development/">Spec-driven development</a></p>
 <h1 class="hero__headline">Best spec-driven development tools in 2026</h1>
 <p class="hero__sub">Spec-driven development (SDD) is a practice.</p>
@@ -205,13 +205,13 @@ describe('injectHtml', () => {
     assert.equal(article.url, 'https://specscore.md/spec-driven-development/tools/');
     const names = data['@graph'].find((node) => node['@type'] === 'BreadcrumbList')
       .itemListElement.map((item) => item.name);
-    assert.deepEqual(names, ['SpecScore.md', 'Spec-driven development', 'Best spec-driven development tools in 2026']);
+    assert.deepEqual(names, ['SpecsCore.md', 'Spec-driven development', 'Best spec-driven development tools in 2026']);
   });
 
   it('treats an articles page as an article and reads its FAQ', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/articles/ears-requirements/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/articles/">Articles</a></p>
 <h1 class="hero__headline">EARS requirements syntax explained, with examples</h1>
 <p class="hero__sub">EARS (Easy Approach to Requirements Syntax) is a requirements notation.</p>
@@ -226,13 +226,13 @@ describe('injectHtml', () => {
     assert.equal(faq.mainEntity[0].name, 'What does EARS stand for?');
     const names = data['@graph'].find((node) => node['@type'] === 'BreadcrumbList')
       .itemListElement.map((item) => item.name);
-    assert.deepEqual(names, ['SpecScore.md', 'Articles', 'EARS requirements syntax explained, with examples']);
+    assert.deepEqual(names, ['SpecsCore.md', 'Articles', 'EARS requirements syntax explained, with examples']);
   });
 
   it('treats the acceptance criteria article as an article and reads its FAQ', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/articles/acceptance-criteria/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <p class="hero__breadcrumb"><a href="/articles/">Articles</a></p>
 <h1 class="hero__headline">How to write acceptance criteria AI agents can verify</h1>
 <p class="hero__sub">Acceptance criteria (AC) are the conditions that must be true before a change counts as done.</p>
@@ -247,13 +247,13 @@ describe('injectHtml', () => {
     assert.equal(faq.mainEntity[0].name, 'What are acceptance criteria?');
     const names = data['@graph'].find((node) => node['@type'] === 'BreadcrumbList')
       .itemListElement.map((item) => item.name);
-    assert.deepEqual(names, ['SpecScore.md', 'Articles', 'How to write acceptance criteria AI agents can verify']);
+    assert.deepEqual(names, ['SpecsCore.md', 'Articles', 'How to write acceptance criteria AI agents can verify']);
   });
 
   it('does not let a heading before the first question swallow it', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/faq/"></head><body>
-<a href="/" class="wordmark">SpecScore.md</a>
+<a href="/" class="wordmark">SpecsCore.md</a>
 <h2 class="sr-only">FAQ list</h2><article>
 <h2 id="one" class="faq-item__q">First question?</h2>
 <div class="faq-item__a"><p>First answer.</p></div>

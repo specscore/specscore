@@ -2,7 +2,7 @@
 kind: property
 id: email
 data_type: string
-description: An RFC 5322 email address used to identify the human or service owner of a SpecScore artifact.
+description: An RFC 5322 email address used to identify the human or service owner of a SpecsCore artifact.
 checks:
   required: true
   max_length: 320

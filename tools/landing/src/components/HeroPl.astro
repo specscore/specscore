@@ -1,26 +1,19 @@
 ---
 // Polish variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
-// Product names (SpecStudio, SpecScore, Claude Code, GitHub) stay English.
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
+// Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
 import HeroGitHubLink from './HeroGitHubLink.astro';
+import HeroInstallBar from './HeroInstallBar.astro';
+import HeroScoreStage from './HeroScoreStage.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__headline">
         Każda niejednoznaczność w specyfikacji<br />to token, który pali Twój agent.
       </h1>
-      
-      
-      
-      <p class="hero__sub">
-        SpecScore to otwarty format plików dla specyfikacji, sprawdzany linterem, zapisany w Markdown i YAML (YAML Ain't Markup Language) — jak JSON (JavaScript Object Notation) dla danych — z interfejsem wiersza poleceń (CLI), który Twoje agenty wywołują, by je przeszukiwać i edytować, jak <code>jq</code> dla JSON-a. Spec score to sprawdzenie tych plików: linter zatwierdza lub odrzuca specyfikację, gdy brakuje wymaganych sekcji albo odwołania lub status cyklu życia są niepoprawne, a to sprawdzenie możesz uruchomić w CI (continuous integration, ciągła integracja), automatycznym buildzie przy każdej zmianie. SDD (<a href="/pl/spec-driven-development/">spec-driven development, rozwój sterowany specyfikacją</a>) oznacza napisanie tej specyfikacji przed kodem i sprawdzenie kodu względem niej. <a href="/what-is-specscore/">Co oznacza spec score</a> wyjaśnia nazwę; <a href="/pl/articles/lint-specs-in-ci/">jak lintować specyfikacje w CI</a> pokazuje to sprawdzenie w buildzie.
-      </p>
-      <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.pl}</time></p>
       <p class="hero__stakes">
         Potem pytanie doprecyzowujące w trakcie prac. Potem poprawka
         po wdrożeniu. Potem kontekst, który tłumaczysz w kółko od nowa.
@@ -30,105 +23,16 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         <a href="/pl/ai/" class="btn btn--primary">Skille AI dla Twojego agenta</a>
         <a href="/pl/cli/" class="btn btn--secondary">Zainstaluj CLI</a>
       </div>
+      <HeroInstallBar copyLabel="Kopiuj" copiedLabel="Skopiowano" />
     </div>
 
-    <figure
-      class="hero__art"
-      aria-label="Specyfikacja SpecScore na kremowym papierze kreślarskim: dwa wymagania przechodzą linter (zielone znaczniki), jedno nie (czerwony znacznik)."
-    >
-      <Image
-        src={heroImage}
-        widths={[700, 1050, 1400]}
-        sizes="(max-width: 860px) 88vw, 52vw"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
+    <HeroScoreStage ariaLabel="Specyfikacja SpecsCore na kremowym papierze kreślarskim: dwa wymagania przechodzą linter (zielone znaczniki), jedno nie (czerwony znacznik)." />
+  </div>
+
+  <div class="hero__definition">
+    <p class="hero__sub">
+      SpecsCore to otwarty format plików dla specyfikacji, sprawdzany linterem, zapisany w Markdown i YAML (YAML Ain't Markup Language) — jak JSON (JavaScript Object Notation) dla danych — z interfejsem wiersza poleceń (CLI), który Twoje agenty wywołują, by je przeszukiwać i edytować, jak <code>jq</code> dla JSON-a. Spec score to sprawdzenie tych plików: linter zatwierdza lub odrzuca specyfikację, gdy brakuje wymaganych sekcji albo odwołania lub status cyklu życia są niepoprawne, a to sprawdzenie możesz uruchomić w CI (continuous integration, ciągła integracja), automatycznym buildzie przy każdej zmianie. SDD (<a href="/pl/spec-driven-development/">spec-driven development, rozwój sterowany specyfikacją</a>) oznacza napisanie tej specyfikacji przed kodem i sprawdzenie kodu względem niej. <a href="/what-is-specscore/">Co oznacza spec score</a> wyjaśnia nazwę; <a href="/pl/articles/lint-specs-in-ci/">jak lintować specyfikacje w CI</a> pokazuje to sprawdzenie w buildzie.
+    </p>
+    <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.pl}</time></p>
   </div>
 </section>
-
-<style>
-  .hero {
-    padding: var(--space-6) var(--space-3) var(--space-7);
-    background: var(--cream);
-    overflow: hidden;
-  }
-  .hero__inner {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 45fr 55fr;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero__copy {
-    animation: hero-copy-in 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both 280ms;
-  }
-  .hero__headline {
-    font-size: var(--fs-hero);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
-  }
-  .hero__sub {
-    font-size: 1.125rem;
-    color: var(--mid-ink);
-    margin-bottom: var(--space-4);
-    max-width: 36ch;
-    line-height: 1.5;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .hero__art {
-    margin: 0;
-    animation: hero-art-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both 100ms;
-  }
-  .hero__art img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  @keyframes hero-copy-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes hero-art-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 860px) {
-    .hero {
-      padding: var(--space-5) var(--space-3) var(--space-6);
-    }
-    .hero__inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    .hero__art {
-      order: 2;
-      max-width: 520px;
-    }
-    .hero__copy {
-      order: 1;
-    }
-  }
-</style>

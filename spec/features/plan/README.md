@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Plan
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/plan?op=request-change) |
 
 **Status:** Stable
 **Source Ideas:** —
@@ -36,7 +36,7 @@ Today that decomposition happens ad hoc -- a human or AI agent reads a feature s
 
 ## Design Philosophy
 
-SpecScore separates **intent** from **execution** by design, with distinct artifacts for each stage of the workflow.
+SpecsCore separates **intent** from **execution** by design, with distinct artifacts for each stage of the workflow.
 
 | Artifact | Question it answers | Audience | Mutability | Lives in |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ A logical Plan ID MUST have exactly one on-disk representation. If a legacy flat
 
 #### REQ: external-store-lifecycle-lock
 
-An external Plan-store repository MUST ignore the anchored `/.specscore-lifecycle.lock` file. The persistent lock inode is shared lifecycle coordination state and MUST NOT be deleted after each operation. A destination that has not otherwise been initialized by SpecScore still requires this exact gitignore rule before Plan mutation.
+An external Plan-store repository MUST ignore the anchored `/.specscore-lifecycle.lock` file. The persistent lock inode is shared lifecycle coordination state and MUST NOT be deleted after each operation. A destination that has not otherwise been initialized by SpecsCore still requires this exact gitignore rule before Plan mutation.
 
 #### REQ: plan-slug-format
 
@@ -232,7 +232,7 @@ When a plan is triggered by a change request (proposal), the **Source** field li
 
 ### Plan statuses
 
-A plan's status models its full lifecycle in one field, in three bands. The values are capitalized, matching the SpecScore-wide status vocabulary used by Features and Ideas; the frontmatter `status:` mirror (per [artifact-frontmatter-convention](../artifact-frontmatter-convention/README.md)) carries the same value verbatim.
+A plan's status models its full lifecycle in one field, in three bands. The values are capitalized, matching the SpecsCore-wide status vocabulary used by Features and Ideas; the frontmatter `status:` mirror (per [artifact-frontmatter-convention](../artifact-frontmatter-convention/README.md)) carries the same value verbatim.
 
 | Band | Status | Description | Set by |
 |---|---|---|---|
@@ -640,11 +640,11 @@ The review process transitions the plan from `Draft` to `In Review`, and upon ap
 
 Once approved, the plan's tasks can be consumed by execution tools to generate work items. The exact mechanism depends on the orchestration tool used. For Synchestra integration, see [synchestra.io](https://synchestra.io).
 
-Execution is handled by the orchestration tool, not SpecScore. The plan remains a living document during execution, with snapshots marking significant milestones.
+Execution is handled by the orchestration tool, not SpecsCore. The plan remains a living document during execution, with snapshots marking significant milestones.
 
 ## Integration with Execution Tools
 
-Plan tasks can be mapped to execution units (tasks, work items) by orchestration tools. SpecScore defines the plan format; execution tools consume it.
+Plan tasks can be mapped to execution units (tasks, work items) by orchestration tools. SpecsCore defines the plan format; execution tools consume it.
 
 Key integration points:
 

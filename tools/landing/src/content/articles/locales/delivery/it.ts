@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Il progetto è specificato. Che cosa finirai questa settimana?',
   description: 'Dalla specifica a un impegno settimanale: scegli un risultato per l’utente, riserva tempo e verifica le prove prima della prossima decisione.',
   promoTitle: 'Definisci il successo. Poi fagli spazio.',
-  promoBody: 'SpecScore definisce quando il progetto è finito. Un impegno settimanale ti aiuta a scegliere il passo successivo. Collega i due con una breve verifica dei risultati.',
+  promoBody: 'SpecsCore definisce quando il progetto è finito. Un impegno settimanale ti aiuta a scegliere il passo successivo. Collega i due con una breve verifica dei risultati.',
   readArticle: 'Scegli il prossimo risultato da completare', explore: 'Scopri CommittedMe (in inglese)', breadcrumb: 'Articoli',
   relatedTitle: 'Rendi verificabile il risultato', relatedLink: 'Scrivere criteri di accettazione verificabili',
   intro: 'Una specifica può essere completa mentre il progetto resta fermo. I requisiti sono chiari, l’agente ha un piano e le attività continuano ad aumentare. Forse manca una decisione più piccola: quale risultato utile finirai questa settimana, e che cosa smetterai di fare per trovargli spazio? Puoi svolgere questa revisione con un collega, un mentore o un quaderno.',
   sections: [
     { title: 'Scegli un risultato per l’utente, non un mucchio di attività', paragraphs: [
       'Parti da un criterio di accettazione e trasformalo in una breve dimostrazione. Per un’importazione CSV, «implementare il parser» descrive lavoro. «L’utente importa un file valido, vede i record e riceve un errore utile per una riga non valida» descrive qualcosa da verificare. Mantieni il caso di errore: eliminarlo per rispettare una scadenza cambia la promessa.',
-      'SpecScore organizza requisiti e criteri di accettazione in file leggibili dal team e dagli agenti. Riporta i riferimenti nella nota settimanale. La specifica continua a definire il comportamento corretto; la nota ne seleziona una parte gestibile. Non servono una copia della specifica o un altro sistema di gestione progetti.'
+      'SpecsCore organizza requisiti e criteri di accettazione in file leggibili dal team e dagli agenti. Riporta i riferimenti nella nota settimanale. La specifica continua a definire il comportamento corretto; la nota ne seleziona una parte gestibile. Non servono una copia della specifica o un altro sistema di gestione progetti.'
     ] },
     { title: 'Pianifica sul calendario reale', paragraphs: [
       'Scrivi i blocchi di lavoro concentrato davvero disponibili, includendo revisione e integrazione. Due serate non sono cinque giornate lavorative. Riserva tempo per provare il percorso completo e affrontare un imprevisto. Se il risultato non ci sta, scegli un percorso coerente più piccolo prima di iniziare.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Usa questa nota con qualcuno che chieda cosa è successo e ti aiuti a esaminare la prossima scelta. CommittedMe si concentra su mentoring umano e responsabilità verso gli impegni. La pagina per sviluppatori e fondatori presenta questo approccio. Conserva la specifica nel repository e porta un obiettivo che puoi discutere senza rivelare lavoro riservato.',
   mentorBody: "Insegni già sviluppo su YouTube, TikTok, Instagram o un blog? Spiegare compromessi e test a un’altra persona può far emergere le tue ipotesi; le sue domande possono aiutarti a continuare a imparare mentre lei progredisce. Se ti interessa questo confronto, leggi cosa significa diventare mentore.",
   mentorLink: "Leggi come diventare mentore (in inglese)",
-  disclosure: 'CommittedMe è un altro prodotto del nostro ecosistema. L’articolo descrive una pratica di revisione, senza implicare un’integrazione con SpecScore.'
+  disclosure: 'CommittedMe è un altro prodotto del nostro ecosistema. L’articolo descrive una pratica di revisione, senza implicare un’integrazione con SpecsCore.'
 };

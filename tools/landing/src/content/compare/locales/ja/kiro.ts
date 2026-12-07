@@ -9,10 +9,10 @@ const score = 'https://github.com/specscore/specstudio-skills/blob/main/skills/s
 export const kiro: ComparePage = {
   slug: 'kiro',
   competitor: 'Kiro',
-  metaTitle: 'Kiro の代替: SpecScore と Kiro の仕様。',
+  metaTitle: 'Kiro の代替: SpecsCore と Kiro の仕様。',
   metaDescription:
-    'SpecScore と Kiro。Kiro は Amazon Web Services（AWS）のエージェント型 IDE で、EARS の要件を書きます。SpecScore は CI が検査できるオープンな仕様フォーマットです。2026年10月30日に確認。',
-  h1: 'SpecScore vs Kiro',
+    'SpecsCore と Kiro。Kiro は Amazon Web Services（AWS）のエージェント型 IDE で、EARS の要件を書きます。SpecsCore は CI が検査できるオープンな仕様フォーマットです。2026年10月30日に確認。',
+  h1: 'SpecsCore vs Kiro',
   hero: [
     { a: '仕様駆動開発', href: '/ja/spec-driven-development/' },
     '（SDD）とは、AI エージェントがコードを書く前に、ソフトウェアが何をすべきかを文章にしておくことです。Amazon Web Services（AWS）の ',
@@ -22,17 +22,17 @@ export const kiro: ComparePage = {
     '（CLI）、ウェブアプリからなり、プロンプトを Kiro の仕様、すなわち要件・設計・タスクに変えます。それらの要件は ',
     { a: 'EARS', href: 'https://kiro.dev/docs/specs/feature-specs/', kind: 'them' },
     '（要件構文への平易なアプローチ）を使います。「WHEN（何かが起きたとき）、THE SYSTEM SHALL（システムは何かをしなければならない）」という形の文です。',
-    { a: 'SpecScore', href: '/ja/' },
+    { a: 'SpecsCore', href: '/ja/' },
     ' は仕様そのもののための ',
     { a: 'オープンソース', href: repo, kind: 'us' },
     'のフォーマットであり、ファイルを検査する CLI が付きます。',
     { a: '継続的インテグレーション', href: '/ja/validators/' },
-    '（CI）、つまり提案された変更のたびに走る自動検査は、フォーマットを壊した SpecScore の仕様を拒否できます。',
+    '（CI）、つまり提案された変更のたびに走る自動検査は、フォーマットを壊した SpecsCore の仕様を拒否できます。',
   ],
   shared: [
     ['どちらも、エージェントが作るべきものの根拠を、チャットの記録ではなく書かれた仕様に置きます。'],
     ['どちらも、その仕様をプロジェクト内の Markdown として残すので、コードと同じようにレビューできます。'],
-    ['どちらも、作業を要件、設計、タスクに分けます。Kiro はその三つのファイルを生成します。SpecScore は、セッションが終わったあともチームが残せるフォーマットです。'],
+    ['どちらも、作業を要件、設計、タスクに分けます。Kiro はその三つのファイルを生成します。SpecsCore は、セッションが終わったあともチームが残せるフォーマットです。'],
   ],
   creditTitle: 'Kiro が得意なこと。',
   creditNote: [
@@ -66,8 +66,8 @@ export const kiro: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Kiro は仕様の草案を作る製品です。SpecScore は、リポジトリが検査できるフォーマットです。表はその役割を比べます。',
-  tableLabel: 'SpecScore と Kiro の機能比較',
+  tableNote: 'Kiro は仕様の草案を作る製品です。SpecsCore は、リポジトリが検査できるフォーマットです。表はその役割を比べます。',
+  tableLabel: 'SpecsCore と Kiro の機能比較',
   rows: [
     {
       cap: '主な役割',
@@ -137,7 +137,7 @@ export const kiro: ComparePage = {
       title: 'フォーマットは、それだけで CI を失敗させる',
       terminal: true,
       body: [
-        'Kiro の分析は Kiro の中で動きます。SpecScore の検査は一つのコマンドです。このリポジトリの ',
+        'Kiro の分析は Kiro の中で動きます。SpecsCore の検査は一つのコマンドです。このリポジトリの ',
         { a: 'dogfood ワークフロー', href: dogfood, kind: 'us' },
         ' は、すべてのプルリクエストと main で ',
         { c: 'specscore spec lint' },
@@ -149,13 +149,13 @@ export const kiro: ComparePage = {
     {
       title: '仕様は一つの IDE に縛られない',
       body: [
-        'Kiro の仕様は Markdown なので、製品がなくても読めます。それらを作り、実行するワークフローは Kiro のものです。SpecScore のツリーは、Claude Code、Cursor、Copilot、あるいはエージェントが何もない場合でも同じファイルです。CLI は lint のためにモデルを呼びません。',
+        'Kiro の仕様は Markdown なので、製品がなくても読めます。それらを作り、実行するワークフローは Kiro のものです。SpecsCore のツリーは、Claude Code、Cursor、Copilot、あるいはエージェントが何もない場合でも同じファイルです。CLI は lint のためにモデルを呼びません。',
       ],
     },
     {
       title: '要件には ID が残る',
       body: [
-        'Kiro のドキュメントは、トレーサビリティを、要件を実装まで追うこととして説明しています。書き換えを超えて残る安定した ID は説明していません。SpecScore は要件を ',
+        'Kiro のドキュメントは、トレーサビリティを、要件を実装まで追うこととして説明しています。書き換えを超えて残る安定した ID は説明していません。SpecsCore は要件を ',
         { c: 'REQ: slug' },
         ' として指し、受け入れ基準はそれ自身の ID で指します。',
       ],
@@ -163,7 +163,7 @@ export const kiro: ComparePage = {
     {
       title: 'EARS と Given/When/Then は別の問いに答える',
       body: [
-        'Kiro が文書化している EARS は、システムの振る舞いを一文にしたものです。SpecScore の受け入れ基準は、要件 ID に結び付いた Given/When/Then のシナリオです。散文の中に EARS の一文を書き、リンターが検査する SpecScore のファイルにはシナリオを残す、という併用ができます。',
+        'Kiro が文書化している EARS は、システムの振る舞いを一文にしたものです。SpecsCore の受け入れ基準は、要件 ID に結び付いた Given/When/Then のシナリオです。散文の中に EARS の一文を書き、リンターが検査する SpecsCore のファイルにはシナリオを残す、という併用ができます。',
         ' 文型は',
         { a: 'EARS要件構文', href: '/articles/ears-requirements/' },
         '.',
@@ -181,15 +181,15 @@ export const kiro: ComparePage = {
     ['要件 ID、ライフサイクルの状態、決定論的な lint の結果が必要なとき。'],
     ['フォーマットを ', { a: 'オープンソース', href: repo, kind: 'us' }, ' にし、検査器を単一のバイナリにしたいとき。'],
   ],
-  bridgeTitle: 'Kiro は草案を書ける。SpecScore は関門になれる。',
+  bridgeTitle: 'Kiro は草案を書ける。SpecsCore は関門になれる。',
   bridge: [
     [
-      'ここにあるものは、Kiro のエディタに取って代わるものではありません。チームがプロンプトする場所が Kiro なら、草案は Kiro に任せてください。仕様がレビューされるファイルとして残らなければならないなら、その契約を SpecScore で書き、構造が壊れたときに ',
+      'ここにあるものは、Kiro のエディタに取って代わるものではありません。チームがプロンプトする場所が Kiro なら、草案は Kiro に任せてください。仕様がレビューされるファイルとして残らなければならないなら、その契約を SpecsCore で書き、構造が壊れたときに ',
       { c: 'specscore spec lint' },
       ' がプルリクエストを失敗させるようにします。二つのファイルは同じリポジトリに置けます。',
     ],
     [
-      'セッションには Kiro を。CI のジョブが拒否できる成果物には SpecScore を。',
+      'セッションには Kiro を。CI のジョブが拒否できる成果物には SpecsCore を。',
     ],
   ],
   sources: [

@@ -1,5 +1,5 @@
 ---
-// /ru/vs/codespeak/ — SpecScore vs CodeSpeak comparison (ru).
+// /ru/vs/codespeak/ — SpecsCore vs CodeSpeak comparison (ru).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterRu from '../../../../components/SiteFooterRu.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ru"
-  title="SpecScore vs CodeSpeak — Честное сравнение."
-  description="Фактологическое сравнение SpecScore и CodeSpeak: спецификация-как-исходник против спецификации-как-контракта, генерация кода, переносимость, линтинг и трассируемость."
+  title="SpecsCore vs CodeSpeak — Честное сравнение."
+  description="Фактологическое сравнение SpecsCore и CodeSpeak: спецификация-как-исходник против спецификации-как-контракта, генерация кода, переносимость, линтинг и трассируемость."
   canonical="https://specscore.md/ru/vs/codespeak/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ru/vs/" class="xref">Сравнения</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           Два ответа на вопрос «для чего должны быть спецификации». CodeSpeak трактует
           спецификацию как <strong>исходный код</strong> — LLM компилирует её, и вы
-          сопровождаете спецификацию вместо кода. SpecScore трактует спецификацию как
+          сопровождаете спецификацию вместо кода. SpecsCore трактует спецификацию как
           <strong>долговечный открытый контракт</strong> — вы сохраняете свой код, и любой
           агент (или ни один) может её прочитать, линтовать и прослеживать.
         </p>
@@ -95,12 +95,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение возможностей SpecScore и CodeSpeak">
+          <table class="compare-table" aria-label="Сравнение возможностей SpecsCore и CodeSpeak">
             <thead>
               <tr>
                 <th scope="col">Возможность</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -165,17 +165,17 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Чем SpecScore отличается.</h2>
+        <h2 id="further-title" class="section-title">Чем SpecsCore отличается.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Вы сохраняете свой код</h3>
             <p class="diff-card__desc">
               CodeSpeak генерирует и регенерирует реализацию; код — это вывод, а не актив.
-              SpecScore оставляет код там, где ему место — в ваших руках, на вашем языке,
+              SpecsCore оставляет код там, где ему место — в ваших руках, на вашем языке,
               с возможностью построчного ревью. Спецификация добавляет ясность и
               трассируемость, не отнимая код.
             </p>
@@ -185,9 +185,9 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Ваши спецификации переносимы</h3>
             <p class="diff-card__desc">
               Спецификация CodeSpeak ценна, потому что CodeSpeak её компилирует. Спецификация
-              SpecScore ценна сама по себе — это хорошо структурированный Markdown, который
+              SpecsCore ценна сама по себе — это хорошо структурированный Markdown, который
               может прочитать любой агент, и она остаётся полезной вообще без установленного
-              инструментария SpecScore. Внедряйте её с любым инструментом или без него. Уходите в любой момент.
+              инструментария SpecsCore. Внедряйте её с любым инструментом или без него. Уходите в любой момент.
             </p>
           </div>
 
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Неоднозначность ловится до того, как стоит дорого</h3>
             <p class="diff-card__desc">
               С LLM-компилятором неоднозначная спецификация превращается в неверный код во
-              время сборки. <code>spec lint</code> в SpecScore выявляет недостающие секции, неверно оформленные заголовки критериев приёмки и битые ссылки <em>до</em> того, как агент начнёт действовать; расплывчатые формулировки ловит проверка ИИ.
+              время сборки. <code>spec lint</code> в SpecsCore выявляет недостающие секции, неверно оформленные заголовки критериев приёмки и битые ссылки <em>до</em> того, как агент начнёт действовать; расплывчатые формулировки ловит проверка ИИ.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -212,7 +212,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Детерминизм и трассируемость</h3>
             <p class="diff-card__desc">
               Ответ CodeSpeak на «какой код это реализует?» — «весь, регенерированный».
-              Ответ SpecScore — конкретный файл и строка, через
+              Ответ SpecsCore — конкретный файл и строка, через
               <code>specscore code refs</code> и трейлеры <code>Verifies:</code> в коммитах —
               детерминированный, поддающийся аудиту, сравнимый через diff.
             </p>
@@ -221,7 +221,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Структурированный граф артефактов</h3>
             <p class="diff-card__desc">
-              Единица CodeSpeak — это файл спецификации в прозе. У SpecScore есть типизированная
+              Единица CodeSpeak — это файл спецификации в прозе. У SpecsCore есть типизированная
               иерархия — идеи продвигаются в функции, функции несут требования и критерии
               приёмки с ID, планы ссылаются на критерии приёмки, задачи ссылаются на планы —
               всё доступно для машинной навигации.
@@ -231,7 +231,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Без вендора в пути сборки</h3>
             <p class="diff-card__desc">
-              SpecScore — это единый бинарный файл на Go. Линт запускается в CI или git-хуке
+              SpecsCore — это единый бинарный файл на Go. Линт запускается в CI или git-хуке
               без аккаунта, без вызова сервиса, без обращения к LLM в вашей сборке.
             </p>
           </div>
@@ -255,7 +255,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Используйте SpecScore, когда…</h3>
+            <h3 class="when-card__title">Используйте SpecsCore, когда…</h3>
             <ul class="when-card__list">
               <li>Вам нужны спецификации, которые переживут любой отдельный инструмент — переносимые по конструкции.</li>
               <li>Вы хотите сохранить свой код, на своём языке, с возможностью ревью и владения.</li>
@@ -274,7 +274,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bets-title" class="section-title">Две разные ставки.</h2>
         <p class="prose-p">
           CodeSpeak — это ставка на компилятор: передай ему спецификацию и доверь ему
-          производить и воспроизводить код. SpecScore — это ставка на формат: держи
+          производить и воспроизводить код. SpecsCore — это ставка на формат: держи
           спецификацию открытой и переносимой, держи код своим и позволь любому агенту
           работать против него.
         </p>

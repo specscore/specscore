@@ -1,7 +1,7 @@
 ---
-// /tr/vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (the default).
+// /tr/vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (the default).
 // The default is the hardest competitor. Don't fight it head-on —
-// position SpecScore as what your existing Markdown specs can graduate to.
+// position SpecsCore as what your existing Markdown specs can graduate to.
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterTr from '../../../../components/SiteFooterTr.astro';
@@ -11,8 +11,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="tr"
-  title="SpecScore vs Plain Markdown — Dürüst Karşılaştırma."
-  description="SpecScore ile varsayılan yaklaşımın objektif bir karşılaştırması: amaca yönelik Markdown, Notion ve Jira biletleri. Aynı Markdown, ancak ajanların lint edebileceği, sorgulayabileceği ve izleyebileceği bir yapı ile."
+  title="SpecsCore vs Plain Markdown — Dürüst Karşılaştırma."
+  description="SpecsCore ile varsayılan yaklaşımın objektif bir karşılaştırması: amaca yönelik Markdown, Notion ve Jira biletleri. Aynı Markdown, ancak ajanların lint edebileceği, sorgulayabileceği ve izleyebileceği bir yapı ile."
   canonical="https://specscore.md/tr/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -23,12 +23,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/tr/vs/" class="xref">Karşılaştırmalar</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           Çoğu ekip zaten "spesifikasyonlara" sahiptir — bir doküman klasöründeki
           amaca yönelik Markdown, Notion sayfaları veya Jira biletleri. Ücretsizdir,
-          zaten oradadır ve işe yarar. SpecScore ise <strong>aynı Markdown</strong>'dır;
+          zaten oradadır ve işe yarar. SpecsCore ise <strong>aynı Markdown</strong>'dır;
           yapay zeka ajanlarının lint edebileceği, sorgulayabileceği ve koda geri
           izleyebileceği bir yapı eklenmiş halidir.
         </p>
@@ -43,7 +43,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>Her halükarda Markdown'dır — düz metin, insanlar tarafından okunabilir, diff dostudur.</li>
           <li>Spesifikasyonlar deponuzda yaşayabilir, sürüm kontrollü ve PR'larda incelenebilir.</li>
           <li>Tescilli bir format veya kilitlenme yoktur — istediğiniz editörde okuyabilirsiniz.</li>
-          <li>Yine düzyazı yazarsınız; SpecScore onun yerine geçmek yerine etrafına yapı ekler.</li>
+          <li>Yine düzyazı yazarsınız; SpecsCore onun yerine geçmek yerine etrafına yapı ekler.</li>
         </ul>
       </div>
     </section>
@@ -78,8 +78,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <h3 class="credit-card__title">Evrensel olarak taşınabilir</h3>
           <p class="credit-card__desc">
             Düz Markdown her yerde açılır ve her aracın ötesinde yaşar.
-            SpecScore tam olarak bu özellik üzerine inşa edilmiştir — bu yüzden
-            SpecScore bir veritabanı değil, yine Markdown'dır.
+            SpecsCore tam olarak bu özellik üzerine inşa edilmiştir — bu yüzden
+            SpecsCore bir veritabanı değil, yine Markdown'dır.
           </p>
         </div>
       </div>
@@ -94,12 +94,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Plain Markdown özellik karşılaştırması">
+          <table class="compare-table" aria-label="SpecsCore vs Plain Markdown özellik karşılaştırması">
             <thead>
               <tr>
                 <th scope="col">Yetenek</th>
                 <th scope="col">Düz Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -164,10 +164,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore'un daha ileri gittiği alanlar.</h2>
+        <h2 id="further-title" class="section-title">SpecsCore'un daha ileri gittiği alanlar.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -175,7 +175,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               Serbest biçimli spesifikasyonlarda, bir ajanla her etkileşim
               yorumlamayla başlar — "giriş çalışmalı" ifadesi, doğru ile
-              akla yatkın ama yanlış arasında bir yazı-turadır. SpecScore'un <code>lint</code>
+              akla yatkın ama yanlış arasında bir yazı-turadır. SpecsCore'un <code>lint</code>
               komutu, bir ajan harekete geçmeden önce muğlak fiili ve eksik kabul kriterini işaretler.
             </p>
             <div class="diff-card__example">
@@ -198,7 +198,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Kod, spesifikasyona geri izlenir</h3>
             <p class="diff-card__desc">
-              Düz dokümanların uyguladıkları kodla hiçbir bağlantısı yoktur. SpecScore kaynakta
+              Düz dokümanların uyguladıkları kodla hiçbir bağlantısı yoktur. SpecsCore kaynakta
               <code>specscore:</code> açıklamaları ve commit'te <code>Verifies:</code> fragmanları
               ekler — <code>specscore code refs</code> "bu gereksinimi hangi kod uyguluyor?"
               sorusunu deterministik olarak yanıtlar.
@@ -218,7 +218,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Ajanlar yeniden okumak yerine sorgular</h3>
             <p class="diff-card__desc">
               Bir doküman klasöründe "ne devam ediyor?" sorusunu bulmak dosyaları açmak anlamına gelir.
-              SpecScore'da ise bu <code>specscore feature list</code> komutudur — spesifikasyon grafiği
+              SpecsCore'da ise bu <code>specscore feature list</code> komutudur — spesifikasyon grafiği
               CLI'dan yanıt verir; böylece ajanlar depoyu yeniden okuyarak bağlamı tüketmez.
             </p>
           </div>
@@ -251,7 +251,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Şu durumlarda SpecScore'a başvurun…</h3>
+            <h3 class="when-card__title">Şu durumlarda SpecsCore'a başvurun…</h3>
             <ul class="when-card__list">
               <li>Bir yapay zeka ajanı spesifikasyondan kod üretiyorsa — belirsizlik hatalı koda dönüşür.</li>
               <li>Birden fazla ajan veya insan aynı gereksinimlere bağımlıysa.</li>
@@ -270,12 +270,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">Halihazırda sahip olduğunuz spesifikasyonları geliştirin.</h2>
         <p class="prose-p">
           Birikiminizi dönüştürmez veya araçlarınızı değiştirmezsiniz. Bir sonraki özelliğinizi seçin,
-          onun için bir SpecScore spesifikasyonu yazın ve <code>specscore lint</code> çalıştırın — biletinizin
+          onun için bir SpecsCore spesifikasyonu yazın ve <code>specscore lint</code> çalıştırın — biletinizin
           gözden kaçırdığı bir şeyi yakalayıp yakalamadığına bakın. Uyguladığınızda <code>specscore:</code>
           açıklamaları ekleyin. Yalnızca faydalı olduysa bir sonraki sprinte genişletin.
         </p>
         <p class="prose-p">
-          Düz Markdown giriş rampasıdır. SpecScore ise onun evrildiği haldir.
+          Düz Markdown giriş rampasıdır. SpecsCore ise onun evrildiği haldir.
         </p>
       </div>
     </section>

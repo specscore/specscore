@@ -1,7 +1,7 @@
 ---
-// /vs/plain-markdown/ — SpecScore vs plain Markdown / Notion / Jira (the default).
+// /vs/plain-markdown/ — SpecsCore vs plain Markdown / Notion / Jira (the default).
 // The default is the hardest competitor. Don't fight it head-on —
-// position SpecScore as what your existing Markdown specs can graduate to.
+// position SpecsCore as what your existing Markdown specs can graduate to.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
@@ -10,8 +10,8 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
 ---
 
 <BaseLayout
-  title="SpecScore vs plain Markdown — Honest comparison."
-  description="A factual comparison of SpecScore and the default: ad-hoc Markdown, Notion, and Jira tickets. Same Markdown, plus structure agents can lint, query, and trace."
+  title="SpecsCore vs plain Markdown — Honest comparison."
+  description="A factual comparison of SpecsCore and the default: ad-hoc Markdown, Notion, and Jira tickets. Same Markdown, plus structure agents can lint, query, and trace."
   canonical="https://specscore.md/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -22,12 +22,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/vs/" class="xref">Comparisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs plain Markdown
+          SpecsCore vs plain Markdown
         </h1>
         <p class="hero__sub">
           Most teams already have "specs" — as ad-hoc Markdown in a docs folder,
           Notion pages, or Jira tickets. It's free, it's already there, and it
-          works. SpecScore is the <strong>same Markdown</strong>, plus the structure
+          works. SpecsCore is the <strong>same Markdown</strong>, plus the structure
           an AI agent can lint, query, and trace back to code.
         </p>
       </div>
@@ -41,7 +41,7 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
           <li>It's Markdown either way — plain text, human-readable, diff-friendly.</li>
           <li>Specs can live in the repo, version-controlled and reviewed in PRs.</li>
           <li>No proprietary format, no lock-in — you can read it in any editor.</li>
-          <li>You keep writing prose; SpecScore adds structure around it, not instead of it.</li>
+          <li>You keep writing prose; SpecsCore adds structure around it, not instead of it.</li>
         </ul>
       </div>
     </section>
@@ -75,8 +75,8 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         <div class="credit-card">
           <h3 class="credit-card__title">Universally portable</h3>
           <p class="credit-card__desc">
-            Plain Markdown opens anywhere and outlives any tool. SpecScore is built on
-            exactly this property — it's why SpecScore is Markdown too, not a database.
+            Plain Markdown opens anywhere and outlives any tool. SpecsCore is built on
+            exactly this property — it's why SpecsCore is Markdown too, not a database.
           </p>
         </div>
       </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs plain Markdown feature comparison">
+          <table class="compare-table" aria-label="SpecsCore vs plain Markdown feature comparison">
             <thead>
               <tr>
                 <th scope="col">Capability</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,10 +161,10 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Where SpecScore goes further.</h2>
+        <h2 id="further-title" class="section-title">Where SpecsCore goes further.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -172,7 +172,7 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               With freeform specs, every agent interaction starts with interpretation —
               "login should work" is a coin flip between right and plausible-but-wrong.
-              SpecScore's <code>spec lint</code> flags structural gaps and broken references, and its AI review flags the vague verb, before an agent acts on it.
+              SpecsCore's <code>spec lint</code> flags structural gaps and broken references, and its AI review flags the vague verb, before an agent acts on it.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -198,7 +198,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">Code traces back to the spec</h3>
             <p class="diff-card__desc">
-              Plain docs have no link to the code that implements them. SpecScore adds
+              Plain docs have no link to the code that implements them. SpecsCore adds
               <code>specscore:</code> source annotations and <code>Verifies:</code>
               commit trailers — <code>specscore code refs</code> answers "which code
               implements this requirement?" deterministically.
@@ -218,7 +218,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Agents query, instead of re-reading</h3>
             <p class="diff-card__desc">
               In a docs folder, finding "what's in progress?" means opening files.
-              In SpecScore, it's <code>specscore feature list</code> — the spec graph
+              In SpecsCore, it's <code>specscore feature list</code> — the spec graph
               answers from the CLI, so agents don't burn context re-reading the repo.
             </p>
           </div>
@@ -251,7 +251,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Reach for SpecScore when…</h3>
+            <h3 class="when-card__title">Reach for SpecsCore when…</h3>
             <ul class="when-card__list">
               <li>An AI agent builds from the spec — ambiguity becomes wrong code.</li>
               <li>Multiple agents or people depend on the same requirements.</li>
@@ -270,12 +270,12 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bridge-title" class="section-title">Graduate the specs you already have.</h2>
         <p class="prose-p">
           You don't convert your backlog or change your tools. Pick your next feature,
-          write a SpecScore spec for it, and run <code>specscore spec lint</code> — see if it
+          write a SpecsCore spec for it, and run <code>specscore spec lint</code> — see if it
           catches something your ticket missed. Add <code>specscore:</code> annotations
           when you implement it. Expand to the next sprint only if it helped.
         </p>
         <p class="prose-p">
-          Plain Markdown is the on-ramp. SpecScore is what it graduates to.
+          Plain Markdown is the on-ramp. SpecsCore is what it graduates to.
         </p>
       </div>
     </section>

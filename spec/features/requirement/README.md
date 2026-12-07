@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Requirement
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/requirement?op=request-change) |
 
 **Status:** Stable
 **Source Ideas:** —
@@ -16,7 +16,7 @@ A requirement is a discrete, testable rule or condition that a system must satis
 
 ## Problem
 
-SpecScore features describe behavior in prose Behavior sections. When a feature has many behavioral rules, individual obligations are not addressable — acceptance criteria cannot trace back to the specific rule they verify, and tooling cannot enumerate or lint individual requirements. This makes it hard to answer: "Which specific rule does this AC verify?" or "Are all behavioral rules covered by ACs?"
+SpecsCore features describe behavior in prose Behavior sections. When a feature has many behavioral rules, individual obligations are not addressable — acceptance criteria cannot trace back to the specific rule they verify, and tooling cannot enumerate or lint individual requirements. This makes it hard to answer: "Which specific rule does this AC verify?" or "Are all behavioral rules covered by ACs?"
 
 ## Design Philosophy
 

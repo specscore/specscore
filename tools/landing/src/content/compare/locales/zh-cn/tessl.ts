@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'SpecScore 与 Tessl：规格当作源头',
+  metaTitle: 'SpecsCore 与 Tessl：规格当作源头',
   metaDescription:
-    'SpecScore 与 Tessl。Tessl 是智能体技能平台；它的 tile 和 2025 年的文章把规格当作源头。SpecScore 在 CI 里检查一种可带走的格式。查阅于 2026年10月30日。',
-  h1: 'SpecScore 与 Tessl',
+    'SpecsCore 与 Tessl。Tessl 是智能体技能平台；它的 tile 和 2025 年的文章把规格当作源头。SpecsCore 在 CI 里检查一种可带走的格式。查阅于 2026年10月30日。',
+  h1: 'SpecsCore 与 Tessl',
   hero: [
     { a: '规范驱动开发', href: '/zh-cn/spec-driven-development/' },
     '（SDD）的意思是：预期行为的规格要写在代码之前。',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     '（Tessl AI Ltd）在 2026年10月30日这一天，是一个智能体赋能平台：给编程代理所加载的技能、规则和插件提供注册表与控制平面。“规格即源头”是 Tessl ',
     { a: '2025年6月的文章', href: essay, kind: 'them' },
     '里更强的那句主张：规格才是长期留下的产物，代码由它派生而来。',
-    { a: 'SpecScore', href: '/zh-cn/' },
+    { a: 'SpecsCore', href: '/zh-cn/' },
     ' 是这种规格的一种',
     { a: '开源', href: repo, kind: 'us' },
     '文件格式，由',
@@ -75,8 +75,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '“规格即源头”是 Tessl 的文章。tile 是叠在今天这套平台上的技能包。SpecScore 是带版本号的检查器所检查的格式。',
-  tableLabel: 'SpecScore 与 Tessl 的功能对比',
+  tableNote: '“规格即源头”是 Tessl 的文章。tile 是叠在今天这套平台上的技能包。SpecsCore 是带版本号的检查器所检查的格式。',
+  tableLabel: 'SpecsCore 与 Tessl 的功能对比',
   rows: [
     {
       cap: '主要角色',
@@ -104,7 +104,7 @@ export const tessl: ComparePage = {
       them: ['随 tile 一起提供的 shell 脚本，只检查这个 tile 自己的前置元数据和链接'],
       us: [
         { s: 'specscore spec lint' },
-        '，针对 SpecScore 格式，跑在本仓库的 CI 里。',
+        '，针对 SpecsCore 格式，跑在本仓库的 CI 里。',
         { c: '/score' },
         ' 是手动的 AI 评分。',
       ],
@@ -140,7 +140,7 @@ export const tessl: ComparePage = {
       body: [
         'tile 的 shell 脚本检查的是这个 tile 让代理去写的 ',
         { c: '.spec.md' },
-        ' 文件。SpecScore 检查的是本站写明的格式。',
+        ' 文件。SpecsCore 检查的是本站写明的格式。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' 会安装一个钉住版本的 ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -154,7 +154,7 @@ export const tessl: ComparePage = {
     {
       title: '代码两边都还在你手里——文章走得更远',
       body: [
-        '2025 年的文章认为，代码应当从规格重新生成。2026年10月30日读到的 tile 页面，是让代理对照一份已批准的规格去实现，并没有描述一个会换掉你源码树的编译器。SpecScore 从不把代码拿走。规格是审过的契约；代码仍归你。',
+        '2025 年的文章认为，代码应当从规格重新生成。2026年10月30日读到的 tile 页面，是让代理对照一份已批准的规格去实现，并没有描述一个会换掉你源码树的编译器。SpecsCore 从不把代码拿走。规格是审过的契约；代码仍归你。',
       ],
     },
     {
@@ -164,7 +164,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' 和 ',
         { c: '[@test]' },
-        ' 把一条需求指向文件。SpecScore 把需求命名为 ',
+        ' 把一条需求指向文件。SpecsCore 把需求命名为 ',
         { c: 'REQ: slug' },
         '，这样计划、任务和提交尾注在文件挪走之后仍能引用它。',
       ],
@@ -184,9 +184,9 @@ export const tessl: ComparePage = {
   bridgeTitle: '规格可以当源头，也可以被检查。',
   bridge: [
     [
-      'Tessl 的文章说得对：过时的 PRD 比不过代码。格式检查，是让规格继续成为你信任的那份东西的办法。SpecScore 不会从规格生成你的应用。结构、链接或状态不对时，它会让规格在 CI 里失败。',
+      'Tessl 的文章说得对：过时的 PRD 比不过代码。格式检查，是让规格继续成为你信任的那份东西的办法。SpecsCore 不会从规格生成你的应用。结构、链接或状态不对时，它会让规格在 CI 里失败。',
     ],
-    ['要平台和 tile，就用 Tessl。拉取请求必须证明的是 git 里的那份产物，就用 SpecScore。'],
+    ['要平台和 tile，就用 Tessl。拉取请求必须证明的是 git 里的那份产物，就用 SpecsCore。'],
   ],
   sources: [
     { href: 'https://docs.tessl.io/', label: 'Tessl 文档——什么是 Tessl？' },

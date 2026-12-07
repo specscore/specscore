@@ -43,7 +43,7 @@ status: Draft
 | Should-be-true | … | … |
 | Might-be-true | … | … |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** <list or "TBD at spec time">
 - **Existing Features affected:** <list or "none">

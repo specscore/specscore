@@ -1,6 +1,6 @@
 ---
 title: What Is Spec-Driven Development?
-description: Why AI agents need formal specifications — and how SpecScore makes it practical.
+description: Why AI agents need formal specifications — and how SpecsCore makes it practical.
 date: 2026-04-14
 ---
 
@@ -35,7 +35,7 @@ The specification is the source of truth. Not the ticket. Not the conversation. 
 
 ## What This Looks Like in Practice
 
-A SpecScore feature specification is Markdown with structure:
+A SpecsCore feature specification is Markdown with structure:
 
 ```yaml
 title: User Authentication
@@ -79,7 +79,7 @@ Spec-driven development is what test-driven development was for code quality —
 
 ## Getting Started
 
-SpecScore is the open specification framework for spec-driven development:
+SpecsCore is the open specification framework for spec-driven development:
 
 - [Read the spec](/specifications) — understand the format
 - [Install the CLI](/install) — start validating your specifications

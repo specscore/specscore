@@ -5,18 +5,18 @@ status: In Review
 
 # Feature: Journal and Summary
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/journal-and-summary?op=request-change) |
 
 **Status:** In Review
 **Source Ideas:** journal-and-summary
 
 ## Summary
 
-The **journal** is an append-only, low-cost record of SpecScore activity, written one event per file (date-sharded) at the existing event-emission points, plus an on-demand **summary** projection (`day` / `week` / `month`) computed at query time. It is the **rollup spine** of the recap model named by [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md): the session recap and month report are projections of the journal over a time window, and `recap.completed` / `verify.completed` events carry `report_path` + per-AC verdict counts so portfolio rollups link into the detail without scanning recap filenames for the time dimension. This Feature defines **Phase 1** (single-repo journal, project-only config) — the event store and schema, write-time stream resolution, deterministic auto-write, explicit write, and the two read commands. The cross-repo `journal.repo` capability (**Phase 2**) is a proposal attached to this Feature, gated on the [layered-config](../layered-config/README.md) Feature (**Under Review; not yet implemented**).
+The **journal** is an append-only, low-cost record of SpecsCore activity, written one event per file (date-sharded) at the existing event-emission points, plus an on-demand **summary** projection (`day` / `week` / `month`) computed at query time. It is the **rollup spine** of the recap model named by [Decision D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md): the session recap and month report are projections of the journal over a time window, and `recap.completed` / `verify.completed` events carry `report_path` + per-AC verdict counts so portfolio rollups link into the detail without scanning recap filenames for the time dimension. This Feature defines **Phase 1** (single-repo journal, project-only config) — the event store and schema, write-time stream resolution, deterministic auto-write, explicit write, and the two read commands. The cross-repo `journal.repo` capability (**Phase 2**) is a proposal attached to this Feature, gated on the [layered-config](../layered-config/README.md) Feature (**Under Review; not yet implemented**).
 
 ## Problem
 
-The only record of SpecScore activity today is git history plus the structured event stream skills emit. There is no human-readable "what changed recently?" view and no rollup over day/week/month. As repos accumulate dozens of Features and hundreds of events, scanning `git log` becomes infeasible. Separately, [D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md) makes this journal load-bearing: recap/session rollups and portfolio reports depend on a time-series event spine that links to the detail artifacts in the hub repo. This Feature pins that spine into an enforceable contract.
+The only record of SpecsCore activity today is git history plus the structured event stream skills emit. There is no human-readable "what changed recently?" view and no rollup over day/week/month. As repos accumulate dozens of Features and hundreds of events, scanning `git log` becomes infeasible. Separately, [D-0002](../../decisions/0002-recap-storage-surfacing-and-producer-gate-boundary.md) makes this journal load-bearing: recap/session rollups and portfolio reports depend on a time-series event spine that links to the detail artifacts in the hub repo. This Feature pins that spine into an enforceable contract.
 
 ## Behavior
 
@@ -32,7 +32,7 @@ Each event record MUST carry these flat fields (ingitdb `--where`-friendly): `ty
 
 #### REQ: single-writer
 
-The SpecScore CLI, linking the inGitDB Go library (`pkg/dalgo2ingitdb`), MUST be the **only** writer of journal records. Skills and external automation MUST NOT link inGitDB directly — they write via `specscore journal write` or inherit auto-write (below). This keeps exactly one place that knows the journal schema and the inGitDB API.
+The SpecsCore CLI, linking the inGitDB Go library (`pkg/dalgo2ingitdb`), MUST be the **only** writer of journal records. Skills and external automation MUST NOT link inGitDB directly — they write via `specscore journal write` or inherit auto-write (below). This keeps exactly one place that knows the journal schema and the inGitDB API.
 
 ### Stream resolution
 
@@ -44,7 +44,7 @@ The `stream` field MUST be resolved at write time and persisted into the record,
 
 #### REQ: implicit-auto-write
 
-Every SpecScore CLI subcommand of the form `specscore <resource> new` or `specscore <resource> change-status` — across all current and **future** resources — MUST record the corresponding journal event as a deterministic side effect of normal execution. The rule is structural, not enumerated: any new resource that adds these subcommands inherits journal coverage automatically. The auto-written payload MUST be derived deterministically from the command's arguments and the resulting artifact state.
+Every SpecsCore CLI subcommand of the form `specscore <resource> new` or `specscore <resource> change-status` — across all current and **future** resources — MUST record the corresponding journal event as a deterministic side effect of normal execution. The rule is structural, not enumerated: any new resource that adds these subcommands inherits journal coverage automatically. The auto-written payload MUST be derived deterministically from the command's arguments and the resulting artifact state.
 
 #### REQ: explicit-write
 
@@ -86,7 +86,7 @@ The Phase 2 keys `journal.repo` (cross-repo aggregation target) and `journal.str
 
 **Requirements:** journal-and-summary#req:implicit-auto-write, journal-and-summary#req:event-store-layout, journal-and-summary#req:event-record-schema
 
-**Given** a SpecScore repo with the journal enabled
+**Given** a SpecsCore repo with the journal enabled
 **When** the user runs `specscore idea new <slug>` (or any `<resource> new` / `<resource> change-status` subcommand)
 **Then** exactly one event file is written at `<journal.path>/events/YYYY/MM/DD/<ts>-<machine>-<uuid>.json` carrying `type`, `timestamp`, `machine_id`, `source_repo`, `stream`, and a deterministic `data` payload.
 
@@ -94,15 +94,15 @@ The Phase 2 keys `journal.repo` (cross-repo aggregation target) and `journal.str
 
 **Requirements:** journal-and-summary#req:explicit-write, journal-and-summary#req:single-writer
 
-**Given** a SpecScore repo with the journal enabled
+**Given** a SpecsCore repo with the journal enabled
 **When** a skill runs `specscore journal write --type=checkpoint --data='{"note":"x"}'`
-**Then** one event file is written with `type: checkpoint` and the given `data`, through the SpecScore CLI as the sole writer.
+**Then** one event file is written with `type: checkpoint` and the given `data`, through the SpecsCore CLI as the sole writer.
 
 ### AC: stream-resolved-at-write
 
 **Requirements:** journal-and-summary#req:stream-resolution
 
-**Given** a repo whose git origin is `git@github.com:SpecScore/specscore.git`, and a second repo with no origin remote
+**Given** a repo whose git origin is `git@github.com:SpecsCore/specscore.git`, and a second repo with no origin remote
 **When** events are written in each
 **Then** the first repo's events carry `stream: specscore` (origin org, lowercased) and the second's carry `stream: <lowercased source_repo basename>`.
 
@@ -174,7 +174,7 @@ Inherited from the source Idea and pinned here:
 - **Pre-computed / versioned rollup artifacts** committed to git — the rollup is a deterministic projection; computing on demand avoids drift and merge conflicts.
 - **Scheduled / background / session-start / commit-hook aggregation** — pre-computation creates the fairness problem on-demand projection sidesteps.
 - **Single JSONL file** — forces per-merge line-conflict resolution; one-file-per-event eliminates it.
-- **inGitDB linkage in any consumer other than the SpecScore CLI** — keeps the dependency surface narrow.
+- **inGitDB linkage in any consumer other than the SpecsCore CLI** — keeps the dependency surface narrow.
 - **Backfill of pre-journal history; retention/GC/compaction; studio dashboard; email/Slack digests** — each is a separate, additive Feature.
 
 ## Open Questions

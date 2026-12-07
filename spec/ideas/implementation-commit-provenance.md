@@ -54,7 +54,7 @@ A new optional Task field holding one cross-repo implementation-commit reference
 | Might-be-true | Users also want the branch recorded, not just repo+sha. | Ask after first use whether branch added recovery value or was noise once the sha was known. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** possibly none — likely realized as additions to existing Features rather than a standalone Feature. To be settled at specify time.
 - **Existing Features affected:** [task](../features/task/README.md) (new optional implementation-commit field on the Task entity); [plan](../features/plan/README.md) (derived plan-level rollup of task implementation commits; relationship to `## Snapshots`); the `change-status` flow (new optional `--repo`/`--commit`/`--branch` flags); potentially [cross-repo-plan-composition](cross-repo-plan-composition.md) for the `<repo>@<sha>` cross-repo ref convention and `P-005`-style syntactic validation.

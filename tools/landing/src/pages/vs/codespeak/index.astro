@@ -1,5 +1,5 @@
 ---
-// /vs/codespeak/ — SpecScore vs CodeSpeak comparison.
+// /vs/codespeak/ — SpecsCore vs CodeSpeak comparison.
 // Honest, factual, side-by-side. Credits CodeSpeak's bold thesis,
 // then frames the core difference: a bet on a compiler vs a bet on a format.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -10,8 +10,8 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
 ---
 
 <BaseLayout
-  title="SpecScore vs CodeSpeak — Honest comparison."
-  description="A factual, side-by-side comparison of SpecScore and CodeSpeak: spec-as-source vs spec-as-contract, code generation, portability, linting, and traceability."
+  title="SpecsCore vs CodeSpeak — Honest comparison."
+  description="A factual, side-by-side comparison of SpecsCore and CodeSpeak: spec-as-source vs spec-as-contract, code generation, portability, linting, and traceability."
   canonical="https://specscore.md/vs/codespeak/"
 >
   <SiteHeader />
@@ -22,11 +22,11 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/vs/" class="xref">Comparisons</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs CodeSpeak
+          SpecsCore vs CodeSpeak
         </h1>
         <p class="hero__sub">
           Two answers to "what should specs be for." CodeSpeak treats the spec as <strong>source code</strong> — an LLM compiles it, and you maintain the spec
-          instead of the code. SpecScore treats the spec as a <strong>durable, open
+          instead of the code. SpecsCore treats the spec as a <strong>durable, open
           contract</strong> — you keep your code, and any agent (or none) can read,
           lint, and trace it.
         </p>
@@ -96,12 +96,12 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs CodeSpeak feature comparison">
+          <table class="compare-table" aria-label="SpecsCore vs CodeSpeak feature comparison">
             <thead>
               <tr>
                 <th scope="col">Capability</th>
                 <th scope="col">CodeSpeak</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -166,17 +166,17 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore differs ── */}
+    {/* ── Where SpecsCore differs ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">Where SpecScore differs.</h2>
+        <h2 id="further-title" class="section-title">Where SpecsCore differs.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">You keep your code</h3>
             <p class="diff-card__desc">
               CodeSpeak generates and regenerates the implementation; the code is an
-              output, not an asset. SpecScore leaves the code where it belongs — in
+              output, not an asset. SpecsCore leaves the code where it belongs — in
               your hands, in your language, reviewable line by line. The spec adds
               clarity and traceability without taking the code away.
             </p>
@@ -185,9 +185,9 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">Your specs are portable</h3>
             <p class="diff-card__desc">
-              A CodeSpeak spec is valuable because CodeSpeak compiles it. A SpecScore
+              A CodeSpeak spec is valuable because CodeSpeak compiles it. A SpecsCore
               spec is valuable on its own — it's well-structured Markdown that any
-              agent can read, and it stays useful with no SpecScore tooling installed
+              agent can read, and it stays useful with no SpecsCore tooling installed
               at all. Adopt it with any tool, or none. Leave any time.
             </p>
           </div>
@@ -196,7 +196,7 @@ import MoreComparisons from '../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">Ambiguity is caught before it costs</h3>
             <p class="diff-card__desc">
               With an LLM compiler, an ambiguous spec becomes wrong code at build time.
-              SpecScore's <code>spec lint</code> surfaces missing sections, malformed acceptance-criteria headings, and broken links <em>before</em> an agent acts on them; an AI review pass catches vague wording.
+              SpecsCore's <code>spec lint</code> surfaces missing sections, malformed acceptance-criteria headings, and broken links <em>before</em> an agent acts on them; an AI review pass catches vague wording.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -213,7 +213,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
             <h3 class="diff-card__title">Determinism and traceability</h3>
             <p class="diff-card__desc">
               CodeSpeak's answer to "which code implements this?" is "all of it,
-              regenerated." SpecScore's answer is a specific file and line, via
+              regenerated." SpecsCore's answer is a specific file and line, via
               <code>specscore code refs</code> and <code>Verifies:</code> commit
               trailers — deterministic, auditable, diff-able.
             </p>
@@ -222,7 +222,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">A structured artifact graph</h3>
             <p class="diff-card__desc">
-              CodeSpeak's unit is a spec file in prose. SpecScore has a typed
+              CodeSpeak's unit is a spec file in prose. SpecsCore has a typed
               hierarchy — Ideas promote to Features, Features carry Requirements and
               Acceptance Criteria with IDs, Plans reference ACs, Tasks reference Plans —
               all machine-navigable.
@@ -232,7 +232,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">No vendor in the build path</h3>
             <p class="diff-card__desc">
-              SpecScore is a single Go binary. Lint runs in CI or a git hook
+              SpecsCore is a single Go binary. Lint runs in CI or a git hook
               with no account, no service call, no LLM round-trip in your build.
             </p>
           </div>
@@ -256,7 +256,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Use SpecScore when…</h3>
+            <h3 class="when-card__title">Use SpecsCore when…</h3>
             <ul class="when-card__list">
               <li>You want specs that outlive any single tool — portable by construction.</li>
               <li>You want to keep your code, in your language, reviewable and owned.</li>
@@ -275,7 +275,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
         <h2 id="bets-title" class="section-title">Two different bets.</h2>
         <p class="prose-p">
           CodeSpeak is a bet on a compiler: hand it the spec, and trust it to produce
-          and reproduce the code. SpecScore is a bet on a format: keep the spec open
+          and reproduce the code. SpecsCore is a bet on a format: keep the spec open
           and portable, keep the code yours, and let any agent work against it.
         </p>
         <p class="prose-p">

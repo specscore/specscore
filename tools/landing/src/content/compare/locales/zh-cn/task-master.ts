@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'SpecScore 与 Task Master AI：规格与任务板',
+  metaTitle: 'SpecsCore 与 Task Master AI：规格与任务板',
   metaDescription:
-    'SpecScore 与 Task Master AI。Task Master 把产品需求文档解析成给编码代理用的任务。SpecScore 是 CI 可以检查的规格格式。查阅于 2026年10月30日。',
-  h1: 'SpecScore 与 Task Master AI',
+    'SpecsCore 与 Task Master AI。Task Master 把产品需求文档解析成给编码代理用的任务。SpecsCore 是 CI 可以检查的规格格式。查阅于 2026年10月30日。',
+  h1: 'SpecsCore 与 Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     '（',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     '，再解析成任务。',
     { a: '规范驱动开发', href: '/zh-cn/spec-driven-development/' },
     '（SDD）是在写代码之前先把行为规定下来的做法。',
-    { a: 'SpecScore', href: '/zh-cn/' },
+    { a: 'SpecsCore', href: '/zh-cn/' },
     ' 是这种规格的一种',
     { a: '开源', href: repo, kind: 'us' },
     '格式，外加一支用来检查它的',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master 管的是任务。SpecScore 是这些任务可以引用的规格。下表比较的是这两种角色。',
-  tableLabel: 'SpecScore 与 Task Master AI 的功能对比',
+  tableNote: 'Task Master 管的是任务。SpecsCore 是这些任务可以引用的规格。下表比较的是这两种角色。',
+  tableLabel: 'SpecsCore 与 Task Master AI 的功能对比',
   rows: [
     {
       cap: '主要角色',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'PRD 不是可以检查的规格',
       terminal: true,
       body: [
-        'Task Master 的质量取决于 PRD 写得有多细——README 自己这么说。那份 README 里没有任何步骤会在模型解析之前先检查 PRD 的结构。SpecScore 会拒绝一份缺了必填章节的功能。',
+        'Task Master 的质量取决于 PRD 写得有多细——README 自己这么说。那份 README 里没有任何步骤会在模型解析之前先检查 PRD 的结构。SpecsCore 会拒绝一份缺了必填章节的功能。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' 在每一个拉取请求上运行 ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: '任务可以点名一条需求',
       body: [
-        'Task Master 给任务数字标识和依赖关系。SpecScore 给需求稳定标识（',
+        'Task Master 给任务数字标识和依赖关系。SpecsCore 给需求稳定标识（',
         { c: 'REQ: slug' },
         '）。计划里的任务可以点出它满足的那条标准，提交尾注可以再点一次。任务列表和规格就不再是两份互不相干的文档。',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: '检查不需要 API 密钥',
       body: [
-        '在 Task Master 里解析 PRD 会调用模型。检查一棵 SpecScore 目录树则不会。CLI 是来自 ',
+        '在 Task Master 里解析 PRD 会调用模型。检查一棵 SpecsCore 目录树则不会。CLI 是来自 ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ' 的 Go 二进制文件，所以 CI 不用提供商账户也能跑。',
       ],
@@ -169,13 +169,13 @@ export const taskMaster: ComparePage = {
   bridgeTitle: '从一份已经能通过检查的规格里拆任务。',
   bridge: [
     [
-      'Task Master 是一块好用的任务板。它不是一种规格语言。把行为写进 SpecScore，让 CI 去检查，再让任务列表指向 ',
+      'Task Master 是一块好用的任务板。它不是一种规格语言。把行为写进 SpecsCore，让 CI 去检查，再让任务列表指向 ',
       { c: 'REQ: slug' },
       ' 这些标识。若你仍然想用 Task Master 的编辑器工具，就喂给它一份 PRD，而这份 PRD 来自已经通过 ',
       { c: 'specscore spec lint' },
       ' 的规格。',
     ],
-    ['用 Task Master AI 给工作排顺序。用 SpecScore，让这件事有一份契约。'],
+    ['用 Task Master AI 给工作排顺序。用 SpecsCore，让这件事有一份契约。'],
   ],
   sources: [
     { href: tm, label: 'eyaltoledano/claude-task-master' },

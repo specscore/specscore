@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'AIコーディング向けMarkdownのPRDテンプレート | SpecScore',
+  metaTitle: 'AIコーディング向けMarkdownのPRDテンプレート | SpecsCore',
   metaDescription:
-    'AIコーディング向けの機能仕様テンプレート（Markdown）。Claude Code が読める MarkdownのPRDテンプレート：SpecScore の REQ 識別子、受け入れ基準、シナリオ、プラン、タスク、CI の specscore spec lint。',
+    'AIコーディング向けの機能仕様テンプレート（Markdown）。Claude Code が読める MarkdownのPRDテンプレート：SpecsCore の REQ 識別子、受け入れ基準、シナリオ、プラン、タスク、CI の specscore spec lint。',
   h1: 'AIコーディング向けMarkdownのPRDテンプレート',
   updated: '最終更新: 2026年11月5日',
   breadcrumb: '記事',
   hero: [
     '製品要求文書（PRD、product requirements document）は、作業をタスクに分ける前に、問題と範囲を述べる散文です。',
     t('機能仕様', templateHref.feature),
-    'は、製品の1つの能力について、何をするか、なぜ存在するか、どう振る舞うかを書いた SpecScore のファイルです。Markdown は、そのファイルのプレーンテキスト形式です。',
+    'は、製品の1つの能力について、何をするか、なぜ存在するか、どう振る舞うかを書いた SpecsCore のファイルです。Markdown は、そのファイルのプレーンテキスト形式です。',
     t('仕様駆動開発', templateHref.sdd),
     '（SDD、spec-driven development）は、コードより前に仕様を書き、仕様を真実の源として扱うやり方です。',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     'では、要件（REQ、requirement）は機能の中にある名前付きの規則です。',
     t('受け入れ基準', templateHref.acceptance),
     '（AC、acceptance criterion）は、それらの規則の1つ以上を指す任意の抽象的な条件です。シナリオは、Given、When、Then のステップで書いた具体例です。',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: 'この機能仕様テンプレートとは',
   what: [
     [
-      'PRD は、人が読む散文のファイル1つであることが多いです。SpecScore は、同じ要旨を、リンターが検査できるファイルとして保ちます。',
+      'PRD は、人が読む散文のファイル1つであることが多いです。SpecsCore は、同じ要旨を、リンターが検査できるファイルとして保ちます。',
       t('機能仕様', templateHref.feature),
       'は、機能を製品仕様の原子的単位と呼びます。機能は ',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       ' を、その ',
       t('CLI リファレンス', templateHref.openSpecCli, 'them'),
-      ' で文書化しています。そのコマンドは OpenSpec の変更と仕様の構造を検査し、検証が失敗するとゼロ以外で終わります。SpecScore の ',
+      ' で文書化しています。そのコマンドは OpenSpec の変更と仕様の構造を検査し、検証が失敗するとゼロ以外で終わります。SpecsCore の ',
       { c: '### AC:' },
-      ' 見出しや SpecScore のインデックスは検査しません。',
+      ' 見出しや SpecsCore のインデックスは検査しません。',
     ],
     [
       t('Task Master', templateHref.tmRepo, 'them'),
@@ -371,7 +371,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' は、段階が Markdown の成果物を書くエージェントのワークフローを述べています。その文書のホームは、CI で SpecScore の機能 README をリントするコマンドを述べていません。それらのツールの比較が ',
+      ' は、段階が Markdown の成果物を書くエージェントのワークフローを述べています。その文書のホームは、CI で SpecsCore の機能 README をリントするコマンドを述べていません。それらのツールの比較が ',
       t('ツールまとめ', templateHref.tools),
       ' です。',
     ],
@@ -400,7 +400,7 @@ export const template: TemplateArticleCopy = {
       ' です。',
     ],
     [
-      '同じページは、SpecScore が管理するプロジェクトの中で実行する ',
+      '同じページは、SpecsCore が管理するプロジェクトの中で実行する ',
       { c: 'specscore agent setup <agent-name>' },
       ' を、',
       { c: 'claude' },
@@ -434,7 +434,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'MarkdownのPRDテンプレートとは何ですか？',
       a: [
-        '決まった形を持つ Markdown ファイルとして書いた製品要求文書です。SpecScore では、その形は機能 README です。タイトル、状態、要約、問題、',
+        '決まった形を持つ Markdown ファイルとして書いた製品要求文書です。SpecsCore では、その形は機能 README です。タイトル、状態、要約、問題、',
         { c: '#### REQ:' },
         ' の規則を持つ振る舞い、受け入れ基準、未解決の質問です。このページの checkout のファイルは、',
         { c: 'specscore spec lint' },
@@ -532,10 +532,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'CIで仕様リンターを使って仕様をリントする',
     acceptanceArticle: 'AIエージェントが検証できる受け入れ基準の書き方',
     earsArticle: 'EARS記法とは：要件の書き方と例',
-    cliSkills: 'CLI Skills — Claude Code の中の SpecScore CLI',
+    cliSkills: 'CLI Skills — Claude Code の中の SpecsCore CLI',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'SpecScore が検証するもの',
+    validators: 'SpecsCore が検証するもの',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec の CLI リファレンス — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

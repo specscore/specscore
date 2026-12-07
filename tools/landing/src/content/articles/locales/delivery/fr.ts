@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Votre projet est spécifié. Que terminerez-vous cette semaine ?',
   description: 'Transformez une spécification en engagement hebdomadaire : choisissez un résultat utilisateur, réservez du temps et examinez les preuves.',
   promoTitle: 'Définissez la réussite. Puis faites-lui une place.',
-  promoBody: 'SpecScore définit ce que signifie « terminé ». Un engagement hebdomadaire aide à choisir la suite. Reliez les deux par une courte revue des résultats.',
+  promoBody: 'SpecsCore définit ce que signifie « terminé ». Un engagement hebdomadaire aide à choisir la suite. Reliez les deux par une courte revue des résultats.',
   readArticle: 'Choisir votre prochain résultat terminé', explore: 'Découvrir CommittedMe (en anglais)', breadcrumb: 'Articles',
   relatedTitle: 'Rendre le résultat vérifiable', relatedLink: 'Écrire des critères d’acceptation vérifiables',
   intro: 'Une spécification peut être complète alors que le projet n’avance pas. Les exigences sont claires, l’agent a un plan et la liste des tâches s’allonge. Il manque peut-être une décision plus petite : quel résultat utile terminerez-vous cette semaine, et que laisserez-vous de côté pour y parvenir ? Cette revue se pratique avec un collègue, un mentor ou un carnet.',
   sections: [
     { title: 'Choisissez un résultat utilisateur, pas un tas de tâches', paragraphs: [
       'Partez d’un critère d’acceptation et préparez une courte démonstration. Pour un import CSV, « implémenter l’analyseur » décrit du travail. « Une personne importe un fichier valide, voit les données et obtient une erreur utile pour une ligne invalide » décrit un résultat vérifiable. Gardez le cas d’erreur : le supprimer pour respecter une date modifie votre engagement.',
-      'SpecScore organise exigences et critères d’acceptation dans des fichiers lisibles par votre équipe et vos agents. Référencez-les dans la note hebdomadaire. La spécification reste la définition du comportement correct ; la note en choisit une partie réalisable. Inutile de recopier la spécification ou d’ajouter un outil de gestion de projet.'
+      'SpecsCore organise exigences et critères d’acceptation dans des fichiers lisibles par votre équipe et vos agents. Référencez-les dans la note hebdomadaire. La spécification reste la définition du comportement correct ; la note en choisit une partie réalisable. Inutile de recopier la spécification ou d’ajouter un outil de gestion de projet.'
     ] },
     { title: 'Prévoyez selon votre véritable agenda', paragraphs: [
       'Notez vos plages de travail concentré réellement disponibles, revue et intégration comprises. Deux soirées ne représentent pas cinq journées. Réservez du temps pour tester le parcours complet et résoudre un imprévu. Si le résultat ne tient pas, choisissez un parcours cohérent plus petit avant de commencer.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Utilisez cette note avec une personne qui vous demandera ce qui s’est passé et vous aidera à examiner le prochain choix. CommittedMe se concentre sur le mentorat humain et le suivi des engagements. Sa page pour développeurs et fondateurs présente cette approche. Gardez la spécification dans votre dépôt et apportez un objectif que vous pouvez discuter sans dévoiler de travail confidentiel.',
   mentorBody: "Vous enseignez déjà le développement sur YouTube, TikTok, Instagram ou un blog ? Expliquer des compromis et des tests peut révéler vos propres hypothèses. Les questions des autres peuvent vous aider à continuer d’apprendre tout en les faisant progresser. Si cet échange vous intéresse, découvrez le rôle de mentor.",
   mentorLink: "Découvrir le rôle de mentor (en anglais)",
-  disclosure: 'CommittedMe est un autre produit de notre écosystème. Cet article décrit une pratique de revue ; il ne suppose aucune intégration avec SpecScore.'
+  disclosure: 'CommittedMe est un autre produit de notre écosystème. Cet article décrit une pratique de revue ; il ne suppose aucune intégration avec SpecsCore.'
 };

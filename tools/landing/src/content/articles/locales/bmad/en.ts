@@ -17,7 +17,7 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmad: BmadArticleCopy = {
-  metaTitle: 'What is the BMAD Method? Agents, workflow and SDD (2026) | SpecScore',
+  metaTitle: 'What is the BMAD Method? Agents, workflow and SDD (2026) | SpecsCore',
   metaDescription:
     'What is the BMAD Method (Breakthrough Method for Agile AI-Driven Development)? Its agents, workflow, documents, v6.12 and v7, and how it relates to spec-driven development.',
   h1: 'What is the BMAD Method? Agents, workflow and how it relates to spec-driven development',
@@ -32,7 +32,7 @@ export const bmad: BmadArticleCopy = {
     page('Spec-driven development', '/spec-driven-development/'),
     ' (SDD) is the practice of writing down what software must do before the code, and treating that written specification as the source of truth. The software development lifecycle (SDLC) is the sequence of work from an idea through planning, building, testing and change. A product requirements document (PRD) is the prose that states what to build and for whom; the ',
     page('PRD template in Markdown', '/articles/feature-spec-template/'),
-    ' is one SpecScore file in that shape. Continuous integration (CI) is an automatic check on every proposed change; ',
+    ' is one SpecsCore file in that shape. Continuous integration (CI) is an automatic check on every proposed change; ',
     page('lint specs in CI', '/articles/lint-specs-in-ci/'),
     ' shows that check for a specification.',
   ],
@@ -175,7 +175,7 @@ export const bmad: BmadArticleCopy = {
         ],
         [
           'SDD tools differ on whether the specification itself is checked. ',
-          page('SpecScore', '/'),
+          page('SpecsCore', '/'),
           ' defines a Markdown and YAML format for features, requirements and acceptance criteria, and a ',
           page('command-line interface', '/cli/'),
           ' whose ',
@@ -193,10 +193,10 @@ export const bmad: BmadArticleCopy = {
       title: 'Using BMAD with a CI-validated spec format',
       paragraphs: [
         [
-          'BMAD and SpecScore answer different questions, so they can be used together. BMAD’s agents decide what to build and build it. The requirements they settle can be written as SpecScore feature files, and a CI job can lint them on every pull request. Then a pull request fails when its specification is structurally wrong, not only when the code breaks.',
+          'BMAD and SpecsCore answer different questions, so they can be used together. BMAD’s agents decide what to build and build it. The requirements they settle can be written as SpecsCore feature files, and a CI job can lint them on every pull request. Then a pull request fails when its specification is structurally wrong, not only when the code breaks.',
         ],
         [
-          page('SpecScore vs the BMAD Method', '/vs/bmad-method/'),
+          page('SpecsCore vs the BMAD Method', '/vs/bmad-method/'),
           ' has the full comparison. ',
           page('BMAD Method alternatives', '/alternatives/bmad-method/'),
           ' lists other tools, and ',
@@ -211,7 +211,7 @@ export const bmad: BmadArticleCopy = {
     { q: 'What does BMAD stand for?', a: ['Breakthrough Method for Agile AI-Driven Development, as written on the ', them('BMAD-METHOD repository', repo), '. The project’s documentation spells it BMad.'] },
     { q: 'Is the BMAD Method free?', a: ['Yes. The README says BMad is free and open source, with no paywalled workflows, and the code is under the ', them('MIT License', license), '.'] },
     { q: 'Which AI coding tools does BMAD work with?', a: [them('Skills and Agents', agents), ' lists skills directories for Claude Code, Cursor, Windsurf, Codex, Cline and other tools. v7 needs an AI coding tool that supports skills.'] },
-    { q: 'What is the difference between BMAD and spec-driven development?', a: ['SDD is the practice: specify behavior before code. BMAD is one method for doing it with AI agents. A spec format such as SpecScore is the artifact the specification is written in, which CI can check. See ', page('SpecScore vs the BMAD Method', '/vs/bmad-method/'), '.'] },
+    { q: 'What is the difference between BMAD and spec-driven development?', a: ['SDD is the practice: specify behavior before code. BMAD is one method for doing it with AI agents. A spec format such as SpecsCore is the artifact the specification is written in, which CI can check. See ', page('SpecsCore vs the BMAD Method', '/vs/bmad-method/'), '.'] },
   ],
   sourcesTitle: 'Sources',
   sourcesNote: 'BMAD facts checked on 17 November 2026.',
@@ -224,12 +224,12 @@ export const bmad: BmadArticleCopy = {
     { href: changelog, label: 'BMAD-METHOD changelog' },
     { href: tags, label: 'BMAD-METHOD tags' },
     { href: license, label: 'BMAD-METHOD licence (MIT)' },
-    { href: 'https://github.com/specscore/specscore', label: 'SpecScore format repository' },
-    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecScore CLI repository' },
+    { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
+    { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/vs/bmad-method/', label: 'SpecScore vs the BMAD Method' },
+    { href: '/vs/bmad-method/', label: 'SpecsCore vs the BMAD Method' },
     { href: '/alternatives/bmad-method/', label: 'BMAD Method alternatives' },
     { href: '/spec-driven-development/tools/', label: 'Spec-driven development tools' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },

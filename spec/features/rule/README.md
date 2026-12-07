@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Rule
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/rule?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —

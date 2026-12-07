@@ -10,15 +10,15 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 projects:
   - https://github.com/acme/platform
   - https://gitlab.com/widgets/library
 ```
-WHEN SpecScore validates the project
+WHEN SpecsCore validates the project
 THEN validation MUST succeed
 AND the `projects` list MUST round-trip on read/write with both URL entries intact
-AND SpecScore MUST NOT attempt to fetch or open the external URLs as part of validation
+AND SpecsCore MUST NOT attempt to fetch or open the external URLs as part of validation
 
 ---
 *This document follows the https://specscore.md/scenario-specification*

@@ -2,7 +2,7 @@
 // Simplified Chinese variant of WhatSpecScoreIs.astro.
 // HTML structure + CSS classes match the English original exactly.
 // Tab labels translated (构想 / 功能 / 计划); artifact example content stays
-// English because that IS the SpecScore format (Markdown + English keywords).
+// English because that IS the SpecsCore format (Markdown + English keywords).
 ---
 
 <section class="what-is section" aria-labelledby="what-is-title">
@@ -13,11 +13,11 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore 是一种基于 Markdown + YAML 的格式</strong>，用于描述功能、
+          <strong>SpecsCore 是一种基于 Markdown + YAML 的格式</strong>，用于描述功能、
           需求和验收标准。它定义了一种你的团队和 AI 代理都能理解的结构——而它只是仓库中的文件。
         </p>
         <p class="what-is__intro">
-          一个 SpecScore 项目包含三种生命周期制品：
+          一个 SpecsCore 项目包含三种生命周期制品：
           <strong>Idea（构想）</strong>捕捉一个半成形的方向；
           <strong>Feature（功能）</strong>冻结已达成共识的行为；
           <strong>Plan（计划）</strong>将功能分解为有序任务，
@@ -34,7 +34,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="SpecScore 层级结构。Feature 包含需求（R1, R2, R3）。每个需求包含验收标准（AC）。场景位于最底层。"
+          aria-label="SpecsCore 层级结构。Feature 包含需求（R1, R2, R3）。每个需求包含验收标准（AC）。场景位于最底层。"
         >
           <svg
             viewBox="0 0 760 320"
@@ -85,7 +85,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="SpecScore 制品生命周期">
+        <div class="wi-tabs" role="tablist" aria-label="SpecsCore 制品生命周期">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">构想</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">功能</button>

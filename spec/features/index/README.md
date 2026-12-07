@@ -5,14 +5,14 @@ status: Draft
 
 # Feature: Index
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/index?op=request-change) |
 
 **Status:** Draft
 **Source Ideas:** shared-index-feature
 
 ## Summary
 
-The Index feature specifies the **shared shape** of every Index-Kind feature in SpecScore — the structural rules that apply equally to the plans index, the ideas index, and any future index (tasks, features, proposals). It defines what every Index-Kind feature has in common: where the canonical index file lives, which sections it must contain, the completeness rule that tooling enforces, and the adherence-footer delegation every index inherits.
+The Index feature specifies the **shared shape** of every Index-Kind feature in SpecsCore — the structural rules that apply equally to the plans index, the ideas index, and any future index (tasks, features, proposals). It defines what every Index-Kind feature has in common: where the canonical index file lives, which sections it must contain, the completeness rule that tooling enforces, and the adherence-footer delegation every index inherits.
 
 This is a Meta-Kind feature. Consumers do not write files of this type. Instead, every Index-Kind feature (`plans-index`, `ideas-index`, …) delegates its shared rules here and carries only its domain-specific overrides — columns, per-domain sections, status vocabulary, and any domain-specific REQs.
 
@@ -39,7 +39,7 @@ Every Index-Kind feature's consumer instance MUST live at `spec/{domain}/README.
 Every index MUST include, at minimum, these two sections in order:
 
 1. A **list-holding section** — a section whose heading is determined by the per-domain Index-Kind feature (e.g., `## Contents` for plans-index, `## Index` for ideas-index), containing the table of instances.
-2. An **Open Questions** section — the standard question-lifecycle section shared by all SpecScore documents.
+2. An **Open Questions** section — the standard question-lifecycle section shared by all SpecsCore documents.
 
 Per-domain Index-Kind features MAY add additional required sections between the list section and Open Questions (e.g., plans-index adds `## Recently Closed`). Sections MUST appear in the order declared by the per-domain feature; Open Questions MUST always be last.
 

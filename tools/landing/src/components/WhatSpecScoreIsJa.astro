@@ -3,7 +3,7 @@
 // HTML structure + CSS classes match the English original exactly so the
 // shared global rules and the page-level layout behave identically.
 // Tab labels translate (アイデア / 機能 / プラン); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 ---
 
@@ -15,12 +15,12 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScoreはMarkdown + YAMLフォーマット</strong>で、機能、
+          <strong>SpecsCoreはMarkdown + YAMLフォーマット</strong>で、機能、
           要件、受け入れ基準を定義します。チームとAIエージェントの両方が
           理解できる構造を提供し、リポジトリ内のファイルとして管理されます。
         </p>
         <p class="what-is__intro">
-          SpecScoreプロジェクトは、ライフサイクルに沿った3種類の
+          SpecsCoreプロジェクトは、ライフサイクルに沿った3種類の
           アーティファクトで構成されます：
           <strong>アイデア</strong>は半ば形になった方向性を記録し、
           <strong>機能</strong>仕様は合意された振る舞いを確定し、
@@ -39,7 +39,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="SpecScoreの階層構造。機能は要件（R1, R2, R3）を含む。各要件は受け入れ基準（AC）を含む。シナリオはその下に配置される。"
+          aria-label="SpecsCoreの階層構造。機能は要件（R1, R2, R3）を含む。各要件は受け入れ基準（AC）を含む。シナリオはその下に配置される。"
         >
           <svg
             viewBox="0 0 760 320"
@@ -90,7 +90,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="SpecScoreアーティファクトのライフサイクル">
+        <div class="wi-tabs" role="tablist" aria-label="SpecsCoreアーティファクトのライフサイクル">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">アイデア</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">機能</button>

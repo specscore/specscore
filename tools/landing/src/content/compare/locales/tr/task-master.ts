@@ -12,10 +12,10 @@ const tmDocs = 'https://tryhamster.com/docs/taskmaster';
 export const taskMaster: ComparePage = {
   slug: 'task-master-ai',
   competitor: 'Task Master AI',
-  metaTitle: 'Task Master AI alternatifi: SpecScore ve Task Master.',
+  metaTitle: 'Task Master AI alternatifi: SpecsCore ve Task Master.',
   metaDescription:
-    'SpecScore ve Task Master AI. Task Master bir ürün gereksinimleri belgesini kodlama ajanları için görevlere ayırır. SpecScore, CI’ın lint edebildiği spesifikasyon biçimidir. 30 Ekim 2026’da kontrol edildi.',
-  h1: 'SpecScore vs Task Master AI',
+    'SpecsCore ve Task Master AI. Task Master bir ürün gereksinimleri belgesini kodlama ajanları için görevlere ayırır. SpecsCore, CI’ın lint edebildiği spesifikasyon biçimidir. 30 Ekim 2026’da kontrol edildi.',
+  h1: 'SpecsCore vs Task Master AI',
   hero: [
     { a: 'Task Master AI', href: tm, kind: 'them' },
     ' (',
@@ -25,7 +25,7 @@ export const taskMaster: ComparePage = {
     ' konumuna koyup görevlere ayrıştırmayı söyler. ',
     { a: 'Spesifikasyon odaklı geliştirme', href: '/tr/spec-driven-development/' },
     ' (SDD), davranışı koddan önce belirtme pratiğidir. ',
-    { a: 'SpecScore', href: '/tr/' },
+    { a: 'SpecsCore', href: '/tr/' },
     ', bu spesifikasyon için ',
     { a: 'açık kaynak', href: repo, kind: 'us' },
     ' bir biçimdir ve onu denetleyen bir ',
@@ -74,8 +74,8 @@ export const taskMaster: ComparePage = {
       ],
     },
   ],
-  tableNote: 'Task Master görevleri yönetir. SpecScore, o görevlerin anabildiği spesifikasyondur. Tablo bu rolleri karşılaştırır.',
-  tableLabel: 'SpecScore ve Task Master AI özellik karşılaştırması',
+  tableNote: 'Task Master görevleri yönetir. SpecsCore, o görevlerin anabildiği spesifikasyondur. Tablo bu rolleri karşılaştırır.',
+  tableLabel: 'SpecsCore ve Task Master AI özellik karşılaştırması',
   rows: [
     {
       cap: 'Birincil rol',
@@ -129,7 +129,7 @@ export const taskMaster: ComparePage = {
       title: 'Bir PRD, lint edilebilen bir spesifikasyon değildir',
       terminal: true,
       body: [
-        'Task Master’ın niteliği PRD’nin ne kadar ayrıntılı olduğuna bağlıdır — README böyle söyler. O README’de, model ayrıştırmadan önce PRD’nin yapısını denetleyen bir şey yoktur. SpecScore, zorunlu bir bölümü eksik olan bir özelliği reddeder. ',
+        'Task Master’ın niteliği PRD’nin ne kadar ayrıntılı olduğuna bağlıdır — README böyle söyler. O README’de, model ayrıştırmadan önce PRD’nin yapısını denetleyen bir şey yoktur. SpecsCore, zorunlu bir bölümü eksik olan bir özelliği reddeder. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' her pull request’te ',
         { c: 'specscore spec lint' },
@@ -141,7 +141,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Görevler bir gereksinimi anabilir',
       body: [
-        'Task Master görevlere sayısal kimlikler ve bağımlılıklar verir. SpecScore gereksinimlere kararlı kimlikler (',
+        'Task Master görevlere sayısal kimlikler ve bağımlılıklar verir. SpecsCore gereksinimlere kararlı kimlikler (',
         { c: 'REQ: slug' },
         ') verir. Bir plan görevi karşıladığı kriteri adlandırabilir ve bir commit fragmanı onu yeniden adlandırabilir. Görev listesi ile spesifikasyon, birbirinden habersiz iki belge olmaktan çıkar.',
       ],
@@ -149,7 +149,7 @@ export const taskMaster: ComparePage = {
     {
       title: 'Lint bir API anahtarı istemez',
       body: [
-        'Task Master’da bir PRD ayrıştırmak bir model çağırır. Bir SpecScore ağacını denetlemek çağırmaz. CLI, ',
+        'Task Master’da bir PRD ayrıştırmak bir model çağırır. Bir SpecsCore ağacını denetlemek çağırmaz. CLI, ',
         { a: 'specscore/specscore-cli', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
         ' deposundan bir Go ikili dosyasıdır; CI onu bir sağlayıcı hesabı olmadan çalıştırabilir.',
       ],
@@ -169,14 +169,14 @@ export const taskMaster: ComparePage = {
   bridgeTitle: 'Zaten lint edilen bir spesifikasyondan görevleri ayrıştırın.',
   bridge: [
     [
-      'Task Master güçlü bir görev panosudur. Bir spesifikasyon dili değildir. Davranışı SpecScore ile yazın, CI’ın lint etmesine izin verin ve görev listesini ',
+      'Task Master güçlü bir görev panosudur. Bir spesifikasyon dili değildir. Davranışı SpecsCore ile yazın, CI’ın lint etmesine izin verin ve görev listesini ',
       { c: 'REQ: slug' },
       ' kimliklerine yöneltin. Yine de Task Master’ın editör araçlarını istiyorsanız, ona çoktan ',
       { c: 'specscore spec lint' },
       ' geçmiş bir spesifikasyondan ürettiğiniz bir PRD verin.',
     ],
     [
-      'İşi sıralamak için Task Master AI’yı kullanın. İşin bir sözleşmesi olsun diye SpecScore’u kullanın.',
+      'İşi sıralamak için Task Master AI’yı kullanın. İşin bir sözleşmesi olsun diye SpecsCore’u kullanın.',
     ],
   ],
   sources: [

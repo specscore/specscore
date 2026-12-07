@@ -10,14 +10,14 @@ format: https://specscore.md/scenario-specification
 
 GIVEN a `specscore.yaml` containing:
 ```yaml
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 project:
   title: Acme Service
   repositories:
     - https://github.com/acme/service-api
     - https://github.com/acme/service-web
 ```
-WHEN SpecScore reads the file and writes it back unchanged
+WHEN SpecsCore reads the file and writes it back unchanged
 THEN the `project.repositories` list MUST be preserved with the same entries in the same order
 AND validation MUST succeed without warnings about `repositories`
 

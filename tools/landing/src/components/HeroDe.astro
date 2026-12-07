@@ -1,26 +1,19 @@
 ---
 // German variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
-// Product names (SpecStudio, SpecScore, Claude Code, GitHub) stay English.
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
+// Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
 import HeroGitHubLink from './HeroGitHubLink.astro';
+import HeroInstallBar from './HeroInstallBar.astro';
+import HeroScoreStage from './HeroScoreStage.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__headline">
         Jede Unklarheit in deiner Spezifikation<br />ist ein Token, den dein Agent verbrennt.
       </h1>
-      
-      
-      
-      <p class="hero__sub">
-        SpecScore ist ein offenes, lintbares Dateiformat für Spezifikationen, geschrieben in Markdown und YAML (YAML Ain't Markup Language) – wie JSON (JavaScript Object Notation) für Daten – mit einer Befehlszeilenschnittstelle (CLI), die deine Agenten aufrufen, um sie abzufragen und zu bearbeiten, wie <code>jq</code> für JSON. Ein Spec Score ist die Prüfung dieser Dateien: Der Linter besteht oder scheitert, wenn Pflichtabschnitte, Referenzen oder der Lebenszyklus-Status nicht stimmen, und du kannst diese Prüfung in der CI (Continuous Integration, kontinuierliche Integration) ausführen, dem automatisierten Build bei jeder Änderung. SDD (<a href="/de/spec-driven-development/">Spec-Driven Development, spezifikationsgetriebene Entwicklung</a>) bedeutet, die Spezifikation vor dem Code zu schreiben und den Code dagegen zu prüfen. <a href="/what-is-specscore/">Was ein Spec Score bedeutet</a> erklärt den Namen; <a href="/de/articles/lint-specs-in-ci/">Spezifikationen in der CI linten</a> zeigt die Prüfung im Build.
-      </p>
-      <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.de}</time></p>
       <p class="hero__stakes">
         Erst eine Rückfrage mitten im Build. Dann ein Fix nach dem Release.
         Dann der Kontext, den du immer wieder neu erklären musst.
@@ -30,105 +23,16 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         <a href="/de/ai/" class="btn btn--primary">KI-Skills für deinen Agenten</a>
         <a href="/de/cli/" class="btn btn--secondary">CLI installieren</a>
       </div>
+      <HeroInstallBar copyLabel="Kopieren" copiedLabel="Kopiert" />
     </div>
 
-    <figure
-      class="hero__art"
-      aria-label="Eine SpecScore-Spezifikation auf cremefarbenem Zeichenpapier: zwei Anforderungen bestehen das Linting (grüne Haken), eine schlägt fehl (rote Markierung)."
-    >
-      <Image
-        src={heroImage}
-        widths={[700, 1050, 1400]}
-        sizes="(max-width: 860px) 88vw, 52vw"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
+    <HeroScoreStage ariaLabel="Eine SpecsCore-Spezifikation auf cremefarbenem Zeichenpapier: zwei Anforderungen bestehen das Linting (grüne Haken), eine schlägt fehl (rote Markierung)." />
+  </div>
+
+  <div class="hero__definition">
+    <p class="hero__sub">
+      SpecsCore ist ein offenes, lintbares Dateiformat für Spezifikationen, geschrieben in Markdown und YAML (YAML Ain't Markup Language) – wie JSON (JavaScript Object Notation) für Daten – mit einer Befehlszeilenschnittstelle (CLI), die deine Agenten aufrufen, um sie abzufragen und zu bearbeiten, wie <code>jq</code> für JSON. Ein Spec Score ist die Prüfung dieser Dateien: Der Linter besteht oder scheitert, wenn Pflichtabschnitte, Referenzen oder der Lebenszyklus-Status nicht stimmen, und du kannst diese Prüfung in der CI (Continuous Integration, kontinuierliche Integration) ausführen, dem automatisierten Build bei jeder Änderung. SDD (<a href="/de/spec-driven-development/">Spec-Driven Development, spezifikationsgetriebene Entwicklung</a>) bedeutet, die Spezifikation vor dem Code zu schreiben und den Code dagegen zu prüfen. <a href="/what-is-specscore/">Was ein Spec Score bedeutet</a> erklärt den Namen; <a href="/de/articles/lint-specs-in-ci/">Spezifikationen in der CI linten</a> zeigt die Prüfung im Build.
+    </p>
+    <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.de}</time></p>
   </div>
 </section>
-
-<style>
-  .hero {
-    padding: var(--space-6) var(--space-3) var(--space-7);
-    background: var(--cream);
-    overflow: hidden;
-  }
-  .hero__inner {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 45fr 55fr;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero__copy {
-    animation: hero-copy-in 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both 280ms;
-  }
-  .hero__headline {
-    font-size: var(--fs-hero);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
-  }
-  .hero__sub {
-    font-size: 1.125rem;
-    color: var(--mid-ink);
-    margin-bottom: var(--space-4);
-    max-width: 36ch;
-    line-height: 1.5;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .hero__art {
-    margin: 0;
-    animation: hero-art-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both 100ms;
-  }
-  .hero__art img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  @keyframes hero-copy-in {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes hero-art-in {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (max-width: 860px) {
-    .hero {
-      padding: var(--space-5) var(--space-3) var(--space-6);
-    }
-    .hero__inner {
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    .hero__art {
-      order: 2;
-      max-width: 520px;
-    }
-    .hero__copy {
-      order: 1;
-    }
-  }
-</style>

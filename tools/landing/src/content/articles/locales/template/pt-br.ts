@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'Modelo de PRD em Markdown para programar com IA | SpecScore',
+  metaTitle: 'Modelo de PRD em Markdown para programar com IA | SpecsCore',
   metaDescription:
-    'Modelo de especificação de funcionalidade em Markdown para programar com IA. Um modelo de PRD em Markdown que o Claude Code pode ler: identificadores REQ do SpecScore, critérios de aceitação, cenários, planos, tarefas e specscore spec lint na CI.',
+    'Modelo de especificação de funcionalidade em Markdown para programar com IA. Um modelo de PRD em Markdown que o Claude Code pode ler: identificadores REQ do SpecsCore, critérios de aceitação, cenários, planos, tarefas e specscore spec lint na CI.',
   h1: 'Modelo de PRD em Markdown para programar com IA',
   updated: 'Atualizado em 5 de novembro de 2026',
   breadcrumb: 'Artigos',
   hero: [
     'Um documento de requisitos de produto (PRD, product requirements document) é a prosa que enuncia o problema e o escopo antes de partir o trabalho em tarefas. Uma ',
     t('especificação de funcionalidade', templateHref.feature),
-    ' é o arquivo do SpecScore para uma capacidade do produto: o que ela faz, por que existe e como se comporta. Markdown é o formato de texto puro desse arquivo. O ',
+    ' é o arquivo do SpecsCore para uma capacidade do produto: o que ela faz, por que existe e como se comporta. Markdown é o formato de texto puro desse arquivo. O ',
     t('desenvolvimento baseado em especificações', templateHref.sdd),
     ' (SDD, spec-driven development) é a prática de escrever a especificação antes do código e tratar a especificação como a fonte da verdade. No ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ', um requisito (REQ) é uma regra nomeada dentro de uma funcionalidade. Um ',
     t('critério de aceitação', templateHref.acceptance),
     ' (AC, acceptance criterion) é uma condição abstrata opcional que aponta para uma ou mais dessas regras. Um cenário é um exemplo concreto escrito em passos Given, When e Then. Um ',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: 'O que é este modelo de especificação de funcionalidade',
   what: [
     [
-      'Um PRD costuma ser um arquivo de prosa que uma pessoa lê. O SpecScore guarda o mesmo encargo em arquivos que um linter pode verificar. A ',
+      'Um PRD costuma ser um arquivo de prosa que uma pessoa lê. O SpecsCore guarda o mesmo encargo em arquivos que um linter pode verificar. A ',
       t('especificação de funcionalidade', templateHref.feature),
       ' chama uma funcionalidade de unidade atômica da especificação de produto: um diretório sob ',
       { c: 'spec/features/' },
@@ -65,7 +65,7 @@ export const template: TemplateArticleCopy = {
       { c: 'specscore spec lint' },
       ' aceitou-o com 0 violações. Essa verificação foi executada em 2 de novembro de 2026 com specscore 0.55.1 e com 0.39.1, a tag que ',
       t('dogfood.yml', templateHref.dogfood, 'us'),
-      ' instala. A linha da barra do SpecScore Studio no arquivo da funcionalidade é a linha que os README de funcionalidade em ',
+      ' instala. A linha da barra do SpecsCore Studio no arquivo da funcionalidade é a linha que os README de funcionalidade em ',
       t('specscore/specscore', templateHref.formatRepo, 'us'),
       ' carregam. A tabela de seções obrigatórias da especificação de funcionalidade não a inclui.',
     ],
@@ -364,7 +364,7 @@ export const template: TemplateArticleCopy = {
       t('referência de CLI', templateHref.openSpecCli, 'them'),
       '. Esse comando verifica a estrutura de mudanças e especificações do OpenSpec e sai com código diferente de zero quando a validação falha. Ele não verifica um cabeçalho ',
       { c: '### AC:' },
-      ' do SpecScore nem um índice do SpecScore.',
+      ' do SpecsCore nem um índice do SpecsCore.',
     ],
     [
       'O README do ',
@@ -377,7 +377,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' descreve um fluxo de agente cujas fases escrevem artefatos Markdown. Essa página inicial da documentação não descreve um comando que linta um README de funcionalidade SpecScore na CI. A comparação dessas ferramentas é o ',
+      ' descreve um fluxo de agente cujas fases escrevem artefatos Markdown. Essa página inicial da documentação não descreve um comando que linta um README de funcionalidade SpecsCore na CI. A comparação dessas ferramentas é o ',
       t('guia de ferramentas', templateHref.tools),
       '.',
     ],
@@ -422,7 +422,7 @@ export const template: TemplateArticleCopy = {
       { c: 'pi.dev' },
       ' ou ',
       { c: 'opencode' },
-      ', executado dentro de um projeto gerido pelo SpecScore. ',
+      ', executado dentro de um projeto gerido pelo SpecsCore. ',
       t('SpecStudio Skills', templateHref.specStudio),
       ' é o fluxo guiado (',
       { c: '/ideate' },
@@ -440,7 +440,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'O que é um modelo de PRD em Markdown?',
       a: [
-        'É um documento de requisitos de produto escrito como arquivos Markdown com uma forma fixa. No SpecScore essa forma é um README de funcionalidade: título, status, resumo, problema, comportamento com regras ',
+        'É um documento de requisitos de produto escrito como arquivos Markdown com uma forma fixa. No SpecsCore essa forma é um README de funcionalidade: título, status, resumo, problema, comportamento com regras ',
         { c: '#### REQ:' },
         ', critérios de aceitação e perguntas abertas. O arquivo de checkout desta página é um que ',
         { c: 'specscore spec lint' },
@@ -539,10 +539,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'Lintar especificações na CI com um linter de especificações',
     acceptanceArticle: 'Como escrever critérios de aceitação que um agente de IA possa verificar',
     earsArticle: 'Notação EARS: formato e exemplos de requisitos',
-    cliSkills: 'CLI Skills — SpecScore CLI dentro do Claude Code',
+    cliSkills: 'CLI Skills — SpecsCore CLI dentro do Claude Code',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'O que o SpecScore valida',
+    validators: 'O que o SpecsCore valida',
     rehearse: 'Rehearse',
     openSpecCli: 'Referência da CLI do OpenSpec — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

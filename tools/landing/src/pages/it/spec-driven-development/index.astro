@@ -1,7 +1,7 @@
 ---
 // /it/spec-driven-development/ — pillar page (Italian).
 // Neutral-reference-first explainer on spec-driven development, with AI as
-// the narrative spine. SpecScore appears as the named recommended
+// the narrative spine. SpecsCore appears as the named recommended
 // implementation in the "in practice" section + FAQ only.
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../../../content/updated.ts';
@@ -21,8 +21,8 @@ const ld = {
       dateModified: '2026-10-30',
       mainEntityOfPage: 'https://specscore.md/it/spec-driven-development/',
       image: 'https://specscore.md/hero-og.jpg',
-      author: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
-      publisher: { '@type': 'Organization', name: 'SpecScore', url: 'https://specscore.md/' },
+      author: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
+      publisher: { '@type': 'Organization', name: 'SpecsCore', url: 'https://specscore.md/' },
       about: {
         '@type': 'DefinedTerm',
         name: 'Sviluppo guidato dalle specifiche',
@@ -71,12 +71,12 @@ const ld = {
         },
         {
           '@type': 'Question',
-          name: "Che cos'è SpecScore?",
-          acceptedAnswer: { '@type': 'Answer', text: "SpecScore è un formato di file aperto e lintabile per le specifiche, scritto in Markdown e YAML, con un'interfaccia a riga di comando (CLI) che le interroga, modifica e linta. Il formato è nel repository pubblico specscore/specscore (https://github.com/specscore/specscore)." },
+          name: "Che cos'è SpecsCore?",
+          acceptedAnswer: { '@type': 'Answer', text: "SpecsCore è un formato di file aperto e lintabile per le specifiche, scritto in Markdown e YAML, con un'interfaccia a riga di comando (CLI) che le interroga, modifica e linta. Il formato è nel repository pubblico specscore/specscore (https://github.com/specscore/specscore)." },
         },
         {
           '@type': 'Question',
-          name: "Con quale licenza è distribuito SpecScore?",
+          name: "Con quale licenza è distribuito SpecsCore?",
           acceptedAnswer: { '@type': 'Answer', text: "La specifica e la documentazione nel repository pubblico specscore/specscore (https://github.com/specscore/specscore) sono CC BY 4.0 (https://github.com/specscore/specscore/blob/main/LICENSE). L'interfaccia a riga di comando (CLI) di riferimento in specscore/specscore-cli (https://github.com/specscore/specscore-cli) è Apache-2.0 (https://github.com/specscore/specscore-cli/blob/main/LICENSE)." },
         },
         {
@@ -94,7 +94,7 @@ const ld = {
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'SpecScore.md', item: 'https://specscore.md/it/' },
+        { '@type': 'ListItem', position: 1, name: 'SpecsCore.md', item: 'https://specscore.md/it/' },
         { '@type': 'ListItem', position: 2, name: "Sviluppo guidato dalle specifiche per agenti IA", item: 'https://specscore.md/it/spec-driven-development/' },
       ],
     },
@@ -104,7 +104,7 @@ const ld = {
 
 <BaseLayout
   lang="it"
-  title="Sviluppo guidato dalle specifiche per agenti IA — Guida completa | SpecScore"
+  title="Sviluppo guidato dalle specifiche per agenti IA — Guida completa | SpecsCore"
   description="Sviluppo guidato dalle specifiche significa scrivere una specifica verificabile prima del codice, affinché gli agenti IA costruiscano la cosa giusta. Cos'è, come funziona e il confronto con TDD."
   canonical="https://specscore.md/it/spec-driven-development/"
   markdownHref="/it/spec-driven-development.md"
@@ -121,7 +121,7 @@ const ld = {
       <div class="sdd-hero__inner">
         <h1 id="sdd-title" class="sdd-hero__headline">Sviluppo guidato dalle specifiche per agenti IA</h1>
         <p class="sdd-hero__lede">
-          SpecScore è un formato di file aperto e verificabile con un linter per le specifiche, scritto in Markdown e YAML (YAML Ain't Markup Language), con un'interfaccia a riga di comando (CLI) che le controlla.           <strong>Lo sviluppo guidato dalle specifiche (SDD) è una metodologia in cui una specifica
+          SpecsCore è un formato di file aperto e verificabile con un linter per le specifiche, scritto in Markdown e YAML (YAML Ain't Markup Language), con un'interfaccia a riga di comando (CLI) che le controlla.           <strong>Lo sviluppo guidato dalle specifiche (SDD) è una metodologia in cui una specifica
           scritta e verificabile — requisiti e criteri di accettazione — funge da fonte di verità rispetto
           alla quale il codice viene costruito e verificato.</strong> Invece di passare direttamente da un
           prompt o un ticket al codice, si concorda prima cosa deve fare il software e poi si
@@ -238,7 +238,7 @@ const ld = {
           </table>
         </div>
         <p>
-          Per un confronto dettagliato tra SpecScore e altri strumenti per specifiche, consulta
+          Per un confronto dettagliato tra SpecsCore e altri strumenti per specifiche, consulta
           <a href="/it/vs/">le pagine di confronto</a>.
         </p>
         <p>
@@ -287,7 +287,7 @@ const ld = {
       </div>
     </section>
 
-    <!-- 8. In practice (SpecScore) -->
+    <!-- 8. In practice (SpecsCore) -->
     <section class="sdd-section" aria-labelledby="practice-title">
       <div class="sdd-section__inner">
         <h2 id="practice-title">Praticare lo sviluppo guidato dalle specifiche con agenti IA</h2>
@@ -298,7 +298,7 @@ const ld = {
           scrivere e convalidare</strong> tali specifiche.
         </p>
         <p>
-          <strong>SpecScore</strong> è un'implementazione mirata esattamente a questo.
+          <strong>SpecsCore</strong> è un'implementazione mirata esattamente a questo.
           È un formato aperto Markdown + YAML per feature, requisiti e criteri di
           accettazione — semplici file nel tuo repository — affiancato da una CLI
           che i tuoi agenti invocano per interrogarli, modificarli ed eseguirne il
@@ -335,12 +335,12 @@ const ld = {
           <p class="sdd-faq__a">Quando la specifica è leggibile dalla macchina, l'agente la interroga per ottenere i requisiti e i criteri di accettazione rilevanti per il suo task corrente invece di caricare l'intero codebase, e poi confronta il proprio risultato con tali criteri — una salvaguardia contro codice plausibile ma errato.</p>
         </div>
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Che cos'è SpecScore?</p>
-          <p class="sdd-faq__a">SpecScore è un formato di file aperto e lintabile per le specifiche, scritto in Markdown e YAML, con un'interfaccia a riga di comando (CLI) che le interroga, modifica e linta. Il formato è nel repository pubblico <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
+          <p class="sdd-faq__q">Che cos'è SpecsCore?</p>
+          <p class="sdd-faq__a">SpecsCore è un formato di file aperto e lintabile per le specifiche, scritto in Markdown e YAML, con un'interfaccia a riga di comando (CLI) che le interroga, modifica e linta. Il formato è nel repository pubblico <a href="https://github.com/specscore/specscore">specscore/specscore</a>.</p>
         </div>
 
         <div class="sdd-faq__item">
-          <p class="sdd-faq__q">Con quale licenza è distribuito SpecScore?</p>
+          <p class="sdd-faq__q">Con quale licenza è distribuito SpecsCore?</p>
           <p class="sdd-faq__a">La specifica e la documentazione nel repository pubblico <a href="https://github.com/specscore/specscore">specscore/specscore</a> sono <a href="https://github.com/specscore/specscore/blob/main/LICENSE">CC BY 4.0</a>. L'interfaccia a riga di comando (CLI) di riferimento in <a href="https://github.com/specscore/specscore-cli">specscore/specscore-cli</a> è <a href="https://github.com/specscore/specscore-cli/blob/main/LICENSE">Apache-2.0</a>.</p>
         </div>
 
@@ -361,7 +361,7 @@ const ld = {
   <section class="sdd-cta" aria-labelledby="cta-title">
     <div class="sdd-cta__inner">
       <h2 id="cta-title">Inizia a sviluppare in base alle specifiche con il tuo agente IA</h2>
-      <p>SpecScore offre al tuo agente un formato di specifica aperto e una CLI per interrogarlo ed eseguirne il lint.</p>
+      <p>SpecsCore offre al tuo agente un formato di specifica aperto e una CLI per interrogarlo ed eseguirne il lint.</p>
       <div class="sdd-cta__buttons">
         <a href="/it/ai/" class="btn btn--primary">Ottieni le skill IA per il tuo agente</a>
         <a href="/it/cli/" class="btn btn--secondary">Installa la CLI</a>

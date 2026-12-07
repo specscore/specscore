@@ -2,7 +2,7 @@
 // Korean variant of WhatSpecScoreIs.astro.
 // HTML structure + CSS classes match the English original exactly.
 // Tab labels translate (아이디어 / 기능 / 계획); the artifact example
-// content stays English because that IS the SpecScore format (Markdown
+// content stays English because that IS the SpecsCore format (Markdown
 // + English keywords like Status, Promotes To, AC-1, GIVEN/WHEN/THEN).
 ---
 
@@ -14,12 +14,12 @@
     <div class="what-is__grid">
       <div class="what-is__col what-is__col--text">
         <p class="what-is__intro">
-          <strong>SpecScore는 Markdown + YAML 포맷</strong>으로 기능,
+          <strong>SpecsCore는 Markdown + YAML 포맷</strong>으로 기능,
           요구사항, 인수 기준을 정의합니다. 팀과 AI 에이전트 모두 이해할 수
           있는 구조를 제공하며, 저장소에 있는 파일 그대로입니다.
         </p>
         <p class="what-is__intro">
-          SpecScore 프로젝트는 라이프사이클을 따르는 세 가지 아티팩트로
+          SpecsCore 프로젝트는 라이프사이클을 따르는 세 가지 아티팩트로
           구성됩니다: <strong>아이디어</strong>는 반쯤 형성된 방향을 포착하고,
           <strong>기능</strong> 명세는 합의된 동작을 확정하며,
           <strong>계획</strong>은 기능을 충족시킬 인수 기준을 각각 인용하는
@@ -37,7 +37,7 @@
 
         <figure
           class="what-is__diagram"
-          aria-label="SpecScore 계층구조. 기능은 요구사항(R1, R2, R3)을 포함합니다. 각 요구사항은 인수 기준(AC)을 포함합니다. 시나리오가 그 아래에 위치합니다."
+          aria-label="SpecsCore 계층구조. 기능은 요구사항(R1, R2, R3)을 포함합니다. 각 요구사항은 인수 기준(AC)을 포함합니다. 시나리오가 그 아래에 위치합니다."
         >
           <svg
             viewBox="0 0 760 320"
@@ -88,7 +88,7 @@
       </div>
 
       <div class="what-is__col what-is__col--example">
-        <div class="wi-tabs" role="tablist" aria-label="SpecScore 아티팩트 라이프사이클">
+        <div class="wi-tabs" role="tablist" aria-label="SpecsCore 아티팩트 라이프사이클">
           <button type="button" role="tab" id="wi-tab-idea"    aria-controls="wi-panel-idea"    aria-selected="false" tabindex="-1" class="wi-tab"           data-step="0">아이디어</button>
           <span class="wi-tab-arrow" aria-hidden="true">→</span>
           <button type="button" role="tab" id="wi-tab-feature" aria-controls="wi-panel-feature" aria-selected="true"  tabindex="0"  class="wi-tab is-active" data-step="1">기능</button>

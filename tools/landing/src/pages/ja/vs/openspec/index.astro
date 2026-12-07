@@ -1,5 +1,5 @@
 ---
-// /ja/vs/openspec/ — SpecScore vs OpenSpec comparison (ja).
+// /ja/vs/openspec/ — SpecsCore vs OpenSpec comparison (ja).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterJa from '../../../../components/SiteFooterJa.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ja"
-  title="SpecScore vs OpenSpec — 誠実な比較"
-  description="SpecScore と OpenSpec の事実に基づいた比較：スペックフォーマット、linting、ライフサイクル、トレーサビリティ、CLI、エージェント対応。両ツールの長所を正直に紹介します。"
+  title="SpecsCore vs OpenSpec — 誠実な比較"
+  description="SpecsCore と OpenSpec の事実に基づいた比較：スペックフォーマット、linting、ライフサイクル、トレーサビリティ、CLI、エージェント対応。両ツールの長所を正直に紹介します。"
   canonical="https://specscore.md/ja/vs/openspec/"
 >
   <SiteHeader />
@@ -21,10 +21,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ja/vs/" class="xref">比較一覧</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec
+          SpecsCore vs OpenSpec
         </h1>
         <p class="hero__sub">
-          どちらも仕様を Markdown でコードの隣に配置し、AI エージェントが読み取れるようにします。解決する課題は異なります。OpenSpec はスペックを整理してエージェントコマンドを生成します。SpecScore はスペックの内容を lint し、ライフサイクルを強制し、コードから要件へのトレーサビリティを提供します。
+          どちらも仕様を Markdown でコードの隣に配置し、AI エージェントが読み取れるようにします。解決する課題は異なります。OpenSpec はスペックを整理してエージェントコマンドを生成します。SpecsCore はスペックの内容を lint し、ライフサイクルを強制し、コードから要件へのトレーサビリティを提供します。
         </p>
         <p class="hero__sub"><a href="/articles/openspec/" class="xref">OpenSpecとは</a>：変更フォルダ、コマンド、そして CI で検証される仕様フォーマットとの違いを説明します。</p>
       </div>
@@ -77,12 +77,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">機能比較</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs OpenSpec 機能比較">
+          <table class="compare-table" aria-label="SpecsCore vs OpenSpec 機能比較">
             <thead>
               <tr>
                 <th scope="col">機能</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,16 +162,16 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore がさらに進んでいる点</h2>
+        <h2 id="further-title" class="section-title">SpecsCore がさらに進んでいる点</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">検証はファイル構造にとどまらない</h3>
             <p class="diff-card__desc">
-              OpenSpec の <code>validate</code> はファイル構造を検査します — ファイルが存在するか、正しいセクションがあるか。SpecScore は2つの層でさらに踏み込みます：<code>lint</code> はコンテンツの関係性を決定論的に検証し — すべての要件に受け入れ基準があるか、相互参照が解決するか、ステータス遷移が妥当か — そして AI レビュー（<code>/review</code>、<code>/score</code>）が、どんなリンターにも捉えられないもの — 曖昧な基準や漠然とした動詞 — を捉えます。
+              OpenSpec の <code>validate</code> はファイル構造を検査します — ファイルが存在するか、正しいセクションがあるか。SpecsCore は2つの層でさらに踏み込みます：<code>lint</code> はコンテンツの関係性を決定論的に検証し — すべての要件に受け入れ基準があるか、相互参照が解決するか、ステータス遷移が妥当か — そして AI レビュー（<code>/review</code>、<code>/score</code>）が、どんなリンターにも捉えられないもの — 曖昧な基準や漠然とした動詞 — を捉えます。
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore lint checkout/apply-discount.md
@@ -183,35 +183,35 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">すべての要件に機械可読な ID</h3>
             <p class="diff-card__desc">
-              OpenSpec はタイトルで要件を参照するため、名前変更に弱い構造です。SpecScore はスラッグベースの ID（<code>REQ: slug-format</code>）と AC ID を割り当て、名前変更、リファクタリング、エージェント間の引き継ぎにも耐えます。
+              OpenSpec はタイトルで要件を参照するため、名前変更に弱い構造です。SpecsCore はスラッグベースの ID（<code>REQ: slug-format</code>）と AC ID を割り当て、名前変更、リファクタリング、エージェント間の引き継ぎにも耐えます。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">ライフサイクルは暗黙的ではなく強制的</h3>
             <p class="diff-card__desc">
-              OpenSpec ではスペックのライフサイクルはファイルの配置場所で決まります：<code>specs/</code>（現行）、<code>changes/</code>（提案中）、<code>archive/</code>（完了）。SpecScore ではライフサイクルは強制されるステータスフィールドです — Draft → Under Review → Approved → Implementing → Stable → Deprecated — lint で検証され、git フックや CI から <code>specscore change-status</code> で遷移します。
+              OpenSpec ではスペックのライフサイクルはファイルの配置場所で決まります：<code>specs/</code>（現行）、<code>changes/</code>（提案中）、<code>archive/</code>（完了）。SpecsCore ではライフサイクルは強制されるステータスフィールドです — Draft → Under Review → Approved → Implementing → Stable → Deprecated — lint で検証され、git フックや CI から <code>specscore change-status</code> で遷移します。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">コードからスペックへの追跡</h3>
             <p class="diff-card__desc">
-              OpenSpec にはトレーサビリティの仕組みがありません。SpecScore にはコードコメント内の <code>specscore:</code> ソースアノテーションと <code>Verifies:</code> コミットトレーラーがあります。<code>specscore code refs</code> を実行すれば、「この要件を実装しているコードはどれか？」に対する確定的な答えが得られます。
+              OpenSpec にはトレーサビリティの仕組みがありません。SpecsCore にはコードコメント内の <code>specscore:</code> ソースアノテーションと <code>Verifies:</code> コミットトレーラーがあります。<code>specscore code refs</code> を実行すれば、「この要件を実装しているコードはどれか？」に対する確定的な答えが得られます。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">ランタイム依存なし</h3>
             <p class="diff-card__desc">
-              OpenSpec は Node.js 20.19+ が必要です。SpecScore は単一の Go バイナリで、ランタイムも <code>node_modules</code> も不要です。Go、Rust、Python、Java のプロジェクトに Node を追加することなく動作します。
+              OpenSpec は Node.js 20.19+ が必要です。SpecsCore は単一の Go バイナリで、ランタイムも <code>node_modules</code> も不要です。Go、Rust、Python、Java のプロジェクトに Node を追加することなく動作します。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">構成可能なアーティファクト階層</h3>
             <p class="diff-card__desc">
-              OpenSpec のスペックはドメインごとにフラットです。SpecScore は型付けされた階層を持ちます：アイデアはフィーチャーに昇格し、フィーチャーは要件と AC を含み、プランは AC を参照し、タスクはプランを参照します。すべての関係は CLI で機械的にナビゲートできます。
+              OpenSpec のスペックはドメインごとにフラットです。SpecsCore は型付けされた階層を持ちます：アイデアはフィーチャーに昇格し、フィーチャーは要件と AC を含み、プランは AC を参照し、タスクはプランを参照します。すべての関係は CLI で機械的にナビゲートできます。
             </p>
           </div>
         </div>
@@ -234,7 +234,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore を使うべき場合</h3>
+            <h3 class="when-card__title">SpecsCore を使うべき場合</h3>
             <ul class="when-card__list">
               <li>スペック品質の強制が必要な場合 — lint がエージェントがトークンを無駄にする前に曖昧さを検出します。</li>
               <li>コードからスペックへのトレーサビリティが必要な場合 — 「この要件を実装しているコードはどれか？」に確定的な答えが返ります。</li>
@@ -252,10 +252,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">相互に排他的ではありません。</h2>
         <p class="prose-p">
-          SpecScore は OpenSpec の <code>spec.md</code> ファイルを lint できます。OpenSpec から始めたチームは、移行することなく SpecScore の品質レイヤーを追加できます — 既存のスペックを lint し、必要に応じてトレーサビリティを追加し、チームが成長したらライフサイクルを強制できます。
+          SpecsCore は OpenSpec の <code>spec.md</code> ファイルを lint できます。OpenSpec から始めたチームは、移行することなく SpecsCore の品質レイヤーを追加できます — 既存のスペックを lint し、必要に応じてトレーサビリティを追加し、チームが成長したらライフサイクルを強制できます。
         </p>
         <p class="prose-p">
-          OpenSpec は優れた出発点です。SpecScore はガードレールです。
+          OpenSpec は優れた出発点です。SpecsCore はガードレールです。
         </p>
       </div>
     </section>

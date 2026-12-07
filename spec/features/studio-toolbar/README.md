@@ -5,14 +5,14 @@ status: Approved
 
 # Feature: Studio Toolbar
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/studio-toolbar?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** studio-toolbar
 
 ## Summary
 
-Replaces the single "View in SpecStudio" link at the top of every feature README with a fixed four-item toolbar — Explore, Edit, Ask question, Request change — linking into the SpecScore.Studio web app at `specscore.studio/app/`. Defines the canonical byte form of the toolbar line, the URL grammar (`/app/{host}/{org}/{repo}/{artifact_path}?op={verb}`, per the canonical scheme in [Studio URL Scheme decision (D-0001)](https://specscore.studio/app/github.com/specscore/specscore/spec/decisions/0001-studio-url-scheme.md)), the brand attribution rendering rule, the new `studio-toolbar` lint rule (replacing `view-link`), and the `--fix` autofix that rewrites legacy lines into the canonical form.
+Replaces the single "View in SpecStudio" link at the top of every feature README with a fixed four-item toolbar — Explore, Edit, Ask question, Request change — linking into the SpecsCore.Studio web app at `specscore.studio/app/`. Defines the canonical byte form of the toolbar line, the URL grammar (`/app/{host}/{org}/{repo}/{artifact_path}?op={verb}`, per the canonical scheme in [Studio URL Scheme decision (D-0001)](https://specscore.studio/app/github.com/specscore/specscore/spec/decisions/0001-studio-url-scheme.md)), the brand attribution rendering rule, the new `studio-toolbar` lint rule (replacing `view-link`), and the `--fix` autofix that rewrites legacy lines into the canonical form.
 
 ## Problem
 
@@ -64,10 +64,10 @@ The brand attribution prefix MUST be rendered as a single markdown hyperlink wra
 
 A literal `:` (plain text, no emphasis) MUST follow the closing `)` of the markdown link, before the first toolbar separator.
 
-For the default `studio.name = "SpecScore.Studio"` with `studio.url = "https://specscore.studio/"`, the rendered prefix is exactly:
+For the default `studio.name = "SpecsCore.Studio"` with `studio.url = "https://specscore.studio/"`, the rendered prefix is exactly:
 
 ```
-[SpecScore.**Studio**](https://specscore.studio):
+[SpecsCore.**Studio**](https://specscore.studio):
 ```
 
 #### REQ: brand-attribution-no-dot
@@ -166,12 +166,12 @@ The `--fix` autofix MUST remove any pre-existing toolbar line at file position 3
 
 **Requirements:** studio-toolbar#req:toolbar-position, studio-toolbar#req:toolbar-line-shape, studio-toolbar#req:toolbar-verb-order, studio-toolbar#req:brand-attribution-rendering, studio-toolbar#req:url-grammar-path, studio-toolbar#req:url-grammar-trailing-slash, studio-toolbar#req:url-grammar-naked-default
 
-**Given** a SpecScore project at git remote `https://github.com/specscore/specscore` with no `studio:` block in `specscore.yaml` (so defaults apply: `name = "SpecScore.Studio"`, `url = "https://specscore.studio/"`), and a feature README at `spec/features/repo-config/README.md`
+**Given** a SpecsCore project at git remote `https://github.com/specscore/specscore` with no `studio:` block in `specscore.yaml` (so defaults apply: `name = "SpecsCore.Studio"`, `url = "https://specscore.studio/"`), and a feature README at `spec/features/repo-config/README.md`
 **When** the feature README's toolbar line is rendered (by `specscore` codegen or by `--fix`)
 **Then** file position 3 of `spec/features/repo-config/README.md` is exactly:
 
 ```
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/repo-config?op=request-change) |
 ```
 
 ### AC: brand-attribution-bolds-last-segment

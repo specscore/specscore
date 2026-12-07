@@ -508,7 +508,7 @@ export interface DriftArticleCopy {
 }
 
 
-/** English-only explainer at /articles/spec-kit/: SpecScore as a specification kit. */
+/** English-only explainer at /articles/spec-kit/: SpecsCore as a specification kit. */
 export interface SpecKitSample {
   caption: string;
   code: string;

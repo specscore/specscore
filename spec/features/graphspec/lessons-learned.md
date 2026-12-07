@@ -98,7 +98,7 @@ the language, so future contributors do not have to re-derive it.
   reference validator must reject. Speculation belongs in prose and open questions.
 - **Do not state one fact in two places.** Ownership (three places) and command↔event
   links (two places) both drifted or would have. Derive, don't duplicate.
-- **Do not name or link private consumers from the public standard.** SpecScore,
+- **Do not name or link private consumers from the public standard.** SpecsCore,
   GraphSpec, and ModelSpec are public; consumer product names and repositories leaked
   into language examples, ADRs, and CLI acceptance criteria and had to be swept out.
   Normative examples use the neutral domain (`reservations`, `catalog`, `directory`,

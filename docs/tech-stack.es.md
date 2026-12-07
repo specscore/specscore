@@ -1,6 +1,6 @@
-# La tecnología detrás de SpecScore
+# La tecnología detrás de SpecsCore
 
-Una pila tecnológica es el conjunto de herramientas con que se construye y ejecuta un producto. SpecScore es un formato abierto de Markdown y YAML para especificaciones de software, con un sitio que las presenta a personas y herramientas.
+Una pila tecnológica es el conjunto de herramientas con que se construye y ejecuta un producto. SpecsCore es un formato abierto de Markdown y YAML para especificaciones de software, con un sitio que las presenta a personas y herramientas.
 
 ## Este sitio web
 
@@ -8,11 +8,11 @@ Un generador pequeño en Node.js publica la documentación en HTML junto con una
 
 ## El producto
 
-El [formato SpecScore](https://github.com/specscore/specscore) guarda funciones, requisitos, planes y criterios de aceptación como archivos versionados; sus especificaciones y documentación usan [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI de referencia](https://github.com/specscore/specscore-cli) valida y recorre esos archivos y usa [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
+El [formato SpecsCore](https://github.com/specscore/specscore) guarda funciones, requisitos, planes y criterios de aceptación como archivos versionados; sus especificaciones y documentación usan [CC BY 4.0](https://github.com/specscore/specscore/blob/main/LICENSE). La [CLI de referencia](https://github.com/specscore/specscore-cli) valida y recorre esos archivos y usa [Apache-2.0](https://github.com/specscore/specscore-cli/blob/main/LICENSE).
 
 ## Nuestras herramientas aquí
 
-Usamos la CLI de SpecScore para comprobar el propio árbol de especificaciones de este repositorio. El generador sirve el mismo Markdown como HTML y como archivo original, útil tanto para lectores como para agentes.
+Usamos la CLI de SpecsCore para comprobar el propio árbol de especificaciones de este repositorio. El generador sirve el mismo Markdown como HTML y como archivo original, útil tanto para lectores como para agentes.
 
 ## Proyectos relacionados
 

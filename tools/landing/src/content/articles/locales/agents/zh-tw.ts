@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Claude Code 的規範驅動開發與 Cursor 規格 | SpecScore',
+  metaTitle: 'Claude Code 的規範驅動開發與 Cursor 規格 | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development：把 Cursor specs 保存在 SpecScore 功能裡，並在代理迴圈和持續整合（CI）中執行 specscore spec lint。',
+    'Claude Code spec-driven development：把 Cursor specs 保存在 SpecsCore 功能裡，並在代理迴圈和持續整合（CI）中執行 specscore spec lint。',
   h1: '用 Claude Code 和 Cursor 做規範驅動開發',
   updated: '最近更新：2026年11月6日',
   breadcrumb: '文章',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     ' 檔案。',
     t('規範驅動開發', agentsHref.sdd),
     '（SDD，spec-driven development）是先寫規格、再寫程式，並把規格當作事實來源的做法。產品需求文件（PRD，product requirements document）是在把工作拆成任務之前，陳述問題和範圍的散文。在 ',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     ' 裡，',
     t('功能規範', agentsHref.feature),
     '是一項產品能力的檔案，',
@@ -80,7 +80,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI README', agentsHref.cliReadme, 'us'),
       ' 說，',
       { c: 'specscore agent setup' },
-      ' 寫入每個代理的指示檔案，並且在該代理有技能目錄時，把 SpecScore 技能包複製進去。除非傳入 ',
+      ' 寫入每個代理的指示檔案，並且在該代理有技能目錄時，把 SpecsCore 技能包複製進去。除非傳入 ',
       { c: '--force' },
       '，命令會略過既有檔案。契約是 ',
       t('agent-setup 功能', agentsHref.agentSetup, 'us'),
@@ -321,7 +321,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       ' 和 ',
       { c: 'specstudio:specify' },
-      '。那些技能寫下 SpecScore 產物。它們不取代 ',
+      '。那些技能寫下 SpecsCore 產物。它們不取代 ',
       { c: 'specscore spec lint' },
       '。',
     ],
@@ -364,7 +364,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI 參考', agentsHref.openSpecCli, 'them'),
       ' 裡記錄了 ',
       { c: 'openspec validate' },
-      '。該命令檢查 OpenSpec 的變更和規格結構。它不檢查 SpecScore 的 ',
+      '。該命令檢查 OpenSpec 的變更和規格結構。它不檢查 SpecsCore 的 ',
       { c: '### AC:' },
       ' 標題。',
     ],
@@ -376,7 +376,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      ' 描述一套代理工作流程，其階段寫下 Markdown 產物。那份文件首頁沒有描述一條在 CI 中檢查 SpecScore 功能 README 的命令。',
+      ' 描述一套代理工作流程，其階段寫下 Markdown 產物。那份文件首頁沒有描述一條在 CI 中檢查 SpecsCore 功能 README 的命令。',
     ],
   ],
   faqTitle: '常見問題',
@@ -384,7 +384,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: '什麼是 Claude Code 的規範驅動開發？',
       a: [
-        '就是在 Claude Code 寫程式之前寫下 SpecScore 功能，然後把 ',
+        '就是在 Claude Code 寫程式之前寫下 SpecsCore 功能，然後把 ',
         { c: 'CLAUDE.md' },
         ' 保持為指向該功能的指示檔案。功能持有需求（REQ）和驗收標準（AC）。',
         { c: 'specscore spec lint' },
@@ -517,7 +517,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: '用 Claude Code 和 Cursor 做規範驅動開發',
   summary:
-    'Claude Code spec-driven development 與 Cursor 規格：什麼屬於 SpecScore 功能、specscore agent setup 寫入什麼，以及 specscore spec lint 如何在迴圈和持續整合（CI）中執行。',
+    'Claude Code spec-driven development 與 Cursor 規格：什麼屬於 SpecsCore 功能、specscore agent setup 寫入什麼，以及 specscore spec lint 如何在迴圈和持續整合（CI）中執行。',
 };
 
 export const relatedLabel = '用 Claude Code 和 Cursor 做規範驅動開發';

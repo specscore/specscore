@@ -2,7 +2,7 @@
 
 **Date:** 2026-07-08
 **Scope:** GraphSpec bootstrap (this directory), ModelSpec
-(`github.com/specscore/modelspec`), SpecScore CLI `graph` command specifications,
+(`github.com/specscore/modelspec`), SpecsCore CLI `graph` command specifications,
 and the first consumer bootstrap graph (in that consumer's repository).
 **Status:** Accepted in full; resulting changes applied the same day.
 **Resulting decisions:**
@@ -16,7 +16,7 @@ internal project, preferring simplicity, longevity, and consistency over clevern
 
 ## Executive Summary
 
-The intended layering — SpecScore as umbrella, ModelSpec for structure, GraphSpec for
+The intended layering — SpecsCore as umbrella, ModelSpec for structure, GraphSpec for
 connected domain semantics — is sound, and the bootstrap discipline (preserved
 rationale, explicit open questions, deliberate refusal to self-host early) was
 unusually good. However, at review time the ecosystem contained **three competing
@@ -67,7 +67,7 @@ resolved as decisions 0003–0005; the graph population was deferred to Phase 2.
   module prefixes duplicating ownership; an entity-only file-suffix exception that
   existed solely to dodge a legacy lint glob.
 - **A load-bearing citation to a nonexistent spec.** Six documents relied on a
-  "unified SpecScore cross-repo linking system" that was never specified; the closest
+  "unified SpecsCore cross-repo linking system" that was never specified; the closest
   prior art was the `source-references` code-annotation feature.
 - **Speculation in normative fields** (`targetOptions` including a reference to a
   nonexistent module) that any reference validator must reject.

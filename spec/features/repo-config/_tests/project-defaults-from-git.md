@@ -11,7 +11,7 @@ format: https://specscore.md/scenario-specification
 GIVEN a `specscore.yaml` containing only the schema-header comment
 AND the working-directory basename is `my-service`
 AND the git remote `origin` URL is `git@github.com:acme/my-service.git`
-WHEN SpecScore resolves project identity
+WHEN SpecsCore resolves project identity
 THEN the effective `project.title` MUST be `my-service`
 AND the effective `project.host` MUST be `github.com`
 AND the effective `project.org` MUST be `acme`

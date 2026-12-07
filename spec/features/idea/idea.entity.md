@@ -56,7 +56,7 @@ format: https://specscore.md/entity-specification
 
 ## Description
 
-The Idea entity is the typed shape of a SpecScore [Idea](README.md) —
+The Idea entity is the typed shape of a SpecsCore [Idea](README.md) —
 the pre-spec one-pager that answers "should we?" before a
 [Feature](../feature/feature.entity.md) answers "what?".
 
@@ -78,7 +78,7 @@ Co-located with the [idea Feature](README.md) alongside the existing
 | `status` | string | yes | Idea lifecycle stage. |
 | `archived` | boolean | no | Archival flag — the orthogonal archival axis (never a status). True when the Idea is filed out of active view; the Idea retains its real terminal status. |
 | `archive_note` | string | no | Optional free-form note tied to the archive action (not to a status). |
-| `owner` | string *(via [email](email.property.md))* | yes | An RFC 5322 email address used to identify the human or service owner of a SpecScore artifact. |
+| `owner` | string *(via [email](email.property.md))* | yes | An RFC 5322 email address used to identify the human or service owner of a SpecsCore artifact. |
 | `promotes_to` | array | no | Features authored from this Idea. Managed state — populated by tooling from each Feature's `**Source Ideas:**`. |
 <!-- end-managed -->
 

@@ -14,11 +14,11 @@ status: Specified
 
 ## Problem Statement
 
-How might we let each module's ideas live where contributors actually find them — without sacrificing SpecScore's predictable, tool-navigable path conventions?
+How might we let each module's ideas live where contributors actually find them — without sacrificing SpecsCore's predictable, tool-navigable path conventions?
 
 ## Context
 
-Raised while ideating on moving spec/ideas/ to the repo root. Two motivations: (1) discoverability — people browse file trees, not READMEs, so ideas hidden under spec/ get missed; (2) ideas are upstream of specs (the funnel into Features), so nesting them inside spec/ overstates their status. SpecScore repos can have multiple modules, each able to own its ideas, so the override must be module-scoped. Today the ideas path is a hardcoded literal: the idea feature's validation MUST rejects any location other than spec/ideas/<slug>.md, and the CLI, skills, and studio all assume spec/ideas/. A partial wiring (some readers honor the override, others don't) would be worse than a fixed convention. Overlaps the existing repo-config specs_dir_name/docs_dir_name overrides, which are repo-wide and name-only — this is finer-grained (per-module, per-kind, full path).
+Raised while ideating on moving spec/ideas/ to the repo root. Two motivations: (1) discoverability — people browse file trees, not READMEs, so ideas hidden under spec/ get missed; (2) ideas are upstream of specs (the funnel into Features), so nesting them inside spec/ overstates their status. SpecsCore repos can have multiple modules, each able to own its ideas, so the override must be module-scoped. Today the ideas path is a hardcoded literal: the idea feature's validation MUST rejects any location other than spec/ideas/<slug>.md, and the CLI, skills, and studio all assume spec/ideas/. A partial wiring (some readers honor the override, others don't) would be worse than a fixed convention. Overlaps the existing repo-config specs_dir_name/docs_dir_name overrides, which are repo-wide and name-only — this is finer-grained (per-module, per-kind, full path).
 
 ## Recommended Direction
 
@@ -29,7 +29,7 @@ Add a per-module path_overrides block to specscore.yaml whose first key is ideas
 - **Change the global default to `/ideas/`.** Rejected: breaks every existing repo, every studio URL, and every tool that assumes `spec/ideas/`, plus needs a fleet-wide migration — a large blast radius for what is largely a discoverability gain. Opt-in delivers the same value without the breakage.
 - **Discoverability-only: add a root pointer / index, move nothing.** Rejected: people browse file trees, not READMEs, so a pointer doesn't actually surface ideas; and it leaves the "ideas aren't specs yet" conceptual concern unaddressed.
 - **Extend the existing repo-wide `specs_dir_name` override.** Rejected: it is name-only (rename, can't relocate out of `spec/`), repo-wide (can't differ per module), and renames the *whole* spec tree, not just ideas.
-- **Single top-level `ideas_path` key.** Rejected: SpecScore repos can have multiple modules, each owning its ideas, so the override must live in the per-module config block, not a single repo-level key.
+- **Single top-level `ideas_path` key.** Rejected: SpecsCore repos can have multiple modules, each owning its ideas, so the override must live in the per-module config block, not a single repo-level key.
 
 ## MVP Scope
 
@@ -53,7 +53,7 @@ specscore.yaml accepts module.path_overrides.ideas_path (default spec/ideas); a 
 | Might-be-true | Features, plans, and decisions will eventually want the same per-kind override. | Defer; watch for demand before adding keys beyond `ideas_path`. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a path-overrides / path-resolution Feature (the `path_overrides` config schema plus the single resolver contract all tools call); a `specscore migrate ideas` CLI command Feature (lands in the `specscore-cli` repo).
 - **Existing Features affected:** `repo-config` (adds per-module `path_overrides`; revisits its "per-module overrides unsupported in v1" stance and the `specs_dir_name`/`docs_dir_name` overlap, including the `spec` vs `specs` default drift); `idea` (its location-validation MUST resolves through the resolver instead of the literal `spec/ideas/`); `source-references` / `studio-toolbar` (URL building must use resolved paths).

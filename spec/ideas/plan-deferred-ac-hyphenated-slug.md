@@ -14,7 +14,7 @@ status: Draft
 
 ## Problem Statement
 
-`specscore spec lint` (v0.1.0) truncates hyphenated AC slugs at the first hyphen when parsing entries in a Plan's `## Deferred AC Coverage` section. The same hyphenated slugs parse correctly in `**Verifies:**` lines. The defect prevents authors from using the documented Deferred-AC mechanism for the most common AC-slug shape — hyphenated lowercase — which is the conventional form throughout SpecScore.
+`specscore spec lint` (v0.1.0) truncates hyphenated AC slugs at the first hyphen when parsing entries in a Plan's `## Deferred AC Coverage` section. The same hyphenated slugs parse correctly in `**Verifies:**` lines. The defect prevents authors from using the documented Deferred-AC mechanism for the most common AC-slug shape — hyphenated lowercase — which is the conventional form throughout SpecsCore.
 
 **How might we** make `specscore spec lint` parse hyphenated AC slugs in `## Deferred AC Coverage` entries the same way it parses them in `**Verifies:**` lines, so the documented deferral mechanism works for the conventional slug shape?
 
@@ -68,7 +68,7 @@ After the fix, the original Deferred entry passes lint. Plans authored under the
 
 ### Schema change: forbid hyphens in AC slugs
 
-Constrain AC slugs to a single contiguous token (no hyphens). Sidesteps the parser bug by making the input always parseable under the narrow regex. Rejected because (a) every existing AC slug in the corpus uses hyphens, matching the directory-slug pattern used across SpecScore for Features, Ideas, and Decisions; (b) renaming AC slugs is the most expensive kind of churn the linter inflicts (every cross-reference in every Plan must be rewritten); (c) the fix would solve the parser symptom by punishing the convention rather than fixing the parser.
+Constrain AC slugs to a single contiguous token (no hyphens). Sidesteps the parser bug by making the input always parseable under the narrow regex. Rejected because (a) every existing AC slug in the corpus uses hyphens, matching the directory-slug pattern used across SpecsCore for Features, Ideas, and Decisions; (b) renaming AC slugs is the most expensive kind of churn the linter inflicts (every cross-reference in every Plan must be rewritten); (c) the fix would solve the parser symptom by punishing the convention rather than fixing the parser.
 
 ### Different separator in `Deferred AC Coverage` entries
 
@@ -99,7 +99,7 @@ That is the entire MVP. No new schema, no new lint rules, no new artifacts.
 - **No new `**Kind:** tracking` task type.** A larger schema change is not justified by a regex bug. Solving the conflation problem properly is a separate Idea if it ever becomes worth solving.
 - **No retroactive Plan normalization.** Existing Plans using the workaround stay as-is until their owners revise them. The fix does not break the workaround — coordination tasks with `**Verifies:**` entries continue to pass lint.
 - **No backport of the fix to older CLI releases.** Users on `0.1.0` upgrade to the patched version; we do not maintain a parallel release line.
-- **No SpecScore format-documentation overhaul.** A tiny clarification stating "AC slugs MAY contain hyphens" is optional and listed under Open Questions; it is not required for the CLI fix.
+- **No SpecsCore format-documentation overhaul.** A tiny clarification stating "AC slugs MAY contain hyphens" is optional and listed under Open Questions; it is not required for the CLI fix.
 
 ## Key Assumptions to Validate
 
@@ -110,7 +110,7 @@ That is the entire MVP. No new schema, no new lint rules, no new artifacts.
 | Should-be-true | The convention "AC slugs are hyphenated lowercase" is universal across the existing corpus. | Survey existing Feature READMEs in `specscore`, `specscore-studio-app`, and any consumer repo with `spec/features/`. If any AC slug uses a different convention, the regex character class needs to accommodate it. |
 | Might-be-true | The CLI fix unblocks Plan authors enough that the coordination-task workaround stops appearing in new Plans. | Track future Plans authored after the fix lands. If coordination tasks recur, the underlying need is broader than this Idea models, and the `**Kind:** tracking` Alternative deserves a fresh look. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features:** none — this is a pure CLI implementation fix.
 - **Existing Features touched:** none in the `specscore` spec repo. The fix lives entirely in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
@@ -120,7 +120,7 @@ That is the entire MVP. No new schema, no new lint rules, no new artifacts.
 
 ## Open Questions
 
-- Should the SpecScore format documentation explicitly state that AC slugs MAY contain hyphens (mirroring the directory-slug convention), closing the door on a future implementation re-introducing a similar narrowness? This is a small documentation patch in the `specscore` repo independent of the CLI fix.
+- Should the SpecsCore format documentation explicitly state that AC slugs MAY contain hyphens (mirroring the directory-slug convention), closing the door on a future implementation re-introducing a similar narrowness? This is a small documentation patch in the `specscore` repo independent of the CLI fix.
 - Are there other lint rules that share the same Deferred-section parser and would benefit from the same regex fix? Worth a sweep at fix time rather than a follow-up issue.
 
 ---

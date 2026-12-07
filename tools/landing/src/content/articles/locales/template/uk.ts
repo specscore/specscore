@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'Шаблон PRD у Markdown для програмування зі ШІ | SpecScore',
+  metaTitle: 'Шаблон PRD у Markdown для програмування зі ШІ | SpecsCore',
   metaDescription:
-    'Шаблон специфікації функції в Markdown для програмування зі ШІ. Шаблон PRD, який може прочитати Claude Code: ідентифікатори REQ SpecScore, критерії приймання, сценарії, плани, завдання і specscore spec lint у CI.',
+    'Шаблон специфікації функції в Markdown для програмування зі ШІ. Шаблон PRD, який може прочитати Claude Code: ідентифікатори REQ SpecsCore, критерії приймання, сценарії, плани, завдання і specscore spec lint у CI.',
   h1: 'Шаблон PRD у Markdown для програмування зі ШІ',
   updated: 'Оновлено: 5 листопада 2026',
   breadcrumb: 'Статті',
   hero: [
     'Документ вимог до продукту (PRD, product requirements document) — проза, яка називає проблему і межі до того, як роботу ділять на завдання. ',
     t('Специфікація функції', templateHref.feature),
-    ' — файл SpecScore для однієї можливості продукту, і цей файл каже, що можливість робить, навіщо вона існує і як вона поводиться. Markdown — текстовий формат цього файлу. ',
+    ' — файл SpecsCore для однієї можливості продукту, і цей файл каже, що можливість робить, навіщо вона існує і як вона поводиться. Markdown — текстовий формат цього файлу. ',
     t('Розробка за специфікаціями', templateHref.sdd),
     ' (SDD, spec-driven development) — практика написати специфікацію до коду і вважати специфікацію джерелом правди. У ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ' вимога (REQ) — іменоване правило всередині функції. ',
     t('Критерій приймання', templateHref.acceptance),
     ' (AC, acceptance criterion) — необов’язкова абстрактна умова, яка вказує на одне або кілька таких правил. Сценарій — конкретний приклад, записаний кроками Given, When і Then. ',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: 'Що це за шаблон специфікації функції',
   what: [
     [
-      'PRD часто є одним файлом прози, який читає людина. SpecScore тримає той самий стислий виклад файлами, які може перевірити лінтер. ',
+      'PRD часто є одним файлом прози, який читає людина. SpecsCore тримає той самий стислий виклад файлами, які може перевірити лінтер. ',
       t('Специфікація функції', templateHref.feature),
       ' називає функцію атомною одиницею специфікації продукту: каталог під ',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       ' у своєму ',
       t('довіднику CLI', templateHref.openSpecCli, 'them'),
-      '. Ця команда перевіряє структуру зміни і специфікації OpenSpec і завершується ненульовим кодом, коли перевірка не минає. Вона не перевіряє заголовок SpecScore ',
+      '. Ця команда перевіряє структуру зміни і специфікації OpenSpec і завершується ненульовим кодом, коли перевірка не минає. Вона не перевіряє заголовок SpecsCore ',
       { c: '### AC:' },
-      ' і не індекс SpecScore.',
+      ' і не індекс SpecsCore.',
     ],
     [
       'README ',
@@ -372,7 +372,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' описує агентний воркфлоу, чиї фази пишуть артефакти Markdown. Та головна сторінка документації не описує команду, яка лінтує README функції SpecScore у CI. Порівняння тих інструментів — ',
+      ' описує агентний воркфлоу, чиї фази пишуть артефакти Markdown. Та головна сторінка документації не описує команду, яка лінтує README функції SpecsCore у CI. Порівняння тих інструментів — ',
       t('інструменти розробки за специфікаціями', templateHref.tools),
       '.',
     ],
@@ -417,7 +417,7 @@ export const template: TemplateArticleCopy = {
       { c: 'pi.dev' },
       ' або ',
       { c: 'opencode' },
-      ', запуск усередині проєкту, яким керує SpecScore. ',
+      ', запуск усередині проєкту, яким керує SpecsCore. ',
       t('SpecStudio Skills', templateHref.specStudio),
       ' — керований воркфлоу (',
       { c: '/ideate' },
@@ -435,7 +435,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'Що таке шаблон PRD у Markdown?',
       a: [
-        'Це документ вимог до продукту, записаний файлами Markdown фіксованої форми. У SpecScore ця форма — README функції: заголовок, статус, стислий виклад, проблема, поведінка з правилами ',
+        'Це документ вимог до продукту, записаний файлами Markdown фіксованої форми. У SpecsCore ця форма — README функції: заголовок, статус, стислий виклад, проблема, поведінка з правилами ',
         { c: '#### REQ:' },
         ', критерії приймання і відкриті питання. Файл checkout на цій сторінці — один із тих, які прийняв ',
         { c: 'specscore spec lint' },
@@ -534,10 +534,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'Лінтувати специфікації в CI лінтером специфікацій',
     acceptanceArticle: 'Як писати критерії приймання, які перевірить ШІ-агент',
     earsArticle: 'Синтаксис вимог EARS з поясненням і прикладами',
-    cliSkills: 'CLI Skills — SpecScore CLI всередині Claude Code',
+    cliSkills: 'CLI Skills — SpecsCore CLI всередині Claude Code',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'Що перевіряє SpecScore',
+    validators: 'Що перевіряє SpecsCore',
     rehearse: 'Rehearse',
     openSpecCli: 'Довідник CLI OpenSpec — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

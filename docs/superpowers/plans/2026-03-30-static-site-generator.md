@@ -70,7 +70,7 @@ Write this to `tools/site-generator/package.json`.
     {
       "source": "spec/README.md",
       "slug": "index",
-      "title": "SpecScore",
+      "title": "SpecsCore",
       "nav": true,
       "navLabel": "Home",
       "navOrder": 0
@@ -569,7 +569,7 @@ Create `tools/site-generator/template.html`:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} - SpecScore</title>
+  <title>{{title}} - SpecsCore</title>
   <link rel="stylesheet" href="/assets/style.css">
   <script>
     (function() {
@@ -585,7 +585,7 @@ Create `tools/site-generator/template.html`:
 <body>
   <header>
     <div class="header-inner">
-      <a href="/" class="wordmark">SpecScore</a>
+      <a href="/" class="wordmark">SpecsCore</a>
       <nav>
         {{nav}}
         <a href="https://github.com/synchestra-io/specscore">GitHub</a>
@@ -862,7 +862,7 @@ describe('renderMarkdownToHtml', () => {
 });
 
 describe('injectIntoTemplate', () => {
-  const template = '<title>{{title}} - SpecScore</title>{{nav}}<main>{{content}}</main><a href="{{mdUrl}}">md</a>';
+  const template = '<title>{{title}} - SpecsCore</title>{{nav}}<main>{{content}}</main><a href="{{mdUrl}}">md</a>';
 
   const navItems = [
     { slug: 'index', navLabel: 'Home' },
@@ -877,7 +877,7 @@ describe('injectIntoTemplate', () => {
       navItems,
     });
 
-    assert.ok(result.includes('<title>Feature Specification - SpecScore</title>'));
+    assert.ok(result.includes('<title>Feature Specification - SpecsCore</title>'));
     assert.ok(result.includes('<h1>Feature</h1>'));
     assert.ok(result.includes('href="/feature-specification.md"'));
     assert.ok(result.includes('href="/"'));

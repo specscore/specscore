@@ -3,14 +3,14 @@ export const copy: DeliveryCopy = {
   title: 'Projekt ma specyfikację. Co ukończysz w tym tygodniu?',
   description: 'Zamień specyfikację w tygodniowe zobowiązanie: wybierz efekt dla użytkownika, zarezerwuj czas i oceń dowody przed kolejną decyzją.',
   promoTitle: 'Zdefiniuj sukces. Potem zrób na niego miejsce.',
-  promoBody: 'SpecScore określa, kiedy projekt jest gotowy. Tygodniowe zobowiązanie pomaga wybrać następny krok. Połącz je krótkim przeglądem wyników.',
+  promoBody: 'SpecsCore określa, kiedy projekt jest gotowy. Tygodniowe zobowiązanie pomaga wybrać następny krok. Połącz je krótkim przeglądem wyników.',
   readArticle: 'Wybierz następny efekt do ukończenia', explore: 'Poznaj CommittedMe (po angielsku)', breadcrumb: 'Artykuły',
   relatedTitle: 'Niech wynik da się sprawdzić', relatedLink: 'Pisanie sprawdzalnych kryteriów akceptacji',
   intro: 'Specyfikacja może być kompletna, a projekt nadal stać w miejscu. Wymagania są jasne, agent ma plan, lista zadań rośnie. Być może brakuje mniejszej decyzji: jaki użyteczny wynik ukończysz w tym tygodniu i z czego zrezygnujesz, by znaleźć na niego czas? Taki przegląd możesz przeprowadzić z kolegą, mentorem albo notesem.',
   sections: [
     { title: 'Wybierz efekt dla użytkownika, a nie stos zadań', paragraphs: [
       'Weź jedno kryterium akceptacji i zamień je w krótką demonstrację. Przy imporcie CSV „zaimplementować parser” opisuje pracę. „Użytkownik importuje poprawny plik, widzi rekordy i otrzymuje pomocny błąd dla niepoprawnego wiersza” opisuje sprawdzalny wynik. Zachowaj ścieżkę błędu: usunięcie jej dla dotrzymania terminu zmienia obietnicę.',
-      'SpecScore porządkuje wymagania i kryteria akceptacji w plikach czytelnych dla zespołu i agentów. W notatce tygodniowej odwołuj się do tych kryteriów. Specyfikacja nadal definiuje poprawne zachowanie, a notatka wybiera wykonalny fragment. Nie potrzebujesz jej drugiej kopii ani kolejnego systemu zarządzania projektem.'
+      'SpecsCore porządkuje wymagania i kryteria akceptacji w plikach czytelnych dla zespołu i agentów. W notatce tygodniowej odwołuj się do tych kryteriów. Specyfikacja nadal definiuje poprawne zachowanie, a notatka wybiera wykonalny fragment. Nie potrzebujesz jej drugiej kopii ani kolejnego systemu zarządzania projektem.'
     ] },
     { title: 'Planuj według rzeczywistego kalendarza', paragraphs: [
       'Zapisz faktycznie dostępne bloki skupionej pracy, uwzględniając przegląd i integrację. Dwa wieczory to nie pięć dni roboczych. Zostaw czas na test całego przebiegu i jeden nieoczekiwany problem. Jeśli wynik się nie mieści, jeszcze przed startem wybierz mniejszy, spójny przebieg.',
@@ -35,5 +35,5 @@ export const copy: DeliveryCopy = {
   ctaBody: 'Użyj tej notatki z kimś, kto zapyta o wynik i pomoże przeanalizować kolejny wybór. CommittedMe skupia się na mentoringu prowadzonym przez ludzi i odpowiedzialności za zobowiązania. Strona dla programistów i założycieli przedstawia to podejście. Specyfikację zostaw w repozytorium, a do rozmowy przynieś cel niewymagający ujawniania poufnej pracy.',
   mentorBody: "Uczysz już programowania na YouTube, TikToku, Instagramie lub blogu? Wyjaśnianie kompromisów i testów może ujawnić twoje własne założenia. Pytania innych pomagają dalej się uczyć, gdy oni robią postępy. Jeśli takie rozmowy cię interesują, przeczytaj o roli mentora.",
   mentorLink: "Przeczytaj o roli mentora (po angielsku)",
-  disclosure: 'CommittedMe jest kolejnym produktem naszego ekosystemu. Artykuł opisuje praktykę przeglądu i nie sugeruje integracji ze SpecScore.'
+  disclosure: 'CommittedMe jest kolejnym produktem naszego ekosystemu. Artykuł opisuje praktykę przeglądu i nie sugeruje integracji ze SpecsCore.'
 };

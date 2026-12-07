@@ -1,5 +1,5 @@
 ---
-// /ru/vs/openspec/ — SpecScore vs OpenSpec comparison (ru).
+// /ru/vs/openspec/ — SpecsCore vs OpenSpec comparison (ru).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterRu from '../../../../components/SiteFooterRu.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ru"
-  title="SpecScore vs OpenSpec: что такое OpenSpec"
-  description="Что такое OpenSpec? Сравнение SpecScore и OpenSpec на русском: формат, проверка спецификаций, жизненный цикл и агенты."
+  title="SpecsCore vs OpenSpec: что такое OpenSpec"
+  description="Что такое OpenSpec? Сравнение SpecsCore и OpenSpec на русском: формат, проверка спецификаций, жизненный цикл и агенты."
   canonical="https://specscore.md/ru/vs/openspec/"
 >
   <SiteHeader />
@@ -21,10 +21,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ru/vs/" class="xref">Сравнения</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec: что такое OpenSpec
+          SpecsCore vs OpenSpec: что такое OpenSpec
         </h1>
         <p class="hero__sub">
-          Оба инструмента хранят спецификации в Markdown рядом с вашим кодом — читаемые для ИИ-агентов. Они решают разные задачи: OpenSpec организует спецификации и генерирует команды для агентов. SpecScore проверяет структуру и ссылки спецификаций, контролирует жизненный цикл и обеспечивает трассируемость кода к требованиям.
+          Оба инструмента хранят спецификации в Markdown рядом с вашим кодом — читаемые для ИИ-агентов. Они решают разные задачи: OpenSpec организует спецификации и генерирует команды для агентов. SpecsCore проверяет структуру и ссылки спецификаций, контролирует жизненный цикл и обеспечивает трассируемость кода к требованиям.
         </p>
         <p class="hero__sub">Полный список аналогов OpenSpec — в отдельном обзоре: <a href="/ru/alternatives/openspec/" class="xref">Аналоги OpenSpec: 7 инструментов SDD в сравнении</a>.</p>
         <p class="hero__sub"><a href="/ru/articles/openspec/" class="xref">Что такое OpenSpec</a>: определение, папки изменений и отличие от формата, который проверяется в CI.</p>
@@ -78,12 +78,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">Сравнение возможностей.</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="Сравнение возможностей SpecScore и OpenSpec">
+          <table class="compare-table" aria-label="Сравнение возможностей SpecsCore и OpenSpec">
             <thead>
               <tr>
                 <th scope="col">Возможность</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -163,16 +163,16 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">В чём SpecScore идёт дальше.</h2>
+        <h2 id="further-title" class="section-title">В чём SpecsCore идёт дальше.</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">Проверка идёт глубже структуры файлов</h3>
             <p class="diff-card__desc">
-              Команда <code>validate</code> в OpenSpec проверяет структуру файлов — существует ли файл, есть ли нужные секции. SpecScore проверяет больше, в два слоя: <code>spec lint</code> детерминированно проверяет структуру и ссылки — обязательные секции, форму заголовков, перекрёстные ссылки и индексы, согласованность статусов, — а проверка ИИ (<code>/review</code>, <code>/score</code>) ловит то, что не под силу линтеру: неоднозначные критерии и расплывчатые формулировки.
+              Команда <code>validate</code> в OpenSpec проверяет структуру файлов — существует ли файл, есть ли нужные секции. SpecsCore проверяет больше, в два слоя: <code>spec lint</code> детерминированно проверяет структуру и ссылки — обязательные секции, форму заголовков, перекрёстные ссылки и индексы, согласованность статусов, — а проверка ИИ (<code>/review</code>, <code>/score</code>) ловит то, что не под силу линтеру: неоднозначные критерии и расплывчатые формулировки.
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore spec lint
@@ -188,35 +188,35 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           <div class="diff-card">
             <h3 class="diff-card__title">У каждого требования есть машиночитаемый ID</h3>
             <p class="diff-card__desc">
-              OpenSpec ссылается на требования по заголовку — это хрупко при переименованиях. SpecScore присваивает ID на основе slug (<code>REQ: slug-format</code>) и ID критериев приёмки, которые сохраняются при переименованиях, рефакторингах и передаче между агентами.
+              OpenSpec ссылается на требования по заголовку — это хрупко при переименованиях. SpecsCore присваивает ID на основе slug (<code>REQ: slug-format</code>) и ID критериев приёмки, которые сохраняются при переименованиях, рефакторингах и передаче между агентами.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Жизненный цикл контролируется, а не подразумевается</h3>
             <p class="diff-card__desc">
-              В OpenSpec жизненный цикл спецификации определяется расположением файла: <code>specs/</code> (текущие), <code>changes/</code> (предложенные), <code>archive/</code> (завершённые). В SpecScore жизненный цикл — это контролируемое поле статуса: Draft → Under Review → Approved → Implementing → Stable → Deprecated — валидируется линтером, переключается командой <code>specscore feature change-status</code> из git-хуков или CI.
+              В OpenSpec жизненный цикл спецификации определяется расположением файла: <code>specs/</code> (текущие), <code>changes/</code> (предложенные), <code>archive/</code> (завершённые). В SpecsCore жизненный цикл — это контролируемое поле статуса: Draft → Under Review → Approved → Implementing → Stable → Deprecated — валидируется линтером, переключается командой <code>specscore feature change-status</code> из git-хуков или CI.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Код прослеживается до спецификаций</h3>
             <p class="diff-card__desc">
-              OpenSpec не имеет механизма трассируемости. В SpecScore есть аннотации <code>specscore:</code> в комментариях кода и трейлеры <code>Verifies:</code> в коммитах. Запустите <code>specscore code refs</code> и получите детерминированный ответ на вопрос «какой код реализует это требование?»
+              OpenSpec не имеет механизма трассируемости. В SpecsCore есть аннотации <code>specscore:</code> в комментариях кода и трейлеры <code>Verifies:</code> в коммитах. Запустите <code>specscore code refs</code> и получите детерминированный ответ на вопрос «какой код реализует это требование?»
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Без зависимости от среды выполнения</h3>
             <p class="diff-card__desc">
-              OpenSpec требует Node.js 20.19+. SpecScore — это единый бинарный файл на Go: без среды выполнения, без <code>node_modules</code>. Работает в проектах на Go, Rust, Python, Java без добавления Node в инструментарий.
+              OpenSpec требует Node.js 20.19+. SpecsCore — это единый бинарный файл на Go: без среды выполнения, без <code>node_modules</code>. Работает в проектах на Go, Rust, Python, Java без добавления Node в инструментарий.
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">Компонуемая иерархия артефактов</h3>
             <p class="diff-card__desc">
-              Спецификации OpenSpec плоские, организованные по доменам. SpecScore имеет типизированную иерархию: идеи продвигаются в функции, функции содержат требования и критерии приёмки, планы ссылаются на критерии приёмки, задачи ссылаются на планы. Все связи доступны для машинной навигации через CLI.
+              Спецификации OpenSpec плоские, организованные по доменам. SpecsCore имеет типизированную иерархию: идеи продвигаются в функции, функции содержат требования и критерии приёмки, планы ссылаются на критерии приёмки, задачи ссылаются на планы. Все связи доступны для машинной навигации через CLI.
             </p>
           </div>
         </div>
@@ -239,7 +239,7 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">Используйте SpecScore, если...</h3>
+            <h3 class="when-card__title">Используйте SpecsCore, если...</h3>
             <ul class="when-card__list">
               <li>Вам нужен контроль качества спецификаций — линтер находит структурные пробелы до того, как агенты потратят на них токены.</li>
               <li>Вам нужна трассируемость кода к спецификациям — «какой код реализует это требование?» даёт детерминированный ответ.</li>
@@ -257,10 +257,10 @@ features/apply-discount/refunds:0 <span class="mark-fail">[error]</span> readme-
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">Они не взаимоисключающие.</h2>
         <p class="prose-p">
-          SpecScore может проверять файлы <code>spec.md</code> OpenSpec. Команды, начавшие с OpenSpec, могут добавить слой контроля качества SpecScore без миграции — проверяйте уже имеющиеся спецификации, добавляйте трассируемость, когда она понадобится, контролируйте жизненный цикл, когда команда вырастет.
+          SpecsCore может проверять файлы <code>spec.md</code> OpenSpec. Команды, начавшие с OpenSpec, могут добавить слой контроля качества SpecsCore без миграции — проверяйте уже имеющиеся спецификации, добавляйте трассируемость, когда она понадобится, контролируйте жизненный цикл, когда команда вырастет.
         </p>
         <p class="prose-p">
-          OpenSpec — отличная стартовая площадка. SpecScore — ограждающие рельсы.
+          OpenSpec — отличная стартовая площадка. SpecsCore — ограждающие рельсы.
         </p>
       </div>
     </section>

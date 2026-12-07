@@ -1,26 +1,19 @@
 ---
 // Korean variant of Hero.astro.
 // Structure / CSS classes match the English Hero exactly; only the prose changes.
-// Product names (SpecStudio, SpecScore, Claude Code, GitHub) stay English.
-import { Image } from 'astro:assets';
-import heroImage from '../assets/hero.webp';
+// Product names (SpecStudio, SpecsCore, Claude Code, GitHub) stay English.
 import HeroGitHubLink from './HeroGitHubLink.astro';
+import HeroInstallBar from './HeroInstallBar.astro';
+import HeroScoreStage from './HeroScoreStage.astro';
 import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero--home" aria-labelledby="hero-title">
   <div class="hero__inner">
     <div class="hero__copy">
       <h1 id="hero-title" class="hero__headline">
         명세 속 모든 모호함은<br />에이전트가 태우는 토큰입니다.
       </h1>
-      
-      
-      
-      <p class="hero__sub">
-        SpecScore는 명세를 위한 린트 가능한 오픈 파일 포맷으로, Markdown과 YAML(YAML Ain't Markup Language)로 작성되며 데이터에 대한 JSON(JavaScript Object Notation)과 같고, 에이전트가 질의와 편집을 위해 호출하는 명령줄 인터페이스(CLI)를 포함합니다. JSON에 대한 <code>jq</code>와 같습니다. 스펙 스코어(spec score)는 그 파일들에 대한 검사입니다. 필수 섹션, 참조 또는 라이프사이클 상태가 잘못되면 린터가 명세를 통과 또는 실패로 판정하며, 그 검사는 CI(continuous integration, 지속적 통합), 즉 변경마다 실행되는 자동 빌드에서 돌릴 수 있습니다. SDD(<a href="/ko/spec-driven-development/">spec-driven development, 명세 주도 개발</a>)는 코드를 쓰기 전에 그 명세를 작성하고 코드를 명세에 맞춰 확인하는 것을 뜻합니다. <a href="/what-is-specscore/">스펙 스코어의 의미</a>에서 이름을 설명하고, <a href="/ko/articles/lint-specs-in-ci/">CI에서 명세를 린트하는 방법</a>에서 빌드 안의 검사를 보여 줍니다.
-      </p>
-      <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.ko}</time></p>
       <p class="hero__stakes">
         그다음은 구현 중의 확인 질문. 그다음은 출시 후의 수정.
         그다음은 몇 번이고 다시 설명하는 맥락.
@@ -30,83 +23,16 @@ import { CONTENT_UPDATED, updatedSentence } from '../content/updated.ts';
         <a href="/ko/ai/" class="btn btn--primary">AI 에이전트용 스킬 받기</a>
         <a href="/ko/cli/" class="btn btn--secondary">CLI 설치하기</a>
       </div>
+      <HeroInstallBar copyLabel="복사" copiedLabel="복사됨" />
     </div>
 
-    <figure
-      class="hero__art"
-      aria-label="크림색 제도 용지 위의 SpecScore 명세: 두 개의 요구사항은 린트를 통과하고(녹색 체크), 하나는 실패합니다(빨간색 표시)."
-    >
-      <Image
-        src={heroImage}
-        widths={[700, 1050, 1400]}
-        sizes="(max-width: 860px) 88vw, 52vw"
-        alt=""
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
+    <HeroScoreStage ariaLabel="크림색 제도 용지 위의 SpecsCore 명세: 두 개의 요구사항은 린트를 통과하고(녹색 체크), 하나는 실패합니다(빨간색 표시)." />
+  </div>
+
+  <div class="hero__definition">
+    <p class="hero__sub">
+      SpecsCore는 명세를 위한 린트 가능한 오픈 파일 포맷으로, Markdown과 YAML(YAML Ain't Markup Language)로 작성되며 데이터에 대한 JSON(JavaScript Object Notation)과 같고, 에이전트가 질의와 편집을 위해 호출하는 명령줄 인터페이스(CLI)를 포함합니다. JSON에 대한 <code>jq</code>와 같습니다. 스펙 스코어(spec score)는 그 파일들에 대한 검사입니다. 필수 섹션, 참조 또는 라이프사이클 상태가 잘못되면 린터가 명세를 통과 또는 실패로 판정하며, 그 검사는 CI(continuous integration, 지속적 통합), 즉 변경마다 실행되는 자동 빌드에서 돌릴 수 있습니다. SDD(<a href="/ko/spec-driven-development/">spec-driven development, 명세 주도 개발</a>)는 코드를 쓰기 전에 그 명세를 작성하고 코드를 명세에 맞춰 확인하는 것을 뜻합니다. <a href="/what-is-specscore/">스펙 스코어의 의미</a>에서 이름을 설명하고, <a href="/ko/articles/lint-specs-in-ci/">CI에서 명세를 린트하는 방법</a>에서 빌드 안의 검사를 보여 줍니다.
+    </p>
+    <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence.ko}</time></p>
   </div>
 </section>
-
-<style>
-  .hero {
-    padding: var(--space-6) var(--space-3) var(--space-7);
-    background: var(--cream);
-    overflow: hidden;
-  }
-  .hero__inner {
-    max-width: var(--max-content);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 45fr 55fr;
-    gap: var(--space-6);
-    align-items: center;
-  }
-  .hero__copy {
-    animation: hero-copy-in 600ms cubic-bezier(0.22, 0.61, 0.36, 1) both 280ms;
-  }
-  .hero__headline {
-    font-size: var(--fs-hero);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.02em;
-    margin-bottom: var(--space-3);
-  }
-  .hero__sub {
-    font-size: 1.125rem;
-    color: var(--mid-ink);
-    margin-bottom: var(--space-4);
-    max-width: 42ch;
-    line-height: 1.5;
-  }
-  .hero__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .hero__art {
-    margin: 0;
-    animation: hero-art-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both 100ms;
-  }
-  .hero__art img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  @keyframes hero-copy-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0);   }
-  }
-  @keyframes hero-art-in {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0);    }
-  }
-
-  @media (max-width: 860px) {
-    .hero { padding: var(--space-5) var(--space-3) var(--space-6); }
-    .hero__inner { grid-template-columns: 1fr; gap: var(--space-4); }
-    .hero__art { order: 2; max-width: 520px; }
-    .hero__copy { order: 1; }
-  }
-</style>

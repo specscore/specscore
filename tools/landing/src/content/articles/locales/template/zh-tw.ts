@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: '給 AI 寫程式用的 Markdown PRD 範本 | SpecScore',
+  metaTitle: '給 AI 寫程式用的 Markdown PRD 範本 | SpecsCore',
   metaDescription:
-    '給 AI 寫程式用的 Markdown 功能規格範本。Claude Code 讀得懂的 Markdown PRD 範本：SpecScore 的 REQ 識別碼、驗收標準、情境、計畫、任務，以及 CI 裡的 specscore spec lint。',
+    '給 AI 寫程式用的 Markdown 功能規格範本。Claude Code 讀得懂的 Markdown PRD 範本：SpecsCore 的 REQ 識別碼、驗收標準、情境、計畫、任務，以及 CI 裡的 specscore spec lint。',
   h1: '給 AI 寫程式用的 Markdown PRD 範本',
   updated: '最近更新：2026年11月5日',
   breadcrumb: '文章',
   hero: [
     '產品需求文件（PRD，product requirements document）是一份散文，在工作拆成任務之前，先寫明問題與範圍。',
     t('功能規範', templateHref.feature),
-    '是 SpecScore 為一項產品能力準備的檔案：它做什麼、為什麼存在、行為如何。Markdown 是這份檔案的純文字格式。',
+    '是 SpecsCore 為一項產品能力準備的檔案：它做什麼、為什麼存在、行為如何。Markdown 是這份檔案的純文字格式。',
     t('規範驅動開發', templateHref.sdd),
     '（SDD，spec-driven development）是先寫規格、再寫程式，並把規格當作事實來源的做法。在 ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ' 裡，需求（REQ，requirement）是功能內部一條有名字的規則。',
     t('驗收標準', templateHref.acceptance),
     '（AC，acceptance criterion）是可選的抽象條件，指向其中一條或多條規則。情境是用 Given、When、Then 步驟寫成的具體例子。',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: '這份功能規格範本是什麼',
   what: [
     [
-      'PRD 常常是一個人閱讀的一份散文檔。SpecScore 把同一份簡述存成檢查器能夠檢查的檔案。',
+      'PRD 常常是一個人閱讀的一份散文檔。SpecsCore 把同一份簡述存成檢查器能夠檢查的檔案。',
       t('功能規範', templateHref.feature),
       '把功能稱為產品規範的原子單位：',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       '，寫在它的 ',
       t('CLI 參考', templateHref.openSpecCli, 'them'),
-      ' 裡。該命令檢查 OpenSpec 的變更和規格結構，驗證失敗時以非零結束。它不檢查 SpecScore 的 ',
+      ' 裡。該命令檢查 OpenSpec 的變更和規格結構，驗證失敗時以非零結束。它不檢查 SpecsCore 的 ',
       { c: '### AC:' },
-      ' 標題，也不檢查 SpecScore 的索引。',
+      ' 標題，也不檢查 SpecsCore 的索引。',
     ],
     [
       t('Task Master', templateHref.tmRepo, 'them'),
@@ -371,7 +371,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ' 描述一套代理工作流程，其階段寫下 Markdown 產物。那份文件首頁沒有描述一條在 CI 中檢查 SpecScore 功能 README 的命令。那些工具的比較是 ',
+      ' 描述一套代理工作流程，其階段寫下 Markdown 產物。那份文件首頁沒有描述一條在 CI 中檢查 SpecsCore 功能 README 的命令。那些工具的比較是 ',
       t('工具彙整', templateHref.tools),
       '。',
     ],
@@ -400,7 +400,7 @@ export const template: TemplateArticleCopy = {
       '。',
     ],
     [
-      '同一頁還記錄了在 SpecScore 管理的專案裡執行的 ',
+      '同一頁還記錄了在 SpecsCore 管理的專案裡執行的 ',
       { c: 'specscore agent setup <agent-name>' },
       '，用於 ',
       { c: 'claude' },
@@ -434,7 +434,7 @@ export const template: TemplateArticleCopy = {
     {
       q: '什麼是 Markdown 中的 PRD 範本？',
       a: [
-        '它是寫成固定形狀的 Markdown 檔案的產品需求文件。在 SpecScore 裡，這個形狀是一份功能 README：標題、狀態、摘要、問題、帶 ',
+        '它是寫成固定形狀的 Markdown 檔案的產品需求文件。在 SpecsCore 裡，這個形狀是一份功能 README：標題、狀態、摘要、問題、帶 ',
         { c: '#### REQ:' },
         ' 規則的行為、驗收標準，以及開放問題。本頁的 checkout 檔案就是 ',
         { c: 'specscore spec lint' },
@@ -533,10 +533,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: '在 CI 中用規格檢查器檢查規格',
     acceptanceArticle: '寫出 AI 代理驗得過的驗收標準',
     earsArticle: 'EARS 格式與需求記法：句式與範例',
-    cliSkills: 'CLI Skills — Claude Code 裡的 SpecScore CLI',
+    cliSkills: 'CLI Skills — Claude Code 裡的 SpecsCore CLI',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'SpecScore 驗證什麼',
+    validators: 'SpecsCore 驗證什麼',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec CLI 參考 — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

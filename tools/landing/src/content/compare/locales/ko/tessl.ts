@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Tessl 대안: SpecScore와 명세를 소스로.',
+  metaTitle: 'Tessl 대안: SpecsCore와 명세를 소스로.',
   metaDescription:
-    'SpecScore와 Tessl. Tessl은 에이전트 스킬 플랫폼이며, 타일과 2025년 에세이는 명세를 소스로 다룹니다. SpecScore는 CI에서 옮길 수 있는 형식을 검사합니다. 2026년 10월 30일에 확인.',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore와 Tessl. Tessl은 에이전트 스킬 플랫폼이며, 타일과 2025년 에세이는 명세를 소스로 다룹니다. SpecsCore는 CI에서 옮길 수 있는 형식을 검사합니다. 2026년 10월 30일에 확인.',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: '명세 기반 개발', href: '/ko/spec-driven-development/' },
     '(SDD)은 의도한 동작의 명세를 코드보다 먼저 쓰는 것입니다. ',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     '(Tessl AI Ltd)은 2026년 10월 30일 현재 에이전트 지원 플랫폼입니다. 코딩 에이전트가 불러오는 스킬, 규칙, 플러그인을 위한 레지스트리와 컨트롤 플레인입니다. 「명세를 소스로」는 Tessl의 ',
     { a: '2025년 6월 에세이', href: essay, kind: 'them' },
     '에 있는 더 강한 주장입니다. 오래 남는 산출물은 명세이고, 코드는 그로부터 나옵니다. ',
-    { a: 'SpecScore', href: '/ko/' },
+    { a: 'SpecsCore', href: '/ko/' },
     '는 그 명세를 위한 ',
     { a: '오픈 소스', href: repo, kind: 'us' },
     ' 파일 형식이며, ',
@@ -75,8 +75,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '「명세를 소스로」는 Tessl의 에세이입니다. 타일은 오늘의 플랫폼 위에 놓인 스킬 묶음입니다. SpecScore는 버전이 있는 린터를 갖춘 형식입니다.',
-  tableLabel: 'SpecScore와 Tessl 기능 비교',
+  tableNote: '「명세를 소스로」는 Tessl의 에세이입니다. 타일은 오늘의 플랫폼 위에 놓인 스킬 묶음입니다. SpecsCore는 버전이 있는 린터를 갖춘 형식입니다.',
+  tableLabel: 'SpecsCore와 Tessl 기능 비교',
   rows: [
     {
       cap: '주요 역할',
@@ -103,7 +103,7 @@ export const tessl: ComparePage = {
       cap: '명세 검사',
       them: ['그 타일의 프론트매터와 링크를 위한, 타일에 함께 제공되는 셸 스크립트'],
       us: [
-        '이 저장소의 CI에서 SpecScore 형식에 대한 ',
+        '이 저장소의 CI에서 SpecsCore 형식에 대한 ',
         { s: 'specscore spec lint' },
         '. ',
         { c: '/score' },
@@ -141,7 +141,7 @@ export const tessl: ComparePage = {
       body: [
         '타일의 셸 스크립트는 그 타일이 에이전트에게 쓰게 한 ',
         { c: '.spec.md' },
-        ' 파일을 검사합니다. SpecScore가 검사하는 것은 이 사이트에 문서화된 형식입니다. ',
+        ' 파일을 검사합니다. SpecsCore가 검사하는 것은 이 사이트에 문서화된 형식입니다. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         '는 고정된 ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -155,7 +155,7 @@ export const tessl: ComparePage = {
     {
       title: '어느 쪽이든 코드는 남는다. 에세이는 더 멀리 간다',
       body: [
-        '2025년 에세이는 코드를 명세에서 다시 생성해야 한다고 말합니다. 2026년 10월 30일에 읽은 페이지의 타일은, 승인된 명세를 기준으로 에이전트가 구현한다고 하며, 소스 트리를 바꾸는 컴파일러는 설명하지 않습니다. SpecScore는 코드를 가져가지 않습니다. 명세는 리뷰되는 계약이고, 코드는 여러분의 것으로 남습니다.',
+        '2025년 에세이는 코드를 명세에서 다시 생성해야 한다고 말합니다. 2026년 10월 30일에 읽은 페이지의 타일은, 승인된 명세를 기준으로 에이전트가 구현한다고 하며, 소스 트리를 바꾸는 컴파일러는 설명하지 않습니다. SpecsCore는 코드를 가져가지 않습니다. 명세는 리뷰되는 계약이고, 코드는 여러분의 것으로 남습니다.',
       ],
     },
     {
@@ -165,7 +165,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         '와 ',
         { c: '[@test]' },
-        '로 파일에 향하게 합니다. SpecScore는 요구사항을 ',
+        '로 파일에 향하게 합니다. SpecsCore는 요구사항을 ',
         { c: 'REQ: slug' },
         '로 이름 붙이므로, 파일이 옮겨진 뒤에도 계획, 작업, 커밋 트레일러가 그것을 인용할 수 있습니다.',
       ],
@@ -185,10 +185,10 @@ export const tessl: ComparePage = {
   bridgeTitle: '명세를 소스로, 그리고 검사할 수 있는 명세를.',
   bridge: [
     [
-      '낡은 PRD는 코드에 진다는 Tessl의 에세이는 맞습니다. 명세가 신뢰하는 대상으로 남는 방법이 형식 검사입니다. SpecScore는 명세에서 애플리케이션을 생성하지 않습니다. 구조, 링크, 상태가 잘못되었을 때 명세가 CI에서 실패하게 합니다.',
+      '낡은 PRD는 코드에 진다는 Tessl의 에세이는 맞습니다. 명세가 신뢰하는 대상으로 남는 방법이 형식 검사입니다. SpecsCore는 명세에서 애플리케이션을 생성하지 않습니다. 구조, 링크, 상태가 잘못되었을 때 명세가 CI에서 실패하게 합니다.',
     ],
     [
-      '플랫폼과 타일을 원하면 Tessl을. 풀 리퀘스트가 증명해야 하는 것이 git 안의 산출물이면 SpecScore를.',
+      '플랫폼과 타일을 원하면 Tessl을. 풀 리퀘스트가 증명해야 하는 것이 git 안의 산출물이면 SpecsCore를.',
     ],
   ],
   sources: [

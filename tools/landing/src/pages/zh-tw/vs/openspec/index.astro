@@ -1,5 +1,5 @@
 ---
-// /zh-tw/vs/openspec/ — SpecScore vs OpenSpec comparison (zh-TW).
+// /zh-tw/vs/openspec/ — SpecsCore vs OpenSpec comparison (zh-TW).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterZhTw from '../../../../components/SiteFooterZhTw.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="zh-TW"
-  title="SpecScore vs OpenSpec — 客觀對比"
-  description="SpecScore 與 OpenSpec 基於事實的逐項對比：規範格式、linting、生命週期、可追溯性、CLI 和 AI 代理支援。對兩者都保持客觀公正。"
+  title="SpecsCore vs OpenSpec — 客觀對比"
+  description="SpecsCore 與 OpenSpec 基於事實的逐項對比：規範格式、linting、生命週期、可追溯性、CLI 和 AI 代理支援。對兩者都保持客觀公正。"
   canonical="https://specscore.md/zh-tw/vs/openspec/"
 >
   <SiteHeader />
@@ -21,10 +21,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/zh-tw/vs/" class="xref">對比列表</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs OpenSpec
+          SpecsCore vs OpenSpec
         </h1>
         <p class="hero__sub">
-          兩者都將規範以 Markdown 形式放在程式碼旁邊，可供 AI 代理讀取。它們解決的問題不同：OpenSpec 組織規範並產生代理指令；SpecScore 對規範內容進行 linting、強制執行生命週期，並將程式碼追溯到需求。
+          兩者都將規範以 Markdown 形式放在程式碼旁邊，可供 AI 代理讀取。它們解決的問題不同：OpenSpec 組織規範並產生代理指令；SpecsCore 對規範內容進行 linting、強制執行生命週期，並將程式碼追溯到需求。
         </p>
         <p class="hero__sub"><a href="/articles/openspec/" class="xref">什麼是 OpenSpec？</a>說明變更資料夾、指令，以及與在 CI 中驗證的規格格式有何不同。</p>
       </div>
@@ -77,12 +77,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="table-title" class="section-title">功能對比</h2>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore 與 OpenSpec 功能對比">
+          <table class="compare-table" aria-label="SpecsCore 與 OpenSpec 功能對比">
             <thead>
               <tr>
                 <th scope="col">能力</th>
                 <th scope="col">OpenSpec</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -162,16 +162,16 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore 更進一步之處</h2>
+        <h2 id="further-title" class="section-title">SpecsCore 更進一步之處</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
             <h3 class="diff-card__title">校驗不止於檔案結構</h3>
             <p class="diff-card__desc">
-              OpenSpec 的 <code>validate</code> 檢查檔案結構 — 檔案是否存在、是否包含正確的章節。SpecScore 檢查得更多，分為兩層：<code>lint</code> 確定性地校驗內容關係 — 每個需求都有驗收標準、交叉引用可解析、狀態轉換合法 — 而 AI 審查器（<code>/review</code>、<code>/score</code>）則捕捉任何 linter 都無法發現的問題：含糊的驗收標準和模糊的動詞。
+              OpenSpec 的 <code>validate</code> 檢查檔案結構 — 檔案是否存在、是否包含正確的章節。SpecsCore 檢查得更多，分為兩層：<code>lint</code> 確定性地校驗內容關係 — 每個需求都有驗收標準、交叉引用可解析、狀態轉換合法 — 而 AI 審查器（<code>/review</code>、<code>/score</code>）則捕捉任何 linter 都無法發現的問題：含糊的驗收標準和模糊的動詞。
             </p>
             <div class="diff-card__example">
 <pre class="terminal"><span class="prompt">$</span> specscore lint checkout/apply-discount.md
@@ -183,35 +183,35 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">每個需求都有機器可讀的 ID</h3>
             <p class="diff-card__desc">
-              OpenSpec 透過標題引用需求 — 重新命名時容易出錯。SpecScore 分配基於 slug 的 ID（<code>REQ: slug-format</code>）和驗收標準 ID，在重新命名、重構和代理交接時保持穩定。
+              OpenSpec 透過標題引用需求 — 重新命名時容易出錯。SpecsCore 分配基於 slug 的 ID（<code>REQ: slug-format</code>）和驗收標準 ID，在重新命名、重構和代理交接時保持穩定。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">生命週期是強制的，而非隱含的</h3>
             <p class="diff-card__desc">
-              在 OpenSpec 中，規範的生命週期由檔案位置決定：<code>specs/</code>（當前）、<code>changes/</code>（提議中）、<code>archive/</code>（已完成）。在 SpecScore 中，生命週期是一個強制執行的狀態欄位 — Draft → Under Review → Approved → Implementing → Stable → Deprecated — 由 lint 驗證，透過 git 鉤子或 CI 中的 <code>specscore change-status</code> 進行狀態轉換。
+              在 OpenSpec 中，規範的生命週期由檔案位置決定：<code>specs/</code>（當前）、<code>changes/</code>（提議中）、<code>archive/</code>（已完成）。在 SpecsCore 中，生命週期是一個強制執行的狀態欄位 — Draft → Under Review → Approved → Implementing → Stable → Deprecated — 由 lint 驗證，透過 git 鉤子或 CI 中的 <code>specscore change-status</code> 進行狀態轉換。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">程式碼可追溯到規範</h3>
             <p class="diff-card__desc">
-              OpenSpec 沒有可追溯性機制。SpecScore 在程式碼註解中使用 <code>specscore:</code> 源註解和 <code>Verifies:</code> 提交尾註。執行 <code>specscore code refs</code> 即可確定性地回答「哪些程式碼實現了這個需求？」
+              OpenSpec 沒有可追溯性機制。SpecsCore 在程式碼註解中使用 <code>specscore:</code> 源註解和 <code>Verifies:</code> 提交尾註。執行 <code>specscore code refs</code> 即可確定性地回答「哪些程式碼實現了這個需求？」
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">無執行階段相依性</h3>
             <p class="diff-card__desc">
-              OpenSpec 需要 Node.js 20.19+。SpecScore 是單一 Go 二進位檔案 — 無執行階段相依性、無 <code>node_modules</code>。可直接用於 Go、Rust、Python、Java 專案，無需在工具鏈中引入 Node。
+              OpenSpec 需要 Node.js 20.19+。SpecsCore 是單一 Go 二進位檔案 — 無執行階段相依性、無 <code>node_modules</code>。可直接用於 Go、Rust、Python、Java 專案，無需在工具鏈中引入 Node。
             </p>
           </div>
 
           <div class="diff-card">
             <h3 class="diff-card__title">可組合的產物階層</h3>
             <p class="diff-card__desc">
-              OpenSpec 的規範按領域平鋪。SpecScore 具有具型別階層結構：Idea 晉升為 Feature，Feature 包含需求和驗收標準，Plan 引用驗收標準，Task 引用 Plan。所有關係均可透過 CLI 進行機器導覽。
+              OpenSpec 的規範按領域平鋪。SpecsCore 具有具型別階層結構：Idea 晉升為 Feature，Feature 包含需求和驗收標準，Plan 引用驗收標準，Task 引用 Plan。所有關係均可透過 CLI 進行機器導覽。
             </p>
           </div>
         </div>
@@ -234,7 +234,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">以下場景適合使用 SpecScore……</h3>
+            <h3 class="when-card__title">以下場景適合使用 SpecsCore……</h3>
             <ul class="when-card__list">
               <li>你需要規範品質保障 — lint 在代理浪費 token 之前就能捕捉歧義。</li>
               <li>你需要程式碼到規範的可追溯性 — 「哪些程式碼實現了這個需求？」能得到確定性答案。</li>
@@ -252,10 +252,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="section-inner section-inner--prose">
         <h2 id="bridge-title" class="section-title">兩者並不互斥</h2>
         <p class="prose-p">
-          SpecScore 可以對 OpenSpec 的 <code>spec.md</code> 檔案進行 lint。從 OpenSpec 起步的團隊可以在不遷移的情況下新增 SpecScore 的品質層 — 對現有規範進行 lint，在需要時新增可追溯性，在團隊擴大時強制執行生命週期。
+          SpecsCore 可以對 OpenSpec 的 <code>spec.md</code> 檔案進行 lint。從 OpenSpec 起步的團隊可以在不遷移的情況下新增 SpecsCore 的品質層 — 對現有規範進行 lint，在需要時新增可追溯性，在團隊擴大時強制執行生命週期。
         </p>
         <p class="prose-p">
-          OpenSpec 是一個優秀的入門通道。SpecScore 是品質護欄。
+          OpenSpec 是一個優秀的入門通道。SpecsCore 是品質護欄。
         </p>
       </div>
     </section>

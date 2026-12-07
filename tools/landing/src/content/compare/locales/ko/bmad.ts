@@ -12,10 +12,10 @@ const workflow = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/re
 export const bmadMethod: ComparePage = {
   slug: 'bmad-method',
   competitor: 'BMAD Method',
-  metaTitle: 'BMAD Method 대안: SpecScore와 BMAD.',
+  metaTitle: 'BMAD Method 대안: SpecsCore와 BMAD.',
   metaDescription:
-    'SpecScore와 BMAD Method(애자일 AI 주도 개발을 위한 돌파 방법). 에이전트의 애자일 작업 흐름과, CI에서 검사되는 명세 형식의 대비입니다. 2026년 10월 30일에 확인.',
-  h1: 'SpecScore vs BMAD Method',
+    'SpecsCore와 BMAD Method(애자일 AI 주도 개발을 위한 돌파 방법). 에이전트의 애자일 작업 흐름과, CI에서 검사되는 명세 형식의 대비입니다. 2026년 10월 30일에 확인.',
+  h1: 'SpecsCore vs BMAD Method',
   hero: [
     { a: 'BMAD Method', href: bmad, kind: 'them' },
     '(애자일 AI 주도 개발을 위한 돌파 방법)는 AI 에이전트로 애자일 전달을 진행하는 ',
@@ -23,14 +23,14 @@ export const bmadMethod: ComparePage = {
     ' 방식입니다. 일을 분명히 하고, 계획하고, 만들고, 검사하며, 결정을 글로 남깁니다. 제품 요구사항 문서(PRD)는 무엇을, 누구를 위해 만들지를 산문으로 설명한 것입니다. 이 방법의 워크플로 지도는 PRD를 만든 다음 아키텍처와 스토리를 만듭니다. ',
     { a: '명세 기반 개발', href: '/ko/spec-driven-development/' },
     '(SDD)은 둘이 함께 놓이는 더 넓은 생각입니다. 동작은 코드보다 먼저 지정됩니다. ',
-    { a: 'SpecScore', href: '/ko/' },
+    { a: 'SpecsCore', href: '/ko/' },
     '는 그 명세를 위한 ',
     { a: '오픈 소스', href: repo, kind: 'us' },
     ' 형식이며, ',
     { a: '명령줄 인터페이스', href: '/ko/cli/' },
     '(CLI)가 함께 있습니다. ',
     { a: '지속적 통합', href: '/ko/validators/' },
-    '(CI), 곧 제안된 변경마다 도는 자동 검사는, SpecScore 파일의 구조가 잘못되었을 때 실패할 수 있습니다.',
+    '(CI), 곧 제안된 변경마다 도는 자동 검사는, SpecsCore 파일의 구조가 잘못되었을 때 실패할 수 있습니다.',
   ],
   shared: [
     ['둘 다, 코드를 쓰는 동안 에이전트가 제품을 지어내게 두지 않습니다.'],
@@ -75,8 +75,8 @@ export const bmadMethod: ComparePage = {
       ],
     },
   ],
-  tableNote: 'BMAD는 과정입니다. SpecScore는 과정이 겨눌 수 있는 산출물 형식입니다. 표는 그 역할을 비교합니다.',
-  tableLabel: 'SpecScore와 BMAD Method 기능 비교',
+  tableNote: 'BMAD는 과정입니다. SpecsCore는 과정이 겨눌 수 있는 산출물 형식입니다. 표는 그 역할을 비교합니다.',
+  tableLabel: 'SpecsCore와 BMAD Method 기능 비교',
   rows: [
     {
       cap: '주요 역할',
@@ -101,7 +101,7 @@ export const bmadMethod: ComparePage = {
     },
     {
       cap: '요구사항 ID',
-      them: ['PRD와 에픽 파일 안의 스토리와 기능 요구사항. SpecScore의 REQ: slug가 아닙니다.'],
+      them: ['PRD와 에픽 파일 안의 스토리와 기능 요구사항. SpecsCore의 REQ: slug가 아닙니다.'],
       us: [{ s: 'REQ: slug' }, '와 인수 기준 ID'],
     },
     {
@@ -129,7 +129,7 @@ export const bmadMethod: ComparePage = {
       title: '검사는 명령이지, 방법 안의 한 단계가 아니다',
       terminal: true,
       body: [
-        'BMAD의 준비 결과는 그 워크플로 안의 판단입니다. SpecScore의 결과는 프로세스 종료 코드입니다. ',
+        'BMAD의 준비 결과는 그 워크플로 안의 판단입니다. SpecsCore의 결과는 프로세스 종료 코드입니다. ',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         '는 모든 풀 리퀘스트에서 ',
         { c: 'specscore spec lint' },
@@ -141,13 +141,13 @@ export const bmadMethod: ComparePage = {
     {
       title: '형식은 다른 방법을 지나서도 남는다',
       body: [
-        'BMAD의 문서는 그 워크플로가 모양을 만듭니다. BMAD 실행을 멈춰도 Markdown은 남지만, 방법 밖에서 모양을 강제하는 것은 없습니다. SpecScore 트리는 계약입니다. BMAD를 포함한 다른 워크플로가 그것을 써도 린터는 그대로 적용됩니다.',
+        'BMAD의 문서는 그 워크플로가 모양을 만듭니다. BMAD 실행을 멈춰도 Markdown은 남지만, 방법 밖에서 모양을 강제하는 것은 없습니다. SpecsCore 트리는 계약입니다. BMAD를 포함한 다른 워크플로가 그것을 써도 린터는 그대로 적용됩니다.',
       ],
     },
     {
       title: '스토리와 요구사항은 ID로 연결된 채 남는다',
       body: [
-        'BMAD 스토리는 맥락을 앞으로 옮겨, 에이전트가 제품을 다시 결정하지 않게 합니다. SpecScore는 그 연결을 기계적으로 만듭니다. 계획의 작업은 ',
+        'BMAD 스토리는 맥락을 앞으로 옮겨, 에이전트가 제품을 다시 결정하지 않게 합니다. SpecsCore는 그 연결을 기계적으로 만듭니다. 계획의 작업은 ',
         { c: 'REQ: slug' },
         '를 인용하고, ',
         { c: 'specscore:' },
@@ -171,10 +171,10 @@ export const bmadMethod: ComparePage = {
   bridgeTitle: '방법이 형식을 쓸 수 있다.',
   bridge: [
     [
-      'BMAD가 답하는 것은 「일을 어떻게 진행하는가」입니다. SpecScore가 답하는 것은 「계약인 파일은 무엇이며, CI는 그것이 온전한지 어떻게 아는가」입니다. 팀은 대화를 위해 BMAD의 PRD와 스토리를 남기고, 검사되어야 하는 요구사항을 위해 SpecScore 기능을 남길 수 있습니다.',
+      'BMAD가 답하는 것은 「일을 어떻게 진행하는가」입니다. SpecsCore가 답하는 것은 「계약인 파일은 무엇이며, CI는 그것이 온전한지 어떻게 아는가」입니다. 팀은 대화를 위해 BMAD의 PRD와 스토리를 남기고, 검사되어야 하는 요구사항을 위해 SpecsCore 기능을 남길 수 있습니다.',
     ],
     [
-      '한 바퀴에는 BMAD Method를. 풀 리퀘스트가 검사하는 산출물에는 SpecScore를.',
+      '한 바퀴에는 BMAD Method를. 풀 리퀘스트가 검사하는 산출물에는 SpecsCore를.',
     ],
   ],
   sources: [

@@ -12,10 +12,10 @@ const essay = 'https://tessl.io/blog/from-code-centric-to-spec-centric';
 export const tessl: ComparePage = {
   slug: 'tessl',
   competitor: 'Tessl',
-  metaTitle: 'Tessl の代替: SpecScore と、仕様をソースにする考え方。',
+  metaTitle: 'Tessl の代替: SpecsCore と、仕様をソースにする考え方。',
   metaDescription:
-    'SpecScore と Tessl。Tessl はエージェントスキルのプラットフォームで、タイルと 2025 年のエッセイは仕様をソースとして扱います。SpecScore は CI で持ち運べるフォーマットを検査します。2026年10月30日に確認。',
-  h1: 'SpecScore vs Tessl',
+    'SpecsCore と Tessl。Tessl はエージェントスキルのプラットフォームで、タイルと 2025 年のエッセイは仕様をソースとして扱います。SpecsCore は CI で持ち運べるフォーマットを検査します。2026年10月30日に確認。',
+  h1: 'SpecsCore vs Tessl',
   hero: [
     { a: '仕様駆動開発', href: '/ja/spec-driven-development/' },
     '（SDD）とは、意図した振る舞いの仕様を、コードより先に書くことです。',
@@ -23,7 +23,7 @@ export const tessl: ComparePage = {
     '（Tessl AI Ltd）は、2026年10月30日時点で、エージェント活用のプラットフォームです。コーディングエージェントが読み込むスキル、ルール、プラグインのためのレジストリとコントロールプレーンです。「仕様をソースとする」は、Tessl の ',
     { a: '2025年6月のエッセイ', href: essay, kind: 'them' },
     ' における、より強い主張です。長く残る成果物は仕様であり、コードはそこから導き出されます。',
-    { a: 'SpecScore', href: '/ja/' },
+    { a: 'SpecsCore', href: '/ja/' },
     ' はその仕様のための ',
     { a: 'オープンソース', href: repo, kind: 'us' },
     'のファイルフォーマットであり、',
@@ -75,8 +75,8 @@ export const tessl: ComparePage = {
       ],
     },
   ],
-  tableNote: '「仕様をソースとする」は Tessl のエッセイです。タイルは、今日のプラットフォームの上に載るスキルパックです。SpecScore は、版のあるリンターを持つフォーマットです。',
-  tableLabel: 'SpecScore と Tessl の機能比較',
+  tableNote: '「仕様をソースとする」は Tessl のエッセイです。タイルは、今日のプラットフォームの上に載るスキルパックです。SpecsCore は、版のあるリンターを持つフォーマットです。',
+  tableLabel: 'SpecsCore と Tessl の機能比較',
   rows: [
     {
       cap: '主な役割',
@@ -103,7 +103,7 @@ export const tessl: ComparePage = {
       cap: '仕様の検査',
       them: ['そのタイルのフロントマターとリンクのための、タイルに同梱されたシェルスクリプト'],
       us: [
-        'このリポジトリの CI で、SpecScore フォーマットに対する ',
+        'このリポジトリの CI で、SpecsCore フォーマットに対する ',
         { s: 'specscore spec lint' },
         '。',
         { c: '/score' },
@@ -141,7 +141,7 @@ export const tessl: ComparePage = {
       body: [
         'タイルのシェルスクリプトが検査するのは、そのタイルがエージェントに書かせた ',
         { c: '.spec.md' },
-        ' です。SpecScore が検査するのは、このサイトに文書化されたフォーマットです。',
+        ' です。SpecsCore が検査するのは、このサイトに文書化されたフォーマットです。',
         { a: 'dogfood.yml', href: dogfood, kind: 'us' },
         ' はピン留めした ',
         { a: 'specscore', href: 'https://github.com/specscore/specscore-cli', kind: 'us' },
@@ -155,7 +155,7 @@ export const tessl: ComparePage = {
     {
       title: 'どちらの場合もコードは手元に残る。エッセイはさらに先へ進む',
       body: [
-        '2025 年のエッセイは、コードを仕様から再生成すべきだ、と述べます。2026年10月30日に読んだページのタイルは、承認された仕様に対してエージェントが実装する、としており、ソースツリーを置き換えるコンパイラは説明していません。SpecScore がコードを取り上げることはありません。仕様はレビューされる契約であり、コードは手元に残ります。',
+        '2025 年のエッセイは、コードを仕様から再生成すべきだ、と述べます。2026年10月30日に読んだページのタイルは、承認された仕様に対してエージェントが実装する、としており、ソースツリーを置き換えるコンパイラは説明していません。SpecsCore がコードを取り上げることはありません。仕様はレビューされる契約であり、コードは手元に残ります。',
       ],
     },
     {
@@ -165,7 +165,7 @@ export const tessl: ComparePage = {
         { c: 'targets' },
         ' と ',
         { c: '[@test]' },
-        ' でファイルに向けます。SpecScore は要件を ',
+        ' でファイルに向けます。SpecsCore は要件を ',
         { c: 'REQ: slug' },
         ' と名付けるので、ファイルが動いたあとも、計画、タスク、コミットトレーラーがそれを引用できます。',
       ],
@@ -185,10 +185,10 @@ export const tessl: ComparePage = {
   bridgeTitle: '仕様をソースとし、検査できる仕様を。',
   bridge: [
     [
-      '古くなった PRD はコードに負ける、という Tessl のエッセイは正しいです。仕様が信頼する対象であり続ける方法が、フォーマットの検査です。SpecScore は仕様からアプリケーションを生成しません。構造、リンク、状態が誤っているときに、仕様を CI で失敗させます。',
+      '古くなった PRD はコードに負ける、という Tessl のエッセイは正しいです。仕様が信頼する対象であり続ける方法が、フォーマットの検査です。SpecsCore は仕様からアプリケーションを生成しません。構造、リンク、状態が誤っているときに、仕様を CI で失敗させます。',
     ],
     [
-      'プラットフォームとタイルが欲しいなら Tessl を。プルリクエストが証明しなければならないのが git の中の成果物なら SpecScore を。',
+      'プラットフォームとタイルが欲しいなら Tessl を。プルリクエストが証明しなければならないのが git の中の成果物なら SpecsCore を。',
     ],
   ],
   sources: [

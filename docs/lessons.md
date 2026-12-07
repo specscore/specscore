@@ -1,6 +1,6 @@
 # Lessons: durable process improvement
 
-A SpecScore Lesson records a process rule that should prevent a known class of failure. It is not an incident log and it is not a task. Start with the shortest truthful rule, record every later manifestation as an append-only occurrence, and make the rule binding only when a deterministic check proves it.
+A SpecsCore Lesson records a process rule that should prevent a known class of failure. It is not an incident log and it is not a task. Start with the shortest truthful rule, record every later manifestation as an append-only occurrence, and make the rule binding only when a deterministic check proves it.
 
 ## The two levels
 

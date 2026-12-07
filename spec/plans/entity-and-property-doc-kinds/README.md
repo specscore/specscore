@@ -1,17 +1,17 @@
 ---
 format: https://specscore.md/plan-specification
-status: approved
+status: Approved
 ---
 
 # Plan: Entity and Property Doc-Kinds
 
-**Status:** approved
+**Status:** Approved
 **Features:**
   - [entity](../../features/entity/README.md)
   - [property](../../features/property/README.md)
   - [document-types-registry](../../features/document-types-registry/README.md)
 **Source type:** feature
-**Source:** [entity](../../features/entity/README.md), [property](../../features/property/README.md), [document-types-registry](../../features/document-types-registry/README.md)
+**Source:** none
 **Author:** alexander.trakhimenok
 **Approver:** alexander.trakhimenok
 **Created:** 2026-05-18
@@ -21,7 +21,7 @@ status: approved
 
 The [entity-and-property-definitions](../../ideas/entity-and-property-definitions.md) Idea introduces two new Document-Kind Features (`entity`, `property`) and amends `document-types-registry` to allow comma-separated `Consumer Path` globs. The Feature READMEs are written and `Approved`. This plan delivers the rest of the MVP across two repositories:
 
-- **`specscore/specscore`** (this repo) — the worked-example smoke-test (one real `*.entity.md` plus one shared `*.property.md`), the SpecScore documentation surface that explains the new Doc-Kinds, and any blog/site copy. These artifacts dogfood the format and give the CLI implementer concrete fixtures.
+- **`specscore/specscore`** (this repo) — the worked-example smoke-test (one real `*.entity.md` plus one shared `*.property.md`), the SpecsCore documentation surface that explains the new Doc-Kinds, and any blog/site copy. These artifacts dogfood the format and give the CLI implementer concrete fixtures.
 - **`specscore/specscore-cli`** — the lint passes, the new `specscore entity`/`specscore property` subcommands, the managed-section renderers, and the `feature refs` extension. The CLI changes are gated by this plan but live in that repo; per [AGENTS.md](../../../AGENTS.md), no CLI code lives here.
 
 The smoke-test fixtures intentionally land before the CLI catches up: they will not auto-render their managed `## Properties` / `## Referenced by` sections until the CLI ships, but their hand-authored forms must equal what `specscore lint --fix` will eventually emit. The fixtures are the contract.
@@ -30,7 +30,7 @@ The smoke-test fixtures intentionally land before the CLI catches up: they will 
 
 - One real `*.entity.md` and one real `*.property.md` exist under `spec/features/**` in this repo, hand-authored to exactly match what `specscore lint --fix` will eventually produce. Reviewing them gives any implementer a target shape.
 - `specscore spec lint` (current `0.17.0` build, which does not yet know about entity/property) MUST remain `0 violations found` after the fixtures land. The fixtures do not regress the existing tree.
-- The smoke-test entity is referenced by at least one existing SpecScore Feature's narrative prose (not a structured `Consumes:`/`Produces:` field — that mechanism is a separate Idea) so a reader can see the entity in context.
+- The smoke-test entity is referenced by at least one existing SpecsCore Feature's narrative prose (not a structured `Consumes:`/`Produces:` field — that mechanism is a separate Idea) so a reader can see the entity in context.
 - A new `docs/for/spec-authors/entities-and-properties.md` (or similar role-guide entry) explains how to write entity and property files end-to-end. Site build (`pnpm build` in `tools/site-generator/`) succeeds and the new page renders.
 - A scenario file under `spec/features/entity/_tests/` and one under `spec/features/property/_tests/` exists for each non-trivial AC, scaffolded with `status: pending` per the [Rehearse heuristic](../../features/scenario/README.md), so the CLI implementer can drive their work from concrete examples.
 - The `specscore-cli` Issue (or set of Issues) tracking the CLI implementation is filed against `specscore/specscore-cli` with links back to the three Features and to this plan.

@@ -3,15 +3,15 @@ type: sidekick-seed
 captured_by: user
 status: queued
 ---
-# Ship an LSP for SpecScore
+# Ship an LSP for SpecsCore
 
 ## What it would do
 
-A Language Server Protocol implementation for SpecScore Markdown+YAML: hover-docs on keywords (`feature`, `requirement`, `acceptance-criteria`, `scenario`), autocomplete for frontmatter fields and reference IDs (R1, AC-2), inline diagnostics that match `specscore lint` output, go-to-definition for cross-references.
+A Language Server Protocol implementation for SpecsCore Markdown+YAML: hover-docs on keywords (`feature`, `requirement`, `acceptance-criteria`, `scenario`), autocomplete for frontmatter fields and reference IDs (R1, AC-2), inline diagnostics that match `specscore lint` output, go-to-definition for cross-references.
 
 ## Why it could be valuable
 
-- **Native authoring feel.** Devs trust LSP feedback for code; an LSP for SpecScore gives the same loop while writing a Feature/Requirement/AC.
+- **Native authoring feel.** Devs trust LSP feedback for code; an LSP for SpecsCore gives the same loop while writing a Feature/Requirement/AC.
 - **Errors at typing time.** Lint failures surface inline instead of after a CLI run — shorter iteration loop.
 - **Discoverability.** Hover-docs let newcomers learn the format without leaving the editor.
 - **Positioning.** Strengthens the "Lint your specs like you lint your code" message — editor experience parity with real linters.

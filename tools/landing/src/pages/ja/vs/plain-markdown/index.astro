@@ -1,5 +1,5 @@
 ---
-// /ja/vs/plain-markdown/ — SpecScore vs Plain Markdown / Notion / Jira (ja).
+// /ja/vs/plain-markdown/ — SpecsCore vs Plain Markdown / Notion / Jira (ja).
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import SiteHeader from '../../../../components/SiteHeader.astro';
 import SiteFooterJa from '../../../../components/SiteFooterJa.astro';
@@ -9,8 +9,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
 
 <BaseLayout
   lang="ja"
-  title="SpecScore vs Plain Markdown — 誠実な比較"
-  description="SpecScore とデフォルトの選択肢（場当たり的な Markdown、Notion、Jira チケット）の事実に基づいた比較。同じ Markdown に、エージェントが lint・クエリ・トレースできる構造を加えます。"
+  title="SpecsCore vs Plain Markdown — 誠実な比較"
+  description="SpecsCore とデフォルトの選択肢（場当たり的な Markdown、Notion、Jira チケット）の事実に基づいた比較。同じ Markdown に、エージェントが lint・クエリ・トレースできる構造を加えます。"
   canonical="https://specscore.md/ja/vs/plain-markdown/"
 >
   <SiteHeader />
@@ -21,12 +21,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       <div class="hero__inner">
         <p class="hero__breadcrumb"><a href="/ja/vs/" class="xref">比較一覧</a></p>
         <h1 id="hero-title" class="hero__headline">
-          SpecScore vs Plain Markdown
+          SpecsCore vs Plain Markdown
         </h1>
         <p class="hero__sub">
           ほとんどのチームはすでに「スペック」を持っています — docs フォルダの場当たり的な
           Markdown、Notion ページ、Jira チケットとして。無料で、すでにそこにあり、
-          機能します。SpecScore は <strong>同じ Markdown</strong> に、
+          機能します。SpecsCore は <strong>同じ Markdown</strong> に、
           AI エージェントが lint・クエリし、コードまでトレースできる構造を加えたものです。
         </p>
       </div>
@@ -40,7 +40,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <li>どちらも Markdown です — プレーンテキストで、人間が読め、diff に強い。</li>
           <li>スペックはリポジトリに配置でき、バージョン管理され、PR でレビューされます。</li>
           <li>独自フォーマットもロックインもありません — どんなエディタでも読めます。</li>
-          <li>あなたは散文を書き続け、SpecScore はそれを置き換えるのではなく、周囲に構造を加えます。</li>
+          <li>あなたは散文を書き続け、SpecsCore はそれを置き換えるのではなく、周囲に構造を加えます。</li>
         </ul>
       </div>
     </section>
@@ -74,8 +74,8 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <div class="credit-card">
           <h3 class="credit-card__title">どこでも使える可搬性</h3>
           <p class="credit-card__desc">
-            Plain Markdown はどこでも開け、どんなツールよりも長持ちします。SpecScore は
-            まさにこの性質の上に作られています — だからこそ SpecScore もデータベースではなく
+            Plain Markdown はどこでも開け、どんなツールよりも長持ちします。SpecsCore は
+            まさにこの性質の上に作られています — だからこそ SpecsCore もデータベースではなく
             Markdown なのです。
           </p>
         </div>
@@ -91,12 +91,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         </p>
 
         <div class="table-wrap">
-          <table class="compare-table" aria-label="SpecScore vs Plain Markdown 機能比較">
+          <table class="compare-table" aria-label="SpecsCore vs Plain Markdown 機能比較">
             <thead>
               <tr>
                 <th scope="col">機能</th>
                 <th scope="col">Plain Markdown / Notion</th>
-                <th scope="col">SpecScore</th>
+                <th scope="col">SpecsCore</th>
               </tr>
             </thead>
             <tbody>
@@ -161,10 +161,10 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
       </div>
     </section>
 
-    {/* ── Where SpecScore goes further ── */}
+    {/* ── Where SpecsCore goes further ── */}
     <section class="section" aria-labelledby="further-title">
       <div class="section-inner">
-        <h2 id="further-title" class="section-title">SpecScore がさらに進んでいる点。</h2>
+        <h2 id="further-title" class="section-title">SpecsCore がさらに進んでいる点。</h2>
 
         <div class="diff-grid">
           <div class="diff-card">
@@ -172,7 +172,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <p class="diff-card__desc">
               自由形式のスペックでは、すべてのエージェントとのやり取りが解釈から始まります —
               「ログインは動作すべき」は、正解ともっともらしい誤りの間のコイン投げです。
-              SpecScore の <code>lint</code> は、エージェントが行動する前に、曖昧な動詞と
+              SpecsCore の <code>lint</code> は、エージェントが行動する前に、曖昧な動詞と
               欠落した受け入れ基準を検出します。
             </p>
             <div class="diff-card__example">
@@ -195,7 +195,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           <div class="diff-card">
             <h3 class="diff-card__title">コードがスペックまでトレースできる</h3>
             <p class="diff-card__desc">
-              プレーンなドキュメントは、それを実装したコードへのリンクを持ちません。SpecScore は
+              プレーンなドキュメントは、それを実装したコードへのリンクを持ちません。SpecsCore は
               <code>specscore:</code> ソースアノテーションと <code>Verifies:</code>
               コミットトレーラーを加えます — <code>specscore code refs</code> が「この要件を
               実装しているコードはどれか？」に確定的に答えます。
@@ -215,7 +215,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
             <h3 class="diff-card__title">エージェントは再読の代わりにクエリする</h3>
             <p class="diff-card__desc">
               docs フォルダでは「進行中のものは何か？」を知るにはファイルを開く必要があります。
-              SpecScore では <code>specscore feature list</code> で済みます — スペックグラフが
+              SpecsCore では <code>specscore feature list</code> で済みます — スペックグラフが
               CLI から答えるため、エージェントはリポジトリの再読でコンテキストを浪費しません。
             </p>
           </div>
@@ -248,7 +248,7 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
           </div>
 
           <div class="when-card when-card--primary">
-            <h3 class="when-card__title">SpecScore を使うべきなのは…</h3>
+            <h3 class="when-card__title">SpecsCore を使うべきなのは…</h3>
             <ul class="when-card__list">
               <li>AI エージェントがスペックから構築する場合 — 曖昧さが誤ったコードになります。</li>
               <li>複数のエージェントや人が同じ要件に依存する場合。</li>
@@ -267,12 +267,12 @@ import MoreComparisons from '../../../../components/MoreComparisons.astro';
         <h2 id="bridge-title" class="section-title">すでに持っているスペックを成長させる。</h2>
         <p class="prose-p">
           バックログを変換したり、ツールを変えたりする必要はありません。次のフィーチャーを選び、
-          そのための SpecScore スペックを書いて、<code>specscore lint</code> を実行してください —
+          そのための SpecsCore スペックを書いて、<code>specscore lint</code> を実行してください —
           チケットが見落としたものを検出するか確かめましょう。実装するときに <code>specscore:</code>
           アノテーションを加えます。役に立った場合のみ、次のスプリントへ広げてください。
         </p>
         <p class="prose-p">
-          Plain Markdown は入り口です。SpecScore はその成長した先の姿です。
+          Plain Markdown は入り口です。SpecsCore はその成長した先の姿です。
         </p>
       </div>
     </section>

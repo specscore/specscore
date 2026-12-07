@@ -18,11 +18,11 @@ How might we capture the moment a team chose one option over others — in a lin
 
 ## Context
 
-SpecScore already has artifacts for what will be built (`feature`), how it will be built (`plan`), and whether it is worth building (`idea`). It has no artifact for **which of several paths was chosen and why**.
+SpecsCore already has artifacts for what will be built (`feature`), how it will be built (`plan`), and whether it is worth building (`idea`). It has no artifact for **which of several paths was chosen and why**.
 
 Ideation produces alternatives; some surface inside an Idea's `Alternatives Considered` section. But that section is *pre-choice* — "here's what we thought about." It disappears into an `archived/` directory once the Idea is Specified, and it never captures choices made outside ideation (mid-implementation trade-offs, vendor constraints, reversals of earlier decisions).
 
-The established convention for this problem is the Architecture Decision Record (ADR), popularized by Michael Nygard. ADRs are durable, immutable-once-accepted, and numbered for citation. This Idea adopts ADR discipline inside SpecScore conventions (markdown-body metadata, REQ blocks, AC blocks, adherence footer, companion index feature).
+The established convention for this problem is the Architecture Decision Record (ADR), popularized by Michael Nygard. ADRs are durable, immutable-once-accepted, and numbered for citation. This Idea adopts ADR discipline inside SpecsCore conventions (markdown-body metadata, REQ blocks, AC blocks, adherence footer, companion index feature).
 
 Two features are proposed together: `decision` (the Document Kind) and `decisions-index` (the Index Kind), following the same pairing pattern as `idea`/`ideas-index`, `plan`/`plans-index`, etc.
 
@@ -30,7 +30,7 @@ Two features are proposed together: `decision` (the Document Kind) and `decision
 
 Build a `decision` feature modeled structurally on `idea` but with ADR semantics:
 
-- **Location:** `spec/decisions/NNNN-<slug>.md` (active) or `spec/decisions/archived/NNNN-<slug>.md` (superseded). The `NNNN-` prefix is a zero-padded sequence number — this is a deliberate break from the slug-only convention used elsewhere in SpecScore, matching universal ADR practice and giving PRs/commits a short citation (`D-0007`).
+- **Location:** `spec/decisions/NNNN-<slug>.md` (active) or `spec/decisions/archived/NNNN-<slug>.md` (superseded). The `NNNN-` prefix is a zero-padded sequence number — this is a deliberate break from the slug-only convention used elsewhere in SpecsCore, matching universal ADR practice and giving PRs/commits a short citation (`D-0007`).
 - **Immutability:** once `Status: Accepted`, the body is frozen. Course changes are made by creating a new Decision with `**Supersedes:**` pointing at the old one. The old one's status becomes `Superseded` and it moves to `archived/`.
 - **Schema distinguishers from ADR-in-the-wild:**
   - `## Declined Alternatives` is a structured list (one entry per rejected option: name, one-line pitch, rejection reason) — not a prose paragraph. Future engineers asking "why didn't we just do Y?" find the answer already written.
@@ -42,11 +42,11 @@ Both features declare an adherence footer per the [Adherence Footer feature](../
 
 ## Alternatives Considered
 
-**Simpler three-section Decision with no lifecycle.** Context / Options / Choice, no status, no index, no supersede rules. Lost because it reduces a Decision to a plain doc, undermining SpecScore's core bet: lint-clean typed artifacts with traceability. Git history isn't a substitute for typed state.
+**Simpler three-section Decision with no lifecycle.** Context / Options / Choice, no status, no index, no supersede rules. Lost because it reduces a Decision to a plain doc, undermining SpecsCore's core bet: lint-clean typed artifacts with traceability. Git history isn't a substitute for typed state.
 
 **Extend `idea` to carry "finalized decision" state.** An Idea with `Status: Decided` would carry the final choice. Lost because Idea is pre-spec thinking, Archived once Specified. A decision made mid-implementation (no originating Idea) would have nowhere to live. Fails the four-trigger coverage we need.
 
-**Slug-only filenames, no number prefix.** Consistent with every other SpecScore Document Kind. Lost because ADRs universally use numbered files for citation (`D-0007`), and the citation value is highest exactly when you're reading old Decisions — which is what this feature is for.
+**Slug-only filenames, no number prefix.** Consistent with every other SpecsCore Document Kind. Lost because ADRs universally use numbered files for citation (`D-0007`), and the citation value is highest exactly when you're reading old Decisions — which is what this feature is for.
 
 ## MVP Scope
 
@@ -71,13 +71,13 @@ No REQ↔Decision linking in MVP. No automatic migration from existing `Alternat
 
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
-| Must-be-true | Teams will write Decisions at the point of choice, not retrofit them. Retrofit ADRs are vapid and would poison the artifact's reputation. | Ship `specscore decision new` with an interactive TUI matching `idea new`'s ergonomics. Measure: first-week usage on SpecScore itself (dogfood). If we don't reach for it during real decisions, no one else will. |
+| Must-be-true | Teams will write Decisions at the point of choice, not retrofit them. Retrofit ADRs are vapid and would poison the artifact's reputation. | Ship `specscore decision new` with an interactive TUI matching `idea new`'s ergonomics. Measure: first-week usage on SpecsCore itself (dogfood). If we don't reach for it during real decisions, no one else will. |
 | Must-be-true | Authors can tell the difference between a Decision and an Idea's `Alternatives Considered`. | Include a "When to write a Decision vs put alternatives in an Idea" subsection in the `decision` feature README, with two concrete examples. If first reviewers can't answer correctly after reading it, rewrite. |
-| Must-be-true | The `NNNN-slug.md` filename break from slug-only convention is acceptable to SpecScore maintainers. | Surface this as an explicit open question on this Idea before it promotes. Alternative: use slug-only and introduce a `**Number:**` header field. Cheaper either way, but the filename form is conventional in ADR and I'd recommend adopting it. |
-| Should-be-true | `Observed Consequences` will actually get updated post-hoc by at least some authors. | After SpecScore ships with ≥5 internal Decisions, check at the 6-month mark. If the section is empty across all of them, drop it in a minor revision — it's theater, not signal. |
+| Must-be-true | The `NNNN-slug.md` filename break from slug-only convention is acceptable to SpecsCore maintainers. | Surface this as an explicit open question on this Idea before it promotes. Alternative: use slug-only and introduce a `**Number:**` header field. Cheaper either way, but the filename form is conventional in ADR and I'd recommend adopting it. |
+| Should-be-true | `Observed Consequences` will actually get updated post-hoc by at least some authors. | After SpecsCore ships with ≥5 internal Decisions, check at the 6-month mark. If the section is empty across all of them, drop it in a minor revision — it's theater, not signal. |
 | Might-be-true | Decisions will naturally reference REQs and vice versa, making a formal REQ↔Decision linking feature worth building later. | Observe the pattern in the first 10 Decisions. If rationale sections repeatedly cite REQ anchors, build the forward link. If not, drop the idea. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `decision` (Document Kind), `decisions-index` (Index Kind).
 - **Existing Features affected:**

@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Unify SpecScore and Synchestra terminology around a single recursive task/plan model. Rename "development plan" to "plan," introduce the task concept into SpecScore, remove artificial nesting limits, and replace immutability-after-approval with mutable plans + snapshots.
+**Goal:** Unify SpecsCore and Synchestra terminology around a single recursive task/plan model. Rename "development plan" to "plan," introduce the task concept into SpecsCore, remove artificial nesting limits, and replace immutability-after-approval with mutable plans + snapshots.
 
 **Spec:** [Unified Plan/Task Model Design](../specs/2026-04-01-unified-plan-task-model-design.md)
 
-**Scope:** SpecScore repository only. Synchestra alignment is a separate follow-up.
+**Scope:** SpecsCore repository only. Synchestra alignment is a separate follow-up.
 
 ---
 
@@ -44,13 +44,13 @@
 - New: `spec/features/task/README.md`
 - New: `spec/features/task/_tests/README.md`
 
-This is the foundation — defines what a task **is** in SpecScore.
+This is the foundation — defines what a task **is** in SpecsCore.
 
 - [ ] **Step 1: Write `spec/features/task/README.md`**
 
-  Define the task feature following SpecScore conventions. Key sections:
+  Define the task feature following SpecsCore conventions. Key sections:
 
-  - **Summary:** A task is the atomic unit of work in SpecScore. It is a leaf node — actionable work that an agent or human picks up and completes.
+  - **Summary:** A task is the atomic unit of work in SpecsCore. It is a leaf node — actionable work that an agent or human picks up and completes.
   - **Problem:** No standard definition of executable work items in the spec methodology.
   - **Behavior:**
     - Task structure: directory with `README.md`, properties (status, dependencies, acceptance criteria, artifacts)
@@ -235,7 +235,7 @@ Tasks 3, 4, and 5 are parallel-eligible after Task 2 completes.
 
 ## Risks and Open Decisions
 
-- **Synchestra alignment:** This plan covers SpecScore only. Synchestra's task-status-board spec references SpecScore's development-plan feature via URL. Those references will break and need updating in a follow-up.
+- **Synchestra alignment:** This plan covers SpecsCore only. Synchestra's task-status-board spec references SpecsCore's development-plan feature via URL. Those references will break and need updating in a follow-up.
 - **Existing plans in spec/plans/:** If any concrete plans exist using the old step format, they need migration. Check for `spec/plans/` directories.
 - **Site build:** After renaming, the site generator must be re-run to verify no broken links. Include a build verification step.
 

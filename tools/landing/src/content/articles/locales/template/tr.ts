@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'Yapay zeka ile kodlama için Markdown’da PRD şablonu | SpecScore',
+  metaTitle: 'Yapay zeka ile kodlama için Markdown’da PRD şablonu | SpecsCore',
   metaDescription:
-    'Yapay zeka ile kodlama için Markdown’da özellik spesifikasyonu şablonu. Claude Code’un okuyabileceği bir PRD şablonu: SpecScore REQ kimlikleri, kabul kriterleri, senaryolar, planlar, görevler ve CI’da specscore spec lint.',
+    'Yapay zeka ile kodlama için Markdown’da özellik spesifikasyonu şablonu. Claude Code’un okuyabileceği bir PRD şablonu: SpecsCore REQ kimlikleri, kabul kriterleri, senaryolar, planlar, görevler ve CI’da specscore spec lint.',
   h1: 'Yapay zeka ile kodlama için Markdown’da PRD şablonu',
   updated: 'Son güncelleme: 5 Kasım 2026',
   breadcrumb: 'Makaleler',
   hero: [
     'Bir ürün gereksinimleri belgesi (PRD, product requirements document), iş görevlere bölünmeden önce sorunu ve kapsamı anlatan düzyazıdır. Bir ',
     t('özellik spesifikasyonu', templateHref.feature),
-    ', SpecScore’un ürünün bir yeteneği için tuttuğu dosyadır ve ne yaptığını, neden var olduğunu ve nasıl davrandığını anlatır. Markdown, bu dosyanın düz metin biçimidir. ',
+    ', SpecsCore’un ürünün bir yeteneği için tuttuğu dosyadır ve ne yaptığını, neden var olduğunu ve nasıl davrandığını anlatır. Markdown, bu dosyanın düz metin biçimidir. ',
     t('Spesifikasyon odaklı geliştirme', templateHref.sdd),
     ' (SDD, spec-driven development), spesifikasyonu koddan önce yazmak ve spesifikasyonu doğruluk kaynağı saymaktır. ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     ' içinde bir gereksinim (REQ), bir özelliğin içindeki adlandırılmış kuraldır. Bir ',
     t('kabul kriteri', templateHref.acceptance),
     ' (AC, acceptance criterion), bu kurallardan birine ya da birkaçına işaret eden isteğe bağlı soyut bir koşuldur. Bir senaryo, Given, When ve Then adımlarıyla yazılmış somut bir örnektir. Bir ',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: 'Bu özellik spesifikasyonu şablonu nedir',
   what: [
     [
-      'Bir PRD çoğu zaman bir kişinin okuduğu tek bir düzyazı dosyasıdır. SpecScore aynı özeti, bir linter’ın denetleyebildiği dosyalar olarak tutar. ',
+      'Bir PRD çoğu zaman bir kişinin okuduğu tek bir düzyazı dosyasıdır. SpecsCore aynı özeti, bir linter’ın denetleyebildiği dosyalar olarak tutar. ',
       t('Özellik spesifikasyonu', templateHref.feature),
       ', özelliği ürün spesifikasyonunun atomik birimi olarak adlandırır: ',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       ' komutunu ',
       t('CLI başvurusu', templateHref.openSpecCli, 'them'),
-      ' içinde belgeler. Bu komut OpenSpec’in değişiklik ve spesifikasyon yapısını denetler ve doğrulama başarısız olunca sıfırdan farklı çıkar. Bir SpecScore ',
+      ' içinde belgeler. Bu komut OpenSpec’in değişiklik ve spesifikasyon yapısını denetler ve doğrulama başarısız olunca sıfırdan farklı çıkar. Bir SpecsCore ',
       { c: '### AC:' },
-      ' başlığını ya da bir SpecScore indeksini denetlemez.',
+      ' başlığını ya da bir SpecsCore indeksini denetlemez.',
     ],
     [
       t('Task Master', templateHref.tmRepo, 'them'),
@@ -371,7 +371,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      ', aşamaları Markdown artefaktları yazan bir ajan iş akışını anlatır. O belge ana sayfası, bir SpecScore özellik README’sini CI’da lintleyen bir komut anlatmaz. Bu araçların karşılaştırması ',
+      ', aşamaları Markdown artefaktları yazan bir ajan iş akışını anlatır. O belge ana sayfası, bir SpecsCore özellik README’sini CI’da lintleyen bir komut anlatmaz. Bu araçların karşılaştırması ',
       t('spesifikasyon odaklı geliştirme araçları', templateHref.tools),
       ' sayfasıdır.',
     ],
@@ -416,7 +416,7 @@ export const template: TemplateArticleCopy = {
       { c: 'pi.dev' },
       ' ya da ',
       { c: 'opencode' },
-      ' için belgeler; komut SpecScore’un yönettiği bir projenin içinde çalıştırılır. ',
+      ' için belgeler; komut SpecsCore’un yönettiği bir projenin içinde çalıştırılır. ',
       t('SpecStudio Skills', templateHref.specStudio),
       ' yönlendirmeli iş akışıdır (',
       { c: '/ideate' },
@@ -434,7 +434,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'Markdown’da PRD şablonu nedir?',
       a: [
-        'Sabit bir biçimi olan Markdown dosyaları olarak yazılmış bir ürün gereksinimleri belgesidir. SpecScore’da bu biçim bir özellik README’sidir: başlık, durum, özet, sorun, ',
+        'Sabit bir biçimi olan Markdown dosyaları olarak yazılmış bir ürün gereksinimleri belgesidir. SpecsCore’da bu biçim bir özellik README’sidir: başlık, durum, özet, sorun, ',
         { c: '#### REQ:' },
         ' kurallarıyla davranış, kabul kriterleri ve açık sorular. Bu sayfadaki checkout dosyası, ',
         { c: 'specscore spec lint' },
@@ -532,10 +532,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'Spesifikasyonları CI’da bir spesifikasyon linter’ı ile lintlemek',
     acceptanceArticle: 'Bir yapay zeka ajanının doğrulayabileceği kabul kriterleri nasıl yazılır',
     earsArticle: 'EARS gereksinim sözdizimi örneklerle açıklandı',
-    cliSkills: 'CLI Skills — Claude Code içinde SpecScore CLI',
+    cliSkills: 'CLI Skills — Claude Code içinde SpecsCore CLI',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'SpecScore neyi doğrular',
+    validators: 'SpecsCore neyi doğrular',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec CLI başvurusu — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',

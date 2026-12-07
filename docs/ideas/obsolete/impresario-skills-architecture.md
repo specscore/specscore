@@ -6,7 +6,7 @@
 
 ## Decision
 
-**Impresario** is the lifecycle producer that drives projects from idea to ship. It provides both **skills** (structured workflows) and **personas** (specialist roles like Marketing VP, Troubleshooter, Security Auditor) that can be called upon at any stage. It consumes domain-specific skills from SpecScore and Synchestra to orchestrate the full development lifecycle.
+**Impresario** is the lifecycle producer that drives projects from idea to ship. It provides both **skills** (structured workflows) and **personas** (specialist roles like Marketing VP, Troubleshooter, Security Auditor) that can be called upon at any stage. It consumes domain-specific skills from SpecsCore and Synchestra to orchestrate the full development lifecycle.
 
 ## Name Origin
 
@@ -54,7 +54,7 @@ graph TD
 ```
 
 **Impresario** owns the "what happens next" — the lifecycle sequence.
-**SpecScore skills** own the "how to write/validate specs."
+**SpecsCore skills** own the "how to write/validate specs."
 **Synchestra Skills** own the "how to orchestrate agents and workflows."
 
 ### Personas
@@ -76,7 +76,7 @@ Personas differ from skills: a **skill** is a workflow (steps to follow), a **pe
 
 The impresario calls on domain skills at each lifecycle stage:
 
-| Lifecycle Stage | Impresario Command | SpecScore Skills Used | Synchestra Skills Used |
+| Lifecycle Stage | Impresario Command | SpecsCore Skills Used | Synchestra Skills Used |
 |---|---|---|---|
 | **Ideation** | `impresario:idea` | Ideation, problem framing | — |
 | **Specification** | `impresario:spec` | Spec authoring, linting, validation | — |
@@ -90,7 +90,7 @@ The impresario calls on domain skills at each lifecycle stage:
 
 ```
 impresario:idea         # ideation — refine a raw concept into a structured idea
-impresario:spec         # specification — author and validate SpecScore specs
+impresario:spec         # specification — author and validate SpecsCore specs
 impresario:plan         # planning — break specs into executable plans and tasks
 impresario:build        # implementation — execute tasks with agent coordination
 impresario:test         # verification — validate against acceptance criteria
@@ -101,8 +101,8 @@ impresario:ship         # launch — pre-launch checks, deployment, release
 This parallels existing namespace patterns in the ecosystem:
 
 ```
-specscore:lint          # SpecScore CLI — spec validation
-specscore:<ref>         # SpecScore source annotations
+specscore:lint          # SpecsCore CLI — spec validation
+specscore:<ref>         # SpecsCore source annotations
 impresario:<stage>      # Impresario — lifecycle commands
 ```
 
@@ -112,11 +112,11 @@ impresario:<stage>      # Impresario — lifecycle commands
 |---|---|---|
 | **Impresario** | The producer | Runs the show end-to-end; decides what happens when |
 | **Synchestra** | The orchestra | Coordinates the performers (agents) in concert |
-| **SpecScore** | The musical score | Defines what gets performed (specifications) |
-| **SpecScore skills** | The performers' technique | Spec quality, authoring, validation |
+| **SpecsCore** | The musical score | Defines what gets performed (specifications) |
+| **SpecsCore skills** | The performers' technique | Spec quality, authoring, validation |
 | **Rehearse** | The rehearsal | Tests the performance before opening night |
 
-The impresario reads the score (SpecScore), calls on the orchestra (Synchestra) and its performers' technique (SpecScore skills), runs rehearsals (Rehearse), and produces the show.
+The impresario reads the score (SpecsCore), calls on the orchestra (Synchestra) and its performers' technique (SpecsCore skills), runs rehearsals (Rehearse), and produces the show.
 
 ## Comparison to Competitors
 
@@ -125,8 +125,8 @@ The impresario reads the score (SpecScore), calls on the orchestra (Synchestra) 
 | **Scope** | Full lifecycle producer consuming domain skills | Development workflow skills | Engineering discipline skills |
 | **Architecture** | Three-layer (producer → domain skills → tools) | Flat (14 peer skills) | Flat (21 peer skills, 6 phases) |
 | **Metaphor** | "The producer runs the show" | "You get powers" | "Skills for agents" |
-| **Composability** | Impresario composes SpecScore + Synchestra skills | Skills are standalone | Skills are standalone |
-| **Spec integration** | Native — built on SpecScore | None | Ad-hoc markdown specs |
+| **Composability** | Impresario composes SpecsCore + Synchestra skills | Skills are standalone | Skills are standalone |
+| **Spec integration** | Native — built on SpecsCore | None | Ad-hoc markdown specs |
 
 The key differentiator: Impresario is a **composer of skills**, not just a collection. It orchestrates domain-specific skills from multiple sources into a coherent lifecycle.
 
@@ -135,7 +135,7 @@ The key differentiator: Impresario is a **composer of skills**, not just a colle
 From this architecture, we can integrate the best ideas from both competitors:
 
 **From Agent-Skills:**
-- Reference checklists (security, performance, accessibility) → become SpecScore Skills - Anti-rationalization tables → embedded in Impresario lifecycle commands
+- Reference checklists (security, performance, accessibility) → become SpecsCore Skills - Anti-rationalization tables → embedded in Impresario lifecycle commands
 - Agent personas (reviewer, auditor, tester) → available at `impresario:review`
 - `docs/ideas/` convention → already adopted
 
@@ -147,7 +147,7 @@ From this architecture, we can integrate the best ideas from both competitors:
 
 ## Alternatives Considered
 
-- **Maestria** — beautiful word ("mastery" in Romance languages) but naming SpecScore skills separately was unnecessary complexity
+- **Maestria** — beautiful word ("mastery" in Romance languages) but naming SpecsCore skills separately was unnecessary complexity
 - **Skillestra** — clear family tie to Synchestra but collision risk in conversation
 - **Impressario** (double-s) — "impress" pun, but: typo friction, spelling corrections, broken imports. The real word is already better.
 - **GrandMaestro** — overkill for a skills framework name
@@ -162,7 +162,7 @@ No dedicated domain needed at launch. Competitors (Superpowers, Agent-Skills) su
 
 ## Open Questions
 
-1. Should Impresario be a separate repo or live within SpecScore?
+1. Should Impresario be a separate repo or live within SpecsCore?
 2. Package name: `impresario`, `@synchestra/impresario`?
 3. Can third parties create Impresario-compatible skill sets? Plugin architecture?
 4. How does Impresario interact with existing Superpowers installation — replacement, wrapper, or coexistence?

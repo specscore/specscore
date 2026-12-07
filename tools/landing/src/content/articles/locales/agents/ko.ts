@@ -5,9 +5,9 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const agents: AgentsArticleCopy = {
-  metaTitle: 'Claude Code 명세 주도 개발과 Cursor 명세 | SpecScore',
+  metaTitle: 'Claude Code 명세 주도 개발과 Cursor 명세 | SpecsCore',
   metaDescription:
-    'Claude Code spec-driven development: Cursor specs를 SpecScore 기능에 두고, 에이전트 루프와 지속적 통합(CI)에서 specscore spec lint를 실행합니다.',
+    'Claude Code spec-driven development: Cursor specs를 SpecsCore 기능에 두고, 에이전트 루프와 지속적 통합(CI)에서 specscore spec lint를 실행합니다.',
   h1: 'Claude Code와 Cursor로 하는 명세 주도 개발',
   updated: '마지막 업데이트: 2026년 11월 6일',
   breadcrumb: '글',
@@ -22,7 +22,7 @@ export const agents: AgentsArticleCopy = {
     ' 파일로 있는 편집기입니다. ',
     t('명세 주도 개발', agentsHref.sdd),
     '(SDD, spec-driven development)은 코드보다 먼저 명세를 쓰고, 명세를 진실의 원천으로 다루는 방식입니다. 제품 요구사항 문서(PRD, product requirements document)는 일을 작업으로 나누기 전에 문제와 범위를 적는 산문입니다. ',
-    t('SpecScore', agentsHref.home),
+    t('SpecsCore', agentsHref.home),
     '에서 ',
     t('기능 명세', agentsHref.feature),
     '는 제품의 한 능력을 위한 파일이고, ',
@@ -80,7 +80,7 @@ export const agents: AgentsArticleCopy = {
       t('CLI README', agentsHref.cliReadme, 'us'),
       '는 ',
       { c: 'specscore agent setup' },
-      '이 각 에이전트의 지시 파일을 쓰고, 그 에이전트에 스킬 디렉터리가 있으면 SpecScore 스킬 번들을 그 안으로 복사한다고 말합니다. 명령은 ',
+      '이 각 에이전트의 지시 파일을 쓰고, 그 에이전트에 스킬 디렉터리가 있으면 SpecsCore 스킬 번들을 그 안으로 복사한다고 말합니다. 명령은 ',
       { c: '--force' },
       '를 넘기지 않는 한 기존 파일을 건너뜁니다. 계약은 ',
       t('agent-setup 기능', agentsHref.agentSetup, 'us'),
@@ -319,7 +319,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'specstudio:ideate' },
       '와 ',
       { c: 'specstudio:specify' },
-      '를 자세히 문서화합니다. 그 스킬들은 SpecScore 산출물을 씁니다. ',
+      '를 자세히 문서화합니다. 그 스킬들은 SpecsCore 산출물을 씁니다. ',
       { c: 'specscore spec lint' },
       '를 대체하지는 않습니다.',
     ],
@@ -362,7 +362,7 @@ export const agents: AgentsArticleCopy = {
       { c: 'openspec validate' },
       '를 자신의 ',
       t('CLI 참고', agentsHref.openSpecCli, 'them'),
-      '에 문서화합니다. 그 명령은 OpenSpec의 변경과 명세 구조를 검사합니다. SpecScore의 ',
+      '에 문서화합니다. 그 명령은 OpenSpec의 변경과 명세 구조를 검사합니다. SpecsCore의 ',
       { c: '### AC:' },
       ' 제목은 검사하지 않습니다.',
     ],
@@ -374,7 +374,7 @@ export const agents: AgentsArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', agentsHref.specKitDocs, 'them'),
-      '는 단계가 Markdown 산출물을 쓰는 에이전트 워크플로를 설명합니다. 그 문서 홈은 CI에서 SpecScore 기능 README를 린트하는 명령을 설명하지 않습니다.',
+      '는 단계가 Markdown 산출물을 쓰는 에이전트 워크플로를 설명합니다. 그 문서 홈은 CI에서 SpecsCore 기능 README를 린트하는 명령을 설명하지 않습니다.',
     ],
   ],
   faqTitle: '자주 묻는 질문',
@@ -382,7 +382,7 @@ export const agents: AgentsArticleCopy = {
     {
       q: 'Claude Code 명세 주도 개발이란 무엇입니까?',
       a: [
-        'Claude Code가 코드를 쓰기 전에 SpecScore 기능을 쓰고, 그다음 ',
+        'Claude Code가 코드를 쓰기 전에 SpecsCore 기능을 쓰고, 그다음 ',
         { c: 'CLAUDE.md' },
         '를 그 기능을 가리키는 지시 파일로 유지하는 것입니다. 기능은 요구사항(REQ)과 인수 기준(AC)을 담습니다. ',
         { c: 'specscore spec lint' },
@@ -515,7 +515,7 @@ export const indexCard = {
   href: '/articles/claude-code-specs/',
   title: 'Claude Code와 Cursor로 하는 명세 주도 개발',
   summary:
-    'Claude Code spec-driven development와 Cursor 명세. SpecScore 기능에 속하는 것, specscore agent setup이 쓰는 것, 그리고 specscore spec lint가 루프와 지속적 통합(CI)에서 어떻게 실행되는지.',
+    'Claude Code spec-driven development와 Cursor 명세. SpecsCore 기능에 속하는 것, specscore agent setup이 쓰는 것, 그리고 specscore spec lint가 루프와 지속적 통합(CI)에서 어떻게 실행되는지.',
 };
 
 export const relatedLabel = 'Claude Code와 Cursor로 하는 명세 주도 개발';

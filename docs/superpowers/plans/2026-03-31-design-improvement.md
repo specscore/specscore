@@ -44,7 +44,7 @@ Replace the full contents of `tools/site-generator/site-config.json` with:
     {
       "source": "spec/README.md",
       "slug": "index",
-      "title": "SpecScore",
+      "title": "SpecsCore",
       "nav": false,
       "navLabel": "Home",
       "navOrder": 0
@@ -276,7 +276,7 @@ describe('renderMarkdownToHtml', () => {
 
 describe('injectIntoTemplate', () => {
   const template =
-    '<title>{{title}} - SpecScore</title>' +
+    '<title>{{title}} - SpecsCore</title>' +
     '<aside>{{sidebar}}</aside>' +
     '{{eyebrow}}' +
     '<main>{{content}}</main>' +
@@ -307,7 +307,7 @@ describe('injectIntoTemplate', () => {
       eyebrow: 'Feature Specs',
     });
 
-    assert.ok(result.includes('<title>Feature Specification - SpecScore</title>'));
+    assert.ok(result.includes('<title>Feature Specification - SpecsCore</title>'));
     assert.ok(result.includes('<h1>Feature</h1>'));
   });
 
@@ -355,7 +355,7 @@ describe('injectIntoTemplate', () => {
 
   it('omits eyebrow div when eyebrow is empty', () => {
     const result = injectIntoTemplate(template, {
-      title: 'SpecScore',
+      title: 'SpecsCore',
       content: '',
       slug: 'index',
       sidebarGroups,
@@ -380,7 +380,7 @@ describe('injectIntoTemplate', () => {
 
   it('omits view-markdown link when showViewMarkdown is false', () => {
     const result = injectIntoTemplate(template, {
-      title: 'SpecScore',
+      title: 'SpecsCore',
       content: '',
       slug: 'index',
       sidebarGroups,
@@ -575,7 +575,7 @@ Replace the full contents of `tools/site-generator/template.html` with:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} - SpecScore</title>
+  <title>{{title}} - SpecsCore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -593,7 +593,7 @@ Replace the full contents of `tools/site-generator/template.html` with:
 </head>
 <body>
   <header class="site-header">
-    <a href="/" class="wordmark">SpecScore</a>
+    <a href="/" class="wordmark">SpecsCore</a>
     <div class="header-right">
       <a href="https://github.com/synchestra-io/specscore">GitHub</a>
       <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme">
@@ -664,7 +664,7 @@ Create `tools/site-generator/landing.html` with:
 ```html
 <div class="landing-hero">
   <h1>The specification framework for AI-driven development</h1>
-  <p class="landing-tagline">SpecScore defines how software specifications are structured, validated, and linked to the code they govern — so AI agents and humans work from the same source of truth.</p>
+  <p class="landing-tagline">SpecsCore defines how software specifications are structured, validated, and linked to the code they govern — so AI agents and humans work from the same source of truth.</p>
   <div class="landing-cta">
     <a href="/specifications" class="btn-primary">View Specifications</a>
     <a href="https://github.com/synchestra-io/specscore" class="btn-secondary">GitHub ↗</a>

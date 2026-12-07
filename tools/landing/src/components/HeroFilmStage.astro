@@ -1,0 +1,147 @@
+---
+// Precision drafting specimen frame for Hero variants with a localized product film
+// (English and Russian). Shows the 16:9 click-to-load FilmEmbed by default and lets
+// visitors toggle to the drafting score-sheet illustration without vertically
+// bloating the above-the-fold hero. Shared styles live in src/styles/global.css.
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.webp';
+import FilmEmbed from './FilmEmbed.astro';
+
+interface Props {
+  videoId: string;
+  poster: string;
+  duration: string;
+  lang: string;
+  title: string;
+  playLabel: string;
+  filmTabLabel: string;
+  scoreTabLabel: string;
+  illustrationLabel: string;
+  tablistLabel: string;
+}
+
+const {
+  videoId,
+  poster,
+  duration,
+  lang,
+  title,
+  playLabel,
+  filmTabLabel,
+  scoreTabLabel,
+  illustrationLabel,
+  tablistLabel,
+} = Astro.props;
+---
+
+<div class="hero__art">
+  <div class="hero__stage" data-hero-stage>
+    <div class="hero__stage-bar">
+      <span class="hero__stage-fig">FIG. 01</span>
+      <div class="hero__stage-tabs" role="tablist" aria-label={tablistLabel}>
+        <button
+          type="button"
+          role="tab"
+          id="hero-stage-tab-film"
+          aria-controls="hero-stage-panel-film"
+          aria-selected="true"
+          tabindex="0"
+          class="hero__stage-tab is-active"
+          data-stage-tab="film"
+        >
+          {filmTabLabel}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="hero-stage-tab-score"
+          aria-controls="hero-stage-panel-score"
+          aria-selected="false"
+          tabindex="-1"
+          class="hero__stage-tab"
+          data-stage-tab="score"
+        >
+          {scoreTabLabel}
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="hero-stage-panel-film"
+      role="tabpanel"
+      aria-labelledby="hero-stage-tab-film"
+      class="hero__stage-panel"
+      data-stage-panel="film"
+    >
+      <FilmEmbed
+        videoId={videoId}
+        poster={poster}
+        duration={duration}
+        lang={lang}
+        title={title}
+        playLabel={playLabel}
+        headingId="hero-film-caption"
+        eager
+      />
+      <div class="hero__stage-foot">
+        <p id="hero-film-caption" class="hero__film-caption">
+          <slot name="caption" />
+        </p>
+      </div>
+    </div>
+
+    <div
+      id="hero-stage-panel-score"
+      role="tabpanel"
+      aria-labelledby="hero-stage-tab-score"
+      class="hero__stage-panel"
+      data-stage-panel="score"
+      hidden
+    >
+      <div class="hero__stage-score-wrap">
+        <figure class="hero__illustration" aria-label={illustrationLabel}>
+          <Image
+            src={heroImage}
+            widths={[420, 700, 1050]}
+            sizes="(max-width: 960px) 84vw, 420px"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-stage]').forEach((stage) => {
+    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
+    const panels = Array.from(stage.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+    if (!tabs.length) return;
+
+    const activate = (target: string, shouldFocus: boolean) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.stageTab === target;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (active && shouldFocus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.stagePanel !== target;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activate(tab.dataset.stageTab || 'film', false));
+      tab.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+        ev.preventDefault();
+        const idx = tabs.indexOf(tab);
+        const next = tabs[(idx + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        activate(next.dataset.stageTab || 'film', true);
+      });
+    });
+  });
+</script>

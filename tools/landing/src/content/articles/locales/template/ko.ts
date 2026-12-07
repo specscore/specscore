@@ -6,19 +6,19 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 export const template: TemplateArticleCopy = {
-  metaTitle: 'AI 코딩을 위한 Markdown PRD 템플릿 | SpecScore',
+  metaTitle: 'AI 코딩을 위한 Markdown PRD 템플릿 | SpecsCore',
   metaDescription:
-    'AI 코딩을 위한 Markdown 기능 명세 템플릿. Claude Code가 읽을 수 있는 Markdown PRD 템플릿: SpecScore의 REQ 식별자, 인수 기준, 시나리오, 계획, 작업, CI의 specscore spec lint.',
+    'AI 코딩을 위한 Markdown 기능 명세 템플릿. Claude Code가 읽을 수 있는 Markdown PRD 템플릿: SpecsCore의 REQ 식별자, 인수 기준, 시나리오, 계획, 작업, CI의 specscore spec lint.',
   h1: 'AI 코딩을 위한 Markdown PRD 템플릿',
   updated: '마지막 업데이트: 2026년 11월 5일',
   breadcrumb: '글',
   hero: [
     '제품 요구사항 문서(PRD, product requirements document)는 일을 작업으로 나누기 전에 문제와 범위를 적는 산문입니다. ',
     t('기능 명세', templateHref.feature),
-    '는 제품의 한 능력에 대해 무엇을 하는지, 왜 있는지, 어떻게 행동하는지를 적은 SpecScore의 파일입니다. Markdown은 그 파일의 일반 텍스트 형식입니다. ',
+    '는 제품의 한 능력에 대해 무엇을 하는지, 왜 있는지, 어떻게 행동하는지를 적은 SpecsCore의 파일입니다. Markdown은 그 파일의 일반 텍스트 형식입니다. ',
     t('명세 주도 개발', templateHref.sdd),
     '(SDD, spec-driven development)은 코드보다 먼저 명세를 쓰고, 명세를 진실의 원천으로 다루는 방식입니다. ',
-    t('SpecScore', templateHref.home),
+    t('SpecsCore', templateHref.home),
     '에서 요구사항(REQ, requirement)은 기능 안에 있는 이름이 있는 규칙입니다. ',
     t('인수 기준', templateHref.acceptance),
     '(AC, acceptance criterion)은 그 규칙 하나 이상을 가리키는 선택적 추상 조건입니다. 시나리오는 Given, When, Then 단계로 쓴 구체적 예입니다. ',
@@ -42,7 +42,7 @@ export const template: TemplateArticleCopy = {
   whatTitle: '이 기능 명세 템플릿이란',
   what: [
     [
-      'PRD는 사람이 읽는 산문 파일 하나인 경우가 많습니다. SpecScore는 같은 개요를 린터가 검사할 수 있는 파일로 보관합니다. ',
+      'PRD는 사람이 읽는 산문 파일 하나인 경우가 많습니다. SpecsCore는 같은 개요를 린터가 검사할 수 있는 파일로 보관합니다. ',
       t('기능 명세', templateHref.feature),
       '는 기능을 제품 명세의 원자 단위라고 부릅니다. 기능은 ',
       { c: 'spec/features/' },
@@ -357,9 +357,9 @@ export const template: TemplateArticleCopy = {
       { c: 'openspec validate' },
       '를 자신의 ',
       t('CLI 참고', templateHref.openSpecCli, 'them'),
-      '에 문서화합니다. 그 명령은 OpenSpec의 변경과 명세 구조를 검사하고, 검증이 실패하면 0이 아닌 값으로 끝납니다. SpecScore의 ',
+      '에 문서화합니다. 그 명령은 OpenSpec의 변경과 명세 구조를 검사하고, 검증이 실패하면 0이 아닌 값으로 끝납니다. SpecsCore의 ',
       { c: '### AC:' },
-      ' 제목이나 SpecScore 인덱스는 검사하지 않습니다.',
+      ' 제목이나 SpecsCore 인덱스는 검사하지 않습니다.',
     ],
     [
       t('Task Master', templateHref.tmRepo, 'them'),
@@ -371,7 +371,7 @@ export const template: TemplateArticleCopy = {
     ],
     [
       t('GitHub Spec Kit', templateHref.specKitDocs, 'them'),
-      '는 단계가 Markdown 산출물을 쓰는 에이전트 워크플로를 설명합니다. 그 문서 홈은 CI에서 SpecScore 기능 README를 린트하는 명령을 설명하지 않습니다. 그 도구들의 비교가 ',
+      '는 단계가 Markdown 산출물을 쓰는 에이전트 워크플로를 설명합니다. 그 문서 홈은 CI에서 SpecsCore 기능 README를 린트하는 명령을 설명하지 않습니다. 그 도구들의 비교가 ',
       t('도구 정리', templateHref.tools),
       '입니다.',
     ],
@@ -400,7 +400,7 @@ export const template: TemplateArticleCopy = {
       '입니다.',
     ],
     [
-      '같은 페이지는 SpecScore가 관리하는 프로젝트 안에서 실행하는 ',
+      '같은 페이지는 SpecsCore가 관리하는 프로젝트 안에서 실행하는 ',
       { c: 'specscore agent setup <agent-name>' },
       '를 ',
       { c: 'claude' },
@@ -434,7 +434,7 @@ export const template: TemplateArticleCopy = {
     {
       q: 'Markdown PRD 템플릿이란 무엇입니까?',
       a: [
-        '고정된 형태를 가진 Markdown 파일로 쓴 제품 요구사항 문서입니다. SpecScore에서 그 형태는 기능 README입니다. 제목, 상태, 요약, 문제, ',
+        '고정된 형태를 가진 Markdown 파일로 쓴 제품 요구사항 문서입니다. SpecsCore에서 그 형태는 기능 README입니다. 제목, 상태, 요약, 문제, ',
         { c: '#### REQ:' },
         ' 규칙을 가진 행동, 인수 기준, 열린 질문입니다. 이 페이지의 checkout 파일은 ',
         { c: 'specscore spec lint' },
@@ -532,10 +532,10 @@ export const template: TemplateArticleCopy = {
     lintArticle: 'CI에서 명세 린터로 명세를 린트하기',
     acceptanceArticle: 'AI 에이전트가 검증할 수 있는 인수 기준을 쓰는 법',
     earsArticle: 'EARS 요구사항 구문을 예와 함께 설명',
-    cliSkills: 'CLI Skills — Claude Code 안의 SpecScore CLI',
+    cliSkills: 'CLI Skills — Claude Code 안의 SpecsCore CLI',
     specStudio: 'SpecStudio Skills',
     pluginRepo: 'specscore/ai-plugin-specscore',
-    validators: 'SpecScore가 검증하는 것',
+    validators: 'SpecsCore가 검증하는 것',
     rehearse: 'Rehearse',
     openSpecCli: 'OpenSpec CLI 참고 — openspec validate',
     openSpecRepo: 'Fission-AI/OpenSpec',
