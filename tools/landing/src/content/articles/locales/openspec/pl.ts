@@ -193,7 +193,9 @@ export const openSpec: OpenSpecArticleCopy = {
         [
           'Sformułowanie README o asystentach brzmi „30+ tools and growing” (ponad 30 narzędzi i lista rośnie). ',
           them('Strona obsługiwanych narzędzi', tools),
-          ', czytana tego samego dnia, jest macierzą. Są w niej Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline i Codex oraz wiersz Other / Universal. Umiejętności nowego projektu trafiają domyślnie do ',
+          ', czytana tego samego dnia, jest macierzą. Są w niej Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline i Codex oraz wiersz Other / Universal. Strona mówi, że nowe projekty domyślnie używają umiejętności na całą maszynę. Z ',
+          { c: '--scope project' },
+          ' instalator zapisuje wspólną kopię w ',
           { c: '.agents/skills/' },
           '. Wiersz Codex używa ',
           { c: '$openspec-apply-change' },

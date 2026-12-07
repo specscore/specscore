@@ -195,7 +195,9 @@ export const openSpec: OpenSpecArticleCopy = {
         [
           'Формулировка README про ассистентов — «30+ tools and growing» (30+ инструментов, и список растёт). ',
           them('Страница поддерживаемых инструментов', tools),
-          ', прочитанная в тот же день, — это матрица. В ней есть Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline и Codex, а также строка Other / Universal. Навыки нового проекта по умолчанию лежат в ',
+          ', прочитанная в тот же день, — это матрица. В ней есть Claude Code, Cursor, GitHub Copilot, Gemini CLI, Cline и Codex, а также строка Other / Universal. Там сказано, что новые проекты по умолчанию ставят навыки на всю машину. С флагом ',
+          { c: '--scope project' },
+          ' установщик пишет общую копию в ',
           { c: '.agents/skills/' },
           '. В строке Codex указано ',
           { c: '$openspec-apply-change' },
