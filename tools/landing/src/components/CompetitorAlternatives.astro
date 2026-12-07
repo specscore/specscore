@@ -5,7 +5,7 @@ import SiteFooter from './SiteFooter.astro';
 import SiteFooterRu from './SiteFooterRu.astro';
 import Inlines from './Inlines.astro';
 import { angles, alternativeSlugs, listedAlternatives, type AlternativeSlug } from '../content/alternatives.ts';
-import { bmadEnTitle, bmadEnDescription, bmadEnHero, bmadEnFaqs, bmadEnSourcesNote, bmadEnSources } from '../content/bmad-alternatives-en.ts';
+import { bmadEnTitle, bmadEnHeadline, bmadEnDescription, bmadEnUpdated, bmadEnUpdatedDate, bmadEnHero, bmadEnQuickLead, bmadEnQuick, bmadEnVs, bmadEnFaqs, bmadEnSourcesNote, bmadEnSources } from '../content/bmad-alternatives-en.ts';
 import { pageFor } from '../content/roundup/pages.ts';
 import { href, type ToolId } from '../content/roundup/facts.ts';
 import type { Block } from '../content/roundup/types.ts';
@@ -35,7 +35,7 @@ const description = !ru && slug === 'bmad-method'
     ? `Альтернативы ${target.name}: что это за инструмент и как ${examples} отличаются по формату, работе с агентами и проверкам.`
     : `What ${target.name} is and how ${examples} compare by spec format, agent workflow and validation.`;
 const headline = !ru && slug === 'bmad-method'
-  ? bmadEnTitle
+  ? bmadEnHeadline
   : ru
     ? `Аналоги ${target.name} в 2026: SpecsCore и другие`
     : `${target.name} alternatives in 2026`;
@@ -105,6 +105,22 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       <h1 id="hero-title" class="hero__headline">{headline}</h1>
       <p class="hero__sub">{!ru && slug === 'bmad-method' ? <Inlines parts={bmadEnHero} /> : angle.intro}</p>
     </div></section>
+
+    {!ru && slug === 'bmad-method' && <section class="section" aria-labelledby="quick-answer-title"><div class="section-inner section-inner--prose">
+      <h2 id="quick-answer-title" class="section-title">Quick answer</h2>
+      <p class="prose-p">{bmadEnQuickLead}</p>
+      <ol class="quick-list">
+        {bmadEnQuick.map((row) => <li><a href={`#${row.id}`} class="xref"><strong>{row.name}</strong></a>: pick it when {row.when}.</li>)}
+      </ol>
+      <p class="page-updated"><time datetime={bmadEnUpdatedDate}>{bmadEnUpdated}</time></p>
+    </div></section>}
+
+    {!ru && slug === 'bmad-method' && <section class="section" aria-labelledby="bmad-vs-title"><div class="section-inner section-inner--prose">
+      <h2 id="bmad-vs-title" class="section-title">BMAD vs these alternatives</h2>
+      <ul class="vs-list">
+        {bmadEnVs.map((row) => <li><strong>{row.title}.</strong> <Inlines parts={row.body} /></li>)}
+      </ul>
+    </div></section>}
 
     <section class="section"><div class="section-inner section-inner--prose">
       <h2 class="section-title">{ru ? `Зачем искать альтернативы ${target.name}` : `Why look for a ${target.name} alternative`}</h2>
@@ -196,5 +212,19 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
     height: 0.4rem;
     border-radius: 50%;
     background: var(--accent, currentColor);
+  }
+  .quick-list,
+  .vs-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--mid-ink);
+    line-height: 1.55;
+  }
+  .quick-list li,
+  .vs-list li {
+    margin-bottom: 0.55rem;
+  }
+  .quick-list + .page-updated {
+    margin-top: var(--space-3);
   }
 </style>
