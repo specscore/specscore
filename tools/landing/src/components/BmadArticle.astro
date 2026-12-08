@@ -65,7 +65,7 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
         <h2 id="faq-title" class="section-title">{page.faqTitle}</h2>
         {page.faqs.map((faq) => (
           <div class="faq-item">
-            <h2 class="faq-item__q">{faq.q}</h2>
+            <h3 class="faq-item__q">{faq.q}</h3>
             <div class="faq-item__a"><p><Inlines parts={localize(faq.a)} /></p></div>
           </div>
         ))}

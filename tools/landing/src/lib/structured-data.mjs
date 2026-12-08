@@ -47,6 +47,8 @@ function faqItems(html) {
     // The class must be on the opening tag. A leading non-FAQ h2 must not
     // swallow the first real question by stretching to the next </h2>.
     /<h2\b[^>]*\bfaq-item__q\b[^>]*>([\s\S]*?)<\/h2>\s*<div\b[^>]*\bfaq-item__a\b[^>]*>([\s\S]*?)<\/div>/gi,
+    // Article explainers nest each question under the FAQ section title.
+    /<h3\b[^>]*\bfaq-item__q\b[^>]*>([\s\S]*?)<\/h3>\s*<div\b[^>]*\bfaq-item__a\b[^>]*>([\s\S]*?)<\/div>/gi,
     /<summary\b[^>]*\bfaq-teaser__q\b[^>]*>([\s\S]*?)<\/summary>\s*<div\b[^>]*\bfaq-teaser__a\b[^>]*>([\s\S]*?)<\/div>/gi,
     /<p\b[^>]*\bsdd-faq__q\b[^>]*>([\s\S]*?)<\/p>\s*<p\b[^>]*\bsdd-faq__a\b[^>]*>([\s\S]*?)<\/p>/gi,
   ];

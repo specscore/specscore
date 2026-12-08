@@ -746,7 +746,7 @@ export const locale: ArticleLocale = {
         href: '/articles/bmad-method/',
         title: 'Что такое BMAD Method — агенты и SDD',
         summary:
-          'Что такое BMAD Method: BMAD — это гибкий метод разработки с ИИ-агентами. Роли, фазы, файлы и чем он отличается от формата SpecsCore, который проверяется в CI.',
+          'Что такое BMAD Method: BMAD — это гибкий метод разработки с ИИ-агентами. Роли, фазы, файлы и чем он отличается от формата SpecsCore, который проверяет спецификации в CI.',
       },
       {
         href: '/articles/openspec/',
