@@ -67,7 +67,7 @@ const mdHref = compareMdHref(locale, page.slug);
         <h1 id="hero-title" class="hero__headline">{page.h1}</h1>
         <p class="hero__sub"><Inlines parts={page.hero} /></p>
         {(locale === 'en' || locale === 'ru') && alternativeSlugs.includes(slug as AlternativeSlug) && <p class="hero__sub"><a href={localeHref(locale, `/alternatives/${slug}/`)} class="xref">{locale === 'ru' ? `Аналоги ${page.competitor} в 2026 году` : `${page.competitor} alternatives in 2026`}</a></p>}
-        {slug === 'bmad-method' && locale === 'ru' && <p class="hero__sub"><a href="/ru/articles/bmad-method/" class="xref">Что такое BMAD Method</a>: определение, агенты, файлы и отличие от формата, который проверяется в CI.</p>}
+        {slug === 'bmad-method' && locale === 'ru' && <p class="hero__sub"><a href="/ru/articles/bmad-method/" class="xref">Что такое BMAD Method</a>: определение, агенты, файлы и чем он отличается от формата, который проверяет спецификации в CI.</p>}
         <p class="page-updated"><time datetime={CONTENT_UPDATED}>{updatedSentence[locale]}</time></p>
       </div>
     </section>
