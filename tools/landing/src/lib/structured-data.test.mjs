@@ -250,6 +250,21 @@ describe('injectHtml', () => {
     assert.deepEqual(names, ['SpecsCore.md', 'Articles', 'How to write acceptance criteria AI agents can verify']);
   });
 
+  it('reads FAQ questions nested as h3 under the section title', () => {
+    const html = `<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://specscore.md/articles/bmad-method/"></head><body>
+<a href="/" class="wordmark">SpecsCore.md</a>
+<h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+<h3 class="faq-item__q">What does BMAD stand for?</h3>
+<div class="faq-item__a"><p>Breakthrough Method for Agile AI-Driven Development.</p></div>
+<h3 class="faq-item__q">Is the BMAD Method free?</h3>
+<div class="faq-item__a"><p>Yes. The code is under the MIT License.</p></div>
+</body></html>`;
+    const names = graph(html)['@graph'].find((node) => node['@type'] === 'FAQPage')
+      .mainEntity.map((item) => item.name);
+    assert.deepEqual(names, ['What does BMAD stand for?', 'Is the BMAD Method free?']);
+  });
+
   it('does not let a heading before the first question swallow it', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.md/faq/"></head><body>

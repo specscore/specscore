@@ -1,10 +1,13 @@
 import type { Block, BmadArticleCopy } from '../../types.ts';
 
-// Official BMAD sources, checked on 17 November 2026.
+// Official BMAD sources, checked on 8 December 2026.
 const repo = 'https://github.com/bmad-code-org/BMAD-METHOD';
 const license = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE';
 const changelog = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CHANGELOG.md';
 const tags = 'https://github.com/bmad-code-org/BMAD-METHOD/tags';
+const release = 'https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.2.1';
+const v6 = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/V6.12/README.md';
+const npm = 'https://www.npmjs.com/package/bmad-method';
 const docs = 'https://docs.bmad-method.org/';
 const agents = 'https://docs.bmad-method.org/reference/skills-and-agents/';
 // The docs-site URL /plan/choose-a-planning-path/ now redirects to /start/how-bmad-works/,
@@ -21,8 +24,8 @@ export const bmad: BmadArticleCopy = {
   metaDescription:
     'What is the BMAD Method (Breakthrough Method for Agile AI-Driven Development)? Its agents, workflow, documents, v6.12 and v7, and how it relates to spec-driven development.',
   h1: 'What is the BMAD Method? Agents, workflow and how it relates to spec-driven development',
-  updated: 'Last updated: 17 November 2026. BMAD facts checked against its repository and documentation on 17 November 2026.',
-  updatedDate: '2026-11-17',
+  updated: 'Last updated: 8 December 2026. BMAD release facts checked that day against the BMAD-METHOD README and changelog, GitHub release v7.2.1 (7 December 2026), and npm bmad-method 7.2.1 (published 7 December 2026).',
+  updatedDate: '2026-12-08',
   breadcrumb: 'Articles',
   hero: [
     'The BMAD Method is an ',
@@ -143,25 +146,40 @@ export const bmad: BmadArticleCopy = {
     },
     {
       id: 'versions',
-      title: 'BMAD v6.12 and v7: what is new',
+      title: 'BMAD v7 and the legacy v6.12 line',
       paragraphs: [
         [
-          'On 17 November 2026 the ',
+          'On 8 December 2026 the ',
           them('README', repo),
-          ' names v6.12 as the stable release, installed with ',
-          { c: 'npx bmad-method install' },
-          '. The latest ',
-          them('tag', tags),
-          ' is v6.12.4. According to the ',
-          them('changelog', changelog),
-          ', v6.12.0 shipped on 3 September 2026. In it, Build decides how much process a change needs after investigating it, and simple changes get a two-section spec.',
+          ' presents BMad Method v7 and recommends the interactive installer ',
+          { c: 'npx bmad-method' },
+          '. The npm package ',
+          them('bmad-method', npm),
+          ' lists 7.2.1 as latest, published 7 December 2026. The GitHub ',
+          them('release v7.2.1', release),
+          ' is the same date. That README points legacy v6.12 at ',
+          { c: 'npx bmad-method@6 install' },
+          ' and at the ',
+          them('V6.12 README', v6),
+          ' on a branch it describes as frozen aside from bug fixes. The npm package README also shows pinning that line with ',
+          { c: 'npx bmad-method@6.12.4 install' },
+          '; npm published 6.12.4 on 14 October 2026.',
         ],
         [
-          'The README calls v7 a preview alpha on the main branch and warns of breaking changes between updates. In v7, BMad installs as modules with ',
+          'The ',
+          them('changelog', changelog),
+          ' still records v6.12.0 on 3 September 2026. In that release, Build decides how much process a change needs after investigating it, and simple changes get a two-section spec. The same changelog’s v7.0.0 entry, dated 29 November 2026, calls the replacement of the legacy v6 npm installer by the v7 Skills CLI wrapper a breaking change.',
+        ],
+        [
+          'In v7, BMad installs as modules. The README’s recommended command, ',
+          { c: 'npx bmad-method' },
+          ', always includes Core Tools. The same page documents whole-module installs with ',
           { c: 'npx skills add' },
-          ': core tools and the BMad Method, plus the optional Toolsmith and Founder modules. The ',
+          ' for core tools and the BMad Method, plus optional modules that include Toolsmith and Founder. The ',
           { c: 'bmad' },
-          ' skill runs setup, status and help. The changelog’s Unreleased section adds Toolsmith for building and evaluating skills, writes every document into the active initiative’s folder, and rebuilds advanced elicitation.',
+          ' skill runs setup, status and help. The v7.0.0 changelog entry adds Toolsmith for building and evaluating skills, rebuilds advanced elicitation, and says every planning, UX and architecture document flows through ',
+          { c: 'bmad-facilitate' },
+          '.',
         ],
       ],
     },
@@ -215,7 +233,7 @@ export const bmad: BmadArticleCopy = {
     { q: 'What is the difference between BMAD and spec-driven development?', a: ['SDD is the practice: specify behavior before code. BMAD is one method for doing it with AI agents. A spec format such as SpecsCore is the artifact the specification is written in, which CI can check. See ', page('SpecsCore vs the BMAD Method', '/vs/bmad-method/'), '.'] },
   ],
   sourcesTitle: 'Sources',
-  sourcesNote: 'BMAD facts checked on 17 November 2026.',
+  sourcesNote: 'BMAD facts checked on 8 December 2026 against the README, the changelog, GitHub release v7.2.1 (7 December 2026) and npm bmad-method 7.2.1 (published 7 December 2026).',
   sources: [
     { href: repo, label: 'BMAD-METHOD repository and README' },
     { href: docs, label: 'BMad documentation: Build Software with BMad' },
@@ -223,7 +241,10 @@ export const bmad: BmadArticleCopy = {
     { href: planning, label: 'BMad documentation source: Choose a Planning Path' },
     { href: build, label: 'BMad documentation: Build a Change' },
     { href: changelog, label: 'BMAD-METHOD changelog' },
+    { href: release, label: 'BMAD-METHOD release v7.2.1 (7 December 2026)' },
     { href: tags, label: 'BMAD-METHOD tags' },
+    { href: npm, label: 'npm: bmad-method (7.2.1, published 7 December 2026)' },
+    { href: v6, label: 'BMAD-METHOD v6.12 README (legacy branch)' },
     { href: license, label: 'BMAD-METHOD licence (MIT)' },
     { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
     { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },

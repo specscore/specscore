@@ -63,6 +63,39 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(ru, /https:\/\/github.com\/specscore\/specscore-cli\/blob\/main\/LICENSE'/);
   });
 
+  it('says SpecsCore checks specifications in CI, and includes the directed agent session', () => {
+    const index = read(join(landingSrc, 'content/articles/locales/ru.ts'));
+    const compare = read(join(landingSrc, 'components/CompareArticle.astro'));
+    assert.match(ru, /SpecsCore, который проверяет спецификации в CI/);
+    assert.doesNotMatch(ru, /который проверяется в CI/);
+    assert.match(index, /формата SpecsCore, который проверяет спецификации в CI/);
+    assert.match(compare, /отличие от SpecsCore, который проверяет спецификации в CI/);
+    assert.match(ru, /явно запущенный им скрипт или сессия агента/);
+  });
+
+  it('dates the English explainer to the 8 December 2026 v7 release check', () => {
+    assert.match(en, /updatedDate: '2026-12-08'/);
+    assert.match(en, /npx bmad-method'/);
+    assert.match(en, /7\.2\.1/);
+    assert.match(en, /published 7 December 2026/);
+    assert.match(en, /npx bmad-method@6 install/);
+    assert.match(en, /v6\.12\.0/);
+    assert.match(en, /3 September 2026/);
+    assert.match(en, /two-section spec/);
+    assert.match(en, /npx skills add/);
+    assert.match(en, /Toolsmith/);
+    assert.match(en, /advanced elicitation/);
+    assert.doesNotMatch(en, /preview alpha/);
+    assert.doesNotMatch(en, /names v6\.12 as the stable release/);
+  });
+
+  it('nests FAQ questions under the section heading on both languages', () => {
+    const component = read(join(landingSrc, 'components/BmadArticle.astro'));
+    assert.match(component, /<h2 id="faq-title"/);
+    assert.match(component, /<h3 class="faq-item__q">/);
+    assert.doesNotMatch(component, /<h2 class="faq-item__q">/);
+  });
+
   it('links the Russian page from the articles hub, the comparison, and the alternatives guide', () => {
     const index = read(join(landingSrc, 'content/articles/locales/ru.ts'));
     const compare = read(join(landingSrc, 'components/CompareArticle.astro'));
