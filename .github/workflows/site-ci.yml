@@ -167,6 +167,23 @@ jobs:
           grep -q 'FAQPage' public/pl/articles/openspec/index.html
           grep -q '"@type":"Article"' public/articles/openspec/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/openspec/index.html
+          test -s public/articles/bmad-method/index.html
+          test -s public/articles/bmad-method.md
+          test -s public/ru/articles/bmad-method/index.html
+          test -s public/ru/articles/bmad-method.md
+          grep -q 'https://specscore.md/articles/bmad-method/' public/sitemap.xml
+          grep -q 'https://specscore.md/ru/articles/bmad-method/' public/sitemap.xml
+          grep -q 'https://specscore.md/articles/bmad-method.md' public/llms.txt
+          grep -q 'Canonical: https://specscore.md/articles/bmad-method/' public/articles/bmad-method.md
+          grep -q 'Canonical: https://specscore.md/ru/articles/bmad-method/' public/ru/articles/bmad-method.md
+          grep -q 'What is the BMAD Method' public/articles/bmad-method/index.html
+          grep -q 'Что такое BMAD Method' public/ru/articles/bmad-method/index.html
+          grep -q 'FAQPage' public/articles/bmad-method/index.html
+          grep -q 'FAQPage' public/ru/articles/bmad-method/index.html
+          grep -q 'hreflang="en"' public/ru/articles/bmad-method/index.html
+          grep -q 'hreflang="ru"' public/articles/bmad-method/index.html
+          grep -q 'hreflang="x-default"' public/ru/articles/bmad-method/index.html
+          ! grep -q 'hreflang="es"' public/articles/bmad-method/index.html
           test -s public/what-is-specscore/index.html
           grep -q 'https://specscore.md/what-is-specscore/' public/sitemap.xml
           grep -q 'https://specscore.md/what-is-specscore.md' public/llms.txt

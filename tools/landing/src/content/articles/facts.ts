@@ -9,7 +9,7 @@ export const templateSlug = 'feature-spec-template';
 export const agentsSlug = 'claude-code-specs';
 export const manageSlug = 'spec-management';
 export const bmadSlug = 'bmad-method';
-/** English only: the BMAD Method explainer has no locale copies yet. */
+/** BMAD Method explainer. English at the root; Russian is `/ru/articles/bmad-method/`. */
 export const bmadArticleHref = '/articles/bmad-method/';
 export const bmadArticleMdHref = '/articles/bmad-method.md';
 /** English only: SpecsCore as a specification kit, at /articles/spec-kit/. */

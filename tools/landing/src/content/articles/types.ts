@@ -463,9 +463,10 @@ export interface BmadArticleCopy {
   ctaInstall: string;
   ctaSkills: string;
   ctaGithub: string;
+  updatedDate: string;
 }
 
-/** English-only explainer at /articles/task-master-ai/. Same shape as the BMAD article, plus a machine-readable updated date. */
+/** English-only explainer at /articles/task-master-ai/. Same shape as the BMAD article. */
 export type TaskMasterArticleCopy = BmadArticleCopy & { updatedDate: string };
 
 /** English-only explainer at /articles/tessl/. */

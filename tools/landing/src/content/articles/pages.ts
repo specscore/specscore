@@ -1,7 +1,8 @@
 import { deliveryCopy, deliveryRoute } from './delivery.ts';
 import type { LangCode } from '../../lib/languages.ts';
 import { acceptanceHref, agentsHref, earsHref, lintHref, manageHref, patternExample, patternForm, patternOrder, templateHref } from './facts.ts';
-import { bmad } from './locales/bmad/en.ts';
+import { bmad as bmadEn } from './locales/bmad/en.ts';
+import { bmad as bmadRu } from './locales/bmad/ru.ts';
 import { drift } from './locales/drift/en.ts';
 import { specKit } from './locales/spec-kit/en.ts';
 import { taskMaster } from './locales/task-master/en.ts';
@@ -93,9 +94,16 @@ export function agentsCopy(code: LangCode): AgentsArticleCopy {
   return articleLocale(code).agents;
 }
 
-/** The BMAD Method explainer is English only. */
-export function bmadCopy(): BmadArticleCopy {
-  return bmad;
+const bmadByLocale: Partial<Record<LangCode, BmadArticleCopy>> = {
+  en: bmadEn,
+  ru: bmadRu,
+};
+
+/** BMAD Method explainer. English and Russian. */
+export function bmadCopy(locale: LangCode = 'en'): BmadArticleCopy {
+  const found = bmadByLocale[locale];
+  if (!found) throw new Error(`Missing BMAD article copy for ${locale}`);
+  return found;
 }
 
 /** The specification-kit explainer is English only. */

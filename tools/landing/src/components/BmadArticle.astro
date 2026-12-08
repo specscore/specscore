@@ -1,27 +1,51 @@
 ---
-// /articles/bmad-method/ — What is the BMAD Method? English only.
+// /articles/bmad-method/ — What is the BMAD Method? English and Russian.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from './SiteHeader.astro';
 import SiteFooter from './SiteFooter.astro';
+import SiteFooterRu from './SiteFooterRu.astro';
 import Inlines from './Inlines.astro';
-import { articlesIndexHref, bmadArticleHref, bmadArticleMdHref } from '../content/articles/facts.ts';
+import { langs, localeFromPath, localeHref, type LangCode } from '../lib/languages.ts';
+import { articlesIndexHref, localizedPrefixes } from '../content/articles/facts.ts';
 import { bmadCopy } from '../content/articles/pages.ts';
+import type { Block, Inline } from '../content/articles/types.ts';
 
-const page = bmadCopy();
-const canonical = `https://specscore.md${bmadArticleHref}`;
+const locale = localeFromPath(Astro.url.pathname) as LangCode;
+const page = bmadCopy(locale);
+const lang = langs.find((item) => item.code === locale)?.tag ?? 'en';
+
+function isLanding(href: string): boolean {
+  return localizedPrefixes.some((prefix) => href === prefix || href.startsWith(prefix));
+}
+
+function localizeHref(href: string): string {
+  if (href.startsWith('/') && !href.startsWith('//') && isLanding(href)) return localeHref(locale, href);
+  return href;
+}
+
+function localize(parts: Block): Block {
+  return parts.map((part: Inline) => {
+    if (typeof part === 'string' || 'c' in part || 's' in part || 'e' in part) return part;
+    return { ...part, href: localizeHref(part.href) };
+  });
+}
+
+const Footer = locale === 'ru' ? SiteFooterRu : SiteFooter;
+const canonical = `https://specscore.md${localeHref(locale, '/articles/bmad-method/')}`;
+const mdHref = localeHref(locale, '/articles/bmad-method.md');
 ---
 
-<BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang="en" ogType="article">
-  <link slot="head" rel="alternate" type="text/markdown" href={bmadArticleMdHref} />
+<BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang={lang} ogType="article">
+  <link slot="head" rel="alternate" type="text/markdown" href={mdHref} />
   <SiteHeader />
 
   <main>
     <section class="hero" aria-labelledby="article-title">
       <div class="hero__inner">
-        <p class="hero__breadcrumb"><a href={articlesIndexHref('en')} class="xref">{page.breadcrumb}</a></p>
+        <p class="hero__breadcrumb"><a href={articlesIndexHref(locale)} class="xref">{page.breadcrumb}</a></p>
         <h1 id="article-title" class="hero__headline">{page.h1}</h1>
-        <p class="hero__sub"><Inlines parts={page.hero} /></p>
-        <p class="article-updated">{page.updated}</p>
+        <p class="hero__sub"><Inlines parts={localize(page.hero)} /></p>
+        <p class="article-updated"><time datetime={page.updatedDate}>{page.updated}</time></p>
       </div>
     </section>
 
@@ -30,7 +54,7 @@ const canonical = `https://specscore.md${bmadArticleHref}`;
         <div class="section-inner section-inner--prose">
           <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
           {section.paragraphs.map((paragraph) => (
-            <p class="prose-p"><Inlines parts={paragraph} /></p>
+            <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
           ))}
         </div>
       </section>
@@ -41,8 +65,8 @@ const canonical = `https://specscore.md${bmadArticleHref}`;
         <h2 id="faq-title" class="section-title">{page.faqTitle}</h2>
         {page.faqs.map((faq) => (
           <div class="faq-item">
-            <h3 class="faq-item__q">{faq.q}</h3>
-            <p class="faq-item__a"><Inlines parts={faq.a} /></p>
+            <h2 class="faq-item__q">{faq.q}</h2>
+            <div class="faq-item__a"><p><Inlines parts={localize(faq.a)} /></p></div>
           </div>
         ))}
       </div>
@@ -72,7 +96,7 @@ const canonical = `https://specscore.md${bmadArticleHref}`;
         <h2 id="related-title" class="section-title">{page.relatedTitle}</h2>
         <ul class="source-list">
           {page.related.map((link) => (
-            <li><a href={link.href} class="xref">{link.label}</a></li>
+            <li><a href={localizeHref(link.href)} class="xref">{link.label}</a></li>
           ))}
         </ul>
       </div>
@@ -83,14 +107,14 @@ const canonical = `https://specscore.md${bmadArticleHref}`;
     <div class="final-cta__inner">
       <h2 id="cta-title" class="final-cta__title">{page.ctaTitle}</h2>
       <div class="final-cta__buttons">
-        <a href="/cli/install/" class="btn btn--primary">{page.ctaInstall}</a>
-        <a href="/ai/" class="btn btn--secondary">{page.ctaSkills}</a>
+        <a href={localeHref(locale, '/cli/install/')} class="btn btn--primary">{page.ctaInstall}</a>
+        <a href={localeHref(locale, '/ai/')} class="btn btn--secondary">{page.ctaSkills}</a>
         <a href="https://github.com/specscore/specscore" target="_blank" class="btn btn--tertiary">{page.ctaGithub}</a>
       </div>
     </div>
   </section>
 
-  <SiteFooter />
+  <Footer />
 </BaseLayout>
 
 <style>
