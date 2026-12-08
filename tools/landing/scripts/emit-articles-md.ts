@@ -6,7 +6,6 @@ import {
   acceptanceArticleMdHref,
   acceptanceSlug,
   articlesIndexMdHref,
-  bmadArticleMdHref,
   bmadSlug,
   specKitArticleMdHref,
   specKitSlug,
@@ -60,8 +59,9 @@ function markdownFor(locale: LangCode, slug: string | undefined): string | undef
     return renderAgentsMarkdown(agentsCopy(locale), locale, canonical);
   }
   if (slug === bmadSlug) {
-    if (locale !== 'en') return undefined;
-    return renderBmadMarkdown(bmadCopy(), 'https://specscore.md/articles/bmad-method/');
+    if (locale !== 'en' && locale !== 'ru') return undefined;
+    const canonical = `https://specscore.md${localeHref(locale, '/articles/bmad-method/')}`;
+    return renderBmadMarkdown(bmadCopy(locale), canonical, locale);
   }
   if (slug === specKitSlug) {
     if (locale !== 'en') return undefined;
@@ -127,7 +127,8 @@ if (printUrl) {
       [templateArticleMdHref(lang.code), templateSlug],
       [agentsArticleMdHref(lang.code), agentsSlug],
       [manageArticleMdHref(lang.code), manageSlug],
-      ...(lang.code === 'en' ? [[bmadArticleMdHref, bmadSlug] as [string, string], [specKitArticleMdHref, specKitSlug] as [string, string], [taskMasterArticleMdHref, taskMasterSlug] as [string, string], [tesslArticleMdHref, tesslSlug] as [string, string], [codeSpeakArticleMdHref, codeSpeakSlug] as [string, string], [driftArticleMdHref, driftSlug] as [string, string]] : []),
+      ...(lang.code === 'en' ? [[specKitArticleMdHref, specKitSlug] as [string, string], [taskMasterArticleMdHref, taskMasterSlug] as [string, string], [tesslArticleMdHref, tesslSlug] as [string, string], [codeSpeakArticleMdHref, codeSpeakSlug] as [string, string], [driftArticleMdHref, driftSlug] as [string, string]] : []),
+      ...((lang.code === 'en' || lang.code === 'ru') ? [[localeHref(lang.code, '/articles/bmad-method.md'), bmadSlug] as [string, string]] : []),
       ...((lang.code === 'en' || lang.code === 'ru' || lang.code === 'pl') ? [[localeHref(lang.code, '/articles/openspec.md'), openSpecSlug] as [string, string]] : []),
     ];
     for (const [relHref, slug] of files) {

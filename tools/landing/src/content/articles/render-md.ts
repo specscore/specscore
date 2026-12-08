@@ -409,8 +409,7 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
   return lines.join('\n');
 }
 
-export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string): string {
-  const locale: LangCode = 'en';
+export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string, locale: LangCode = 'en'): string {
   const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
   for (const section of copy.sections) {
     lines.push(`## ${section.title}`, '');

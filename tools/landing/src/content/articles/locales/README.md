@@ -35,6 +35,8 @@ EARS keywords, example sentences, and the linted SpecsCore samples stay in Engli
 
 [`openspec/`](openspec/) is the English, Russian, and Polish copy for `/articles/openspec/`.
 
+[`bmad/`](bmad/) is the English and Russian copy for `/articles/bmad-method/`.
+
 ## Outstanding Questions
 
 None at this time.

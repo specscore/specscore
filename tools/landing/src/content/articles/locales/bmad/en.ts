@@ -22,6 +22,7 @@ export const bmad: BmadArticleCopy = {
     'What is the BMAD Method (Breakthrough Method for Agile AI-Driven Development)? Its agents, workflow, documents, v6.12 and v7, and how it relates to spec-driven development.',
   h1: 'What is the BMAD Method? Agents, workflow and how it relates to spec-driven development',
   updated: 'Last updated: 17 November 2026. BMAD facts checked against its repository and documentation on 17 November 2026.',
+  updatedDate: '2026-11-17',
   breadcrumb: 'Articles',
   hero: [
     'The BMAD Method is an ',

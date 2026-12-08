@@ -17,7 +17,7 @@ Astro file-based routes. One file per route.
 | `articles/tessl/index.astro` | `/articles/tessl/` | What is Tessl? English only (`TesslArticle.astro`, copy in `content/articles/locales/tessl/`). |
 | `articles/codespeak/index.astro` | `/articles/codespeak/` | What is CodeSpeak? English only (`CodeSpeakArticle.astro`, copy in `content/articles/locales/codespeak/`). |
 | `articles/openspec/index.astro` | `/articles/openspec/` | What is OpenSpec? English, plus Russian and Polish (`OpenSpecArticle.astro`, copy in `content/articles/locales/openspec/`). |
-| `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English only (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
+| `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English, plus Russian (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
 | `articles/spec-kit/index.astro` | `/articles/spec-kit/` | A spec kit for specifications (format, linter, and CLI). English only (`SpecKitArticle.astro`, copy in `content/articles/locales/spec-kit/`). |
 | `alternatives/index.astro` | `/alternatives/` | Hub of the alternatives guides (`AlternativesHub.astro`); Russian counterpart under `ru/`. |
 | `alternatives/openspec/index.astro` | `/alternatives/openspec/` | English OpenSpec alternatives article; Russian counterpart under `ru/`. |
