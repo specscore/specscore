@@ -72,7 +72,9 @@ export const taskMaster: TaskMasterArticleCopy = {
         [
           'A PRD is the starting point of the task flow, according to the official page on ',
           them('writing and parsing a PRD', prdDocs),
-          '. It defines what you are building and why. You can write a focused PRD for the next feature rather than the whole product, and a project can have more than one PRD. The README recommends placing a new project’s PRD at ',
+          '. It defines what you are building and why; the ',
+          page('PRD template in Markdown', '/articles/feature-spec-template/'),
+          ' is one SpecsCore file in that shape. You can write a focused PRD for the next feature rather than the whole product, and a project can have more than one PRD. The README recommends placing a new project’s PRD at ',
           { c: '.taskmaster/docs/prd.txt' },
           '. After you initialize a project, an example template is available at ',
           { c: '.taskmaster/templates/example_prd.txt' },
