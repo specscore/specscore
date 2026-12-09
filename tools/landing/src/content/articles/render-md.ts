@@ -414,6 +414,10 @@ export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string, loc
   for (const section of copy.sections) {
     lines.push(`## ${section.title}`, '');
     for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');
+    for (const subsection of section.subsections ?? []) {
+      lines.push(`### ${subsection.title}`, '');
+      for (const paragraph of subsection.paragraphs) lines.push(block(paragraph, locale), '');
+    }
   }
   lines.push(`## ${copy.faqTitle}`, '');
   for (const faq of copy.faqs) lines.push(`### ${faq.q}`, '', block(faq.a, locale), '');
