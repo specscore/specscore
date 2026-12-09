@@ -1154,9 +1154,9 @@ export const locale: ArticleLocale = {
       },
       {
         href: '/articles/task-master-ai/',
-        title: 'What is Task Master AI? The task-based approach to AI coding explained',
+        title: 'What is Task Master AI (Taskmaster) for Claude Code',
         summary:
-          'What Task Master AI (the task-master-ai package) is, how it turns a product requirements document into tasks, how it runs as an MCP server in Cursor and with Claude, and how a CI-validated spec format like SpecsCore differs or can complement it.',
+          'What Task Master AI (Taskmaster) is: the claude-task-master repository and task-master-ai package, how a product requirements document becomes tasks, how it runs with Claude Code as an MCP server or CLI, and how a CI-validated spec format like SpecsCore differs or can complement it.',
       },
       {
         href: '/articles/spec-kit/',

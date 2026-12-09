@@ -19,6 +19,7 @@ Astro file-based routes. One file per route.
 | `articles/openspec/index.astro` | `/articles/openspec/` | What is OpenSpec? English, plus Russian and Polish (`OpenSpecArticle.astro`, copy in `content/articles/locales/openspec/`). |
 | `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English, plus Russian (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
 | `articles/spec-kit/index.astro` | `/articles/spec-kit/` | A spec kit for specifications (format, linter, and CLI). English only (`SpecKitArticle.astro`, copy in `content/articles/locales/spec-kit/`). |
+| `articles/task-master-ai/index.astro` | `/articles/task-master-ai/` | What is Task Master AI? English only (`TaskMasterArticle.astro`, copy in `content/articles/locales/task-master/`). |
 | `alternatives/index.astro` | `/alternatives/` | Hub of the alternatives guides (`AlternativesHub.astro`); Russian counterpart under `ru/`. |
 | `alternatives/openspec/index.astro` | `/alternatives/openspec/` | English OpenSpec alternatives article; Russian counterpart under `ru/`. |
 | `alternatives/{spec-kit,kiro,tessl,bmad-method,task-master-ai,datarim,codespeak}/index.astro` | `/alternatives/<slug>/` | Seven competitor alternatives articles in English, with Russian counterparts under `ru/`. |

@@ -32,6 +32,14 @@ const canonical = `https://specscore.md${taskMasterArticleHref}`;
           {section.paragraphs.map((paragraph) => (
             <p class="prose-p"><Inlines parts={paragraph} /></p>
           ))}
+          {section.subsections?.map((subsection) => (
+            <>
+              <h3 id={`${subsection.id}-title`} class="subsection-title">{subsection.title}</h3>
+              {subsection.paragraphs.map((paragraph) => (
+                <p class="prose-p"><Inlines parts={paragraph} /></p>
+              ))}
+            </>
+          ))}
         </div>
       </section>
     ))}
@@ -132,6 +140,14 @@ const canonical = `https://specscore.md${taskMasterArticleHref}`;
     font-weight: 700;
     letter-spacing: -0.01em;
     margin-bottom: var(--space-3);
+    text-wrap: balance;
+  }
+  .subsection-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-2);
     text-wrap: balance;
   }
   .prose-p {
