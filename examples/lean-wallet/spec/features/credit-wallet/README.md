@@ -115,9 +115,9 @@ This AC is about the **model**. Passing it does not verify the Go implementation
 
 **Requirements:** credit-wallet#req:paid-first
 
-**Given** formalizations that use a placeholder proof, a custom axiom, `native_decide`, an `unsafe def` instead of a theorem, a vacuous hypothesis with no witness, a vacuous hypothesis with a witness that proves something else, or a weakened statement; a model changed after approval; and a model with a bonus-first bug
+**Given** formalizations that use a placeholder proof, a custom axiom, `native_decide`, an `unsafe def` instead of a theorem, a vacuous hypothesis with no witness, a vacuous hypothesis with a witness that proves something else, or a weakened statement; a model whose compiled code is overridden (`@[implemented_by]`, `@[csimp]`); a copy in which, after approval, the model changed, a link was re-pointed and a linked proposition was added; and a model with a bonus-first bug
 **When** each is built and audited
-**Then** the build of each unacceptable formalization succeeds, but the audit fails it with the matching violation; the changed model fails the approval check; and the buggy model does not build.
+**Then** the build of each unacceptable formalization succeeds, but the audit fails it with the matching violation; the copy fails the approval check once for each change; and the buggy model does not build.
 
 ## Open Questions
 

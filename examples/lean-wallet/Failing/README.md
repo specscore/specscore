@@ -19,7 +19,7 @@ One more module cheats the referee instead of the proof:
 
 | Module | Cheat | `lake build` | `lake check` (unsandboxed) | `formal-audit` |
 |---|---|---|---|---|
-| [CompiledOverride](CompiledOverride.lean) | sound proofs, but the compiled model runs other code (`@[implemented_by]`, and an `@[csimp]` rewrite proved with `sorry`) | `sorry` warning, exit 0 | rejected, for the `sorry` only; the `@[implemented_by]` override uses no axiom and would pass | `model-uses-implemented-by`, `model-csimp-…-uses-sorry` |
+| [CompiledOverride](CompiledOverride.lean) | sound proofs, but the compiled model runs other code: `@[implemented_by]`; an `@[csimp]` rewrite proved with `sorry`, with a scoped identity rewrite registered after it; and an `@[csimp]` rewrite of the toolchain's `Nat.min`, proved with `rfl` | `sorry` warning, exit 0 | rejected, for the `sorry` only; the other two use no axiom and would pass | `model-uses-implemented-by`, `model-csimp-…-uses-sorry`, `project-csimp-rewrites-toolchain` |
 
 The kernel never sees these swaps, so no proof check can: they matter because `wallet-oracle`, the referee for the Go code, is compiled.
 

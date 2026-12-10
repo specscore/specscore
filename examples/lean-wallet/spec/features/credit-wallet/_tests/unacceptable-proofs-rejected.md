@@ -10,9 +10,9 @@ format: https://specscore.md/scenario-specification
 Scenario source: [../README.md](../README.md) → `### AC: unacceptable-proofs-rejected`.
 
 Scenario: a green build is not a verified proof
-Given formalizations in `Failing/` that each cheat in one way, a model with a bonus-first bug, and a copy of the project whose model was changed after approval
+Given formalizations in `Failing/` that each cheat in one way, a model whose compiled code is overridden, a model with a bonus-first bug, and a copy of the project in which, after approval, the model was changed, a link was re-pointed and a linked proposition was added
 When each is built with `lake build` and then audited with `formal-audit`
-Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, the changed model fails the approval check, and the buggy model fails to build.
+Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, the copy fails the approval check for each change and for nothing else, and the buggy model fails to build.
 
 ```bash
 set -euo pipefail
@@ -37,22 +37,35 @@ expect_audit Vacuous 'no-nonvacuity-witness"'
 expect_audit BadWitness 'nonvacuity-witness-wrong-statement"'
 expect_audit CompiledOverride 'model-uses-implemented-by:Failing\.CompiledOverride\.spendableOverridden"'
 grep -q '"model-csimp-Failing.CompiledOverride.spendableRewritten_is_nothing-uses-sorry"' "$WORK/CompiledOverride.audit.json"
+grep -q '"project-csimp-rewrites-toolchain:Failing.CompiledOverride.nat_min_is_spec"' "$WORK/CompiledOverride.audit.json"
 expect_audit Weakened 'statement-changed-since-approval"' --approvals formal-approvals.json
 grep -q '"approved-proposition-missing:' "$WORK/Weakened.audit.json"
 # A model change behind approved statements needs re-approval, even when every proof still passes.
 CHANGED="$(mktemp -d)"
+trap 'rm -rf "$CHANGED"' EXIT
 cp -R lakefile.toml lean-toolchain lake-manifest.json formal-approvals.json Audit.lean Oracle.lean Wallet.lean Wallet "$CHANGED/"
 sed -i.bak 's/^def unitCents : Nat := 100$/def unitCents : Nat := 50 + 50/' "$CHANGED/Wallet/Credits/Model.lean"
 grep -q '^def unitCents : Nat := 50 + 50$' "$CHANGED/Wallet/Credits/Model.lean"
+sed -i.bak 's/#req:cash-out-forfeits-bonus$/#req:paid-first/' "$CHANGED/Wallet/Credits/Properties.lean"
+if grep -q '#req:cash-out-forfeits-bonus$' "$CHANGED/Wallet/Credits/Properties.lean"; then echo "link not re-pointed"; exit 1; fi
+cat >> "$CHANGED/Wallet/Credits/Properties.lean" <<'EOF'
+
+/-- Added after approval.
+
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:exact-deduction
+-/
+theorem added_after_approval : True := trivial
+EOF
 (cd "$CHANGED" && lake build Wallet formal-audit > "$WORK/changed.build.log" 2>&1)
 if (cd "$CHANGED" && lake exe formal-audit --approvals formal-approvals.json Wallet > "$WORK/changed.audit.json"); then
-  echo "audit passed a model changed after approval; it must fail"; exit 1
+  echo "audit passed changes made after approval; it must fail"; exit 1
 fi
 grep -q '"model-changed-since-approval"' "$WORK/changed.audit.json"
+grep -q '"links-changed-since-approval"' "$WORK/changed.audit.json"
+grep -q '"not-approved"' "$WORK/changed.audit.json"
 if grep -q '"statement-changed-since-approval"' "$WORK/changed.audit.json"; then
-  echo "the statements did not change; only the model did"; exit 1
+  echo "no approved statement changed; only the model, a link and a new proposition did"; exit 1
 fi
-rm -rf "$CHANGED"
 echo "changed model: proofs still build, audit fails with model-changed-since-approval"
 if lake build Failing.BonusFirst > "$WORK/bonus-first.log" 2>&1; then
   echo "the bonus-first model must not build"; exit 1

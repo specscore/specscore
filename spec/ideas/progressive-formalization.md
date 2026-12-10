@@ -35,7 +35,7 @@ Make **progressive formalization** a SpecsCore principle: *specifications are as
 
 Represent formalization as **independent evidence dimensions**, not a maturity ladder. A proof about a model and an integration test about a deployment establish different things; neither is "higher". For each REQ or AC, report separately: intent approved, formalized, formalization reviewed for fidelity, model proofs valid under policy, implementation conformance, evidence freshness and accepted assumptions.
 
-Adopt Lean 4 as the first, optional formal provider, with formal content in native `.lean` files linked to requirements by a `-- specscore:formalizes` line in the proposition's doc comment. Make the executable model the bridge to production code: differential testing against it is the conformance evidence, recorded as testing, never as proof. The MVP needs almost no new tooling: the example ran on plain Rehearse `bash` steps, a JSON oracle and an audit program of about 280 lines.
+Adopt Lean 4 as the first, optional formal provider, with formal content in native `.lean` files linked to requirements by a `-- specscore:formalizes` line in the proposition's doc comment. Make the executable model the bridge to production code: differential testing against it is the conformance evidence, recorded as testing, never as proof. The MVP needs almost no new tooling: the example ran on plain Rehearse `bash` steps, a JSON oracle and an audit program of about 340 lines.
 
 Progressive formalization in one picture: every requirement starts in Markdown, and only the few that justify it gain formal evidence. Each step adds a separate dimension; none replaces the ones before it.
 

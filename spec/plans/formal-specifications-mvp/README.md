@@ -42,7 +42,7 @@ It replaces the brief's seven-stage roadmap. Everything after the pilot is plann
 
 - Task 1 gates everything else.
 - Tasks 2, 3 and 4 are independent of each other and can run in parallel.
-- Task 5 needs tasks 2 and 4; task 6 needs tasks 3 and 4.
+- Task 5 needs tasks 2, 3 and 4; task 6 needs tasks 3 and 4.
 - Task 7 needs tasks 2, 3 and 4, because the Lean check reads the links task 2 defines and emits the evidence task 3 defines.
 - Pilot part 1 needs task 6; part 2 needs tasks 5 and 7 and part 1.
 - The retrospective needs both pilot parts.
@@ -115,8 +115,8 @@ File issues on `specscore/specscore-cli` for the three defects, and fix them:
 ### Task 5: Implement formalizes in the CLI
 
 **Id:** task-5
-**Verifies:** formal-specifications#ac:one-source-linked-from-declarations
-**Depends-On:** task-2, task-4
+**Verifies:** formal-specifications#ac:one-source-linked-from-declarations, formal-specifications#ac:optional-for-everyone-else
+**Depends-On:** task-2, task-3, task-4
 **Status:** planning
 
 Teach `specscore code deps` the `formalizes` relation: resolve each target to an existing REQ or AC, report an unresolvable one as an error, and list the declarations per requirement. Teach the CLI's configuration loader the optional `formal:` block, validating that each listed project exists and pins its toolchain.

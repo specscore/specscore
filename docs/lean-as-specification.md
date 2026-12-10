@@ -101,7 +101,7 @@ What happens when someone — or an AI agent under pressure to make a check pass
 
 Seven of eight exit 0. A pipeline that trusts the exit code would record all seven as proved. A ninth trick aims at the referee instead of the proof: compiler overrides (`@[implemented_by]`, `@[csimp]`) can make the compiled model run different code from the definitions that were proved. The kernel never sees them; the example's audit rejects them. So the proposal says: **an exit code is never evidence.**
 
-Lean itself now closes part of the gap. Since version 4.35, `lake check` replays the compiled proofs through Lean's kernel and rejects anything that relies on a non-standard axiom. It builds inside a sandbox that runs only on Linux; on a Mac it refuses to run (exit 2). The four cheats marked *accepted* use no axiom beyond the standard ones, so they pass it. Catching them needs more: every linked declaration must be a real theorem; each theorem needs a **witness**, itself a theorem, proving that its assumptions can all hold at once; and a **record of what a person approved** — the statement, and the model definitions behind it, since a proof can also be made to pass by changing the model. The example's audit (about 280 lines of Lean) checks all of these, and Lean's `lake comparator` can check statements against an approved copy. The audit is a proof of concept, not a hardened checker: it loads the compiled project into its own process, so it is only for code you already trust.
+Lean itself now closes part of the gap. Since version 4.35, `lake check` replays the compiled proofs through Lean's kernel and rejects anything that relies on a non-standard axiom. It builds inside a sandbox that runs only on Linux; on a Mac it refuses to run (exit 2). The four cheats marked *accepted* use no axiom beyond the standard ones, so they pass it. Catching them needs more: every linked declaration must be a real theorem; each theorem needs a **witness**, itself a theorem, proving that its assumptions can all hold at once; and a **record of what a person approved** — the statement, and the model definitions behind it, since a proof can also be made to pass by changing the model. The example's audit (about 340 lines of Lean) checks all of these, and Lean's `lake comparator` can check statements against an approved copy. The audit is a proof of concept, not a hardened checker: it loads the compiled project into its own process, so it is only for code you already trust.
 
 ## Proved, and still wrong
 
@@ -154,7 +154,7 @@ Almost everything already exists. The example uses:
 
 Nothing becomes a dependency for teams that do not opt in.
 
-**One warning.** Checking a Lean file runs code: `#eval`, macros and tactics execute during the build. Treat building someone else's Lean project, or a pull request to yours, like running their program: on a Linux runner inside `lake check`'s sandbox, not on your own machine.
+**One warning.** Checking a Lean file runs code: `#eval`, macros and tactics execute during the build. Treat building someone else's Lean project, or a pull request to yours, like running their program: on a Linux runner inside `lake check`'s sandbox, not on your own machine. The same goes for everything that uses the build — an audit that loads it, the compiled oracle and the conformance tests — and the checker, approval record, oracle wrapper and test harness must come from your base branch, not from the pull request.
 
 ## AI writes the proofs; people approve the propositions
 

@@ -304,7 +304,7 @@ Full detail is in the [Lean wallet example](../../../examples/lean-wallet/README
   - 10 propositions, each linked to a requirement by a `-- specscore:formalizes` line and each with a non-vacuity witness of the exact form where it has hypotheses, plus 11 kernel-checked examples.
   - It needs core Lean only and builds the model and proofs from scratch in about 1 second.
 - **Eight cheating formalizations:** seven of the eight exit 0. Unsandboxed `lake check` rejects three (`sorry`, a custom axiom, `native_decide`) and accepts four (an `unsafe def`, a vacuous theorem, a vacuous theorem with a witness that proves `True`, a weakened statement). The audit rejects all seven. The buggy model fails to build.
-- **A compiled model that is not the proved model:** `@[implemented_by]` and an `@[csimp]` rewrite make compiled code, and so the oracle, run other code than the definitions the theorems are about. The kernel never sees either. The audit fails both; `lake check` rejects the module only because its `@[csimp]` theorem uses `sorry`.
+- **A compiled model that is not the proved model:** `@[implemented_by]` and an `@[csimp]` rewrite make compiled code, and so the oracle, run other code than the definitions the theorems are about. The kernel never sees either. A project rewrite of a toolchain function such as `Nat.min`, proved by `rfl`, uses no axiom at all. The audit fails all three; `lake check` rejects the module only because one `@[csimp]` theorem uses `sorry`.
 - **A model changed after approval:** in a copy, `unitCents := 100` became `50 + 50`. Every proof still passes; the audit fails with `model-changed-since-approval`, because the approval record holds a digest of the definitions behind each statement.
 - **Differential test:**
   - Seed 20261210: 5,039 cases and 0 mismatches.
@@ -330,7 +330,7 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 | `Failing.Vacuous` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.BadWitness` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.Weakened` | **0** | `Lean default kernel accepts the solution` |
-| `Failing.CompiledOverride` | 1 | `Axiom 'sorryAx' is not permitted; it is used by '…spendableRewritten_is_nothing'` (the `@[csimp]` theorem; the `@[implemented_by]` override uses no axiom) |
+| `Failing.CompiledOverride` | 1 | `Axiom 'sorryAx' is not permitted; it is used by '…spendableRewritten_is_nothing'` (the first `@[csimp]` theorem; the `@[implemented_by]` override and the `rfl`-proved rewrite of `Nat.min` use no axiom) |
 | `Wallet` (the real model) | 0 | accepted; `Uses axioms: Classical.choice, propext, Quot.sound` |
 | `Wallet`, sandboxed | **2** | `` `lake check` sandboxes the code it checks with `bwrap`, which needs Linux namespaces `` |
 
