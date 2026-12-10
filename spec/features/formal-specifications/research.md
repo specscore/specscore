@@ -22,8 +22,8 @@ Every factual claim carries a provenance tag. Decisions rest only on **[L]**, **
 - Core Lean only. In the wallet proof of concept, `simp`, `omega`, `split`, `decide` and `rfl` were enough [L].
 - The **Cedar pattern**: one executable Lean model, proofs about that model, and differential testing of the production code against the model [P].
 - Two separate verdicts, never merged:
-  - **checked**: the build passes with warnings treated as errors;
-  - **proved**: Lean's sandboxed `lake check` passes, plus non-vacuity and approved statements, which `lake check` does not cover [L].
+  - **built**: the build passes with warnings treated as errors;
+  - **proved**: Lean's sandboxed `lake check` passes, plus what it does not cover: every linked declaration is a theorem, its non-vacuity witness has the right statement, and its statement and model match what a person approved [L].
 
 **Recommended against:**
 
@@ -57,7 +57,7 @@ Every factual claim carries a provenance tag. Decisions rest only on **[L]**, **
   - `lake-manifest.json` pins dependency revisions and belongs in version control [P] ([Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)).
 - **Size:** the installed 4.36.0 toolchain is **3.0 GB** on macOS arm64. It bundles clang, lld, a SAT solver, several independent proof checkers and the `lean-beam` agent interface [L].
 - **Lakefile formats:**
-  - `lakefile.toml` is declarative.
+  - `lakefile.toml` is declarative [P].
   - `lakefile.lean` can run code, so it is a further way for a project to execute code during configuration [P].
 - **`sorry` does not fail a build:**
   - `lake build` exits 0 when a proof uses `sorry` [L].
@@ -145,7 +145,7 @@ Observed on 4.36.0:
   - `deriving ToJson, FromJson` round-trips structures [L].
   - 4.36 made `Json.parse` reject duplicate keys [P].
   - This is what makes a Lean model usable as a JSON-lines oracle.
-- **FFI:** the C ABI interface "should be considered unstable" [S]. There is no Go or TypeScript binding, so the practical integration is a subprocess speaking JSON, which is what the wallet example does.
+- **FFI:** the C ABI interface "should be considered unstable" [S]. There is no Go or TypeScript binding, so the practical integration is a subprocess speaking JSON, which is what the wallet example does [L].
 - **Plausible** is property-based testing inside Lean [P] ([Reservoir](https://reservoir.lean-lang.org/@leanprover-community/plausible)):
   - v0.1.0, maintained by leanprover-community, builds on 4.36.0.
   - It helps find counterexamples to a draft theorem before anyone tries to prove it.
@@ -274,7 +274,7 @@ Which tool for which kind of specification:
 Across every tool examined, **the link from specification to code is the weakest part** [R]:
 
 - AWS's TLA+ work does not guarantee that the code corresponds to the specification.
-- MongoDB abandoned trace checking after about ten weeks, and kept model-based test generation ([MongoDB engineering blog](https://www.mongodb.com/company/blog/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs)).
+- MongoDB abandoned trace checking after about ten weeks, and kept model-based test generation [R] ([MongoDB engineering blog](https://www.mongodb.com/company/blog/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs)).
 - Cedar ties its code to its model by testing [P].
 
 ## 6. Security
@@ -286,7 +286,7 @@ Across every tool examined, **the link from specification to code is the weakest
 - **Sandboxes that exist:** `lake check` and `lake comparator` use `bubblewrap`, on Linux only [P][L].
 - **Toolchain downloads.** elan installs whatever toolchain `lean-toolchain` names, the first time it is used [L]. A hostile repository can therefore make a CI runner fetch a published toolchain of its choice; CI should take the toolchain from an allow-list.
 - **The example's audit:**
-  - `formal-audit` loads compiled `.olean` files into its own process. `lake check` deliberately never does.
+  - `formal-audit` loads compiled `.olean` files into its own process [L]. `lake check` deliberately never does [P].
   - `formal-audit` also skips running module initializers, which a full evaluation would need [L].
   - It must run only on trusted, already-built code.
 
