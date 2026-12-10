@@ -17,6 +17,7 @@ Astro file-based routes. One file per route.
 | `articles/tessl/index.astro` | `/articles/tessl/` | What is Tessl? English only (`TesslArticle.astro`, copy in `content/articles/locales/tessl/`). |
 | `articles/codespeak/index.astro` | `/articles/codespeak/` | What is CodeSpeak? English only (`CodeSpeakArticle.astro`, copy in `content/articles/locales/codespeak/`). |
 | `articles/openspec/index.astro` | `/articles/openspec/` | What is OpenSpec? English, plus Russian and Polish (`OpenSpecArticle.astro`, copy in `content/articles/locales/openspec/`). |
+| `articles/kiro/index.astro` | `/articles/kiro/` | What is Kiro? English, plus Russian and Polish (`KiroArticle.astro`, copy in `content/articles/locales/kiro/`). |
 | `articles/bmad-method/index.astro` | `/articles/bmad-method/` | What is the BMAD Method? English, plus Russian (`BmadArticle.astro`, copy in `content/articles/locales/bmad/`). |
 | `articles/spec-kit/index.astro` | `/articles/spec-kit/` | A spec kit for specifications (format, linter, and CLI). English only (`SpecKitArticle.astro`, copy in `content/articles/locales/spec-kit/`). |
 | `articles/task-master-ai/index.astro` | `/articles/task-master-ai/` | What is Task Master AI? English only (`TaskMasterArticle.astro`, copy in `content/articles/locales/task-master/`). |

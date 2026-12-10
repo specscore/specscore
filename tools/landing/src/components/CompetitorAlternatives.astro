@@ -131,6 +131,8 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       {slug === 'task-master-ai' && !ru && <p class="prose-p"><a href="/articles/task-master-ai/" class="xref">What is Task Master AI?</a> explains Taskmaster, the claude-task-master repository, how it turns a PRD into tasks and runs as an MCP server, and how it runs with Claude Code.</p>}
       {slug === 'tessl' && !ru && <p class="prose-p"><a href="/articles/tessl/" class="xref">What is Tessl?</a> explains the platform, its docs and GitHub, and its spec-driven development tile.</p>}
       {slug === 'codespeak' && !ru && <p class="prose-p"><a href="/articles/codespeak/" class="xref">What is CodeSpeak?</a> explains the toolkit, its spec, and how a CI-validated spec format differs.</p>}
+      {slug === 'kiro' && !ru && <p class="prose-p"><a href="/articles/kiro/" class="xref">What is Kiro?</a> explains the spec files, EARS notation, steering, hooks, and how a CI-validated spec format differs.</p>}
+      {slug === 'kiro' && ru && <p class="prose-p"><a href="/ru/articles/kiro/" class="xref">Что такое Kiro</a> объясняет файлы спецификаций, нотацию EARS и чем отличается формат, который проверяет спецификации в CI.</p>}
       <p class="prose-p">{ru ? 'Факты о продукте и лицензии: ' : 'Product and licence facts: '}<a href={source[slug]} class="xref" target="_blank" rel="nofollow noopener">{ru ? 'официальный источник' : 'official source'}</a>.</p>
     </div></section>
 

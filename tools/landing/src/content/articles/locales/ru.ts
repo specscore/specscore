@@ -192,6 +192,10 @@ const ears: EarsArticleCopy = {
         t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
+      [
+        t('Что такое Kiro', '/articles/kiro/'),
+        ' объясняет продукт, три файла спецификации, нотацию EARS, steering, hooks и чем отличается формат, который проверяет спецификации в CI.',
+      ],
     ],
     mapTitle: 'То же требование в SpecsCore',
     map: [
@@ -742,6 +746,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Опубликовано',
     articles: [
+      {
+        href: '/articles/kiro/',
+        title: 'Что такое Kiro — спецификации AWS IDE',
+        summary:
+          'Что такое Kiro: агентная IDE AWS, файлы requirements.md, design.md и tasks.md, нотация EARS и чем это отличается от формата SpecsCore, который проверяет спецификации в CI.',
+      },
       {
         href: '/articles/bmad-method/',
         title: 'Что такое BMAD Method — агенты и SDD',
