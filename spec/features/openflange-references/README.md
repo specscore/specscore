@@ -122,7 +122,7 @@ func PreserveZeroAmountEntries(tx Transaction) bool { ... }
 
 #### REQ: code-relations
 
-A source comment MAY link code to an OpenFlange target with `openflange:produces {target}`, `openflange:consumes {target}`, `openflange:transforms {target}`, or `openflange:implements {target}` in any comment prefix recognized by [source-references](../source-references/README.md). Unknown relation names, missing targets, and references outside recognized comments MUST be rejected by directive scanning and validation. Canonicalization preserves the relation and target form (`openflange:///{id}` or `openflange://{host}/{org}/{repo}/{id}`) while normalizing fragment prefixes (`#port:`, `#guarantee:`, `#expectation:`, `#flow:`) to lowercase.
+A source comment MAY link code to an OpenFlange target with `openflange:produces {target}`, `openflange:consumes {target}`, `openflange:transforms {target}`, or `openflange:implements {target}` in any comment prefix recognized by [source-references](../source-references/README.md). Unknown relation names, missing targets, and references outside recognized comments MUST be rejected by directive scanning and validation. Canonicalization preserves the relation and target form (`openflange:///{id}` or `openflange://{host}/{org}/{repo}/{id}`) while normalizing fragment prefixes (`#system:`, `#port:`, `#guarantee:`, `#expectation:`, `#flow:`) to lowercase.
 
 #### REQ: relation-targets
 
@@ -130,10 +130,10 @@ Each `openflange:` relation constrains which fragment kinds its target MAY addre
 
 | Relation | Allowed target fragments | Meaning |
 |---|---|---|
-| `produces` | none, `#flow:`, `#port:`, `#guarantee:` | The symbol emits data for the flow/port or upholds the producer guarantee |
-| `consumes` | none, `#flow:`, `#port:`, `#expectation:` | The symbol reads data from the flow/port or depends on the consumer expectation |
-| `transforms` | none, `#flow:`, `#port:` | The symbol transforms or routes items along the flow or between ports |
-| `implements` | none, `#flow:`, `#port:`, `#guarantee:`, `#expectation:` | The symbol implements the referenced OpenFlange pipe, flow, port, guarantee, or expectation contract |
+| `produces` | none, `#system:`, `#flow:`, `#port:`, `#guarantee:` | The symbol emits data for the system/flow/port or upholds the producer guarantee |
+| `consumes` | none, `#system:`, `#flow:`, `#port:`, `#expectation:` | The symbol reads data from the system/flow/port or depends on the consumer expectation |
+| `transforms` | none, `#system:`, `#flow:`, `#port:` | The symbol transforms or routes items for the system, along the flow, or between ports |
+| `implements` | none, `#system:`, `#flow:`, `#port:`, `#guarantee:`, `#expectation:` | The symbol implements the referenced OpenFlange pipe, system, flow, port, guarantee, or expectation contract |
 
 A `produces` directive targeting `#expectation:`, a `consumes` directive targeting `#guarantee:`, or a `transforms` directive targeting `#guarantee:` or `#expectation:` is a validation error.
 
@@ -176,7 +176,7 @@ A tool that lets a user add, change, or remove a link in a flow or graph view MU
 
 **Requirements:** openflange-references#req:openflange-url-forms, openflange-references#req:openflange-fragment-kinds
 
-Valid `openflange:///{id}` and `openflange://{host}/{org}/{repo}/{id}` URLs with optional `#port:`, `#guarantee:`, `#expectation:`, or `#flow:` fragments parse and canonicalize with lowercase fragment prefixes. Unsupported schemes, missing repository/id segments, empty fragment ids, and unknown fragment prefixes fail validation.
+Valid `openflange:///{id}` and `openflange://{host}/{org}/{repo}/{id}` URLs with optional `#system:`, `#port:`, `#guarantee:`, `#expectation:`, or `#flow:` fragments parse and canonicalize with lowercase fragment prefixes. Unsupported schemes, missing repository/id segments, empty fragment ids, and unknown fragment prefixes fail validation.
 
 ### AC: pins-and-header-location-checked
 
