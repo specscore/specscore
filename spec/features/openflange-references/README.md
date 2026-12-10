@@ -11,7 +11,7 @@ status: Draft
 
 ## Summary
 
-OpenFlange references link SpecsCore artifacts and source code to OpenFlange pipes, pipelines, and descriptive information flows.
+OpenFlange references link SpecsCore artifacts and source code to OpenFlange pipes, pipelines, and descriptive information flows. *(Current CLI Implementation Status: Parser-only in `specscore-cli` `pkg/sourceref/openflange.go`; full `scan.go` CLI scan integration, offline pin checks, and cross-repository fragment resolution remain gated on RFC 0005 ratification per `BLK-05`.)*
 
 A spec names the flows, ports, guarantees, and expectations it governs or relies on with `openflange://` URLs; code declares producer, consumer, transform, or contract-implementation relationships with `openflange:` directives. [OpenFlange](https://openflange.org/) defines pipe manifests (`OPENFLANGE.md`), executable pipelines, and descriptive flows (`*.flow.yaml`) in Git repositories. Pins live once per flow repository in `specscore.yaml`, every reference is resolved strictly by lint without implicit network access, and accepted links stay strictly separated from inferred or observed discoveries.
 
