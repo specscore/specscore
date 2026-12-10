@@ -9,7 +9,7 @@ open Wallet.Credits
 
 /-- Rejection of an oversized reservation on one concrete wallet.
 
-specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient -/
 theorem rejects_example :
     (match reserve ⟨250, 3⟩ 6 with | .error _ => true | .ok _ => false) = true := by
   native_decide

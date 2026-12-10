@@ -15,12 +15,12 @@ status: In Review
 
 ## Context
 
-A formal specification can be authored four ways: (A) native `.lean` files referenced from Markdown; (B) Lean in fenced blocks inside Markdown; (C) a hybrid of both; (D) Lean-first literate files whose documentation is generated. SpecsCore also already has a way for source files to point at requirements: `specscore:implements|verifies|references` directives ([source-references](../features/source-references/README.md)). The proof of concept put a `specscore:formalizes` directive in each proposition's doc comment and read it back from the compiled environment with a small audit program; `specscore code deps` already scans `.lean` files (it found a `references` directive) but silently dropped the unknown `formalizes` relation.
+A formal specification can be authored four ways: (A) native `.lean` files referenced from Markdown; (B) Lean in fenced blocks inside Markdown; (C) a hybrid of both; (D) Lean-first literate files whose documentation is generated. SpecsCore also already has a way for source files to point at requirements: `specscore:implements|verifies|references` directives ([source-references](../features/source-references/README.md)). The proof of concept put a `-- specscore:formalizes` line in each proposition's doc comment and read it back from the compiled environment with a small audit program. `specscore code deps` already scans `.lean` files. Source-references only recognises a directive after a comment prefix (`comment-prefix-required`); written that way, `specscore` 0.62.0 reports `unknown source relation "formalizes"`, as `typed-relations` requires. An earlier draft of this decision said the relation was dropped silently: that run used directives without the prefix, which the scanner correctly does not treat as directives.
 
 ## Decision
 
 1. **Canonical formal content lives in native `.lean` files** in a Lake project, versioned with the specification (approach A). Markdown never holds the editable source of a formal declaration.
-2. **The link points from the declaration to the requirement**, as a new source-reference relation `specscore:formalizes {REQ or AC}` written in the declaration's doc comment. SpecsCore derives the reverse index; requirement files carry no hand-maintained list of declarations.
+2. **The link points from the proposition to the requirement**, as a new source-reference relation `specscore:formalizes {REQ or AC}`, written on its own line with a comment prefix inside the proposition's doc comment (Lean: `-- specscore:formalizes …` within `/-- … -/`). The prefix satisfies the existing scanner, and the doc comment carries the link into the compiled environment. SpecsCore derives the reverse index; requirement files carry no hand-maintained list of declarations.
 3. **Rendered copies are generated**, marked with their source and statement fingerprint. Inline Lean in Markdown is allowed only as an illustrative, non-executed example (an unregistered fence, which Rehearse already ignores).
 4. **Lean-first literate files (approach D) are allowed** for model-centric specifications (algorithms, protocols, reusable domain models): the doc comments carry the prose and the `formalizes` links; documentation is generated from them.
 
@@ -50,7 +50,7 @@ Stronger typing, but it needs a Lean package every formal project must depend on
 
 - Positive: no new SpecsCore parser for Lean; `formalizes` is one more relation in an existing grammar.
 - Positive: works for any formal language with comments.
-- Negative: the source-references relation set changes (`typed-relations` REQ amended); the CLI must learn `formalizes` and must stop dropping unknown relations silently.
+- Negative: the source-references relation set changes (`typed-relations` REQ amended); the CLI must learn `formalizes`. Until it does, `code deps --check` rejects every formal project's links as unknown, which is the correct fail-closed behaviour.
 - Negative: readers who want to see the formal statement next to the requirement depend on generated rendering.
 
 ## Observed Consequences
@@ -59,7 +59,8 @@ None observed yet.
 
 ## Affected Features
 
-formal-specifications, source-references
+- formal-specifications
+- source-references
 
 ---
 *This document follows the https://specscore.md/decision-specification*

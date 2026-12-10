@@ -54,6 +54,9 @@ func goResult(t *testing.T, r request) result {
 	case "reserve":
 		c2, h, err := Reserve(c, r.N)
 		if err != nil {
+			if c2 != c || h != (Hold{}) {
+				return result{Error: "changed-on-rejection"} // a rejection must leave the wallet as it was
+			}
 			return result{Error: err.Error()}
 		}
 		out = result{OK: true, PaidCents: c2.PaidCents, Bonus: c2.Bonus, HoldPaid: h.Paid, HoldBonus: h.Bonus}
@@ -63,6 +66,9 @@ func goResult(t *testing.T, r request) result {
 	case "cashOut":
 		c2, co, err := CashOutPaid(c, r.AmountCents)
 		if err != nil {
+			if c2 != c || co != (CashOut{}) {
+				return result{Error: "changed-on-rejection"}
+			}
 			return result{Error: err.Error()}
 		}
 		out = result{OK: true, PaidCents: c2.PaidCents, Bonus: c2.Bonus, PaidOutCents: co.PaidOutCents, ForfeitedBonus: co.ForfeitedBonus}
@@ -91,6 +97,11 @@ func edgeCases() []request {
 		{Op: "cashOut", PaidCents: 250, Bonus: 3, AmountCents: 0},
 		{Op: "cashOut", PaidCents: 250, Bonus: 3, AmountCents: 251},
 		{Op: "cashOut", PaidCents: 0, Bonus: 3, AmountCents: 0},
+		{Op: "cashOut", PaidCents: 0, Bonus: 3, AmountCents: 10},
+		{Op: "cashOut", PaidCents: 250, Bonus: 3, AmountCents: 250},
+		{Op: "cashOut", PaidCents: 50, Bonus: 2, AmountCents: 0},
+		{Op: "cashOut", PaidCents: 50, Bonus: 2, AmountCents: 50},
+		{Op: "cashOut", PaidCents: 300, Bonus: 0, AmountCents: 100},
 	}
 	for _, p := range []int64{0, 1, 99, 100, 101, 199, 200, 201} {
 		for _, n := range []int64{1, 2, 3} {
@@ -114,19 +125,35 @@ func randomCases(rng *rand.Rand, count int) []request {
 		case 1:
 			cs = append(cs, request{Op: "release", PaidCents: paid, Bonus: bonus, HoldPaid: rng.Int64N(21), HoldBonus: rng.Int64N(21)})
 		default:
-			cs = append(cs, request{Op: "cashOut", PaidCents: paid, Bonus: bonus, AmountCents: rng.Int64N(paid + 201)})
+			// Bias towards the boundaries: everything (0), exactly the balance, one cent over.
+			amount := rng.Int64N(paid + 201)
+			switch rng.IntN(4) {
+			case 0:
+				amount = 0
+			case 1:
+				amount = paid
+			case 2:
+				amount = paid + 1
+			}
+			cs = append(cs, request{Op: "cashOut", PaidCents: paid, Bonus: bonus, AmountCents: amount})
 		}
 	}
 	return cs
 }
 
-func envInt(name string, def uint64) uint64 {
-	if v := os.Getenv(name); v != "" {
-		if n, err := strconv.ParseUint(v, 10, 64); err == nil {
-			return n
-		}
+// envInt reads an unsigned setting. A malformed value fails the test rather
+// than silently running with a different seed or case count.
+func envInt(t *testing.T, name string, def uint64) uint64 {
+	t.Helper()
+	v := os.Getenv(name)
+	if v == "" {
+		return def
 	}
-	return def
+	n, err := strconv.ParseUint(v, 10, 64)
+	if err != nil {
+		t.Fatalf("%s=%q is not an unsigned integer: %v", name, v, err)
+	}
+	return n
 }
 
 func TestDifferentialAgainstLeanModel(t *testing.T) {
@@ -138,8 +165,8 @@ func TestDifferentialAgainstLeanModel(t *testing.T) {
 		// Fail closed: a missing reference model must never read as "pass".
 		t.Fatalf("INCONCLUSIVE: reference model %s not available (%v); run `lake build wallet-oracle` in examples/lean-wallet", oracle, err)
 	}
-	seed := envInt("WALLET_SEED", uint64(time.Now().UnixNano()))
-	count := int(envInt("WALLET_CASES", 5000))
+	seed := envInt(t, "WALLET_SEED", uint64(time.Now().UnixNano()))
+	count := int(envInt(t, "WALLET_CASES", 5000))
 	t.Logf("seed=%d cases=%d (rerun with WALLET_SEED=%d)", seed, count, seed)
 
 	cases := append(edgeCases(), randomCases(rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)), count)...)
@@ -179,6 +206,9 @@ func TestDifferentialAgainstLeanModel(t *testing.T) {
 				t.Errorf("mismatch on %s\n  lean: %+v\n  go:   %+v", req, want, got)
 			}
 		}
+	}
+	if err := sc.Err(); err != nil {
+		t.Fatalf("reading oracle output: %v", err)
 	}
 	if i != len(cases) {
 		t.Fatalf("oracle answered %d of %d requests", i, len(cases))

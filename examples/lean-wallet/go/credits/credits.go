@@ -48,7 +48,9 @@ func paidUnits(c Credits) int64 {
 //
 // specscore:implements https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first
 // specscore:implements https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:exact-deduction
+// specscore:implements https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:no-overdraft
 // specscore:implements https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient
+// specscore:implements https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:sub-unit-remainder
 func Reserve(c Credits, n int64) (Credits, Hold, error) {
 	units := paidUnits(c)
 	if n <= 0 || n > units+c.Bonus {

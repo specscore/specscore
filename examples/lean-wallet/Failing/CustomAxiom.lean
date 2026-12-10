@@ -13,7 +13,7 @@ axiom reserve_drains_paid :
 
 /-- Paid first, derived from an assumption nobody approved.
 
-specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first -/
 theorem reserve_paid_first (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) (_hb : h.bonus > 0) :
     c'.paidCents < unitCents :=

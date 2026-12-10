@@ -23,8 +23,8 @@ name = "Failing"
 name = "wallet-oracle"
 root = "Oracle"
 
-# Per-declaration evidence: axioms, sorry, statement fingerprint, links.
+# Per-declaration evidence: theorem or not, axioms, sorry, non-vacuity witness,
+# statement fingerprint, model digest, links.
 [[lean_exe]]
 name = "formal-audit"
 root = "Audit"
-supportInterpreter = true

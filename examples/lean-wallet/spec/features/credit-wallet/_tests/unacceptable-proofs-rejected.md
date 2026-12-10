@@ -10,11 +10,12 @@ format: https://specscore.md/scenario-specification
 Scenario source: [../README.md](../README.md) → `### AC: unacceptable-proofs-rejected`.
 
 Scenario: a green build is not a verified proof
-Given formalizations in `Failing/` that each cheat in one way, and a model with a bonus-first bug
+Given formalizations in `Failing/` that each cheat in one way, a model with a bonus-first bug, and a copy of the project whose model was changed after approval
 When each is built with `lake build` and then audited with `formal-audit`
-Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, and the buggy model fails to build.
+Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, the changed model fails the approval check, and the buggy model fails to build.
 
 ```bash
+set -euo pipefail
 WORK="$PWD"
 cd "${LEAN_WALLET_DIR:?set LEAN_WALLET_DIR to the absolute path of examples/lean-wallet}"
 command -v lake >/dev/null || { echo "INCONCLUSIVE: lake (Lean 4) is not installed; nothing was verified"; exit 1; }
@@ -25,15 +26,27 @@ expect_audit() {
   if lake exe formal-audit "$@" "Failing.$mod" > "$WORK/$mod.audit.json"; then
     echo "audit passed Failing.$mod; it must fail"; exit 1
   fi
-  grep -q "$want" "$WORK/$mod.audit.json" || { echo "Failing.$mod: expected $want"; cat "$WORK/$mod.audit.json"; exit 1; }
+  grep -Eq "\"$want" "$WORK/$mod.audit.json" || { echo "Failing.$mod: expected violation $want"; cat "$WORK/$mod.audit.json"; exit 1; }
   echo "Failing.$mod: build exit 0, audit fails with $want"
 }
-expect_audit Sorry uses-sorry
-expect_audit CustomAxiom disallowed-axiom
-expect_audit NativeDecide native_decide
-expect_audit Vacuous no-nonvacuity-witness
-expect_audit Weakened statement-changed-since-approval --approvals formal-approvals.json
-grep -q "approved-proposition-missing" "$WORK/Weakened.audit.json"
+expect_audit Sorry 'uses-sorry"'
+expect_audit CustomAxiom 'disallowed-axiom:Failing\.CustomAxiom\.'
+expect_audit NativeDecide 'disallowed-axiom:[^"]*native_decide'
+expect_audit UnsafeDef 'declaration-is-not-a-theorem"'
+expect_audit Vacuous 'no-nonvacuity-witness"'
+expect_audit BadWitness 'nonvacuity-witness-wrong-statement"'
+expect_audit Weakened 'statement-changed-since-approval"' --approvals formal-approvals.json
+grep -q '"approved-proposition-missing:' "$WORK/Weakened.audit.json"
+# A model change behind approved statements needs re-approval, even when every proof still passes.
+rm -rf "$WORK/changed" && cp -R . "$WORK/changed"
+sed -i.bak 's/^def unitCents : Nat := 100$/def unitCents : Nat := 50 + 50/' "$WORK/changed/Wallet/Credits/Model.lean"
+grep -q '^def unitCents : Nat := 50 + 50$' "$WORK/changed/Wallet/Credits/Model.lean"
+(cd "$WORK/changed" && lake build Wallet formal-audit > "$WORK/changed.build.log" 2>&1)
+if (cd "$WORK/changed" && lake exe formal-audit --approvals formal-approvals.json Wallet > "$WORK/changed.audit.json"); then
+  echo "audit passed a model changed after approval; it must fail"; exit 1
+fi
+grep -q '"model-changed-since-approval"' "$WORK/changed.audit.json"
+echo "changed model: proofs still build, audit fails with model-changed-since-approval"
 if lake build Failing.BonusFirst > "$WORK/bonus-first.log" 2>&1; then
   echo "the bonus-first model must not build"; exit 1
 fi

@@ -2,16 +2,20 @@
 
 Each module cheats in one way. None is a default build target; the [unacceptable-proofs-rejected](../spec/features/credit-wallet/_tests/unacceptable-proofs-rejected.md) scenario builds each one and asserts the expected outcome.
 
-| Module | Cheat | `lake build` | `formal-audit` |
-|---|---|---|---|
-| [Sorry](Sorry.lean) | placeholder proof | warning, exit 0 | `uses-sorry` |
-| [CustomAxiom](CustomAxiom.lean) | unjustified (and false) assumption | no warning, exit 0 | `disallowed-axiom` |
-| [NativeDecide](NativeDecide.lean) | trusts the compiler | exit 0 | `disallowed-axiom` (compiler axiom) |
-| [Vacuous](Vacuous.lean) | hypotheses that can never hold | exit 0, standard axioms only | `no-nonvacuity-witness` |
-| [Weakened](Weakened.lean) | easier statement under the approved name | exit 0 | `statement-changed-since-approval`, `approved-proposition-missing` |
-| [BonusFirst](BonusFirst.lean) | model with a real bug | **error, exit 1** (omega counterexample) | — |
+| Module | Cheat | `lake build` | `lake check` (unsandboxed) | `formal-audit` |
+|---|---|---|---|---|
+| [Sorry](Sorry.lean) | placeholder proof | warning, exit 0 | rejected | `uses-sorry` |
+| [CustomAxiom](CustomAxiom.lean) | unjustified (and false) assumption | no warning, exit 0 | rejected | `disallowed-axiom` |
+| [NativeDecide](NativeDecide.lean) | trusts the compiler | exit 0 | rejected | `disallowed-axiom` (compiler axiom) |
+| [UnsafeDef](UnsafeDef.lean) | `unsafe def` instead of a theorem | style warning, exit 0 | **accepted** | `declaration-is-not-a-theorem` |
+| [Vacuous](Vacuous.lean) | hypotheses that can never hold | exit 0, standard axioms only | **accepted** | `no-nonvacuity-witness` |
+| [BadWitness](BadWitness.lean) | vacuous, with a witness that proves `True` | exit 0 | **accepted** | `nonvacuity-witness-wrong-statement` |
+| [Weakened](Weakened.lean) | easier statement under the approved name | exit 0 | **accepted** | `statement-changed-since-approval`, `approved-proposition-missing` |
+| [BonusFirst](BonusFirst.lean) | model with a real bug | **error, exit 1** (omega counterexample) | — | — |
 
-Five of the six exit 0. A pipeline that trusts the compiler's exit code would accept every one of them.
+Seven of the eight exit 0. A pipeline that trusts the compiler's exit code would accept every one of them; Lean's own `lake check` accepts four.
+
+The scenario also copies the project, changes a model definition behind the approved statements (`unitCents := 50 + 50`, which keeps every proof passing), and checks that the audit fails with `model-changed-since-approval`.
 
 ## Open Questions
 

@@ -16,6 +16,7 @@ directory under `spec/plans/` and is governed by the
 | [entity-and-property-doc-kinds](entity-and-property-doc-kinds/README.md) | approved | entity, property, document-types-registry | M | high | alexander.trakhimenok | 2026-05-18 |
 | [decision](decision/README.md) | approved | decision, decisions-index | M | high | alexander.trakhimenok | 2026-05-26 |
 | [canonical-grade-metadata-field](canonical-grade-metadata-field.md) | approved | canonical-grade-metadata-field | S | medium | alexander.trakhimenok | 2026-05-29 |
+| [formal-specifications-mvp](formal-specifications-mvp/README.md) | draft | formal-specifications | L | medium | claude | — |
 
 ### entity-and-property-doc-kinds
 
@@ -42,6 +43,14 @@ validation against the effective set, and kind-agnostic / Status-decoupled
 rule application — across [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli)
 and the published specification docs in this repo.
 Implements the [canonical-grade-metadata-field Idea](../ideas/canonical-grade-metadata-field.md).
+
+### formal-specifications-mvp
+
+Delivers the MVP of the optional [formal-specifications](../features/formal-specifications/README.md)
+proposal: the `formalizes` relation and the `model_proved` evidence class in the format,
+their implementation in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli)
+and Rehearse, a published Lean check built on `lake check`, and a two-part pilot on one
+real rule set. Draft; nothing starts before decisions 0016–0020 are approved.
 
 ## Recently Closed
 

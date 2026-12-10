@@ -31,7 +31,7 @@ Every factual claim carries a provenance tag. Decisions rest only on **[L]**, **
   - the toolchain is 3.0 GB [L];
   - releases come roughly monthly and break things [P];
   - there is no long-term-support line [P].
-- Treating a successful build as a proof. Five of six cheating formalizations built with exit code 0 [L].
+- Treating a successful build as a proof. Seven of eight cheating formalizations built with exit code 0, and Lean's own `lake check` accepted four of them [L].
 - Running Lean on untrusted repositories outside a sandbox. Checking a file runs its code [L][P].
 - Planning around AI-written proofs for software. Independent 2025 benchmarks report low success rates [R].
 - Accepting AI-written theorem *statements* without human review. No checker can tell whether a statement is the intended one [P].
@@ -194,6 +194,10 @@ Lines of code, from Table 1 [P].
   - Table 4 lists **9** bugs that DRT and PBT missed [P].
 - **Speed:** the Lean authorizer's median time during differential testing was 6 µs, against 10 µs for Rust [P].
 - **Conformance:** differential testing is used "to check that the models match the production code" [P]. Formally verifying the deployed code against the model is described as a stronger alternative that was not taken. **The proofs cover the model. The Rust code is tied to the model by testing.**
+- **How far it transfers** (derived from the figures above):
+  - Cedar's authorizer is a stateless function from a request and policies to a decision. Wallet and lifecycle rules are about state that changes over time, which needs more modelling.
+  - Proofs are 3.4 times the size of the model overall (5,714 / 1,673 lines), and 8.8 times for the validator (4,686 / 532), where all four proof-found bugs were.
+  - Cedar's Lean model is a core artifact of a language team, not product rules written alongside a feature by a product team.
 - **Why Cedar left Dafny:** its Dafny proofs became brittle as Dafny and Z3 were upgraded [S] ([abstract](https://bhaktishh.github.io/papers/popl-24-src-abs.pdf)).
 
 This is the pattern the wallet proof of concept reproduces at toy scale, and the one [decision 0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md) adopts for conformance.
@@ -280,7 +284,7 @@ Across every tool examined, **the link from specification to code is the weakest
 - **Lean's own documentation is explicit.** Building code written by a malicious actor "is potentially dangerous" [P] (Lake reference).
 - **No lockdown mode.** None exists, and a Lean developer recommended an OS sandbox instead [P] ([Zulip](https://leanprover-community.github.io/archive/stream/270676-lean4/topic/lockdown.20mode.html)).
 - **Sandboxes that exist:** `lake check` and `lake comparator` use `bubblewrap`, on Linux only [P][L].
-- **Toolchain downloads.** elan installs whatever toolchain `lean-toolchain` names, the first time it is used [S]. A hostile repository can make a CI runner fetch a published toolchain of its choice.
+- **Toolchain downloads.** elan installs whatever toolchain `lean-toolchain` names, the first time it is used [L]. A hostile repository can therefore make a CI runner fetch a published toolchain of its choice; CI should take the toolchain from an allow-list.
 - **The example's audit:**
   - `formal-audit` loads compiled `.olean` files into its own process. `lake check` deliberately never does.
   - `formal-audit` also skips running module initializers, which a full evaluation would need [L].
@@ -294,19 +298,21 @@ Full detail is in the [Lean wallet example](../../../examples/lean-wallet/README
 
 - **The brief's own example:** with `import Mathlib` removed, it compiles unchanged, and its four `#eval` outputs match.
   - It is proved, but differs from the real paid-plus-bonus wallet in four ways.
-  - Two of its theorems restate their definitions.
+  - Three of its theorems are proved by `rfl` and only restate their definitions; two of them are linked to requirements.
   - Proof validity and fidelity are separate questions.
 - **The rebuilt model:**
-  - 9 propositions, each linked to a requirement by `specscore:formalizes` and each with a non-vacuity witness where it has hypotheses, plus 9 kernel-checked examples.
+  - 10 propositions, each linked to a requirement by a `-- specscore:formalizes` line and each with a non-vacuity witness of the exact form where it has hypotheses, plus 11 kernel-checked examples.
   - It needs core Lean only and builds the model and proofs from scratch in about 1 second.
-- **Six cheating formalizations:** five of the six exit 0. `lake check` catches three. The audit catches all five. The buggy model fails to build.
+- **Eight cheating formalizations:** seven of the eight exit 0. Unsandboxed `lake check` rejects three (`sorry`, a custom axiom, `native_decide`) and accepts four (an `unsafe def`, a vacuous theorem, a vacuous theorem with a witness that proves `True`, a weakened statement). The audit rejects all seven. The buggy model fails to build.
+- **A model changed after approval:** in a copy, `unitCents := 100` became `50 + 50`. Every proof still passes; the audit fails with `model-changed-since-approval`, because the approval record holds a digest of the definitions behind each statement.
 - **Differential test:**
-  - Seed 20261210: 5,034 cases and 0 mismatches.
-  - With a seeded bug (a part unit rounded up): 810 of 5,034 cases disagree, and Go produces negative balances the model cannot express.
+  - Seed 20261210: 5,039 cases and 0 mismatches.
+  - With a seeded bug (a part unit rounded up): 874 of 5,039 cases disagree, and Go produces negative balances the model cannot express.
 - **Three defects in `specscore` 0.62.0:**
-  - `code deps --check` ignores the unknown `formalizes` relation;
   - nested projects resolve links against the repository root;
-  - Rehearse reports a missing binary as `skipped` with exit 0.
+  - Rehearse reports a missing binary as `skipped` with exit 0;
+  - `code deps` scans gitignored build output and fails on Lean's compiled binaries.
+- **Retracted:** an earlier draft listed "`code deps --check` ignores the unknown `formalizes` relation". The directives tested then had no comment prefix, so source-references (`comment-prefix-required`) correctly did not treat them as directives. With `-- specscore:formalizes`, `code deps --check` reports `unknown source relation "formalizes"` and exits non-zero, as `typed-relations` requires.
 
 ## Local receipts
 
@@ -319,7 +325,9 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 | `Failing.Sorry` | 1 | `Axiom 'sorryAx' is not permitted` |
 | `Failing.CustomAxiom` | 1 | `Axiom 'Failing.CustomAxiom.reserve_drains_paid' is not permitted` |
 | `Failing.NativeDecide` | 1 | `Axiom '…rejects_example._native.native_decide.ax_1_1' is not permitted` |
+| `Failing.UnsafeDef` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.Vacuous` | **0** | `Lean default kernel accepts the solution` |
+| `Failing.BadWitness` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.Weakened` | **0** | `Lean default kernel accepts the solution` |
 | `Wallet` (the real model) | 0 | accepted; `Uses axioms: Classical.choice, propext, Quot.sound` |
 | `Wallet`, sandboxed | **2** | `` `lake check` sandboxes the code it checks with `bwrap`, which needs Linux namespaces `` |
@@ -349,6 +357,14 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 | `lean SideEffect.lean` (`#eval` and `run_cmd` writing files) | both files written, exit 0 |
 | Toolchain size | `du -sh`: 3.0G |
 
+**`specscore` 0.62.0 source-reference probes**, run on the example:
+
+| Probe | Result |
+|---|---|
+| `code deps --check --path 'examples/lean-wallet/**/*.lean'` | exit 4; every `-- specscore:formalizes` line reported as `unknown source relation "formalizes"` |
+| `code deps --check` inside `examples/lean-wallet` after `lake build` | exit 10; `.lake/build/bin/formal-audit: bufio.Scanner: token too long` (`.lake/` is gitignored) |
+| `code deps --check --path 'examples/lean-wallet/go/**/*.go'` | exit 4; `implements target must be a REQ` for every link, because the nested project's links resolve against the repository root |
+
 ## Conclusions, mapped to decisions
 
 | Finding | Decision |
@@ -356,7 +372,7 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 | Most rules do not need formal methods. A few critical invariants benefit from all-inputs proof | [0016](../../decisions/0016-progressive-formalization.md): progressive formalization, optional |
 | Lean gives an executable model and kernel-checked proofs in one language; core Lean is enough for integer accounting; Cedar is the precedent | [0017](../../decisions/0017-lean-4-first-formal-provider.md): Lean 4 first, core only, 4.35 minimum |
 | No Markdown-fence checker exists; native files keep Lean's tools; doc-comment links survive renames | [0018](../../decisions/0018-native-formal-sources-linked-by-formalizes.md): native `.lean` files linked by `formalizes` |
-| Five of six cheats exit 0; `lake check` catches three; a person must approve statements | [0019](../../decisions/0019-formal-verification-and-evidence-semantics.md): exit code is not evidence; witnesses; approved statements |
+| Seven of eight cheats exit 0; `lake check` catches three; a person must approve statements and the model behind them | [0019](../../decisions/0019-formal-verification-and-evidence-semantics.md): exit code is not evidence; witnesses; approved statements |
 | Lean ships the checkers; the PoC needed no new product tooling; conformance to code is testing | [0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md): small MVP; differential conformance; no custom checker |
 
 ## Open Questions
@@ -364,3 +380,4 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 - Does `lake comparator`'s `permitted_axioms` accept the auto-named `_native` axioms by pattern, or only by exact name? Not tested.
 - How long does a sandboxed `lake check` take on a Linux CI runner for a project the size of a real product rule set? Not measured.
 - What does it really cost to write and maintain proofs for one real rule set, with and without an AI agent? Only the pilot can say.
+- Can a `lake comparator` challenge be generated from the approved Git commit at check time, instead of being stored? It would protect the model definitions as well as the statements, because the challenge would import the approved model rather than the current one, and it would leave no second copy of the statements in the repository. Not tested.

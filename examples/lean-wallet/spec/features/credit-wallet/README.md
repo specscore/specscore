@@ -68,7 +68,7 @@ These are real concerns of a production wallet, deliberately left out of this ex
 
 ### Formalization
 
-The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `specscore:formalizes` directive in its doc comment. The Go implementation links here with `specscore:implements`.
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The table below is a hand-kept view of those links; the proposal is that the CLI generates it as a reverse index, so the links in source stay the only authored copy.
 
 | REQ | Lean proposition(s) | Go symbol |
 |---|---|---|
@@ -78,7 +78,7 @@ The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Be
 | reject-insufficient | `Wallet.Credits.reserve_rejects_iff` | `credits.Reserve` |
 | sub-unit-remainder | `Wallet.Credits.reserve_keeps_remainder` | `credits.Reserve` |
 | release-restores | `Wallet.Credits.release_reserve` | `credits.Release` |
-| cash-out-paid-only | `Wallet.Credits.cashOut_paid_only` | `credits.CashOutPaid` |
+| cash-out-paid-only | `Wallet.Credits.cashOut_paid_only`, `Wallet.Credits.cashOut_rejects_iff` | `credits.CashOutPaid` |
 | cash-out-forfeits-bonus | `Wallet.Credits.cashOut_forfeits_bonus` | `credits.CashOutPaid` |
 
 `no-overdraft` is the honest form of "no balance can become negative". With `Nat`, a negative balance is unrepresentable and subtraction stops at zero, so the type alone would hide an over-deduction. The proposition states that nothing more is taken than is held.
@@ -107,7 +107,7 @@ The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Be
 
 **Given** the Lean model and its linked propositions at the pinned toolchain
 **When** the model is built and audited against the approved proposition fingerprints
-**Then** every linked proposition is proved with no placeholder and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; every proposition with a hypothesis has a non-vacuity witness; and every approved proposition exists with its approved statement.
+**Then** every linked declaration is a theorem, proved with no placeholder and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; every proposition with a hypothesis has a witness, under the same policy, proving exactly that its hypotheses can hold; and every approved proposition exists with its approved statement, model definitions and links.
 
 This AC is about the **model**. Passing it does not verify the Go implementation; the `reservations` and `cash-outs` ACs do that, by differential testing.
 
@@ -115,9 +115,9 @@ This AC is about the **model**. Passing it does not verify the Go implementation
 
 **Requirements:** credit-wallet#req:paid-first
 
-**Given** formalizations that use a placeholder proof, a custom axiom, `native_decide`, a vacuous hypothesis or a weakened statement, and a model with a bonus-first bug
+**Given** formalizations that use a placeholder proof, a custom axiom, `native_decide`, an `unsafe def` instead of a theorem, a vacuous hypothesis with no witness, a vacuous hypothesis with a witness that proves something else, or a weakened statement; a model changed after approval; and a model with a bonus-first bug
 **When** each is built and audited
-**Then** the build of each unacceptable formalization succeeds, but the audit fails it with the matching violation, and the buggy model does not build.
+**Then** the build of each unacceptable formalization succeeds, but the audit fails it with the matching violation; the changed model fails the approval check; and the buggy model does not build.
 
 ## Open Questions
 

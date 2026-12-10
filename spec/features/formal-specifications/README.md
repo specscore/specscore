@@ -42,7 +42,7 @@ SpecsCore requirements and Rehearse scenarios establish behaviour by example. Fo
 | Acceptance criterion | A SpecsCore AC: a condition bundling REQs. |
 | Formal model | Definitions in a formal language describing behaviour (for example Lean `def reserve`). Executable when the language allows. |
 | Proposition | A formal statement constraining the model (a Lean `theorem` statement). |
-| Formalization link | A `specscore:formalizes` directive on a proposition or model declaration naming the REQ or AC it formalizes. |
+| Formalization link | A `-- specscore:formalizes` line in the doc comment of a proposition, naming the REQ or AC it formalizes. |
 | Proof obligation | An approved proposition that must be proved. |
 | Proof | The artifact that establishes a proposition (a Lean proof term or tactic script). |
 | Checked proof | A proof the verifier accepted **and** that passed the proof policy (see below). A successful build alone is not a checked proof. |
@@ -57,7 +57,7 @@ SpecsCore requirements and Rehearse scenarios establish behaviour by example. Fo
 
 ## Behavior
 
-How the pieces relate. Solid arrows are links in source; dotted arrows produce evidence, labelled with its subject.
+How the pieces relate. Solid arrows are links in source; dotted arrows produce evidence, labelled with what it is about.
 
 ```mermaid
 flowchart LR
@@ -68,12 +68,12 @@ flowchart LR
     end
     CODE["Implementation<br/>(Go / TypeScript)"]
     ORACLE["Oracle<br/>(compiled model)"]
-    PROP -- "specscore:formalizes" --> REQ
-    CODE -- "specscore:implements" --> REQ
-    PROP -- "about" --> MODEL
-    MODEL -- "compiles to" --> ORACLE
-    PROP -. "proof check → model evidence" .-> REQ
-    ORACLE -. "differential test → implementation evidence (testing)" .-> CODE
+    PROP -->|"specscore:formalizes"| REQ
+    CODE -->|"specscore:implements"| REQ
+    PROP -->|"about"| MODEL
+    MODEL -->|"compiles to"| ORACLE
+    PROP -.->|"proof check → model evidence"| REQ
+    ORACLE -.->|"differential test → implementation evidence (testing)"| CODE
 ```
 
 ### Opt-in
@@ -84,7 +84,7 @@ No SpecsCore artifact, lint rule or CLI command MAY require a formal-methods too
 
 #### REQ: opt-in-config
 
-A project opts in through a `formal:` block in `specscore.yaml` that names each provider and the root of each formal project, for example `formal: { lean4: { projects: [specs/credits/formal] } }`. Toolchain and dependency versions are NOT duplicated there: they stay pinned in the provider's own files (`lean-toolchain`, `lake-manifest.json`).
+A project opts in through a `formal:` block in `specscore.yaml` that names each provider and the root of each formal project, for example `formal: { lean4: { projects: [specs/credits/formal] } }`. The block MAY list extra allowed axioms per project (`allowed_axioms`, see `default-proof-policy`). Toolchain and dependency versions are NOT duplicated there: they stay pinned in the provider's own files (`lean-toolchain`, `lake-manifest.json`).
 
 ### Formal sources and identity
 
@@ -104,11 +104,11 @@ A formal declaration is identified by its provider and fully qualified name, for
 
 #### REQ: formalizes-relation
 
-The source-reference relation set MUST gain a fourth relation, `formalizes`: `specscore:formalizes {target}`. Its source is a formal declaration (a proposition, or a model definition); its target is a REQ or an AC. It means "this declaration states, in the formal model, what the target requires". It does not claim implementation (`implements`) or executable verification of an implementation (`verifies`).
+The source-reference relation set MUST gain a fourth relation, `formalizes`: `specscore:formalizes {target}`. Its source is a formal proposition (a theorem); its target is a REQ or an AC. Model definitions are not linked directly: they are reached through the propositions about them, and covered by those propositions' approval (`approved-statements`). It means "this declaration states, in the formal model, what the target requires". It does not claim implementation (`implements`) or executable verification of an implementation (`verifies`).
 
 #### REQ: formalizes-placement
 
-A `formalizes` directive MUST be written in the documentation comment of the declaration it annotates (Lean: inside `/-- ... -/`), so it survives into the compiled environment and provider tools can read it back. Scanners MUST also accept it in a line comment immediately preceding the declaration. Canonical URL expansion applies as for every other relation.
+A `formalizes` directive MUST be written in the documentation comment of the declaration it annotates, on its own line with a recognized comment prefix (Lean: `-- specscore:formalizes <target>` inside `/-- ... -/`). The prefix satisfies source-references `comment-prefix-required`, so the existing scanner finds it with no Lean-specific parsing; the doc comment carries it into the compiled environment, where provider tools read it back. Canonical URL expansion applies as for every other relation.
 
 #### REQ: link-direction
 
@@ -116,7 +116,7 @@ The authored link MUST point from the formal declaration to the requirement. Spe
 
 #### REQ: unknown-relation-rejected
 
-A scanner that does not support `formalizes` MUST report it as an unknown relation, never drop it silently (this restates source-references `typed-relations`, which `specscore` 0.62.0 violates).
+A scanner that does not support `formalizes` MUST report it as an unknown relation, never drop it silently. This restates source-references `typed-relations`; `specscore` 0.62.0 already complies (`code deps --check` reports `unknown source relation "formalizes"`).
 
 ### Model and propositions
 
@@ -126,32 +126,11 @@ Model definitions SHOULD live in different modules from the propositions that co
 
 #### REQ: non-vacuity-witness
 
-A proposition with at least one hypothesis that is linked by `formalizes` MUST have a non-vacuity witness proving that its hypotheses can hold together. A linked proposition without one fails the proof policy.
+A proposition with at least one hypothesis that is linked by `formalizes` MUST have a non-vacuity witness: a theorem, checked under the same proof policy, whose statement is exactly that values exist for the proposition's data binders such that all its hypotheses hold together (Lean: `∃ x₁ … xₙ, h₁ ∧ … ∧ hₖ`). Existence of a witness is not enough; its statement MUST be checked. Because the witness supplies values for the data binders, it also shows that their types are inhabited. A proposition that legitimately says something is impossible MUST be stated without hypotheses (Lean: `¬ P`). A proposition whose hypotheses depend on each other, which a provider cannot check mechanically, fails the policy until restated. A linked proposition without a valid witness fails the proof policy.
 
 #### REQ: approved-statements
 
-The statement of every linked proposition MUST be approved by a person, and the approval MUST be recorded. The approval record MUST be generated from the canonical formal source at approval time — a statement fingerprint, or a provider-native record such as a Lean `lake comparator` challenge derived from the source — and MUST NOT be edited by hand, so that it never becomes a second editable copy of the statement. A change to an approved statement, or the removal of an approved proposition, MUST fail the proof policy until a person re-approves it. A proof MAY change freely as long as its statement is unchanged.
-
-### Proof policy
-
-Who may change what. A person fixes *what* is proved; anyone, including an agent, may change *how*; only the checkers decide whether a proof stands.
-
-```mermaid
-sequenceDiagram
-    participant P as Person (reviewer)
-    participant A as Agent
-    participant C as Checkers (lake check + audit)
-    P->>C: approve proposition statements (approval record)
-    A->>A: write or repair proofs
-    A->>C: submit build
-    C->>C: kernel replay, axioms, placeholders
-    C->>C: non-vacuity witnesses, statements unchanged
-    alt every check passes
-        C-->>P: model evidence: proved under policy
-    else statement changed or removed
-        C-->>P: fail until a person re-approves
-    end
-```
+The statement of every linked proposition MUST be approved by a person, and the approval MUST be recorded. The approval covers the statement **and the model definitions it depends on**, transitively: a proof can be made to pass by changing the model instead of the statement, so a changed definition behind an approved statement MUST fail the proof policy until a person re-approves it. The record also keeps the proposition's `formalizes` targets, so re-pointing a link needs approval too. The approval record MUST be generated from the canonical formal source at approval time — fingerprints, or a provider-native record such as a Lean `lake comparator` challenge derived from the source — and MUST NOT be edited by hand, so that it never becomes a second editable copy of the statement. A change to an approved statement, or the removal of an approved proposition, MUST fail the proof policy until a person re-approves it. A proof MAY change freely as long as its statement and model are unchanged.
 
 #### REQ: exit-code-not-evidence
 
@@ -159,21 +138,21 @@ A provider MUST NOT report a proposition as proved on the strength of a successf
 
 #### REQ: default-proof-policy
 
-Unless the project's configuration says otherwise, a linked proposition passes the proof policy only when: its proof uses no placeholder; its axioms are within the provider's standard set (Lean: `propext`, `Classical.choice`, `Quot.sound`); it satisfies `non-vacuity-witness`; and it satisfies `approved-statements`. A project MAY allow more axioms (for example Lean's `native_decide` compiler axiom) only by listing them in configuration; the evidence MUST name every allowed extra. Where the toolchain has its own kernel check (Lean 4.35 and later: `lake check`), the provider MUST run it; it enforces the placeholder and axiom parts only, so the provider MUST still enforce non-vacuity and approved statements.
+Unless the project's configuration says otherwise, a linked proposition passes the proof policy only when: its proof uses no placeholder; its axioms are within the provider's standard set (Lean: `propext`, `Classical.choice`, `Quot.sound`); it satisfies `non-vacuity-witness`; and it satisfies `approved-statements`. Every linked declaration MUST be a theorem: an axiom, a definition, an opaque constant or unsafe code can inhabit a proposition without a kernel-checked proof. A project MAY allow more axioms (for example Lean's `native_decide` compiler axioms) only by listing them in `allowed_axioms`; the evidence MUST name every allowed extra. Where the toolchain has its own kernel check (Lean 4.35 and later: `lake check`), the provider MUST run it. `lake check` admits only the standard axioms, so a project with extra allowed axioms MUST use `lake comparator` with those axioms as `permitted_axioms` instead. Either tool enforces the placeholder and axiom parts only; the provider MUST still enforce the theorem-only rule, non-vacuity and approved statements (`lake check` accepted an `unsafe def`, a vacuous theorem and a weakened statement in the proof of concept).
 
 #### REQ: fail-closed-toolchain
 
-When a required formal toolchain is missing or fails to run — including a checker that reports it could not start, such as Lean's `lake check` exiting 2 where its sandbox is unavailable — the outcome MUST be inconclusive and MUST NOT count as passing or as skipped-and-green.
+When a required formal toolchain is missing or fails to run — including a checker that reports it could not start, such as Lean's `lake check` exiting 2 where its sandbox is unavailable — the outcome MUST be inconclusive and MUST NOT count as passing or as skipped-and-green. A run MAY exclude formal scenarios explicitly (by path or tag), so that people who do not work on the formal model need no formal toolchain locally; an excluded scenario MUST be reported as not run, never as passed, and CI for an opted-in project MUST run them.
 
 ### Evidence
 
 #### REQ: evidence-subject
 
-Every evidence record MUST state its subject: `model` (about a formal model) or `implementation` (about running code). Evidence with subject `model` MUST NOT set or imply an implementation verification status for any REQ or AC.
+Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, added to the rehearse-differential taxonomy. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC. Every other class keeps its meaning and is about running code.
 
 #### REQ: model-evidence-record
 
-Model evidence MUST record, per linked declaration: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint and the approved fingerprint it was compared with; axioms; placeholder use; non-vacuity result; policy identity and allowed extras; result; and the Git commit, dirty state and dependency manifest digest it was produced from.
+Model evidence MUST record, per linked declaration: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint, model digest and the approved values they were compared with; axioms; placeholder use; non-vacuity result; policy identity and allowed extras; result; and the Git commit, dirty state and dependency manifest digest it was produced from.
 
 #### REQ: conformance-evidence-record
 
@@ -206,12 +185,12 @@ Changes invalidate evidence as follows; anything not marked stays valid.
 |---|---|---|---|---|
 | Proof body only | re-check | — | — | — |
 | Proposition statement | re-check | **invalid** | **invalid** | — |
-| Model definitions | re-check | — | **re-review** | **invalid** |
+| Model definitions | re-check | **re-confirm** | **re-review** | **invalid** |
 | Requirement text (REQ/AC) | — | **re-confirm** | **invalid** | — |
 | Implementation code | — | — | — | **invalid** |
 | Toolchain or formal dependency | re-check | **re-confirm** if the fingerprint changed | — | **invalid** |
 
-"re-check" means the evidence is stale until the provider runs again; the build already re-checks transitive proof dependencies.
+"re-check" means the evidence is stale until the provider runs again; the build already re-checks transitive proof dependencies. "invalid", "re-review" and "re-confirm" all mean the evidence is **stale** (`stale-evidence-not-current`) until, respectively, it is produced again, a person reviews fidelity again, or a person re-approves the record; a re-run that fails makes it **failing**, and one that cannot run makes it **inconclusive**.
 
 #### REQ: stale-evidence-not-current
 
@@ -221,11 +200,11 @@ Evidence whose recorded inputs (commit, fingerprints, toolchain, dependency dige
 
 #### REQ: untrusted-builds-sandboxed
 
-Building a formal project executes its code (Lean macros, `#eval`, `initialize`, Lake scripts). A formal project from an untrusted source MUST be built in an isolated environment with no credentials, network access limited to fetching pinned dependencies, and CPU, memory and time limits. For Lean, `lake check` and `lake comparator` (4.35 and later) build inside such a sandbox on Linux; on other platforms an untrusted project MUST be built in a container or virtual machine. A provider tool that loads compiled artifacts into its own process MUST run only on builds already produced in isolation.
+Building a formal project executes its code (Lean macros, `#eval`, `initialize`, Lake scripts). A formal project from an untrusted source MUST be built in an isolated environment with no credentials, network access limited to fetching pinned dependencies, and CPU, memory and time limits. For Lean, `lake check` and `lake comparator` (4.35 and later) build inside such a sandbox on Linux; on other platforms an untrusted project MUST be built in a container or virtual machine. A provider tool that loads compiled artifacts into its own process MUST run only on builds already produced in isolation. When the change under test comes from an untrusted source, such as a pull request, the checker, the approval record and the scenario definitions MUST come from the trusted base, not from the change: otherwise the change can edit the judge.
 
 #### REQ: pinned-toolchain-and-dependencies
 
-A formal project MUST pin its toolchain (`lean-toolchain`) and its dependencies (`lake-manifest.json` committed). Evidence from an unpinned project MUST be inconclusive.
+A formal project MUST pin its toolchain (`lean-toolchain`) and its dependencies (`lake-manifest.json` committed). Evidence from an unpinned project MUST be inconclusive. Because elan installs whatever toolchain `lean-toolchain` names, a change to the pin MUST be reviewed like a dependency change, and CI MUST take the toolchain from an allow-list rather than from an untrusted change.
 
 ### Provider contract
 
@@ -249,7 +228,7 @@ flowchart LR
 |---|---|---|
 | SpecsCore (format) | The `formalizes` relation, terminology, policy and evidence semantics, the `formal:` opt-in, invalidation rules | Running any formal tool |
 | SpecsCore CLI | Scanning and resolving `formalizes`; reverse index; derived coverage per dimension | Proof checking |
-| Rehearse | Running provider checks and conformance tests as scenarios; recording evidence with subject and provenance; fail-closed outcomes | Deciding fidelity |
+| Rehearse | Running provider checks and conformance tests as scenarios; recording evidence with its class and provenance; fail-closed outcomes | Deciding fidelity |
 | Formal provider (Lean tooling) | Building, proof checking, the per-declaration audit, the executable oracle | Knowing about SpecsCore beyond reading `formalizes` directives |
 | CodeGrapher | Indexing `formalizes` and `implements` links into one graph; impact analysis that marks evidence stale | Producing evidence |
 | Sneat Workbench | Local and CI workflows, sandboxed execution, agent-assisted formalization lanes | Format semantics |
@@ -260,7 +239,7 @@ flowchart LR
 | Feature | Interaction |
 |---|---|
 | [Source References](../source-references/README.md) | Gains the `formalizes` relation (`formalizes-relation`, `formalizes-placement`) |
-| [Rehearse Differential Verification](../rehearse-differential/README.md) | Evidence gains a subject (`model` / `implementation`); proof checks and conformance runs are ordinary scenarios |
+| [Rehearse Differential Verification](../rehearse-differential/README.md) | The evidence taxonomy gains the class `model_proved`; proof checks and conformance runs are ordinary scenarios |
 | [Scenario](../scenario/README.md) | Provider checks and differential tests run as `bash` steps; no new step kind is needed for the MVP |
 | [Acceptance Criteria](../acceptance-criteria/README.md) | AC status views show the evidence dimensions |
 | [Repo Config](../repo-config/README.md) | Gains the optional `formal:` block |
@@ -286,11 +265,11 @@ flowchart LR
 
 **Requirements:** formal-specifications#req:native-formal-sources, formal-specifications#req:single-editable-source, formal-specifications#req:declaration-identity, formal-specifications#req:formalizes-relation, formal-specifications#req:formalizes-placement, formal-specifications#req:link-direction, formal-specifications#req:unknown-relation-rejected
 
-**Given** Lean propositions carrying `specscore:formalizes` directives in their doc comments
+**Given** Lean propositions carrying `-- specscore:formalizes` lines in their doc comments
 **When** the sources are scanned
 **Then** each directive resolves to an existing REQ or AC, the reverse index lists the declarations per requirement, an unresolvable target is an error, and a scanner without `formalizes` support reports the relation instead of dropping it.
 
-Demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md) (directives read back by `formal-audit`); the CLI half is not implemented.
+Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md): `formal-audit` reads the directives back from the compiled project, and `specscore` 0.62.0 already reports `formalizes` as an unknown relation instead of dropping it. Resolution and the reverse index are not implemented; until they are, the example's formalization table is a hand-kept view.
 
 ### AC: green-build-is-not-proof
 
@@ -308,7 +287,7 @@ Demonstrated by the [unacceptable-proofs-rejected](../../../examples/lean-wallet
 
 **Given** a REQ whose propositions all pass the proof policy and no conformance evidence
 **When** its status is shown
-**Then** the model proof dimension is passing, the implementation conformance dimension is "none", and no view reports the REQ or its ACs as verified.
+**Then** the model proof dimension is passing, the implementation conformance dimension is "none", and no view reports the REQ or its ACs as verified; and a reader that does not know the `model_proved` class rejects the record instead of counting it.
 
 ### AC: conformance-is-testing
 
@@ -338,7 +317,6 @@ Demonstrated by the [conformance](../../../examples/lean-wallet/spec/features/cr
 
 ## Open Questions
 
-- Should the evidence subject be a new field on evidence records, or new `evidence_class` values? A field is simpler but older readers ignore it and could overclaim; new classes fail closed because unknown classes are rejected.
 - Who may approve a proposition's statement: only the requirement owner, or anyone holding a formal-model reviewer role?
 - Where should a formal model shared by several products live (for example a Paymentus wallet model), and how do product specifications pin it?
 - Should `formalizes` also target a Decision or an Entity, or only REQ and AC?

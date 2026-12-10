@@ -52,7 +52,9 @@ None observed yet.
 
 ## Affected Features
 
-formal-specifications, acceptance-criteria, rehearse-differential
+- formal-specifications
+- acceptance-criteria
+- rehearse-differential
 
 ---
 *This document follows the https://specscore.md/decision-specification*
