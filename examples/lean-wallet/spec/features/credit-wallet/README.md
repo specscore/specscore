@@ -1,0 +1,127 @@
+---
+format: https://specscore.md/feature-specification
+status: Draft
+---
+
+# Feature: Credit Wallet
+
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet?op=request-change) |
+
+**Status:** Draft
+**Source Ideas:** —
+
+## Summary
+
+An illustrative two-balance credit wallet: **paid credits** (real money, integer cents) and **bonus credits** (promotional whole units that are never paid out). It exists to demonstrate how a SpecsCore requirement, a Lean 4 formal model, machine-checked propositions and a Go implementation fit together, and what each kind of evidence does and does not establish.
+
+It is modelled on a real paid + bonus wallet in a Sneat product but is **not** that product's specification. Money behaviour for Sneat products is owned by Paymentus; nothing here should be copied into a product.
+
+## Problem
+
+Wallet rules sound simple and hide decisions: which balance is spent first, what happens to a part unit, whether a partial cash-out keeps the bonus, whether "no negative balance" means anything when the arithmetic cannot go negative. A wrong answer moves real money. Tests check the examples someone thought of; a formal model with proved propositions checks every input to the model, and a differential test ties the model to the code.
+
+## Behavior
+
+Amounts: paid credits are integer cents; one paid **unit** is 100 cents. Bonus credits are whole units. A **reservation** takes whole units (to place something); a **release** gives an unused reservation back; a **cash-out** pays paid cents back to the customer.
+
+#### REQ: paid-first
+
+A reservation MUST take whole paid units before any bonus unit. Bonus units MUST be taken only when fewer than one whole paid unit remains.
+
+#### REQ: exact-deduction
+
+A successful reservation of `n` units MUST lower the spendable total (whole paid units plus bonus units) by exactly `n`. A reservation MUST NOT increase any balance.
+
+#### REQ: no-overdraft
+
+A reservation MUST NOT take more paid cents, or more bonus units, than the wallet holds. No balance can become negative.
+
+#### REQ: reject-insufficient
+
+A reservation of zero units, or of more units than are spendable, MUST be rejected and MUST leave the wallet unchanged.
+
+#### REQ: sub-unit-remainder
+
+Paid cents below one whole unit MUST NOT be taken by a reservation; they stay in the wallet and remain available to cash-out.
+
+#### REQ: release-restores
+
+Releasing a reservation MUST restore exactly the paid cents and bonus units that reservation took.
+
+#### REQ: cash-out-paid-only
+
+A cash-out MUST pay out only paid cents, never more than the paid balance, and MUST lower the paid balance by exactly the amount paid out. A requested amount of zero means the whole paid balance. Bonus units MUST NOT be paid out.
+
+#### REQ: cash-out-forfeits-bonus
+
+Any successful cash-out, partial or full, MUST forfeit the whole bonus balance and MUST report the forfeited amount.
+
+### Out of scope
+
+These are real concerns of a production wallet, deliberately left out of this example. A proof about this model says nothing about them.
+
+- **Payment rails:** card refunds, the cap on withdrawals by what was paid in, refund failures after a forfeit.
+- **Concurrency and atomicity:** each operation is one atomic step here. In production, a transaction per action provides that.
+- **Idempotency:** replaying a request is not modelled.
+- **Bounded integers:** Lean `Nat` is unbounded, while the Go implementation uses `int64`. The differential test stays far from the `int64` limit.
+- **Inputs outside the model's domain:** negative numbers exist in Go but not in the model.
+
+### Formalization
+
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `specscore:formalizes` directive in its doc comment. The Go implementation links here with `specscore:implements`.
+
+| REQ | Lean proposition(s) | Go symbol |
+|---|---|---|
+| paid-first | `Wallet.Credits.reserve_paid_first`, `Wallet.Credits.reserve_split` | `credits.Reserve` |
+| exact-deduction | `Wallet.Credits.reserve_exact` | `credits.Reserve` |
+| no-overdraft | `Wallet.Credits.reserve_never_overdraws` | `credits.Reserve` |
+| reject-insufficient | `Wallet.Credits.reserve_rejects_iff` | `credits.Reserve` |
+| sub-unit-remainder | `Wallet.Credits.reserve_keeps_remainder` | `credits.Reserve` |
+| release-restores | `Wallet.Credits.release_reserve` | `credits.Release` |
+| cash-out-paid-only | `Wallet.Credits.cashOut_paid_only` | `credits.CashOutPaid` |
+| cash-out-forfeits-bonus | `Wallet.Credits.cashOut_forfeits_bonus` | `credits.CashOutPaid` |
+
+`no-overdraft` is the honest form of "no balance can become negative". With `Nat`, a negative balance is unrepresentable and subtraction stops at zero, so the type alone would hide an over-deduction. The proposition states that nothing more is taken than is held.
+
+## Acceptance Criteria
+
+### AC: reservations
+
+**Requirements:** credit-wallet#req:paid-first, credit-wallet#req:exact-deduction, credit-wallet#req:no-overdraft, credit-wallet#req:reject-insufficient, credit-wallet#req:sub-unit-remainder, credit-wallet#req:release-restores
+
+**Given** any wallet balance and any reservation request in the model's domain
+**When** the implementation reserves or releases units
+**Then** it returns exactly what the formal model returns: the same new balances, the same hold, or the same rejection.
+
+### AC: cash-outs
+
+**Requirements:** credit-wallet#req:cash-out-paid-only, credit-wallet#req:cash-out-forfeits-bonus
+
+**Given** any wallet balance and any cash-out request in the model's domain
+**When** the implementation cashes out
+**Then** it returns exactly what the formal model returns: the same new balances, amount paid out and bonus forfeited, or the same rejection.
+
+### AC: formal-model-sound
+
+**Requirements:** credit-wallet#req:paid-first, credit-wallet#req:exact-deduction, credit-wallet#req:no-overdraft, credit-wallet#req:reject-insufficient, credit-wallet#req:sub-unit-remainder, credit-wallet#req:release-restores, credit-wallet#req:cash-out-paid-only, credit-wallet#req:cash-out-forfeits-bonus
+
+**Given** the Lean model and its linked propositions at the pinned toolchain
+**When** the model is built and audited against the approved proposition fingerprints
+**Then** every linked proposition is proved with no placeholder and no axiom beyond `propext`, `Classical.choice` and `Quot.sound`; every proposition with a hypothesis has a non-vacuity witness; and every approved proposition exists with its approved statement.
+
+This AC is about the **model**. Passing it does not verify the Go implementation; the `reservations` and `cash-outs` ACs do that, by differential testing.
+
+### AC: unacceptable-proofs-rejected
+
+**Requirements:** credit-wallet#req:paid-first
+
+**Given** formalizations that use a placeholder proof, a custom axiom, `native_decide`, a vacuous hypothesis or a weakened statement, and a model with a bonus-first bug
+**When** each is built and audited
+**Then** the build of each unacceptable formalization succeeds, but the audit fails it with the matching violation, and the buggy model does not build.
+
+## Open Questions
+
+- Should a SpecsCore AC be able to say "established in the model" separately from "verified in the implementation", instead of needing a separate model AC such as `formal-model-sound`? See the [formal-specifications](https://specscore.md/lean-as-specification/) proposal.
+
+---
+*This document follows the https://specscore.md/feature-specification*

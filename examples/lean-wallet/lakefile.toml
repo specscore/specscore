@@ -1,0 +1,26 @@
+# Core Lean only: no Mathlib. Every tactic used (simp, omega, decide, split)
+# ships with the pinned toolchain in lean-toolchain.
+name = "wallet"
+version = "0.1.0"
+defaultTargets = ["Wallet", "wallet-oracle", "formal-audit"]
+
+# The formal model and its propositions (the canonical formal source).
+[[lean_lib]]
+name = "Wallet"
+
+# Intentionally unacceptable or failing formalizations. NOT a default target:
+# each module is built on demand by the Rehearse scenarios, which assert the
+# diagnostic or audit violation it is expected to produce.
+[[lean_lib]]
+name = "Failing"
+
+# Executable reference model: JSON lines in, JSON lines out.
+[[lean_exe]]
+name = "wallet-oracle"
+root = "Oracle"
+
+# Per-declaration evidence: axioms, sorry, statement fingerprint, links.
+[[lean_exe]]
+name = "formal-audit"
+root = "Audit"
+supportInterpreter = true

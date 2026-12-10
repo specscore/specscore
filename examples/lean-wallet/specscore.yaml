@@ -1,0 +1,8 @@
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
+#
+# A self-contained example project: requirements in spec/, the formal model in
+# Wallet/ (Lean 4), and a Go implementation in go/. It lives inside the
+# specscore/specscore repository so its links resolve there.
+
+project:
+  title: Lean wallet example

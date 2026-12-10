@@ -1,0 +1,38 @@
+{"toolchain": "4.36.0",
+ "approved":
+ {"Wallet.Credits.reserve_split":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    And (Eq h.paid (instMinNat.min n c.paidUnits)) (Eq (instHAdd.hAdd h.paid h.bonus) n)",
+   "fingerprint": "3212115113"},
+  "Wallet.Credits.reserve_rejects_iff":
+  {"statement":
+   "∀ (c : Wallet.Credits.Credits) (n : Nat),\n  Iff (Eq (Wallet.Credits.reserve c n) (Except.error Wallet.Credits.Rejection.insufficient))\n    (Or (Eq n 0) (GT.gt n c.spendable))",
+   "fingerprint": "2379540232"},
+  "Wallet.Credits.reserve_paid_first":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    GT.gt h.bonus 0 → instLTNat.lt c'.paidCents Wallet.Credits.unitCents",
+   "fingerprint": "2946351997"},
+  "Wallet.Credits.reserve_never_overdraws":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    And (instLENat.le (instHMul.hMul h.paid Wallet.Credits.unitCents) c.paidCents) (instLENat.le h.bonus c.bonus)",
+   "fingerprint": "1051668397"},
+  "Wallet.Credits.reserve_keeps_remainder":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    Eq (instHMod.hMod c'.paidCents Wallet.Credits.unitCents) (instHMod.hMod c.paidCents Wallet.Credits.unitCents)",
+   "fingerprint": "565477280"},
+  "Wallet.Credits.reserve_exact":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) → Eq (instHAdd.hAdd c'.spendable n) c.spendable",
+   "fingerprint": "3087607297"},
+  "Wallet.Credits.release_reserve":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) → Eq (Wallet.Credits.release c' h) c",
+   "fingerprint": "3518719944"},
+  "Wallet.Credits.cashOut_paid_only":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (r : Wallet.Credits.CashOut) (a : Nat),\n  Eq (Wallet.Credits.cashOut c a) (Except.ok { fst := c', snd := r }) →\n    And (instLENat.le r.paidOutCents c.paidCents) (Eq (instHAdd.hAdd c'.paidCents r.paidOutCents) c.paidCents)",
+   "fingerprint": "180584860"},
+  "Wallet.Credits.cashOut_forfeits_bonus":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (r : Wallet.Credits.CashOut) (a : Nat),\n  Eq (Wallet.Credits.cashOut c a) (Except.ok { fst := c', snd := r }) →\n    And (Eq c'.bonus 0) (Eq r.forfeitedBonus c.bonus)",
+   "fingerprint": "1606762492"}}}
