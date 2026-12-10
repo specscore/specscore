@@ -1,89 +1,99 @@
 # The Ecosystem
 
-SpecsCore is the specification layer in a broader ecosystem of tools for AI-driven development. Each tool works independently but is designed to complement the others.
+SpecsCore is the specification layer in an open ecosystem for **Meaningful Engineering**: the philosophy that *the ability to change systems must never outgrow our ability to understand and verify them*. Each tool and specification works standalone and composes cleanly through explicit, Git-backed references.
 
 ## SpecsCore — The Score
 
-Defines *what* gets built. An open specification format with validation tooling.
+Defines *what* systems must do. An open specification format with strict validation tooling.
 
 - **Format:** Markdown and YAML — version-controlled, portable, no vendor lock-in
-- **Tooling:** CLI linter, LSP for editor integration
-- **Standalone value:** Write better specs, validate them automatically, link them to code
+- **Tooling:** CLI linter (`specscore spec lint`), code traceability (`specscore code deps`), LSP integration
+- **Standalone value:** Write testable features, requirements, acceptance criteria, and decisions linked to code, meanings, and flows
 
 ## Rehearse — The Rehearsal
 
-The acceptance-evidence layer: runs a spec's acceptance criteria *for real* and reports which promises are currently backed by evidence.
+The acceptance-evidence layer: runs a spec's acceptance criteria *for real* and records whether promises hold against executable truth.
 
-- **Real execution, no glue code, no mocks** — scenarios are Markdown with executable steps (`bash`, `sql`, `hurl`, `graphql`) that run against the real system
-- **Reusable checks** — `**Use:** [label](url) with name=value` invokes a parameterized verification unit written once and reused across scenarios, so common checks aren't copy-pasted
-- **Thin acceptance criteria** — ACs live in `_acs/*.ac.md` as intent only; `specscore rehearse acs` generates a `## Acceptance Criteria` summary as a read-model
-- **Self-hosting** — Rehearse's own acceptance tests run in its CI
-- Works with any project that uses the SpecsCore format
+- **Real execution, no glue code, no mocks** — scenarios are Markdown with executable steps (`bash`, `sql`, `hurl`, `graphql`) run against real systems
+- **Reusable checks** — `**Use:** [label](url) with name=value` invokes parameterized verification units once without copy-pasting
+- **Thin acceptance criteria** — ACs capture intent; `specscore rehearse acs` generates summary views and provenance-stamped verification evidence
+- **Self-hosting** — Rehearse's own acceptance tests run in CI
 
 *Shipped and working in `specscore-cli`, in active pre-v1 development.*
 
 Learn more: [Rehearse — in plain language](/rehearse) · [Rehearse vs. Established Testing Frameworks](/rehearse-vs-testing-frameworks) · [rehearse.ink](https://rehearse.ink)
 
-## ModelSpec — The Application Data Model
+## MeaningGraph — Shared Concepts and Data Models
 
-Defines storage-neutral application data models.
+Unifies domain vocabulary and storage-neutral logical data models under one Git-backed registry (`meaninggraph.io`), consolidating **ModelSpec** as its DataModel resource type (`sneat-co/backstage` ADR 0026).
 
-- Describes record types and their fields, keys, references between record types, components, named enumerations, and constraints: storage-neutral schemas
-- Independent from SpecsCore, OpenVaultDB, GraphSpec, and any backend
-- Validated by SpecsCore through linting, structural validation, and semantic checks
-- Read by OpenVaultDB today in one place: a database published to the OVDB Directory names the model it follows, and `ovdb publisher check` verifies that the recordsets it lists are the record types of that model
-- Intended for wider use by OpenVaultDB (schema validation, migration planning, backend mapping, GraphQL generation, TugQL typing metadata, DALGO metadata, and backend generators); none of that is implemented
+- **Semantic definitions** (`meaning://` URLs) define domain entities, properties, value sets, and relationships independently of any one codebase or schema
+- **DataModels** (ModelSpec format, `modelspec://` URLs) describe storage-neutral record types, fields, keys, constraints, references, and enums
+- **Optional linkage** — a graph may define only concepts, only DataModels, or both, keeping structure and meaning cleanly separated
+- **Integration** — SpecsCore links to concepts via `meaning-references`, links to information flows via `openflange-references`, and validates DataModels via `modelspec-validation`; OpenVaultDB (`ovdb publisher check`) and CodeGrapher consume models directly
 
-[github.com/specscore/modelspec](https://github.com/specscore/modelspec) *(website modelspec.org planned)*
+[meaninggraph.io](https://meaninggraph.io)
 
-## Synchestra — The Performance
+## OpenFlange — Information Flow and Semantic Contracts
 
-Orchestrates multi-agent work *across* specifications.
+Models both executable data-processing pipelines and descriptive cross-system information flows (`openflange.org`).
 
-- Coordinates AI agents claiming and executing tasks from SpecsCore specs
-- Schema-validated state at every commit — git is the protocol
-- Scales from a single developer to distributed teams
+- **Executable pipes & pipelines** (`openflange.org/pipe/v0.1`, `pipeline/v0.1`) compose portable processing components over NDJSON, Arrow, text, and binary streams
+- **Descriptive flows** (`openflange.org/flow/v0.1`) model existing services, databases, hardware, and human/business processes without rewriting them
+- **Semantic & operational contracts** pair structural schemas and `meaning://` concept refs with producer guarantees and consumer expectations (cardinality, zero-value completeness, ordering, timing, freshness, units, precision, error semantics, and `specscore:` business invariants)
+- **Epistemic modes** separate `declared`, `discovered`, `observed`, and `proposed` flows to surface assumption drift and pre-merge change propagation
 
-[synchestra.io](https://synchestra.io)
+[openflange.org](https://openflange.org/)
 
-## SpecsCore.Studio — The Studio
+## CodeGrapher — The Map
 
-Authors specifications through guided AI workflows in your editor.
+Indexes source code into a queryable graph for fast exploration, change-impact analysis, and spec/flow linkage.
 
-- Claude Code plugin with skills for `ideate`, `specify`, and the rest of the spec-driven lifecycle
-- Gates implementation on lint-clean SpecsCore artifacts that the user has explicitly approved
-- Turns vague ideas into testable specifications without leaving your IDE
-
-[specstudio-skills](https://github.com/specscore/specstudio-skills)
-
-## Codegrapher — The Map
-
-Indexes code into a queryable graph for fast exploration and spec↔code linkage.
-
-- Builds a knowledge graph of symbols and their relationships across the codebase
-- Lets AI agents navigate and trace code quickly instead of grepping
-- Links SpecsCore specifications to the source that implements them, and back
+- Builds a symbol- and call-level graph across repositories
+- Surfaces `specscore:`, `meaninggraph:`, and `openflange:` annotations alongside static call paths
+- Distinguishes committed declarations from statically inferred candidate links
 
 [codegrapher.dev](https://codegrapher.dev/)
 
+## SpecsCore.Studio — The Studio
+
+Authors specifications through guided AI workflows and visual graph exploration.
+
+- Guided skills for `ideate`, `specify`, and spec-driven delivery
+- Gates implementation on lint-clean, approved SpecsCore artifacts
+
+[specstudio-skills](https://github.com/specscore/specstudio-skills)
+
+## Synchestra — The Performance
+
+Coordinates multi-agent execution across specifications with Git-backed state (`synchestra.io`).
+
+- Orchestrates agent tasks derived from SpecsCore features and plans
+- Tracks schema-validated state at every commit
+
+[synchestra.io](https://synchestra.io)
+
+## Meaningful Engineering and Sneat Semantics
+
+- **[Meaningful Engineering](https://meaningfulengineering.org/):** The open engineering philosophy uniting SpecsCore, MeaningGraph, OpenFlange, CodeGrapher, and Rehearse so system understanding, contract verification, and change impact keep pace with AI-accelerated implementation.
+- **[Sneat Semantics](https://sneat.co/semantics/):** The intelligence and assurance ecosystem that composes these open specifications and tools to trace semantic meaning, information-flow contracts, drift, and change propagation across repositories (complementing execution tooling in Sneat Dev such as Workbench and Cockpit).
+
 ## How They Fit Together
 
-```
-Author specs with SpecsCore.Studio
+```text
+Author intent in SpecsCore & SpecsCore.Studio
          ↓
-Validate format with SpecsCore
+Define concepts & DataModels in MeaningGraph (incl. ModelSpec)
          ↓
-Validate ModelSpec when present
+Model executable & descriptive contracts in OpenFlange
          ↓
-Run acceptance evidence with Rehearse
+Map code & dependencies with CodeGrapher
          ↓
-Orchestrate execution with Synchestra
+Verify behavior & contract assumptions for real with Rehearse
          ↓
-Agents coordinate using SpecsCore as the shared protocol
+Coordinate delivery with Synchestra and Sneat Semantics assurance
 ```
 
 ## Each Tool Standalone, Better Together
 
-You don't need the full ecosystem. SpecsCore works with any orchestration tool — Jira, Linear, your own scripts. Rehearse works in any project that uses SpecsCore-formatted specs. ModelSpec can be adopted independently anywhere an application data model needs a storage-neutral source of truth. Synchestra is optimized for SpecsCore but is not required. SpecsCore.Studio is one way to author SpecsCore artifacts — you can write them by hand or with any other editor.
-
-The recommended path: start with SpecsCore. Add SpecsCore.Studio when you want guided authoring in Claude Code. Add Rehearse when you want to run acceptance criteria for real and keep evidence current. Add Synchestra when you need multi-agent coordination.
+Every component delivers standalone value. Use SpecsCore with Jira, Linear, or plain scripts; adopt MeaningGraph whenever logical models or shared domain concepts need a Git-backed registry; model data flows in OpenFlange without rewriting existing services; run Rehearse on any SpecsCore-formatted suite; or combine them for end-to-end Meaningful Engineering traceability.
