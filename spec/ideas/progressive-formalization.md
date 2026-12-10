@@ -1,0 +1,113 @@
+---
+format: https://specscore.md/idea-specification
+status: Draft
+---
+
+# Idea: Progressive Formalization with Lean 4
+
+**Status:** Draft
+**Date:** 2026-12-10
+**Owner:** claude
+**Promotes To:** —
+**Supersedes:** —
+**Related Ideas:** —
+
+## Problem Statement
+
+How might we let a team make a few critical requirements machine-checkable, without making anyone else learn formal methods?
+
+## Context
+
+AI agents now write most of the implementation. Two human abilities matter more as a result: saying what is wanted, and knowing whether it was achieved. SpecsCore covers the first with Markdown requirements and acceptance criteria, and the second with [Rehearse](https://specscore.md/rehearse) scenarios. Both are informal or example-based. For a handful of rules — money movements, allocation, lifecycle invariants — a counterexample costs real money, and examples are not enough.
+
+Lean 4 is a functional language whose propositions are machine-checked. One Lean file can hold an executable model of the behaviour, the properties that model must have, and their proofs. The [Lean wallet example](../../examples/lean-wallet/README.md) tried this on a paid + bonus credit wallet and ran it with real tooling:
+
+- the brief's example compiles on core Lean 4.36.0 with no Mathlib;
+- five of six cheating formalizations (`sorry`, a custom axiom, `native_decide`, a vacuous hypothesis, a weakened statement) build with exit code 0, and a per-declaration audit rejects all five;
+- the proved model differs from the production rules it was based on in four ways no proof could reveal;
+- a Go implementation agrees with the model on 5,034 differential cases, and a seeded rounding bug is caught.
+
+Prior art: AWS Cedar (Lean models, proofs and differential random testing against the Rust implementation), the Meaningful Engineering principle that verification must scale with generation, and the backstage non-goal of *mandating* theorem proving. Research and comparison with TLA+, Alloy, Dafny, F*, Rocq, SMT, contracts and property-based testing: [formal-specifications/research.md](../features/formal-specifications/research.md).
+
+## Recommended Direction
+
+Make **progressive formalization** a SpecsCore principle: *specifications are as informal as human understanding needs and as formal as machine checking can practically make them*. Formalization is optional, per requirement, and justified by risk. A product may have thousands of Markdown requirements and five formally checked invariants.
+
+Represent formalization as **independent evidence dimensions**, not a maturity ladder. A proof about a model and an integration test about a deployment establish different things; neither is "higher". For each REQ or AC, report separately: intent approved, formalized, formalization reviewed for fidelity, model proofs valid under policy, implementation conformance, evidence freshness and accepted assumptions.
+
+Adopt Lean 4 as the first, optional formal provider, with formal content in native `.lean` files linked to requirements by a `specscore:formalizes` directive in the declaration's doc comment. Make the executable model the bridge to production code: differential testing against it is the conformance evidence, recorded as testing, never as proof. The MVP needs almost no new tooling: the example ran on plain Rehearse `bash` steps, a JSON oracle and a 150-line audit program.
+
+Progressive formalization in one picture: every requirement starts in Markdown, and only the few that justify it gain formal evidence. Each step adds a separate dimension; none replaces the ones before it.
+
+```mermaid
+flowchart TB
+    A["All requirements<br/>Markdown REQs + ACs"] --> B["Most<br/>+ Rehearse scenarios, property-based tests"]
+    B --> C["A few critical invariants<br/>+ formal model and propositions (Lean)"]
+    C --> D["+ proofs under policy<br/>(about the model)"]
+    C --> E["+ differential tests against the model<br/>(about the code; testing)"]
+```
+
+## Alternatives Considered
+
+- **Markdown-embedded Lean as the canonical source.** Loses Lake builds, imports, editor support and diagnostics positions, and invites two editable copies. Kept as a rendering of native declarations, not a source.
+- **A provider-neutral formal verification abstraction first.** TLA+, Alloy and Lean differ in what they produce (traces, counterexamples, proofs). Designing the common interface before a second provider exists would encode Lean's shape as the general one.
+- **Dafny or TLA+ as the first provider.** Dafny verifies implementation code and compiles to Go, but its proofs are SMT-driven and brittle for review; TLA+ is the better tool for concurrency and liveness and remains the recommended second provider. Lean's single language for executable model, properties and proofs fits the "reference model + conformance" strategy best.
+- **Do nothing; rely on property-based testing.** PBT is cheaper and stays the default for most rules. It cannot show a property holds for every input or expose a vacuous or weakened statement; that gap is what this idea addresses, only where the risk justifies it.
+
+## MVP Scope
+
+One requirement set formalized end to end in a real repository, with evidence a reviewer can trust: native `.lean` sources linked by `specscore:formalizes`; Lean's own sandboxed `lake check` (it rejects placeholders and unapproved axioms) plus a small audit for what it does not catch (vacuous and weakened propositions); Rehearse scenarios that check the model and run differential conformance; and evidence that never reports a model proof as implementation verification. Timebox: two weeks after the format decisions are approved.
+
+## Not Doing (and Why)
+
+- Mandatory formal methods for any SpecsCore user — the backstage `semantics-of-systems` non-goal and progressive adoption both forbid it.
+- A custom theorem prover, Lean editor or Markdown-to-Lean compiler — Lean, Lake, the Lean language server and Verso exist.
+- Formally verified production Go or TypeScript — no mature path exists; Aeneas (Rust to Lean) shows the cost. Conformance testing against the model is the practical bridge.
+- A single "formally verified %" score — it would suggest a system is verified because some requirements have proofs.
+- A generic multi-provider plug-in interface before a second provider is needed.
+
+## Key Assumptions to Validate
+
+| Tier | Assumption | How to validate |
+|------|------------|-----------------|
+| Must-be-true | A reviewer who does not know Lean can judge whether a proposition says what the requirement means | Fidelity review of the wallet propositions by a product owner, with an AI-written plain-language explanation of each |
+| Must-be-true | AI agents can write and repair proofs for product-scale models at acceptable cost | Formalize one more real rule set (for example 1dollar.spot allocation) with an agent; record attempts, tokens and human time |
+| Should-be-true | Differential testing against the model finds bugs that the product's own tests miss | Run the oracle against a real implementation and compare with its existing test suite |
+| Should-be-true | Teams will keep the formal model in step with requirement changes | Track staleness signals over one quarter on the pilot repository |
+| Might-be-true | TLA+ is needed for the concurrency properties (allocation races, idempotency) | Try the 1dollar.spot exclusive-allocation rule in Lean first; switch only if the model needs temporal properties |
+
+## SpecsCore Integration
+
+- **New Features this would create:** formal-specifications
+- **Existing Features affected:** source-references (new `formalizes` relation), rehearse-differential (an evidence subject: model vs implementation), repo-config (opt-in `formal:` block), acceptance-criteria (dimensions in AC status views)
+- **Dependencies:** decisions 0016–0020 (In Review)
+
+## Decision Summary
+
+As of 2026-12-10. Nothing here is approved yet; the founder decides.
+
+| Outcome | Items |
+|---|---|
+| **Done in this change** (reversible, labelled as a proposal) | Research report; the runnable Lean wallet example; the [Lean as Specification](../../docs/lean-as-specification.md) page; this Idea and the formal-specifications Feature (Draft); decisions 0016–0020 (In Review); the [MVP plan](../plans/formal-specifications-mvp/README.md) (Draft) |
+| **Needs approval** | 0016 progressive formalization as a principle; 0017 Lean 4 as the first optional provider (core only, 4.35 minimum); 0018 native `.lean` files linked by `specscore:formalizes`; 0019 evidence semantics (exit code is not evidence, witnesses, approved statements, model vs implementation subject); 0020 responsibilities and the small MVP |
+| **Recommended against** | Mandatory formal methods; Mathlib by default; build success as proof; executable Lean in Markdown; a custom prover, editor or compiler; a "% verified" score; the seven-stage roadmap; a `lean` Rehearse step kind now; `wb specs` verbs; a provider abstraction before a second provider; AI-written statements without human approval |
+| **Deferred until the pilot** | TLA+ as a second provider; CLI verbs; Cockpit views; AI formalization lanes |
+| **Uncertain** | Evidence subject as a field or as new classes; fingerprint or `lake comparator` challenge as the approval record; who approves statements; where shared models live; the real cost of proofs with agents; Linux sandbox availability in product CI |
+| **Next steps** | The [MVP plan](../plans/formal-specifications-mvp/README.md), starting with the review of 0016–0020 |
+
+## Strategic Document Proposals
+
+Proposals only. Each document has its own owner and change process, and none is edited by this change.
+
+- **Meaningful Engineering manifesto (next version, through its comment window):** under "Verification must scale with generation", add: *"Formalize where the cost of being wrong justifies it. A proof covers a model; tests tie the model to the code. Never report one as the other."*
+- **Sneat developer-tools vision:** name sandboxed formal checks as a Workbench responsibility, and evidence dimensions (never a single score) as a Cockpit view.
+- **Ecosystem overview:** list Lean 4 as an optional SpecsCore formal provider, with Rehearse running its checks and the executable model as a differential-test oracle.
+
+## Open Questions
+
+- Who may approve a proposition's statement: the requirement owner only, or any reviewer with the formal-model role?
+- Should the evidence subject be a new field (fails open in old readers) or new `evidence_class` values (fail closed, since unknown classes are rejected)?
+- Where should shared formal models live when several products reuse one (for example a Paymentus wallet model)?
+
+---
+*This document follows the https://specscore.md/idea-specification*

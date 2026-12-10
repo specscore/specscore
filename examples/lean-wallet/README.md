@@ -37,25 +37,31 @@ Needs [elan](https://github.com/leanprover/elan) (it installs the pinned Lean on
 
 ```bash
 cd examples/lean-wallet
-lake build                                        # model, proofs, examples, oracle, audit
+lake build Wallet wallet-oracle formal-audit      # model, proofs, examples, oracle, audit
 lake exe formal-audit --approvals formal-approvals.json Wallet
 (cd go && WALLET_SEED=20261210 go test ./credits/)
 
+# Linux with bubblewrap only: Lean's own sandboxed kernel replay of the default target
+lake check
+
 # or all of it, as SpecsCore acceptance evidence, from the repository root:
+cd ../..
 LEAN_WALLET_DIR="$PWD/examples/lean-wallet" specscore rehearse run examples/lean-wallet/spec/features/credit-wallet/_tests/
 ```
 
 ## Results
 
-Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0.62.0 (macOS arm64). A build from scratch takes about 2 seconds (no dependencies to fetch); the audit, about 2 seconds.
+Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0.62.0 (macOS arm64). From scratch, `lake build` (model, proofs, examples) takes about 1 second and the two executables about 2 more; the first build after a toolchain install took 7.7 seconds in all. There are no dependencies to fetch. The audit takes about 2 seconds.
 
 | Check | Result |
 |---|---|
 | The brief's `Wallet.lean`, `import Mathlib` removed, compiled as given | builds with no warning; all four `#eval` outputs match the brief |
 | `lake build` (model, 9 linked propositions, 9 examples) | builds, no warnings |
+| `lake check` (Lean's sandboxed kernel replay) | exit 2 on macOS: its `bwrap` sandbox needs Linux namespaces |
+| `lake check --inadvisably-no-sandbox` (our own code only) | accepted; axioms used: `Classical.choice`, `propext`, `Quot.sound` |
 | `formal-audit --approvals formal-approvals.json Wallet` | `pass`: 9 propositions, axioms ⊆ {`propext`, `Classical.choice`, `Quot.sound`}, every witness present |
 | Differential test, seed 20261210 | 5,034 cases, 0 mismatches |
-| Same test, `-tags walletbug` (part unit rounded up) | fails; Go also produces negative balances the model cannot express |
+| Same test, `-tags walletbug` (part unit rounded up) | fails: 810 of 5,034 cases disagree; Go also produces negative balances the model cannot express |
 | `Failing/*` | five of six build with exit code 0; the audit rejects all five; the buggy model fails to build with an `omega` counterexample |
 | `specscore rehearse run` on the three scenarios | 3 pass |
 | Same, `lake` removed from `PATH` | fails with `INCONCLUSIVE` (never passes) |
@@ -64,6 +70,7 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
 
 1. **Mathlib is not needed** for this class of specification. `omega`, `simp`, `split`, `decide` and `rfl` ship with core Lean; the build is seconds, not the tens of minutes a Mathlib build costs without its cache.
 2. **A green build is not verification.** `sorry` is only a warning, a custom axiom produces no diagnostic at all, a vacuous theorem and a weakened statement compile cleanly. Every one exits 0. Evidence must come from a per-declaration audit, not from the exit code.
+   Lean 4.35 and later ship part of that audit: `lake check` replays the build through the kernel and rejects `sorry`, custom axioms and `native_decide`, inside a Linux-only sandbox. It cannot reject the vacuous or the weakened theorem, because both use only standard axioms. Catching a changed statement needs a record of the approved one: `formal-approvals.json` here, or a `lake comparator` challenge ([research](../../spec/features/formal-specifications/research.md#lake-comparator-probe)).
 3. **The model can be faithful or not, and proofs cannot tell.** The brief's example is proved, yet differs from the production rules it was based on in four ways (whole-unit spending with a part-unit remainder, partial cash-out, bonus forfeited on any cash-out, releasable reservations). Two of its theorems restate their definitions (`rfl`), and its "no negative balance" holds by type. Fidelity to intent is a human review, recorded separately from proof validity.
 4. **Most of the integration needs no new tooling.** Lean source files, a `specscore:` directive in a doc comment, plain `bash` Rehearse steps and a JSON oracle did everything above. The gaps found are about meaning, not plumbing:
    - SpecsCore has no relation for "this proposition formalizes that REQ" (`specscore:formalizes` is used here ahead of the format).
@@ -75,7 +82,8 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
 
 ## Known limitations
 
-- Proposition fingerprints are Lean's structural `Expr` hash, which is toolchain-specific. A real provider would hash a canonical serialization and re-approve on toolchain upgrades.
+- Proposition fingerprints are Lean's structural `Expr` hash: toolchain-specific and not cryptographic. A real provider would hash a canonical serialization, or use `lake comparator`, and re-approve on toolchain upgrades.
+- `formal-audit` loads the audited modules' `.olean` files into its own process (`importModules`). `lake check` deliberately never does. Run the audit only on trusted, already-built code.
 - `formal-audit` deliberately does not run imported modules' initializers, so statements print without user notation (`instHAdd.hAdd a b` for `a + b`).
 - Building a Lean project runs its code (macros, `#eval`, `initialize`, the lakefile). Only build trusted projects outside a sandbox.
 - The differential test covers the model's domain (non-negative numbers, far from `int64` limits) and nothing outside it.

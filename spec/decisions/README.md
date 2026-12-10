@@ -2,7 +2,7 @@
 format: https://specscore.md/decisions-index-specification
 ---
 
-# SpecScore Decisions
+# SpecsCore Decisions
 
 Decisions are durable, lintable records of choices made between two or more options — what was chosen, why, what was declined, and what was predicted. See the [Decision feature](../features/decision/README.md) for the full artifact schema, lifecycle, and validation rules.
 
@@ -25,6 +25,11 @@ Decisions are durable, lintable records of choices made between two or more opti
 | [0013](0013-rules-and-policies.md) | Rules and Policies — A Machine-Checkable Home for Domain Constraints | Approved | 2026-07-08 | graphspec, policy, rules, lifecycle, permissions, fragments | graphspec |
 | [0014](0014-records-kind-segment-and-removed-kind-segments.md) | Records Kind Segment, Collection And Recordset Segments Removed | Approved | 2026-10-09 | modelspec, references, namespaces, records, reserved-names | graphspec, modelspec-validation |
 | [0015](0015-meaninggraph-supersedes-graphspec.md) | MeaningGraph Supersedes GraphSpec | Approved | 2026-10-27 | meaninggraph, graphspec, domain-behavior, references, linkage, deprecation | graphspec, meaning-references, domain-behavior, source-references, repo-config, modelspec-validation |
+| [0016](0016-progressive-formalization.md) | Progressive Formalization Is Optional, Risk-Driven and Reported as Dimensions | In Review | 2026-12-10 | principles,formal-methods,evidence,verification | — |
+| [0017](0017-lean-4-first-formal-provider.md) | Lean 4 Is the First, Optional Formal-Specification Provider | In Review | 2026-12-10 | lean4,formal-methods,providers,tooling | — |
+| [0018](0018-native-formal-sources-linked-by-formalizes.md) | Native Formal Sources, Linked to Requirements by specscore:formalizes | In Review | 2026-12-10 | lean4,source-references,authoring,ownership | — |
+| [0019](0019-formal-verification-and-evidence-semantics.md) | Formal Verification and Evidence Semantics | In Review | 2026-12-10 | evidence,verification,policy,ai-agents,rehearse | — |
+| [0020](0020-formal-specification-product-responsibilities-and-mvp.md) | Formal Specifications: Product Responsibilities, Conformance Strategy and MVP | In Review | 2026-12-10 | architecture,rehearse,codegrapher,workbench,cockpit,mvp | — |
 
 ## Open Questions
 

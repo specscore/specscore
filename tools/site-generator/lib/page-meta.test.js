@@ -32,6 +32,12 @@ describe('canonical URLs', () => {
     assert.equal(publicHrefForSlug('blog'), '/blog/');
   });
 
+  it('serves the Lean as Specification guide at a trailing-slash URL', () => {
+    assert.equal(canonicalUrlForSlug('lean-as-specification'), 'https://specscore.md/lean-as-specification/');
+    assert.equal(htmlOutputRelative('lean-as-specification'), 'lean-as-specification/index.html');
+    assert.equal(publicHrefForSlug('lean-as-specification'), '/lean-as-specification/');
+  });
+
   it('writes every localized tech stack route as a directory index', () => {
     for (const slug of ['about/tech-stack', 'ru/about/tech-stack', 'pt-br/about/tech-stack']) {
       assert.equal(htmlOutputRelative(slug), `${slug}/index.html`);

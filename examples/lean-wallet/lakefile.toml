@@ -2,7 +2,11 @@
 # ships with the pinned toolchain in lean-toolchain.
 name = "wallet"
 version = "0.1.0"
-defaultTargets = ["Wallet", "wallet-oracle", "formal-audit"]
+# Only the library is a default target. `lake check` builds and exports every
+# default target into one environment, and the two executables each define
+# `main`, so with them as defaults it fails ("environment already contains
+# 'main'"). Build the executables by name: `lake build wallet-oracle formal-audit`.
+defaultTargets = ["Wallet"]
 
 # The formal model and its propositions (the canonical formal source).
 [[lean_lib]]

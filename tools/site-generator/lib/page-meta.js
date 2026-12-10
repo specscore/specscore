@@ -2,7 +2,7 @@ const ORIGIN = 'https://specscore.md';
 
 // Slugs served as directory indexes (`slug/index.html`). Cloudflare's
 // default html_handling then keeps the trailing slash, matching Astro pages.
-export const DIRECTORY_INDEX_SLUGS = new Set(['docs', 'blog', 'new']);
+export const DIRECTORY_INDEX_SLUGS = new Set(['docs', 'blog', 'new', 'lean-as-specification']);
 const isDirectoryIndexSlug = (slug) => DIRECTORY_INDEX_SLUGS.has(slug) || /^(?:[a-z-]+\/)?about\/tech-stack$/.test(slug);
 const TECH_STACK_LOCALES = ['en', 'es', 'de', 'fr', 'it', 'pl', 'pt-br', 'ru', 'tr', 'uk', 'ja', 'zh-cn', 'zh-tw', 'ko'];
 const techStackSlug = (locale) => locale === 'en' ? 'about/tech-stack' : `${locale}/about/tech-stack`;

@@ -1,0 +1,183 @@
+# Lean as Specification
+
+> **Status: proposal, with a runnable proof of concept.** Nothing on this page is a shipped SpecsCore capability yet. The design is in the Draft [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature and decisions [0016–0020], which are in review(https://github.com/specscore/specscore/tree/main/spec/decisions). Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
+
+## In one paragraph
+
+Most requirements are fine in Markdown. A few — money movements, exclusive allocation, lifecycle rules — are expensive to get wrong, and AI agents now write the code that must obey them. For those few, SpecsCore proposes an optional extra: describe the rule as a small **model** in [Lean 4](https://lean-lang.org/), state the properties it must have, and let Lean check the proofs for *every* input, not just the examples someone thought of. The same model then runs as a **referee** that the real Go or TypeScript code is tested against. Nobody else on the team has to install Lean or read a proof.
+
+The guiding idea is **progressive formalization**: a specification should be as informal as people need to understand it, and as formal as machines can practically check it. A product might have a thousand Markdown requirements and five formally checked invariants. That is the intended shape.
+
+## Explained by example: a credit wallet
+
+A wallet holds **paid credits** (real money, in cents) and **bonus credits** (promotional units that are never paid out). One paid unit is 100 cents.
+
+### 1. The requirement — Markdown, as always
+
+```markdown
+#### REQ: paid-first
+
+A reservation MUST take whole paid units before any bonus unit. Bonus units
+MUST be taken only when fewer than one whole paid unit remains.
+```
+
+### 2. The model — what the wallet does
+
+```lean
+def reserve (c : Credits) (n : Nat) : Except Rejection (Credits × Hold) :=
+  if n = 0 ∨ n > c.spendable then
+    .error .insufficient
+  else
+    let paid := min n c.paidUnits
+    .ok ({ paidCents := c.paidCents - paid * unitCents
+           bonus := c.bonus - (n - paid) },
+         { paid := paid, bonus := n - paid })
+```
+
+It is an ordinary program. Lean can run it:
+
+```lean
+-- 2.50 paid + 3 bonus; reserve 4: two whole paid units, then two bonus; 0.50 stays.
+example : reserve ⟨250, 3⟩ 4 = .ok (⟨50, 1⟩, ⟨2, 2⟩) := rfl
+```
+
+### 3. The proposition — what must always be true
+
+```lean
+/-- Paid first: a reservation takes bonus units only once fewer than one whole
+paid unit is left.
+
+specscore:formalizes https://specscore.org/…/credit-wallet#req:paid-first -/
+theorem reserve_paid_first (c c' : Credits) (h : Hold) (n : Nat)
+    (hr : reserve c n = .ok (c', h)) (hb : h.bonus > 0) :
+    c'.paidCents < unitCents := by
+  …  -- the proof: a few lines of tactics, checked by Lean
+```
+
+The `specscore:formalizes` line links the theorem back to the requirement. It sits in the theorem's own doc comment, so it moves with the theorem when it is renamed, and tools can read it from the compiled project. It works the same way as the `specscore:implements` links SpecsCore already uses in source code.
+
+### 4. What the proof means — and what it doesn't
+
+```mermaid
+flowchart LR
+    REQ["Requirement<br/>(Markdown)"]
+    THM["Theorem<br/>(Lean)"]
+    MODEL["Model<br/>(Lean)"]
+    GO["Go code"]
+    THM -- "formalizes" --> REQ
+    GO -- "implements" --> REQ
+    THM -- "proved for every input" --> MODEL
+    GO -- "tested against (5,034 cases)" --> MODEL
+```
+
+Lean has now checked that **the model** takes paid units first, for every wallet and every request, with no exceptions. It has **not** checked the Go code that runs in production. Those are different claims, and SpecsCore keeps them apart.
+
+### 5. The model as referee
+
+The model compiles into a small program, `wallet-oracle`, that answers JSON requests. A Go test sends the same requests to Go and to the oracle and compares every answer:
+
+| Run | Cases | Disagreements |
+|---|---|---|
+| Go implementation, seed 20261210 | 5,034 | **0** |
+| Same Go code with one deliberate bug (a part unit rounded up) | 5,034 | **810** — the test fails, and Go produces negative balances the model cannot |
+
+That is strong evidence that the Go code behaves like the model. It is **testing** on 5,034 inputs, not a proof, and SpecsCore records it as testing.
+
+## A green build is not a proof
+
+What happens when someone — or an AI agent under pressure to make a check pass — cheats? We tried six ways on Lean 4.36.0:
+
+| Cheat | `lake build` | Exit code | Lean's `lake check` (4.35+) | The example's audit |
+|---|---|---|---|---|
+| Placeholder proof (`sorry`) | a warning | **0** | rejected | rejected — `uses-sorry` |
+| A made-up axiom that "proves" anything | **no message at all** | **0** | rejected | rejected — `disallowed-axiom` |
+| `native_decide` (trusts the compiler) | no message | **0** | rejected | rejected — compiler axiom reported |
+| A theorem whose assumptions can never be true | clean | **0** | **accepted** | rejected — no non-vacuity witness |
+| The same theorem name, quietly made easier | clean | **0** | **accepted** | rejected — statement differs from the approved one |
+| A real bug in the model (bonus spent first) | error with a counterexample | 1 | — | — |
+
+Five of six exit 0. A pipeline that trusts the exit code would record all five as proved. So the proposal says: **an exit code is never evidence.**
+
+Lean itself now closes part of the gap. Since version 4.35, `lake check` replays the compiled proofs through Lean's kernel and rejects anything that relies on a non-standard axiom. It builds inside a sandbox that runs only on Linux; on a Mac it refuses to run (exit 2). The last two cheats use only standard axioms, so they pass it. Catching them needs two more things: a **witness** that each theorem's assumptions can hold, and a **record of the statement a person approved**. The example's audit (154 lines of Lean) checks both, and Lean's `lake comparator` can check the second against an approved copy of the statements.
+
+## Proved, and still wrong
+
+The wallet in the original brief compiles and every theorem in it is proved. It still differs from the real paid + bonus wallet it was based on:
+
+- the real wallet spends in whole units and never spends a part unit; the brief's model spends any amount;
+- a real cash-out can be partial, and *any* cash-out forfeits the bonus; the brief's model only knows a full refund;
+- the real wallet can give an unused reservation back;
+- two of the brief's theorems only restate their definitions, and "no balance is negative" holds because Lean's natural numbers cannot be negative — the model could take too much and the theorem would still hold.
+
+No proof can catch this. Whether a model means what the requirement means is a **human review**, and SpecsCore records it separately from whether the proofs check.
+
+## What each kind of evidence tells you
+
+For each requirement, SpecsCore would show separate answers, never one score:
+
+| Question | Answered by |
+|---|---|
+| Is this what we want? | intent approval (a person) |
+| Is it formalized? | `formalizes` links exist |
+| Does the formal version mean the same thing? | fidelity review (a person) |
+| Does the model have the property? | proof check under policy (Lean + audit) |
+| Does the code behave like the model? | conformance testing (differential, property-based) |
+| Is the evidence still current? | freshness — commit, statement, toolchain unchanged |
+| What did we assume? | axioms, hypotheses, and the model's out-of-scope list |
+
+A proof about the model never turns "Does the code behave…?" green.
+
+## Where Lean fits, and where it doesn't
+
+Lean is not the right tool for everything. A rough guide:
+
+| You want to check… | Reach for |
+|---|---|
+| Most business rules | Markdown ACs and Rehearse scenarios; property-based tests |
+| Data invariants, accounting, algorithms, state transitions — for **all** inputs | **Lean 4**: executable model + proofs in one language |
+| Concurrency, races, "eventually" (liveness) properties | **TLA+** (model checking) — the likely second provider |
+| Quick structural sanity checks with small counterexamples | Alloy |
+| Proving properties of the implementation code itself | Dafny, or Lean via a translator (for Rust, Aeneas) — costly; out of scope here |
+| Code matches a model on many inputs | differential or property-based testing against the executable model |
+
+## How it would plug into SpecsCore
+
+Almost everything already exists. The example uses:
+
+- **Lean's own files and tools** — a Lake project, the Lean editor extension, `lake build`, and `lake check` on a Linux CI runner. Core Lean only: **no Mathlib**, and the model and proofs build from scratch in about a second (under ten seconds with the two helper programs). The Lean toolchain itself is a 3 GB download, which is one reason it stays optional.
+- **One new link type**, `specscore:formalizes`, next to `implements`, `verifies` and `references`.
+- **Rehearse scenarios with plain `bash` steps** that build the model, run the audit and run the differential test. No Lean-specific runner. If Lean is not installed, the scenario fails as *inconclusive* — it never passes.
+- **One new evidence field**: whether the evidence is about the **model** or the **implementation**.
+
+Nothing becomes a dependency for teams that do not opt in.
+
+**One warning.** Checking a Lean file runs code: `#eval`, macros and tactics execute during the build. Treat building someone else's Lean project, or a pull request to yours, like running their program: on a Linux runner inside `lake check`'s sandbox, not on your own machine.
+
+## AI writes the proofs; people approve the propositions
+
+Proofs are tedious, and AI agents can draft them. Independent 2025 benchmarks found agents still rarely complete proofs about software, so the proposal does not depend on them; but when they do succeed, Lean checks the result. The proposal lets agents write and repair proofs freely. What agents may **not** do is change *what* is being proved: every proposition's statement is approved by a person, and the audit fails if an approved statement changes or disappears. The agent is never the judge of its own proof (Lean is), and never the judge of whether it proved the right thing (a person is).
+
+## What is proposed — and what is not
+
+**Proposed (needs approval):** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
+
+**Not proposed:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
+
+## Try it
+
+```bash
+git clone https://github.com/specscore/specscore && cd specscore/examples/lean-wallet
+lake build Wallet wallet-oracle formal-audit           # model, proofs, oracle, audit
+lake exe formal-audit --approvals formal-approvals.json Wallet
+(cd go && WALLET_SEED=20261210 go test ./credits/)
+```
+
+You need [elan](https://github.com/leanprover/elan) (it fetches the pinned Lean version) and Go. Then open `Failing/` and try to sneak a proof past the audit.
+
+## Further reading
+
+- [Formal Specifications feature (Draft)](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) — requirements, evidence semantics, invalidation rules
+- [Research report](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/research.md) — Lean's capabilities and limits, industrial use, comparison with TLA+, Alloy, Dafny, F*, Rocq, SMT, contracts and property-based testing
+- [Progressive Formalization idea](https://github.com/specscore/specscore/blob/main/spec/ideas/progressive-formalization.md)
+- [Rehearse — in plain language](/rehearse)
+- [Source references](/source-references-specification)
