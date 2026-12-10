@@ -748,9 +748,9 @@ export const locale: ArticleLocale = {
     articles: [
       {
         href: '/articles/kiro/',
-        title: 'Kiro AI co to? Spec-driven IDE od AWS',
+        title: 'Czym jest Kiro? IDE od AWS',
         summary:
-          'Kiro AI co to: agentowa IDE od AWS, pliki requirements.md, design.md i tasks.md, notacja EARS i czym różni się od formatu SpecsCore sprawdzanego w CI.',
+          'Czym jest Kiro (Kiro AI co to): agentowa IDE od AWS, pliki requirements.md, design.md i tasks.md, notacja EARS i czym różni się od formatu SpecsCore sprawdzanego w CI.',
       },
       {
         href: '/articles/openspec/',

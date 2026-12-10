@@ -20,20 +20,20 @@ export const kiro: KiroArticleCopy = {
   metaTitle: 'Kiro AI co to? IDE od AWS (2026) | SpecsCore',
   metaDescription:
     'Kiro AI co to? Agentic IDE od AWS do spec-driven development: specyfikacje Kiro, wymagania EARS i format SpecsCore sprawdzany w CI.',
-  h1: 'Kiro AI co to? Spec-driven IDE od AWS',
+  h1: 'Czym jest Kiro? IDE od AWS',
   updated:
     'Ostatnia aktualizacja: 10 grudnia 2026. Fakty o Kiro sprawdzone z kiro.dev, dokumentacji specyfikacji, steering, hooks i MCP, strony cen i strony licencji 10 grudnia 2026.',
   updatedDate: '2026-12-10',
   breadcrumb: 'Artykuły',
   hero: [
-    'Kiro AI co to? Kiro to agentowy system inżynierii oparty na AI (artificial intelligence, sztucznej inteligencji). Jest dostępny jako IDE (integrated development environment, zintegrowane środowisko programistyczne), interfejs wiersza poleceń (command-line interface, CLI), interfejs webowy, aplikacje mobilne i Kiro Crew. Tak definiują go częste pytania na ',
+    'Kiro to agentowy system inżynierii oparty na AI (artificial intelligence, sztucznej inteligencji). Jest dostępny jako IDE (integrated development environment, zintegrowane środowisko programistyczne), interfejs wiersza poleceń (command-line interface, CLI), interfejs webowy, aplikacje mobilne i Kiro Crew. Tak definiują go częste pytania na ',
     them('stronie głównej Kiro', home),
     ', czytanej 10 grudnia 2026. Ta sama strona mówi, że Kiro jest zbudowane i prowadzone przez Amazon Web Services (AWS) oraz że zamienia polecenia w wykonywalne specyfikacje. Rozwój sterowany specyfikacją (spec-driven development, SDD) polega na zapisaniu, co oprogramowanie ma robić, i na trzymaniu tego zapisu jako dokumentu, z którym sprawdza się implementację. Dłuższy przewodnik to ',
     page('rozwój sterowany specyfikacją', '/spec-driven-development/'),
     '. Specyfikacje Kiro zapisują zachowanie w EARS (Easy Approach to Requirements Syntax). Notację wyjaśnia artykuł ',
     page('składnia wymagań EARS', '/articles/ears-requirements/'),
     '. Ciągła integracja (continuous integration, CI) to automatyczne sprawdzenie każdej proponowanej zmiany. Model Context Protocol (MCP) to sposób, w jaki Kiro łączy agenta z zewnętrznymi serwerami narzędzi. Agent Client Protocol (ACP) to sposób, w jaki edytor łączy się z agentem Kiro. JSON (JavaScript Object Notation) to tekstowy format plików hooks i konfiguracji MCP. Inne narzędzia zbiera przewodnik ',
-    page('alternatywy dla Kiro', '/alternatives/kiro/'),
+    page('alternatywy dla Kiro (po angielsku)', '/alternatives/kiro/'),
     '. Porównanie jest na stronie ',
     page('SpecsCore vs Kiro', '/vs/kiro/'),
     '.',
@@ -45,7 +45,7 @@ export const kiro: KiroArticleCopy = {
       paragraphs: [
         [
           them('Strona główna', home),
-          ' odpowiada na pytanie „Kiro AI co to?” w jednym miejscu: agentowy system inżynierii oparty na AI, dostępny przez IDE, CLI, interfejs webowy, aplikacje mobilne i Kiro Crew. Mówi, że Kiro zamienia polecenia w wykonywalne specyfikacje, sprawdza poprawność kodu pod kątem błędów, których nie łapią testy jednostkowe, i uruchamia równoległych agentów na dużych bazach kodu. W bloku „Enterprise-ready” ta sama strona mówi, że Kiro jest zbudowane i prowadzone przez AWS. W bloku „Built on open standards” mówi, że agenta Kiro można wnieść do własnych narzędzi przez ACP oraz używać AGENTS.md, Skills, MCP i rozszerzeń Open VSX.',
+          ' odpowiada na pytanie, czym jest Kiro: agentowy system inżynierii oparty na AI, dostępny przez IDE, CLI, interfejs webowy, aplikacje mobilne i Kiro Crew. Mówi, że Kiro zamienia polecenia w wykonywalne specyfikacje, sprawdza poprawność kodu pod kątem błędów, których nie łapią testy jednostkowe, i uruchamia równoległych agentów na dużych bazach kodu. W bloku „Enterprise-ready” ta sama strona mówi, że Kiro jest zbudowane i prowadzone przez AWS. W bloku „Built on open standards” mówi, że agenta Kiro można podłączyć do własnych narzędzi przez ACP oraz używać AGENTS.md, Skills, MCP i rozszerzeń Open VSX.',
         ],
         [
           'Dokumentacja ',
@@ -55,7 +55,7 @@ export const kiro: KiroArticleCopy = {
         [
           'Dokumentacja ',
           them('MCP', mcp),
-          ' ma adnotację „Page updated: November 27, 2026”. Mówi, że Model Context Protocol rozszerza Kiro o połączenie z serwerami, które dają narzędzia, podpowiedzi i zasoby. Te serwery wymienia plik konfiguracji obszaru roboczego albo użytkownika. Ta sama strona każe instalować serwery tylko ze źródeł, którym się ufa. Razem ze stroną ACP to opublikowany opis narzędzi stron trzecich: serwery MCP, edytory zgodne z ACP, takie jak IDE JetBrains i Zed, oraz AGENTS.md, Skills i rozszerzenia Open VSX ze strony głównej. Cytowane strony nie publikują pełnej macierzy zgodności nazwanych rozszerzeń.',
+          ' ma adnotację „Page updated: November 27, 2026”. Mówi, że Model Context Protocol rozszerza Kiro o połączenie z serwerami, które dają narzędzia, prompty i zasoby. Te serwery wymienia plik konfiguracji obszaru roboczego albo użytkownika. Ta sama strona każe instalować serwery tylko ze źródeł, którym się ufa. Razem ze stroną ACP to opublikowany opis narzędzi stron trzecich: serwery MCP, edytory zgodne z ACP, takie jak IDE JetBrains i Zed, oraz AGENTS.md, Skills i rozszerzenia Open VSX ze strony głównej. Cytowane strony nie publikują pełnej macierzy zgodności nazwanych rozszerzeń.',
         ],
         [
           them('Strona licencji', license),
@@ -81,7 +81,7 @@ export const kiro: KiroArticleCopy = {
         ],
         [
           them('Strona feature specs', feature),
-          ' ma adnotację „Page updated: November 15, 2026”. Są na niej dwa przebiegi. Requirements-first zaczyna od zachowania systemu: wymagania, potem projekt, potem zadania. Design-first zaczyna od architektury albo pseudokodu: projekt, potem wymagania, potem zadania. Quick Spec, dla funkcji, którą już rozumiesz, przechodzi wszystkie trzy fazy bez przystanku zatwierdzenia między nimi. Poprawka błędu idzie przez Bugfix Specs i plik ',
+          ' ma adnotację „Page updated: November 15, 2026”. Są na niej dwa przebiegi. Requirements-first zaczyna od zachowania systemu: wymagania, potem projekt, potem zadania. Design-first zaczyna od architektury albo pseudokodu: projekt, potem wymagania, potem zadania. Quick Spec, dla funkcji, która jest już dobrze znana, przechodzi wszystkie trzy fazy bez zatrzymania na zatwierdzenie między nimi. Poprawka błędu idzie przez Bugfix Specs i plik ',
           { c: 'bugfix.md' },
           ', a nie przez ',
           { c: 'requirements.md' },
@@ -145,7 +145,7 @@ export const kiro: KiroArticleCopy = {
           { c: '.kiro/steering/' },
           ' i dotyczy tego projektu. Steering globalny leży w ',
           { c: '~/.kiro/steering/' },
-          ' i dotyczy każdego obszaru roboczego. Gdy się kłócą, strona mówi, że wygrywa steering obszaru roboczego. Tabela oznacza steering obszaru roboczego dla IDE, CLI, webu i aplikacji mobilnych, a steering globalny dla IDE i CLI.',
+          ' i dotyczy każdego obszaru roboczego. W razie konfliktu strona mówi, że wygrywa steering obszaru roboczego. Tabela oznacza steering obszaru roboczego dla IDE, CLI, webu i aplikacji mobilnych, a steering globalny dla IDE i CLI.',
         ],
         [
           'Ta sama strona nazywa trzy pliki podstawowe, włączane domyślnie do każdej interakcji. ',
@@ -160,7 +160,7 @@ export const kiro: KiroArticleCopy = {
         ],
         [
           them('Dokumentacja hooks', hooks),
-          ' ma adnotację „Page updated: November 15, 2026”. Hooks uruchamiają polecenie powłoki albo podpowiedź agenta, gdy w sesji dzieje się zdarzenie: agent zmienia plik, wywołuje narzędzie albo kończy zadanie. Hooki projektu to pliki JSON w ',
+          ' ma adnotację „Page updated: November 15, 2026”. Hooks uruchamiają polecenie powłoki albo prompt agenta, gdy w sesji dzieje się zdarzenie: agent zmienia plik, wywołuje narzędzie albo kończy zadanie. Hooki projektu to pliki JSON w ',
           { c: '.kiro/hooks/' },
           '. Przykład strony to ',
           { c: '.kiro/hooks/lint-on-save.json' },
@@ -168,7 +168,7 @@ export const kiro: KiroArticleCopy = {
           { c: 'PostFileSave' },
           ', którego polecenie uruchamia linter. Kiro CLI V3 ładuje też globalne hooki z ',
           { c: '~/.kiro/hooks/' },
-          '. Tabela oznacza hooki zdarzeniowe, polecenia powłoki, podpowiedzi agenta i tworzenie hooków na czacie dla IDE, CLI i aplikacji webowej, a nie dla aplikacji mobilnych. Pełną listę wyzwalaczy strona odsyła do osobnego dokumentu. Ten artykuł tej listy nie powtarza.',
+          '. Tabela oznacza hooki zdarzeniowe, polecenia powłoki, prompty agenta i tworzenie hooków na czacie dla IDE, CLI i aplikacji webowej, a nie dla aplikacji mobilnych. Pełną listę wyzwalaczy strona odsyła do osobnego dokumentu. Ten artykuł tej listy nie powtarza.',
         ],
       ],
     },
@@ -196,7 +196,7 @@ export const kiro: KiroArticleCopy = {
           { c: 'design.md' },
           ' i ',
           { c: 'tasks.md' },
-          ' da się czytać bez otwartego produktu. Przebieg, który je tworzy, analizuje i uruchamia zadania, należy do Kiro. Pliki steering i hooks stoją obok: steering to trwały kontekst projektu, a hooks to polecenia albo podpowiedzi na zdarzenie.',
+          ' da się czytać bez otwartego produktu. Przebieg, który je tworzy, analizuje i uruchamia zadania, należy do Kiro. Pliki steering i hooks stoją obok: steering to trwały kontekst projektu, a hooks to polecenia albo prompty na zdarzenie.',
         ],
       ],
     },
@@ -222,7 +222,7 @@ export const kiro: KiroArticleCopy = {
           us('dogfood.yml', 'https://github.com/specscore/specscore/blob/main/.github/workflows/dogfood.yml'),
           ' instaluje przypięte wydanie CLI i uruchamia ',
           { c: 'specscore spec lint' },
-          ' przy pull requestach i przy wysyłkach na main. Ta praca sprawdza format SpecsCore.',
+          ' przy pull requestach i przy pushach na main. To zadanie CI sprawdza format SpecsCore.',
         ],
         [
           'Strona feature specs opisuje Analyze Requirements jako krok wybierany w edytorze, a tabela specyfikacji oznacza ten krok dla IDE i CLI. Correctness, czyli property-based tests, jest oznaczone tylko dla IDE. Sprawdzenie SpecsCore to polecenie ',
@@ -239,7 +239,7 @@ export const kiro: KiroArticleCopy = {
   faqTitle: 'Częste pytania',
   faqs: [
     {
-      q: 'Kiro co to?',
+      q: 'Czym jest Kiro?',
       a: [
         'Agentowy system inżynierii oparty na AI od AWS, dostępny jako IDE, CLI, interfejs webowy, aplikacje mobilne i Kiro Crew, według ',
         them('strony głównej Kiro', home),
@@ -258,7 +258,7 @@ export const kiro: KiroArticleCopy = {
       q: 'Czy Kiro jest darmowe?',
       a: [
         them('Strona cen', pricing),
-        ', czytana 10 grudnia 2026, wymienia poziom Kiro Free za 0 USD z 50 kredytami. Dział pytań na tej stronie nazywa go bezterminowym darmowym poziomem z 50 kredytami miesięcznie. Ta sama strona wymienia plany płatne. Ceny są tam bez podatku. To liczby wydrukowane tego dnia.',
+        ', czytana 10 grudnia 2026, wymienia poziom Kiro Free za 0 USD z 50 kredytami. Dział pytań na tej stronie nazywa go bezterminowym darmowym poziomem z 50 kredytami miesięcznie. Ta sama strona wymienia plany płatne. Ceny są tam bez podatku. Przy logowaniu społecznościowym albo przez AWS Builder ID strona podaje modele open-weight i Claude Sonnet 4.5. Mówi też, że darmowy poziom nie jest dostępny w Kiro Enterprise ani w regionach AWS GovCloud (US). To liczby i warunki podane tego dnia.',
       ],
     },
     {
@@ -268,7 +268,7 @@ export const kiro: KiroArticleCopy = {
         them('Strona feature specs', feature),
         ', zaktualizowana 15 listopada 2026, mówi, że ',
         { c: 'requirements.md' },
-        ' używa notacji EARS, i drukuje jeden wzorzec: WHEN [condition/event], THE SYSTEM SHALL [expected behavior]. Szerszą notację omawia ',
+        ' używa notacji EARS i podaje jeden wzorzec: WHEN [condition/event], THE SYSTEM SHALL [expected behavior]. Szerszą notację omawia ',
         page('artykuł o składni EARS', '/articles/ears-requirements/'),
         '.',
       ],
@@ -277,7 +277,7 @@ export const kiro: KiroArticleCopy = {
       q: 'Jakie są alternatywy dla Kiro?',
       a: [
         'Alternatywy dla Kiro i konkurenci Kiro to inne sposoby trzymania specyfikacji obok kodu. Porównuje je przewodnik ',
-        page('alternatywy dla Kiro', '/alternatives/kiro/'),
+        page('alternatywy dla Kiro (po angielsku)', '/alternatives/kiro/'),
         '. Porównanie ze SpecsCore to ',
         page('SpecsCore vs Kiro', '/vs/kiro/'),
         '. Jedno z nich wyjaśnia artykuł ',
@@ -288,9 +288,9 @@ export const kiro: KiroArticleCopy = {
   ],
   sourcesTitle: 'Źródła',
   sourcesNote:
-    'Strony Kiro czytane 10 grudnia 2026. Gdzie dokument drukuje własną datę aktualizacji, jest ona powtórzona poniżej. Liczby cen to te ze strony cen tego dnia.',
+    'Strony Kiro czytane 10 grudnia 2026. Gdzie dokument podaje własną datę aktualizacji, jest ona powtórzona poniżej. Liczby cen to te ze strony cen tego dnia.',
   sources: [
-    { href: home, label: 'Strona główna Kiro — Kiro AI co to? (czytane 10 grudnia 2026)' },
+    { href: home, label: 'Strona główna Kiro — What is Kiro? (czytane 10 grudnia 2026)' },
     { href: specs, label: 'Dokumentacja Kiro — Specs (czytane 10 grudnia 2026)' },
     { href: feature, label: 'Dokumentacja Kiro — Feature specs i EARS (strona zaktualizowana 15 listopada 2026)' },
     { href: requirements, label: 'Dokumentacja Kiro — Requirements-first (strona zaktualizowana 15 listopada 2026)' },
@@ -309,8 +309,8 @@ export const kiro: KiroArticleCopy = {
   relatedTitle: 'Powiązane',
   related: [
     { href: '/vs/kiro/', label: 'SpecsCore vs Kiro' },
-    { href: '/alternatives/kiro/', label: 'Alternatywy dla Kiro' },
-    { href: '/alternatives/', label: 'Alternatywy' },
+    { href: '/alternatives/kiro/', label: 'Alternatywy dla Kiro (po angielsku)' },
+    { href: '/alternatives/', label: 'Alternatywy (po angielsku)' },
     { href: '/spec-driven-development/tools/', label: 'Narzędzia rozwoju sterowanego specyfikacją' },
     { href: '/spec-driven-development/', label: 'Rozwój sterowany specyfikacją' },
     { href: '/articles/ears-requirements/', label: 'Składnia wymagań EARS' },

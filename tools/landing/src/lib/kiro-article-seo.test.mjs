@@ -106,7 +106,7 @@ describe('Kiro explainer SEO copy', () => {
     assert.match(ru, /q: 'Kiro использует EARS\?'/);
     assert.match(ru, /q: 'Какие есть аналоги Kiro\?'/);
     assert.match(ru, /замена Kiro/);
-    assert.match(pl, /q: 'Kiro co to\?'/);
+    assert.match(pl, /q: 'Czym jest Kiro\?'/);
     assert.match(pl, /q: 'Czy Kiro jest darmowe\?'/);
     assert.match(pl, /q: 'Czy Kiro używa EARS\?'/);
     assert.match(pl, /q: 'Jakie są alternatywy dla Kiro\?'/);

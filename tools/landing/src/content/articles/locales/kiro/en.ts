@@ -266,7 +266,7 @@ export const kiro: KiroArticleCopy = {
       a: [
         'The ',
         them('pricing page', pricing),
-        ', read 10 December 2026, lists a Kiro Free tier at $0 with 50 credits. The FAQ on that page calls it a perpetual free tier with 50 credits per month. The same page lists paid plans. Prices there are exclusive of tax. Those figures are the ones printed on that date.',
+        ', read 10 December 2026, lists a Kiro Free tier at $0 with 50 credits. The FAQ on that page calls it a perpetual free tier with 50 credits per month. The same page lists paid plans. Prices there are exclusive of tax. For a social login or AWS Builder ID, that page says the free tier includes open-weight models and Claude Sonnet 4.5. It also says the free tier is not available for Kiro Enterprise or in AWS GovCloud (US) Regions. Those figures and limits are the ones printed on that date.',
       ],
     },
     {

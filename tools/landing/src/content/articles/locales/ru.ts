@@ -748,9 +748,9 @@ export const locale: ArticleLocale = {
     articles: [
       {
         href: '/articles/kiro/',
-        title: 'Что такое Kiro — спецификации AWS IDE',
+        title: 'Что такое Kiro? IDE от AWS',
         summary:
-          'Что такое Kiro: агентная IDE AWS, файлы requirements.md, design.md и tasks.md, нотация EARS и чем это отличается от формата SpecsCore, который проверяет спецификации в CI.',
+          'Что такое Kiro: агентная IDE от AWS, файлы requirements.md, design.md и tasks.md, нотация EARS и чем это отличается от формата SpecsCore, который проверяет спецификации в CI.',
       },
       {
         href: '/articles/bmad-method/',
