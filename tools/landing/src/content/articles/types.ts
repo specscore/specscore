@@ -483,6 +483,9 @@ export type CodeSpeakArticleCopy = BmadArticleCopy & { updatedDate: string };
 /** Explainer at /articles/openspec/, with English, Russian, and Polish copies. */
 export type OpenSpecArticleCopy = BmadArticleCopy & { updatedDate: string };
 
+/** Explainer at /articles/kiro/, with English, Russian, and Polish copies. */
+export type KiroArticleCopy = BmadArticleCopy & { updatedDate: string };
+
 /** English-only explainer at /articles/spec-drift/. */
 export interface DriftSection {
   id: string;

@@ -192,6 +192,10 @@ const ears: EarsArticleCopy = {
         t('SpecsCore vs Kiro', earsHref.kiroVs),
         '.',
       ],
+      [
+        t('What is Kiro?', '/articles/kiro/'),
+        ' explains the product, the three spec files, EARS notation, steering, hooks, and how a CI-validated spec format differs.',
+      ],
     ],
     mapTitle: 'The same requirement in SpecsCore',
     map: [
@@ -1128,6 +1132,12 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Published',
     articles: [
+      {
+        href: '/articles/kiro/',
+        title: 'What is Kiro? AWS’s spec-driven AI IDE explained',
+        summary:
+          'What Kiro is: AWS’s agentic IDE, Kiro specs (requirements.md, design.md, tasks.md), EARS notation, steering and hooks, and how a CI-validated spec format like SpecsCore differs.',
+      },
       {
         href: '/articles/openspec/',
         title: 'What is OpenSpec? Change folders explained',

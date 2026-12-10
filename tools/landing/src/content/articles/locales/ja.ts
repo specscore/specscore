@@ -196,6 +196,11 @@ const ears: EarsArticleCopy = {
         t('SpecsCore vs Kiro', earsHref.kiroVs),
         'です。',
       ],
+      [
+        'Kiro の製品、3つの仕様ファイル、EARS、ステアリング、フック、そして CI で検証される仕様フォーマットとの違いは',
+        t('What is Kiro?', 'https://specscore.md/articles/kiro/'),
+        '（英語）にあります。',
+      ],
     ],
     mapTitle: '同じ要件をSpecsCoreで書く',
     map: [

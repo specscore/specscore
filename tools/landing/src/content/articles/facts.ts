@@ -32,6 +32,10 @@ export const codeSpeakArticleMdHref = '/articles/codespeak.md';
 export const openSpecSlug = 'openspec';
 export const openSpecArticleHref = '/articles/openspec/';
 export const openSpecArticleMdHref = '/articles/openspec.md';
+/** What is Kiro? English, Russian, and Polish. */
+export const kiroSlug = 'kiro';
+export const kiroArticleHref = '/articles/kiro/';
+export const kiroArticleMdHref = '/articles/kiro.md';
 /** English only: Spec drift explainer at /articles/spec-drift/. */
 export const driftSlug = 'spec-drift';
 export const driftArticleHref = '/articles/spec-drift/';

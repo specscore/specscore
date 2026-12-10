@@ -11,10 +11,14 @@ import { codeSpeak } from './locales/codespeak/en.ts';
 import { openSpec as openSpecEn } from './locales/openspec/en.ts';
 import { openSpec as openSpecRu } from './locales/openspec/ru.ts';
 import { openSpec as openSpecPl } from './locales/openspec/pl.ts';
+import { kiro as kiroEn } from './locales/kiro/en.ts';
+import { kiro as kiroRu } from './locales/kiro/ru.ts';
+import { kiro as kiroPl } from './locales/kiro/pl.ts';
 import type {
   AcceptanceArticleCopy,
   BmadArticleCopy,
   CodeSpeakArticleCopy,
+  KiroArticleCopy,
   OpenSpecArticleCopy,
   DriftArticleCopy,
   SpecKitArticleCopy,
@@ -136,6 +140,19 @@ const openSpecByLocale: Partial<Record<LangCode, OpenSpecArticleCopy>> = {
 export function openSpecCopy(locale: LangCode): OpenSpecArticleCopy {
   const found = openSpecByLocale[locale];
   if (!found) throw new Error(`Missing OpenSpec article copy for ${locale}`);
+  return found;
+}
+
+const kiroByLocale: Partial<Record<LangCode, KiroArticleCopy>> = {
+  en: kiroEn,
+  ru: kiroRu,
+  pl: kiroPl,
+};
+
+/** Kiro explainer. English, Russian, and Polish. */
+export function kiroCopy(locale: LangCode): KiroArticleCopy {
+  const found = kiroByLocale[locale];
+  if (!found) throw new Error(`Missing Kiro article copy for ${locale}`);
   return found;
 }
 
