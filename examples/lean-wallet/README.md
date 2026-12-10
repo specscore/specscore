@@ -94,7 +94,7 @@ A pull request can change the judge as easily as the code. Before the scenarios 
 ## Known limitations
 
 - Proposition fingerprints and model digests are Lean's structural `Expr` hash: toolchain-specific and not cryptographic. A real provider would hash a canonical serialization, or use `lake comparator`, and re-approve on toolchain upgrades.
-- The witness check handles propositions of the form "for all data, hypotheses imply a conclusion" where no hypothesis mentions another. Anything else is reported as `nonvacuity-not-checkable` and fails, so it must be restated.
+- The witness check handles propositions of the form "for all data, hypotheses imply a conclusion" where no hypothesis mentions another. Anything else is reported as `nonvacuity-not-checkable` and fails, so it must be restated. The check is syntactic: an implication hidden inside the conclusion (for example `True ∧ (P → Q)`) is not seen as a hypothesis, so such a proposition needs no witness. Statement approval is the safeguard there.
 - The model digest covers definitions the propositions reach through types, definition bodies and constructors. A definition reached only through a compiler attribute (`@[implemented_by]`, `@[extern]`) is not proved about; the audit reports such a model as `model-uses-implemented-by`.
 - `formal-audit` loads the audited modules' `.olean` files into its own process (`importModules`). `lake check` deliberately never does. Run the audit only on trusted, already-built code.
 - `formal-audit` deliberately does not run imported modules' initializers, so statements print without user notation (`instHAdd.hAdd a b` for `a + b`).
