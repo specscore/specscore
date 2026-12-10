@@ -119,7 +119,7 @@ File issues on `specscore/specscore-cli` for the three defects, and fix them:
 **Depends-On:** task-2, task-3, task-4
 **Status:** planning
 
-Teach `specscore code deps` the `formalizes` relation: resolve each target to an existing REQ or AC, report an unresolvable one as an error, and list the declarations per requirement. Teach the CLI's configuration loader the optional `formal:` block, validating that each listed project exists and pins its toolchain.
+Teach `specscore code deps` the `formalizes` relation: resolve each target to an existing REQ or AC, report an unresolvable one as an error, and list the directive locations (file and line) per requirement; the Lean check of task 7 attaches the declaration names, so SpecsCore needs no Lean parser. Teach the CLI's configuration loader the optional `formal:` block, validating that each listed project exists and pins its toolchain.
 
 - **Observable result:** `code deps --check` on the Lean wallet example reports no unknown relation; the reverse index replaces the example's hand-kept formalization table; a malformed `formal:` block is a configuration error.
 - **Risk:** low.
@@ -149,12 +149,12 @@ Replace the example's `formal-audit` with a published check for Lean 4.35 or lat
 
 - runs `lake check` and maps its exit 2 to inconclusive;
 - rejects any linked declaration that is not a theorem;
-- reads `formalizes` links from the `.lean` sources with task 5's parser, because Lean's kernel export carries no doc comments; any step that loads compiled `.olean` files runs inside the sandbox with the build;
+- reads `formalizes` links, like compiler-override attributes, from the compiled environment, since Lean's kernel export carries neither; that step loads compiled `.olean` files, so it runs in its own credential-free container or virtual machine, separate from `lake check`'s build sandbox;
 - checks non-vacuity witnesses and the approval record, including the model definitions behind each statement;
 - rejects compiler overrides of those definitions that the kernel does not check;
 - emits the evidence format from task 3.
 
-Ship it with a CI recipe for a Linux runner with `bubblewrap`, which takes the checker, the approval record and the toolchain allow-list from the base branch.
+Ship it with a CI recipe for a Linux runner with `bubblewrap`, which takes the checker, the approval record, the toolchain allow-list and the scenario definitions from the base branch.
 
 - **Observable result:** on that runner, every failing module in the wallet example is rejected, a model changed after approval fails, the real model passes, and a run without a working sandbox is inconclusive.
 - **Risk:** medium. The approval record (fingerprints or a `lake comparator` challenge) is still an open question.
