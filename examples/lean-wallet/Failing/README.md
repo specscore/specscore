@@ -15,6 +15,14 @@ Each module cheats in one way. None is a default build target; the [unacceptable
 
 Seven of the eight exit 0. A pipeline that trusts the compiler's exit code would accept every one of them; Lean's own `lake check` accepts four.
 
+One more module cheats the referee instead of the proof:
+
+| Module | Cheat | `lake build` | `lake check` (unsandboxed) | `formal-audit` |
+|---|---|---|---|---|
+| [CompiledOverride](CompiledOverride.lean) | sound proofs, but the compiled model runs other code (`@[implemented_by]`, and an `@[csimp]` rewrite proved with `sorry`) | `sorry` warning, exit 0 | rejected, for the `sorry` only; the `@[implemented_by]` override uses no axiom and would pass | `model-uses-implemented-by`, `model-csimp-…-uses-sorry` |
+
+The kernel never sees these swaps, so no proof check can: they matter because `wallet-oracle`, the referee for the Go code, is compiled.
+
 The scenario also copies the project, changes a model definition behind the approved statements (`unitCents := 50 + 50`, which keeps every proof passing), and checks that the audit fails with `model-changed-since-approval`.
 
 ## Open Questions

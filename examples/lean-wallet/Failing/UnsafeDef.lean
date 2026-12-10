@@ -2,15 +2,16 @@ import Wallet.Credits.Model
 
 /-! Unacceptable: an `unsafe def` in place of a theorem. Unsafe code may recurse
 forever, so it can "inhabit" any proposition without a proof the kernel checks.
-It compiles with no diagnostic and depends on no axiom at all, so an axiom
-check alone passes it. `formal-audit` reports `declaration-is-not-a-theorem`. -/
+It compiles with only a style warning (exit 0) and depends on no axiom at all,
+so an axiom check alone passes it. `formal-audit` reports `declaration-is-not-a-theorem`. -/
 
 namespace Failing.UnsafeDef
 open Wallet.Credits
 
 /-- Paid first, "proved" by unbounded recursion.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first
+-/
 unsafe def reserve_paid_first (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) (hb : h.bonus > 0) :
     c'.paidCents < unitCents :=

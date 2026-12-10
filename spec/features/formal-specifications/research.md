@@ -4,7 +4,7 @@ Research for the [Formal Specifications](README.md) feature and decisions [0016]
 
 ## How to read this report
 
-Every factual claim carries a provenance tag. Decisions rest only on **[L]**, **[P]** and **[G]** claims.
+Every factual claim carries a provenance tag. Decisions rest on **[L]**, **[P]** and **[G]** claims. Where a decision also cites **[S]** or **[R]** material, such as a judgement about a declined alternative, it says so, and the decision does not depend on that material alone.
 
 | Tag | Meaning |
 |---|---|
@@ -93,7 +93,7 @@ Observed on 4.36.0:
 - On macOS it exits **2**: "`bwrap`, which needs Linux namespaces" [L].
 - With `--inadvisably-no-sandbox`, which is for trusted code only, it gave the results in [Local receipts](#local-receipts):
   - rejected `sorry`, a custom axiom and `native_decide`;
-  - **accepted** a vacuous theorem and a weakened theorem [L].
+  - **accepted** an `unsafe def`, a vacuous theorem, a vacuous theorem with a witness that proves `True`, and a weakened theorem [L].
 - It also rejects `bv_decide` proofs, even though the reference calls `bv_decide`'s trusted code vetted [L][P].
 - It builds and exports every default target into one environment. With two executables as default targets, each defining `main`, it failed ("environment already contains 'main'"). The wallet example therefore keeps only its library as a default target [L].
 - `lake check --json` is documented for 4.37.0-rc2. It is not in the 4.36.0 `--help`, where the output is plain text [L].
@@ -254,8 +254,8 @@ Release data from [G] (2026-12-10). Other cells are [P] where linked, otherwise 
 | P | Protocols as communicating state machines | Systematic exploration; log conformance | Logs, via PObserve [R] | Moderate | not checked |
 | Alloy 6 | Relational structure; small counterexamples | Bounded | None | Moderate | v6.2.0, 2025-01-09 |
 | Dafny | Verified algorithms that compile to code | Proves (Z3) | Compiles to Go, with limits [P] ([Go backend](https://dafny.org/latest/Compilation/Go)) | Moderate to steep | v4.11.0, 2025-08-25 |
-| F* | Low-level code, cryptography, parsers | Proves (SMT) | None | Steep | not checked |
-| Rocq (Coq) | Large foundational proofs | Proves | Extraction to OCaml or Haskell only | Very steep | not checked |
+| F* | Low-level code, cryptography, parsers | Proves (SMT) | C and WebAssembly through KaRaMeL; none to Go or TypeScript | Steep | not checked |
+| Rocq (Coq) | Large foundational proofs | Proves | Extraction to OCaml, Haskell or Scheme; none to Go or TypeScript | Very steep | not checked |
 | Z3 / cvc5 direct | One-off arithmetic or bit-vector facts | Proves the encoded query | Bindings | Moderate | not checked |
 | Contracts | Boundary invariants in code | Executed paths only | Native | Low | — |
 | Property-based testing (rapid, fast-check) | Properties with shrinking; state-machine tests | Sampled inputs | Native | Low | rapid v1.3.0, 2026-04-30 |
@@ -304,6 +304,7 @@ Full detail is in the [Lean wallet example](../../../examples/lean-wallet/README
   - 10 propositions, each linked to a requirement by a `-- specscore:formalizes` line and each with a non-vacuity witness of the exact form where it has hypotheses, plus 11 kernel-checked examples.
   - It needs core Lean only and builds the model and proofs from scratch in about 1 second.
 - **Eight cheating formalizations:** seven of the eight exit 0. Unsandboxed `lake check` rejects three (`sorry`, a custom axiom, `native_decide`) and accepts four (an `unsafe def`, a vacuous theorem, a vacuous theorem with a witness that proves `True`, a weakened statement). The audit rejects all seven. The buggy model fails to build.
+- **A compiled model that is not the proved model:** `@[implemented_by]` and an `@[csimp]` rewrite make compiled code, and so the oracle, run other code than the definitions the theorems are about. The kernel never sees either. The audit fails both; `lake check` rejects the module only because its `@[csimp]` theorem uses `sorry`.
 - **A model changed after approval:** in a copy, `unitCents := 100` became `50 + 50`. Every proof still passes; the audit fails with `model-changed-since-approval`, because the approval record holds a digest of the definitions behind each statement.
 - **Differential test:**
   - Seed 20261210: 5,039 cases and 0 mismatches.
@@ -329,12 +330,13 @@ Run on 2026-12-10 with Lean 4.36.0 (`611c117`), Lake 5.0.0, elan 4.5.0, macOS ar
 | `Failing.Vacuous` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.BadWitness` | **0** | `Lean default kernel accepts the solution` |
 | `Failing.Weakened` | **0** | `Lean default kernel accepts the solution` |
+| `Failing.CompiledOverride` | 1 | `Axiom 'sorryAx' is not permitted; it is used by '…spendableRewritten_is_nothing'` (the `@[csimp]` theorem; the `@[implemented_by]` override uses no axiom) |
 | `Wallet` (the real model) | 0 | accepted; `Uses axioms: Classical.choice, propext, Quot.sound` |
 | `Wallet`, sandboxed | **2** | `` `lake check` sandboxes the code it checks with `bwrap`, which needs Linux namespaces `` |
 
 ### Lake comparator probe
 
-- **The challenge:** a challenge module was generated from `Wallet/Credits/Properties.lean` by keeping each of the 9 theorem statements and replacing each proof with `sorry`. It sat in a scratch copy of the example and was not committed: committing it would add a second text copy of every statement.
+- **The challenge:** run on the earlier, 9-theorem version of the example (before `cashOut_rejects_iff` was added). A challenge module was generated from `Wallet/Credits/Properties.lean` by keeping each of the 9 theorem statements and replacing each proof with `sorry`. It sat in a scratch copy of the example and was not committed: committing it would add a second text copy of every statement.
 - **Configuration:** `permitted_axioms` was `propext`, `Quot.sound` and `Classical.choice`.
 
 | Solution | Exit | Output |

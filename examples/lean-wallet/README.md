@@ -24,7 +24,7 @@ A proof here is about the Lean model. It is never presented as a proof about the
 |---|---|
 | [spec/](spec/README.md) | The [Credit Wallet](spec/features/credit-wallet/README.md) feature: eight REQs, four ACs, three Rehearse scenarios |
 | [Wallet/](Wallet/README.md) | The canonical formal source: behaviour, propositions, executable examples; plus the brief's original example with fidelity findings |
-| [Failing/](Failing/README.md) | Eight intentionally unacceptable formalizations and what catches each |
+| [Failing/](Failing/README.md) | Eight intentionally unacceptable formalizations, one compiled-model override, and what catches each |
 | [go/](go/README.md) | Go implementation and the differential test against the Lean model |
 | [Oracle.lean](Oracle.lean) | `wallet-oracle`: the model as a JSON-lines executable |
 | [Audit.lean](Audit.lean) | `formal-audit`: per-declaration evidence (theorem or not, axioms, placeholders, non-vacuity witnesses, approved statements, model and links) |
@@ -39,7 +39,7 @@ Needs [elan](https://github.com/leanprover/elan) (it installs the pinned Lean on
 cd examples/lean-wallet
 lake build Wallet wallet-oracle formal-audit      # model, proofs, examples, oracle, audit
 lake exe formal-audit --approvals formal-approvals.json Wallet
-(cd go && WALLET_SEED=20261210 go test ./credits/)
+(cd go && WALLET_SEED=20261210 go test ./credits/)   # needs the oracle; without Lean: go test -skip Differential ./credits/
 
 # Linux with bubblewrap only: Lean's own sandboxed kernel replay of the default target
 lake check
@@ -63,7 +63,9 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
 | Differential test, seed 20261210 | 5,039 cases, 0 mismatches |
 | Same test, `-tags walletbug` (part unit rounded up) | fails: 874 of 5,039 cases disagree; Go also produces negative balances the model cannot express |
 | `Failing/*` | seven of eight build with exit code 0; unsandboxed `lake check` rejects three and accepts four; the audit rejects all seven; the buggy model fails to build with an `omega` counterexample |
+| `Failing.CompiledOverride` (`@[implemented_by]`, unsound `@[csimp]`) | builds, exit 0; the audit fails both theorems because the compiled oracle would run other code |
 | A copy with `unitCents := 50 + 50` (every proof still passes) | the audit fails with `model-changed-since-approval` |
+| `formal-approvals.json` with another toolchain version | the audit fails with `toolchain-changed-since-approval` |
 | `specscore rehearse run` on the three scenarios | 3 pass |
 | Same, `lake` removed from `PATH` | fails with `INCONCLUSIVE` (never passes) |
 
@@ -86,16 +88,16 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
 
 A pull request can change the judge as easily as the code. Before the scenarios here gate pull requests in CI:
 
-- **Take the judge from the base branch.** `Audit.lean`, `formal-approvals.json`, `lakefile.toml` and the scenario files decide what passes; a pull request that edits them must not be checked with its own copies. Rebuild approvals only through a reviewed approval change.
+- **Take the judge from the base branch.** `Audit.lean`, `formal-approvals.json`, `lakefile.toml`, `Oracle.lean`, the Go test harness (`go/credits/differential_test.go`, `bug_on.go`, `bug_off.go`) and the scenario files decide what passes; a pull request that edits them must not be checked with its own copies. Rebuild approvals only through a reviewed approval change.
 - **Allow-list the toolchain.** elan installs whatever `lean-toolchain` names, so a pull request can make CI download and run a different compiler. Pin the allowed versions in CI, not in the pull request.
-- **Build in a sandbox.** Building runs the project's code (see below). Use `lake check` or a disposable container with no credentials, and run `formal-audit` only on the result.
-- **Watch the compiled model.** The oracle runs compiled code. `@[implemented_by]` or `@[extern]` can make that code differ from the definitions that were proved; the audit flags them.
+- **Run everything in a sandbox.** Building runs the project's code (see below), `formal-audit` loads the compiled modules into its own process, and `wallet-oracle` and `go test` run code from the pull request. All of it — build, audit, oracle and Go tests — belongs in a disposable container with no credentials. `lake check` sandboxes only its own build.
+- **Watch the compiled model.** The oracle runs compiled code. `@[implemented_by]`, `@[extern]` or an unsound `@[csimp]` rewrite can make that code differ from the definitions that were proved; the audit flags them ([CompiledOverride](Failing/CompiledOverride.lean)).
 
 ## Known limitations
 
-- Proposition fingerprints and model digests are Lean's structural `Expr` hash: toolchain-specific and not cryptographic. A real provider would hash a canonical serialization, or use `lake comparator`, and re-approve on toolchain upgrades.
+- Proposition fingerprints and model digests are Lean's structural `Expr` hash: toolchain-specific and not cryptographic. The approval record therefore names its toolchain, and the audit fails on any other one until the approvals are regenerated and re-approved. A real provider would hash a canonical serialization, or use `lake comparator`.
 - The witness check handles propositions of the form "for all data, hypotheses imply a conclusion" where no hypothesis mentions another. Anything else is reported as `nonvacuity-not-checkable` and fails, so it must be restated. The check is syntactic: an implication hidden inside the conclusion (for example `True ∧ (P → Q)`) is not seen as a hypothesis, so such a proposition needs no witness. Statement approval is the safeguard there.
-- The model digest covers definitions the propositions reach through types, definition bodies and constructors. A definition reached only through a compiler attribute (`@[implemented_by]`, `@[extern]`) is not proved about; the audit reports such a model as `model-uses-implemented-by`.
+- The model digest covers the definitions the propositions reach through types, definition and `opaque` bodies, constructors and `@[csimp]` rewrites. Compiler overrides are not proved about: the audit fails a model that reaches `@[implemented_by]` or `@[extern]`, and applies the axiom policy to every `@[csimp]` theorem that rewrites one of its definitions. Lean's toolchain is trusted, including the rewrites it registers for its own functions.
 - `formal-audit` loads the audited modules' `.olean` files into its own process (`importModules`). `lake check` deliberately never does. Run the audit only on trusted, already-built code.
 - `formal-audit` deliberately does not run imported modules' initializers, so statements print without user notation (`instHAdd.hAdd a b` for `a + b`).
 - Building a Lean project runs its code (macros, `#eval`, `initialize`, the lakefile). Only build trusted projects outside a sandbox.

@@ -35,17 +35,24 @@ expect_audit NativeDecide 'disallowed-axiom:[^"]*native_decide'
 expect_audit UnsafeDef 'declaration-is-not-a-theorem"'
 expect_audit Vacuous 'no-nonvacuity-witness"'
 expect_audit BadWitness 'nonvacuity-witness-wrong-statement"'
+expect_audit CompiledOverride 'model-uses-implemented-by:Failing\.CompiledOverride\.spendableOverridden"'
+grep -q '"model-csimp-Failing.CompiledOverride.spendableRewritten_is_nothing-uses-sorry"' "$WORK/CompiledOverride.audit.json"
 expect_audit Weakened 'statement-changed-since-approval"' --approvals formal-approvals.json
 grep -q '"approved-proposition-missing:' "$WORK/Weakened.audit.json"
 # A model change behind approved statements needs re-approval, even when every proof still passes.
-rm -rf "$WORK/changed" && cp -R . "$WORK/changed"
-sed -i.bak 's/^def unitCents : Nat := 100$/def unitCents : Nat := 50 + 50/' "$WORK/changed/Wallet/Credits/Model.lean"
-grep -q '^def unitCents : Nat := 50 + 50$' "$WORK/changed/Wallet/Credits/Model.lean"
-(cd "$WORK/changed" && lake build Wallet formal-audit > "$WORK/changed.build.log" 2>&1)
-if (cd "$WORK/changed" && lake exe formal-audit --approvals formal-approvals.json Wallet > "$WORK/changed.audit.json"); then
+CHANGED="$(mktemp -d)"
+cp -R lakefile.toml lean-toolchain lake-manifest.json formal-approvals.json Audit.lean Oracle.lean Wallet.lean Wallet "$CHANGED/"
+sed -i.bak 's/^def unitCents : Nat := 100$/def unitCents : Nat := 50 + 50/' "$CHANGED/Wallet/Credits/Model.lean"
+grep -q '^def unitCents : Nat := 50 + 50$' "$CHANGED/Wallet/Credits/Model.lean"
+(cd "$CHANGED" && lake build Wallet formal-audit > "$WORK/changed.build.log" 2>&1)
+if (cd "$CHANGED" && lake exe formal-audit --approvals formal-approvals.json Wallet > "$WORK/changed.audit.json"); then
   echo "audit passed a model changed after approval; it must fail"; exit 1
 fi
 grep -q '"model-changed-since-approval"' "$WORK/changed.audit.json"
+if grep -q '"statement-changed-since-approval"' "$WORK/changed.audit.json"; then
+  echo "the statements did not change; only the model did"; exit 1
+fi
+rm -rf "$CHANGED"
 echo "changed model: proofs still build, audit fails with model-changed-since-approval"
 if lake build Failing.BonusFirst > "$WORK/bonus-first.log" 2>&1; then
   echo "the bonus-first model must not build"; exit 1

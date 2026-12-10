@@ -166,7 +166,11 @@ func TestDifferentialAgainstLeanModel(t *testing.T) {
 		t.Fatalf("INCONCLUSIVE: reference model %s not available (%v); run `lake build wallet-oracle` in examples/lean-wallet", oracle, err)
 	}
 	seed := envInt(t, "WALLET_SEED", uint64(time.Now().UnixNano()))
-	count := int(envInt(t, "WALLET_CASES", 5000))
+	cases64 := envInt(t, "WALLET_CASES", 5000)
+	if cases64 > 10_000_000 {
+		t.Fatalf("WALLET_CASES=%d is above the 10,000,000 limit", cases64)
+	}
+	count := int(cases64)
 	t.Logf("seed=%d cases=%d (rerun with WALLET_SEED=%d)", seed, count, seed)
 
 	cases := append(edgeCases(), randomCases(rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)), count)...)

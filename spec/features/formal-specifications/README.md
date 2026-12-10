@@ -84,7 +84,7 @@ No SpecsCore artifact, lint rule or CLI command MAY require a formal-methods too
 
 #### REQ: opt-in-config
 
-A project opts in through a `formal:` block in `specscore.yaml` that names each provider and the root of each formal project, for example `formal: { lean4: { projects: [specs/credits/formal] } }`. The block MAY list extra allowed axioms per project (`allowed_axioms`, see `default-proof-policy`). Toolchain and dependency versions are NOT duplicated there: they stay pinned in the provider's own files (`lean-toolchain`, `lake-manifest.json`).
+A project opts in through a `formal:` block in `specscore.yaml` that names each provider and the root of each formal project, for example `formal: { lean4: { projects: [specs/credits/formal] } }`. Toolchain and dependency versions are NOT duplicated there: they stay pinned in the provider's own files (`lean-toolchain`, `lake-manifest.json`).
 
 ### Formal sources and identity
 
@@ -122,15 +122,15 @@ A scanner that does not support `formalizes` MUST report it as an unknown relati
 
 #### REQ: behaviour-separate-from-propositions
 
-Model definitions SHOULD live in different modules from the propositions that constrain them, so that a reviewer can approve propositions without reviewing every behaviour change, and a behaviour change cannot silently redefine what is required.
+Model definitions SHOULD live in different modules from the propositions that constrain them, so that a reviewer sees a behaviour change and a requirement change as separate diffs. Separation does not exempt behaviour changes from review: by `approved-statements`, a change to a definition behind an approved proposition needs re-approval.
 
 #### REQ: non-vacuity-witness
 
-A proposition with at least one hypothesis that is linked by `formalizes` MUST have a non-vacuity witness: a theorem, checked under the same proof policy, whose statement is exactly that values exist for the proposition's data binders such that all its hypotheses hold together (Lean: `∃ x₁ … xₙ, h₁ ∧ … ∧ hₖ`). Existence of a witness is not enough; its statement MUST be checked. Because the witness supplies values for the data binders, it also shows that their types are inhabited. A proposition that legitimately says something is impossible MUST be stated without hypotheses (Lean: `¬ P`). A proposition whose hypotheses depend on each other, which a provider cannot check mechanically, fails the policy until restated. A linked proposition without a valid witness fails the proof policy.
+A proposition with at least one hypothesis that is linked by `formalizes` MUST have a non-vacuity witness: a theorem, checked under the same proof policy, whose statement is exactly that values exist for the proposition's data binders such that all its hypotheses hold together (Lean: `∃ x₁ … xₙ, h₁ ∧ … ∧ hₖ`). Existence of a witness is not enough; its statement MUST be checked. Because the witness supplies values for the data binders, it also shows that their types are inhabited; a proposition without hypotheses needs no witness, so the inhabitation of its binder types is left to statement approval. Hypotheses are the proposition's top-level premises; an implication inside its conclusion is not one. A proposition that legitimately says something is impossible MUST be stated without hypotheses (Lean: `¬ P`). A proposition whose hypotheses depend on each other, which a provider cannot check mechanically, fails the policy until restated. A linked proposition without a valid witness fails the proof policy.
 
 #### REQ: approved-statements
 
-The statement of every linked proposition MUST be approved by a person, and the approval MUST be recorded. The approval covers the statement **and the model definitions it depends on**, transitively: a proof can be made to pass by changing the model instead of the statement, so a changed definition behind an approved statement MUST fail the proof policy until a person re-approves it. The record also keeps the proposition's `formalizes` targets, so re-pointing a link needs approval too. The approval record MUST be generated from the canonical formal source at approval time — fingerprints, or a provider-native record such as a Lean `lake comparator` challenge derived from the source — and MUST NOT be edited by hand, so that it never becomes a second editable copy of the statement. A change to an approved statement, or the removal of an approved proposition, MUST fail the proof policy until a person re-approves it. A proof MAY change freely as long as its statement and model are unchanged.
+The statement of every linked proposition MUST be approved by a person, and the approval MUST be recorded. The approval covers the statement **and the model definitions it depends on**, transitively: a proof can be made to pass by changing the model instead of the statement, so a changed definition behind an approved statement MUST fail the proof policy until a person re-approves it. The record also keeps the proposition's `formalizes` targets, so re-pointing a link needs approval too. The approval record MUST be generated from the canonical formal source at approval time — fingerprints with a digest of the model definitions, or a provider-native record such as a Lean `lake comparator` challenge derived from the source — and MUST NOT be edited by hand, so that it never becomes a second editable copy of the statement. A comparator challenge that imports the current model protects statements only; it satisfies this requirement only together with a model digest, or when the challenge is generated against the approved commit's model. A change to an approved statement, or the removal of an approved proposition, MUST fail the proof policy until a person re-approves it. A proof MAY change freely as long as its statement and model are unchanged.
 
 #### REQ: exit-code-not-evidence
 
@@ -138,7 +138,7 @@ A provider MUST NOT report a proposition as proved on the strength of a successf
 
 #### REQ: default-proof-policy
 
-Unless the project's configuration says otherwise, a linked proposition passes the proof policy only when: its proof uses no placeholder; its axioms are within the provider's standard set (Lean: `propext`, `Classical.choice`, `Quot.sound`); it satisfies `non-vacuity-witness`; and it satisfies `approved-statements`. Every linked declaration MUST be a theorem: an axiom, a definition, an opaque constant or unsafe code can inhabit a proposition without a kernel-checked proof. A project MAY allow more axioms (for example Lean's `native_decide` compiler axioms) only by listing them in `allowed_axioms`; the evidence MUST name every allowed extra. Where the toolchain has its own kernel check (Lean 4.35 and later: `lake check`), the provider MUST run it. `lake check` admits only the standard axioms, so a project with extra allowed axioms MUST use `lake comparator` with those axioms as `permitted_axioms` instead. Either tool enforces the placeholder and axiom parts only; the provider MUST still enforce the theorem-only rule, non-vacuity and approved statements (`lake check` accepted an `unsafe def`, a vacuous theorem and a weakened statement in the proof of concept).
+Unless the project's configuration says otherwise, a linked proposition passes the proof policy only when: its proof uses no placeholder; its axioms are within the provider's standard set (Lean: `propext`, `Classical.choice`, `Quot.sound`); it satisfies `non-vacuity-witness`; and it satisfies `approved-statements`. Every linked declaration MUST be a theorem: an axiom is assumed rather than proved, and unsafe code is never checked by the kernel; requiring a theorem rules out both. Where the toolchain has its own kernel check (Lean 4.35 and later: `lake check`), the provider MUST run it. It enforces the placeholder and axiom parts only; the provider MUST still enforce the theorem-only rule, non-vacuity and approved statements (`lake check` accepted an `unsafe def`, two vacuous theorems and a weakened statement in the proof of concept). The definitions behind a linked proposition MUST NOT carry compiler overrides that the kernel does not check (Lean: `@[implemented_by]`, `@[extern]`), and any compiler rewrite of them (Lean: `@[csimp]`) MUST itself pass the axiom policy, because the executable model would otherwise run code other than what was proved. Allowing axioms beyond the standard set (for example Lean's `native_decide` and `bv_decide` axioms, which are auto-named per use) is out of scope for the MVP.
 
 #### REQ: fail-closed-toolchain
 
@@ -146,9 +146,15 @@ When a required formal toolchain is missing or fails to run — including a chec
 
 ### Evidence
 
-#### REQ: evidence-subject
+#### REQ: model-evidence-class
 
-Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, added to the rehearse-differential taxonomy. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC. Every other class keeps its meaning and is about running code.
+Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `five-class-evidence-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
+
+A model check is stamped `model_proved` only when it passes the proof policy, every linked proposition is approved (`approved-statements`), and it ran on a clean working tree. Otherwise:
+
+- a proposition whose statement is not approved yet, including one an AI agent proposed, is `proposed_unapproved`, as rehearse-differential's `ai-proposal-authority-guard` already requires for `deterministically_verified`; that guard MUST be extended to `model_proved`;
+- a run on a dirty working tree MAY be evaluated, but MUST NOT write reusable `model_proved` cache or ledger entries, extending `category-f-cci-cache-and-dirty-guard` the same way;
+- a failing or inconclusive check is reported as failing or inconclusive, and carries no `model_proved` evidence.
 
 #### REQ: model-evidence-record
 
@@ -275,7 +281,7 @@ Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/RE
 
 **Requirements:** formal-specifications#req:exit-code-not-evidence, formal-specifications#req:default-proof-policy, formal-specifications#req:non-vacuity-witness, formal-specifications#req:approved-statements, formal-specifications#req:behaviour-separate-from-propositions
 
-**Given** linked propositions proved with a placeholder, a custom axiom, a compiler axiom, unsatisfiable hypotheses, or a statement weakened under its approved name
+**Given** linked declarations that are not theorems, or propositions proved with a placeholder, a custom axiom or a compiler axiom, with unsatisfiable hypotheses and no witness or a witness of the wrong statement, or with a statement weakened under its approved name; a model changed behind an approved statement; a link re-pointed to another requirement; and a model whose compiled code is overridden
 **When** the provider checks the project
 **Then** the build of each may succeed, but the proof policy fails each one with a violation naming the cause, and a deleted approved proposition is reported missing.
 
@@ -283,7 +289,7 @@ Demonstrated by the [unacceptable-proofs-rejected](../../../examples/lean-wallet
 
 ### AC: model-evidence-never-verifies-code
 
-**Requirements:** formal-specifications#req:evidence-subject, formal-specifications#req:model-evidence-record, formal-specifications#req:evidence-dimensions
+**Requirements:** formal-specifications#req:model-evidence-class, formal-specifications#req:model-evidence-record, formal-specifications#req:evidence-dimensions
 
 **Given** a REQ whose propositions all pass the proof policy and no conformance evidence
 **When** its status is shown
@@ -320,7 +326,8 @@ Demonstrated by the [conformance](../../../examples/lean-wallet/spec/features/cr
 - Who may approve a proposition's statement: only the requirement owner, or anyone holding a formal-model reviewer role?
 - Where should a formal model shared by several products live (for example a Paymentus wallet model), and how do product specifications pin it?
 - Should `formalizes` also target a Decision or an Entity, or only REQ and AC?
-- Which approval record should the Lean provider use: a fingerprint (one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic), or a `lake comparator` challenge generated from the source (the kernel compares statements exactly, but the record is a text copy of every statement, and comparator runs only on Linux)?
+- Which approval record should the Lean provider use: fingerprints with a model digest (one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic), or a `lake comparator` challenge (the kernel compares statements exactly; generated from the approved commit, it could also protect the model and leave no stored copy; it runs only on Linux)?
+- Should a later version allow axioms beyond the standard set, and how? `lake comparator`'s `permitted_axioms` would need to accept the per-use names of `native_decide` and `bv_decide` axioms; that was not tested.
 - Should the minimum supported Lean toolchain be 4.35, the first with `lake check` and `lake comparator`?
 
 ---

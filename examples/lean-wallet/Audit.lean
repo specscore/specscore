@@ -112,9 +112,23 @@ def checkWitness (name : Name) (type : Expr) : MetaM (Option Bool × Array Strin
     unless ← withReducible (isDefEq g wci.type) do v := v.push "nonvacuity-witness-wrong-statement"
     return (some v.isEmpty, v)
 
+/-- `@[csimp]` rewrites, keyed by the constant they replace in compiled code.
+Read from each imported module's entries: `importModules` alone does not
+populate `CSimp.ext`'s combined state. -/
+def csimpRewrites (env : Environment) : NameMap Compiler.CSimp.Entry := Id.run do
+  let mut m : NameMap Compiler.CSimp.Entry := {}
+  for i in [0:env.header.moduleNames.size] do
+    for se in Compiler.CSimp.ext.ext.getModuleEntries env i do
+      let e := match se with | .global e => e | .scoped _ e => e
+      m := m.insert e.fromDeclName e
+  return m
+
 /-- Project constants (outside the toolchain) behind a statement: followed
-through types, definition bodies, inductive types and their constructors. -/
-def projectDeps (env : Environment) (start : Expr) : Array Name := Id.run do
+through types, definition and `opaque` bodies, inductive types and their
+constructors, and `@[csimp]` rewrites (the replacement and the theorem that
+justifies it), since compiled code runs the replacement. -/
+def projectDeps (env : Environment) (rw : NameMap Compiler.CSimp.Entry) (start : Expr) :
+    Array Name := Id.run do
   let inToolchain (n : Name) : Bool :=
     match env.getModuleIdxFor? n with
     | some idx => toolchainRoots.contains (env.header.moduleNames[idx.toNat]!).getRoot
@@ -132,9 +146,12 @@ def projectDeps (env : Environment) (start : Expr) : Array Name := Id.run do
     todo := todo ++ ci.type.getUsedConstants
     match ci with
     | .defnInfo dv => todo := todo ++ dv.value.getUsedConstants
+    | .opaqueInfo ov => todo := todo ++ ov.value.getUsedConstants
     | .inductInfo iv => todo := todo ++ iv.ctors.toArray
     | .ctorInfo cv => todo := todo.push cv.induct
     | _ => pure ()
+    if let some ent := rw.find? n then
+      todo := (todo.push ent.toDeclName).push ent.thmName
   return out.qsort (·.toString < ·.toString)
 
 /-- A hash of the project definitions a statement depends on. -/
@@ -142,6 +159,7 @@ def modelDigest (env : Environment) (deps : Array Name) : String :=
   let h := deps.foldl (init := (7 : UInt64)) fun acc n =>
     match env.find? n with
     | some (.defnInfo dv) => mixHash acc (mixHash (hash n) (mixHash dv.type.hash dv.value.hash))
+    | some (.opaqueInfo ov) => mixHash acc (mixHash (hash n) (mixHash ov.type.hash ov.value.hash))
     | some ci => mixHash acc (mixHash (hash n) ci.type.hash)
     | none => acc
   s!"{h}"
@@ -172,8 +190,10 @@ def Finding.render (f : Finding) : Json :=
     ("nonvacuous", match f.nonvacuous with | some b => toJson b | none => Json.null),
     ("violations", toJson f.violations)]
 
-def auditDecl (name : Name) (ci : ConstantInfo) (targets : List String) : MetaM Finding := do
+def auditDecl (name : Name) (ci : ConstantInfo) (targets₀ : List String) : MetaM Finding := do
   let env ← getEnv
+  -- Links are compared as a set: reordering directive lines is not a change.
+  let targets := (targets₀.toArray.qsort (· < ·)).toList
   let axioms ← collectAxioms name
   let statement := toString (← ppExpr ci.type)
   let kind := match ci with
@@ -186,10 +206,17 @@ def auditDecl (name : Name) (ci : ConstantInfo) (targets : List String) : MetaM 
   | _ => violations := violations.push "declaration-is-not-a-theorem"
   let (nonvacuous, wv) ← checkWitness name ci.type
   violations := violations ++ wv
-  let deps := projectDeps env ci.type
+  let rw := csimpRewrites env
+  let deps := projectDeps env rw ci.type
   for d in deps do
     if (Compiler.implementedByAttr.getParam? env d).isSome || isExtern env d then
       violations := violations.push s!"model-uses-implemented-by:{d}"
+    -- A `@[csimp]` theorem swaps code in the compiled model (the oracle); it
+    -- must itself pass the axiom policy, or the oracle may differ from what
+    -- was proved.
+    if let some ent := rw.find? d then
+      violations := violations ++
+        axiomViolations s!"model-csimp-{ent.thmName}-" (← collectAxioms ent.thmName)
   return { name, kind, targets, statement, axioms, nonvacuous, violations,
            fingerprint := s!"{ci.type.hash}", model := modelDigest env deps, modelDeps := deps }
 
@@ -199,11 +226,12 @@ structure Approved where
   model : String
   formalizes : List String
 
-def loadApprovals (path : System.FilePath) : IO (List (String × Approved)) := do
+def loadApprovals (path : System.FilePath) : IO (String × List (String × Approved)) := do
   let j ← IO.ofExcept (Json.parse (← IO.FS.readFile path))
+  let toolchain ← IO.ofExcept (j.getObjValAs? String "toolchain")
   let obj ← IO.ofExcept (j.getObjVal? "approved")
   match obj with
-  | .obj kvs => kvs.toList.mapM fun (k, v) => do
+  | .obj kvs => (toolchain, ·) <$> kvs.toList.mapM fun (k, v) => do
       return (k, { fingerprint := ← IO.ofExcept (v.getObjValAs? String "fingerprint")
                    statement := ← IO.ofExcept (v.getObjValAs? String "statement")
                    model := ← IO.ofExcept (v.getObjValAs? String "model")
@@ -245,7 +273,12 @@ def main (args : List String) : IO UInt32 := do
   if findings.isEmpty then
     extra := extra.push "no-linked-declarations"
   if let some p := approvalsPath then
-    for (decl, a) in ← loadApprovals p do
+    let (toolchain, approvals) ← loadApprovals p
+    -- Fingerprints and digests are toolchain-specific hashes: a different
+    -- toolchain needs a re-approval even if the hashes happen to agree.
+    if toolchain != Lean.versionString then
+      extra := extra.push s!"toolchain-changed-since-approval:{toolchain}->{Lean.versionString}"
+    for (decl, a) in approvals do
       match findings.findIdx? (·.name.toString == decl) with
       | none => extra := extra.push s!"approved-proposition-missing:{decl}"
       | some i =>

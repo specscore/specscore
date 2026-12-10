@@ -27,7 +27,8 @@ namespace Wallet.Credits
 /-- Paid first: a reservation takes bonus units only once fewer than one whole
 paid unit is left.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first
+-/
 theorem reserve_paid_first (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) (hb : h.bonus > 0) :
     c'.paidCents < unitCents := by
@@ -46,7 +47,8 @@ theorem reserve_paid_first.nonvacuous :
 /-- Paid first, exact split: the paid part of a reservation is as large as it
 can be.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first
+-/
 theorem reserve_split (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) :
     h.paid = min n c.paidUnits ∧ h.paid + h.bonus = n := by
@@ -64,7 +66,8 @@ theorem reserve_split.nonvacuous :
 /-- Exact deduction: a successful reservation of `n` units lowers the spendable
 total by exactly `n`, and raises neither balance.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:exact-deduction -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:exact-deduction
+-/
 theorem reserve_exact (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) :
     c'.spendable + n = c.spendable ∧ c'.paidCents ≤ c.paidCents ∧ c'.bonus ≤ c.bonus := by
@@ -84,7 +87,8 @@ theorem reserve_exact.nonvacuous :
 holds by type and proves nothing on its own. This is the property that
 matters: a reservation never takes more than each balance holds.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:no-overdraft -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:no-overdraft
+-/
 theorem reserve_never_overdraws (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) :
     h.paid * unitCents ≤ c.paidCents ∧ h.bonus ≤ c.bonus := by
@@ -104,7 +108,8 @@ theorem reserve_never_overdraws.nonvacuous :
 units or for more than is spendable. A refused reservation changes nothing,
 because it returns no new balance.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient
+-/
 theorem reserve_rejects_iff (c : Credits) (n : Nat) :
     reserve c n = .error .insufficient ↔ (n = 0 ∨ n > c.spendable) := by
   unfold reserve
@@ -112,7 +117,8 @@ theorem reserve_rejects_iff (c : Credits) (n : Nat) :
 
 /-- Sub-unit remainder: paid cents below one whole unit are never spent.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:sub-unit-remainder -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:sub-unit-remainder
+-/
 theorem reserve_keeps_remainder (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) :
     c'.paidCents % unitCents = c.paidCents % unitCents := by
@@ -131,7 +137,8 @@ theorem reserve_keeps_remainder.nonvacuous :
 /-- Release restores: releasing a reservation's hold gives back exactly the
 balances held before the reservation.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:release-restores -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:release-restores
+-/
 theorem release_reserve (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) :
     release c' h = c := by
@@ -152,7 +159,8 @@ theorem release_reserve.nonvacuous :
 or the whole paid balance when the amount is zero, and the paid balance falls
 by exactly the amount paid out.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only
+-/
 theorem cashOut_paid_only (c c' : Credits) (r : CashOut) (a : Nat)
     (hr : cashOut c a = .ok (c', r)) :
     r.paidOutCents = (if a = 0 then c.paidCents else a) ∧
@@ -177,7 +185,8 @@ example : cashOut ⟨250, 4⟩ 0 = .ok (⟨0, 0⟩, ⟨250, 4⟩) := rfl
 /-- Cash-out rejection is exact: a cash-out is refused if and only if there is
 nothing paid to pay out, or it asks for more than the paid balance.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only
+-/
 theorem cashOut_rejects_iff (c : Credits) (a : Nat) :
     cashOut c a = .error .exceedsPaidBalance ↔ (c.paidCents = 0 ∨ a > c.paidCents) := by
   simp only [cashOut]
@@ -195,7 +204,8 @@ theorem cashOut_rejects_iff (c : Credits) (a : Nat) :
 /-- Any cash-out forfeits the whole bonus balance, as a recorded amount, whether
 the cash-out is partial or full.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-forfeits-bonus -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-forfeits-bonus
+-/
 theorem cashOut_forfeits_bonus (c c' : Credits) (r : CashOut) (a : Nat)
     (hr : cashOut c a = .ok (c', r)) :
     c'.bonus = 0 ∧ r.forfeitedBonus = c.bonus := by

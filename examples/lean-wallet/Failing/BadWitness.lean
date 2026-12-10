@@ -11,7 +11,8 @@ open Wallet.Credits
 
 /-- Cash-out forfeits bonus, stated about reservations by mistake.
 
--- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-forfeits-bonus -/
+-- specscore:formalizes https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-forfeits-bonus
+-/
 theorem zero_reservation_clears_bonus (c c' : Credits) (h : Hold)
     (hr : reserve c 0 = .ok (c', h)) : c'.bonus = 0 := by
   simp [reserve] at hr

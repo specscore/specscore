@@ -19,7 +19,7 @@ status: In Review
 
 - state a property for every input, not for sampled inputs;
 - run the same model as an executable reference (an oracle) that Go and TypeScript code can be tested against;
-- check deterministically, with no solver timeouts in CI;
+- have finished proofs checked by a small deterministic kernel, not by an SMT solver whose answer can change with heuristics and timeouts;
 - be open source, pinnable, and usable by AI agents.
 
 The [research report](../features/formal-specifications/research.md) compared Lean 4, TLA+ (with TLC, Apalache and Quint), P, Alloy 6, Dafny, F*, Rocq, direct SMT (Z3, cvc5), design by contract, property-based testing and model-based testing. What was established locally or from primary sources:
@@ -43,7 +43,7 @@ The [research report](../features/formal-specifications/research.md) compared Le
 
 Lean is the one candidate that gives, in a single language, an executable model and kernel-checked proofs about that same model. That pairing is the Cedar pattern, and it is what the wallet proof of concept reproduced at small scale: proofs for every input about the model, plus differential testing that ties the model to the real code.
 
-Checking a finished proof term in the kernel is deterministic. Producing that term is not free of brittleness: tactics such as `simp` and `omega` run during elaboration, can hit resource limits (heartbeats), and can stop working after a Lean upgrade, so proofs need maintenance on upgrades too. The difference from tools that hand each goal to an SMT solver (Dafny, F*) is that a Lean proof does not depend on solver heuristics and timeouts at check time. Cedar's team reported solver brittleness as a reason to move from Dafny to Lean; that account comes from secondary sources and is recorded as such in the research.
+Checking a finished proof term in the kernel is deterministic. Producing that term is not free of brittleness: tactics such as `simp` and `omega` run during elaboration, can hit resource limits (heartbeats), and can stop working after a Lean upgrade, so proofs need maintenance on upgrades too. The difference from tools that hand each goal to an SMT solver (Dafny, F*) is that the final kernel check of a Lean proof does not depend on solver heuristics or timeouts. A CI run still elaborates every proof from source, so tactic limits and upgrades can fail a CI build; they cannot make it accept a wrong proof. Cedar's team reported solver brittleness as a reason to move from Dafny to Lean; that account comes from secondary sources and is recorded as such in the research.
 
 Lean now ships the checkers SpecsCore would otherwise have to build: `lake check` for the axiom policy and `lake comparator` for statement identity, both sandboxed. That keeps SpecsCore's own work to links, non-vacuity, approval records and evidence semantics.
 
@@ -66,7 +66,7 @@ Quick, bounded counterexamples for relational structure. Declined because it che
 The only candidate that both proves properties and compiles to Go. Declined for three reasons:
 
 - The generated Go is not the production Go, and the Go backend has documented limits: generics are erased, and every symbol is exported.
-- SMT-based proofs are brittle across upgrades, which is the reason Cedar left Dafny for Lean.
+- SMT-based proofs are brittle across upgrades; secondary sources report this as the reason Cedar left Dafny for Lean.
 - Its latest stable release is v4.11.0, from August 2025.
 
 ### F* and Rocq
@@ -88,7 +88,7 @@ The cheapest option, native to the codebase, and it stays the default for most r
 ## Consequences at Decision Time
 
 - Positive: one model serves as specification, proof subject and test oracle.
-- Positive: proof results do not depend on solver heuristics or timeouts.
+- Positive: whether a finished proof is accepted does not depend on solver heuristics or timeouts. Producing the proof still can: tactics have resource limits and may need repair after an upgrade.
 - Positive: SpecsCore builds no checker. It relies on `lake check` and `lake comparator`.
 - Negative: a 3 GB toolchain and monthly releases with breaking changes. Upgrades are routine work, and each one may require statements to be re-approved.
 - Negative: the strict, sandboxed gate needs a Linux runner. Developer Macs get only the unsandboxed audit, and only for trusted code.

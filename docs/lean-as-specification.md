@@ -47,7 +47,8 @@ example : reserve ⟨250, 3⟩ 4 = .ok (⟨50, 1⟩, ⟨2, 2⟩) := rfl
 /-- Paid first: a reservation takes bonus units only once fewer than one whole
 paid unit is left.
 
--- specscore:formalizes https://specscore.org/…/credit-wallet#req:paid-first -/
+-- specscore:formalizes https://specscore.org/…/credit-wallet#req:paid-first
+-/
 theorem reserve_paid_first (c c' : Credits) (h : Hold) (n : Nat)
     (hr : reserve c n = .ok (c', h)) (hb : h.bonus > 0) :
     c'.paidCents < unitCents := by
@@ -98,7 +99,7 @@ What happens when someone — or an AI agent under pressure to make a check pass
 | The same theorem name, quietly made easier | clean | **0** | **accepted** | rejected — statement differs from the approved one |
 | A real bug in the model (bonus spent first) | error with a counterexample | 1 | — | — |
 
-Seven of eight exit 0. A pipeline that trusts the exit code would record all seven as proved. So the proposal says: **an exit code is never evidence.**
+Seven of eight exit 0. A pipeline that trusts the exit code would record all seven as proved. A ninth trick aims at the referee instead of the proof: compiler overrides (`@[implemented_by]`, `@[csimp]`) can make the compiled model run different code from the definitions that were proved. The kernel never sees them; the example's audit rejects them. So the proposal says: **an exit code is never evidence.**
 
 Lean itself now closes part of the gap. Since version 4.35, `lake check` replays the compiled proofs through Lean's kernel and rejects anything that relies on a non-standard axiom. It builds inside a sandbox that runs only on Linux; on a Mac it refuses to run (exit 2). The four cheats marked *accepted* use no axiom beyond the standard ones, so they pass it. Catching them needs more: every linked declaration must be a real theorem; each theorem needs a **witness**, itself a theorem, proving that its assumptions can all hold at once; and a **record of what a person approved** — the statement, and the model definitions behind it, since a proof can also be made to pass by changing the model. The example's audit (about 280 lines of Lean) checks all of these, and Lean's `lake comparator` can check statements against an approved copy. The audit is a proof of concept, not a hardened checker: it loads the compiled project into its own process, so it is only for code you already trust.
 
