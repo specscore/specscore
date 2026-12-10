@@ -322,6 +322,17 @@
       "llmsDescription": "Why Rehearse is not a pytest/go-test rival but an acceptance-evidence layer: differences from Cucumber (no step-definition glue), honest limitations, and when to use it."
     },
     {
+      "source": "docs/lean-as-specification.md",
+      "slug": "lean-as-specification",
+      "title": "Lean as Specification",
+      "nav": true,
+      "navLabel": "Lean as Specification",
+      "navGroup": "Resources",
+      "navOrder": 20.8,
+      "llmsGroup": "Guides",
+      "llmsDescription": "Proposal with a runnable proof of concept: optional Lean 4 formal models and machine-checked propositions for a few critical SpecsCore requirements, why a green build is not a proof, and how model evidence stays separate from implementation conformance."
+    },
+    {
       "source": "docs/tech-stack.en.md",
       "slug": "about/tech-stack",
       "title": "SpecsCore tech stack",

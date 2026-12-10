@@ -1,0 +1,30 @@
+# Core Lean only: no Mathlib. Every tactic used (simp, omega, decide, split)
+# ships with the pinned toolchain in lean-toolchain.
+name = "wallet"
+version = "0.1.0"
+# Only the library is a default target. `lake check` builds and exports every
+# default target into one environment, and the two executables each define
+# `main`, so with them as defaults it fails ("environment already contains
+# 'main'"). Build the executables by name: `lake build wallet-oracle formal-audit`.
+defaultTargets = ["Wallet"]
+
+# The formal model and its propositions (the canonical formal source).
+[[lean_lib]]
+name = "Wallet"
+
+# Intentionally unacceptable or failing formalizations. NOT a default target:
+# each module is built on demand by the Rehearse scenarios, which assert the
+# diagnostic or audit violation it is expected to produce.
+[[lean_lib]]
+name = "Failing"
+
+# Executable reference model: JSON lines in, JSON lines out.
+[[lean_exe]]
+name = "wallet-oracle"
+root = "Oracle"
+
+# Per-declaration evidence: theorem or not, axioms, sorry, non-vacuity witness,
+# statement fingerprint, model digest, links.
+[[lean_exe]]
+name = "formal-audit"
+root = "Audit"

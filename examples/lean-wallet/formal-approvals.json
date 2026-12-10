@@ -1,0 +1,72 @@
+{"toolchain": "4.36.0",
+ "approved":
+ {"Wallet.Credits.reserve_split":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    And (Eq h.paid (instMinNat.min n c.paidUnits)) (Eq (instHAdd.hAdd h.paid h.bonus) n)",
+   "model": "10838747169982130789",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first"],
+   "fingerprint": "3212115113"},
+  "Wallet.Credits.reserve_rejects_iff":
+  {"statement":
+   "∀ (c : Wallet.Credits.Credits) (n : Nat),\n  Iff (Eq (Wallet.Credits.reserve c n) (Except.error Wallet.Credits.Rejection.insufficient))\n    (Or (Eq n 0) (GT.gt n c.spendable))",
+   "model": "7782765066659436475",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:reject-insufficient"],
+   "fingerprint": "2379540232"},
+  "Wallet.Credits.reserve_paid_first":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    GT.gt h.bonus 0 → instLTNat.lt c'.paidCents Wallet.Credits.unitCents",
+   "model": "17809244820337567852",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:paid-first"],
+   "fingerprint": "2946351997"},
+  "Wallet.Credits.reserve_never_overdraws":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    And (instLENat.le (instHMul.hMul h.paid Wallet.Credits.unitCents) c.paidCents) (instLENat.le h.bonus c.bonus)",
+   "model": "10838747169982130789",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:no-overdraft"],
+   "fingerprint": "1051668397"},
+  "Wallet.Credits.reserve_keeps_remainder":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    Eq (instHMod.hMod c'.paidCents Wallet.Credits.unitCents) (instHMod.hMod c.paidCents Wallet.Credits.unitCents)",
+   "model": "7782765066659436475",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:sub-unit-remainder"],
+   "fingerprint": "565477280"},
+  "Wallet.Credits.reserve_exact":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) →\n    And (Eq (instHAdd.hAdd c'.spendable n) c.spendable)\n      (And (instLENat.le c'.paidCents c.paidCents) (instLENat.le c'.bonus c.bonus))",
+   "model": "7782765066659436475",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:exact-deduction"],
+   "fingerprint": "743242671"},
+  "Wallet.Credits.release_reserve":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (h : Wallet.Credits.Hold) (n : Nat),\n  Eq (Wallet.Credits.reserve c n) (Except.ok { fst := c', snd := h }) → Eq (Wallet.Credits.release c' h) c",
+   "model": "5688518513513037958",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:release-restores"],
+   "fingerprint": "3518719944"},
+  "Wallet.Credits.cashOut_rejects_iff":
+  {"statement":
+   "∀ (c : Wallet.Credits.Credits) (a : Nat),\n  Iff (Eq (Wallet.Credits.cashOut c a) (Except.error Wallet.Credits.Rejection.exceedsPaidBalance))\n    (Or (Eq c.paidCents 0) (GT.gt a c.paidCents))",
+   "model": "198950260835967919",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only"],
+   "fingerprint": "333839360"},
+  "Wallet.Credits.cashOut_paid_only":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (r : Wallet.Credits.CashOut) (a : Nat),\n  Eq (Wallet.Credits.cashOut c a) (Except.ok { fst := c', snd := r }) →\n    And (Eq r.paidOutCents (ite (Eq a 0) c.paidCents a)) (Eq (instHAdd.hAdd c'.paidCents r.paidOutCents) c.paidCents)",
+   "model": "4488634098034819522",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-paid-only"],
+   "fingerprint": "763122890"},
+  "Wallet.Credits.cashOut_forfeits_bonus":
+  {"statement":
+   "∀ (c c' : Wallet.Credits.Credits) (r : Wallet.Credits.CashOut) (a : Nat),\n  Eq (Wallet.Credits.cashOut c a) (Except.ok { fst := c', snd := r }) →\n    And (Eq c'.bonus 0) (Eq r.forfeitedBonus c.bonus)",
+   "model": "15353712823387290968",
+   "formalizes":
+   ["https://specscore.org/github.com/specscore/specscore/examples/lean-wallet/spec/features/credit-wallet#req:cash-out-forfeits-bonus"],
+   "fingerprint": "1606762492"}}}
