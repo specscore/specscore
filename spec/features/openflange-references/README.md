@@ -35,12 +35,14 @@ Features, requirements, and scenarios frequently govern how information moves ac
 
 ```text
 openflange:///{id}                                   # flow/pipe in the current repository
-openflange:///{id}#port:{port-id}                    # port within a local flow/pipe
+openflange:///{id}#system:{system-id}                # named system within a local flow
+openflange:///{id}#port:{system}.{inputs|outputs}.{port}  # unambiguous system-qualified port
+openflange:///{id}#port:{port-id}                    # unique flow-scoped port id
 openflange:///{id}#guarantee:{guarantee-id}          # producer guarantee within a local flow
 openflange:///{id}#expectation:{expectation-id}      # consumer expectation within a local flow
 openflange:///{id}#flow:{flow-id}                    # directed flow edge within a local flow
 openflange://{host}/{org}/{repo}/{id}                # flow/pipe in another repository
-openflange://{host}/{org}/{repo}/{id}?ref={commit}#port:{port-id}
+openflange://{host}/{org}/{repo}/{id}?ref={commit}#port:{system}.outputs.{port}
 ```
 
 `{id}` is an OpenFlange pipe, pipeline, or descriptive flow identifier. Same-repository references resolve against OpenFlange files in the current repository (`*.flow.yaml`, `OPENFLANGE.md`, `pipeline.yaml`).
@@ -51,7 +53,7 @@ An OpenFlange reference in a SpecsCore artifact MUST use `openflange:///{id}` fo
 
 #### REQ: openflange-fragment-kinds
 
-An OpenFlange reference MAY carry an intra-flow fragment targeting a specific contract element using one of four prefixes: `#port:{id}`, `#guarantee:{id}`, `#expectation:{id}`, or `#flow:{id}`, where `{id}` matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`. Authoring prefixes are matched case-insensitively and canonicalized to lowercase (`port:`, `guarantee:`, `expectation:`, `flow:`). Any other fragment or empty fragment identifier is a validation error.
+An OpenFlange reference MAY carry an intra-flow fragment targeting a specific contract element using one of five prefixes: `#system:{id}`, `#port:{id}`, `#guarantee:{id}`, `#expectation:{id}`, or `#flow:{id}`, where `{id}` matches `^[A-Za-z0-9][A-Za-z0-9._-]*$` (with `#port:{system}.(inputs|outputs).{port}` as the unambiguous form whenever port names repeat across systems without unique port `id`s). Authoring prefixes are matched case-insensitively and canonicalized to lowercase (`system:`, `port:`, `guarantee:`, `expectation:`, `flow:`). Any other fragment or empty fragment identifier is a validation error.
 
 #### REQ: reference-locations
 
@@ -82,7 +84,7 @@ A cross-repository OpenFlange reference MAY carry `?ref={commit}`. An inline pin
 
 #### REQ: nonexistent-target-is-error
 
-`specscore spec lint` MUST resolve every `openflange://` reference against the OpenFlange documents (`*.flow.yaml`, `OPENFLANGE.md`, `pipeline.yaml`) at its configured pin and report as an error any reference whose `{id}` or `#port:`, `#guarantee:`, `#expectation:`, or `#flow:` fragment does not exist, or whose pinned commit or OpenFlange document cannot be read or parsed. When an OpenFlange document marks `maturity: deprecated`, a reference to it is a warning.
+`specscore spec lint` MUST resolve every `openflange://` reference against the OpenFlange documents (`*.flow.yaml`, `OPENFLANGE.md`, `pipeline.yaml`) at its configured pin and report as an error any reference whose `{id}` or `#system:`, `#port:`, `#guarantee:`, `#expectation:`, or `#flow:` fragment does not exist, is ambiguous, or whose pinned commit or OpenFlange document cannot be read or parsed. When an OpenFlange document marks `maturity: deprecated`, a reference to it is a warning.
 
 #### REQ: explicit-network
 
