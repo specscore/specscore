@@ -23,7 +23,7 @@ One more module cheats the referee instead of the proof:
 
 The kernel never sees these swaps, so no proof check can: they matter because `wallet-oracle`, the referee for the Go code, is compiled.
 
-The scenario also copies the project, changes a model definition behind the approved statements (`unitCents := 50 + 50`, which keeps every proof passing), and checks that the audit fails with `model-changed-since-approval`.
+The scenario also copies the project and, after approval, changes a model definition behind the approved statements (`unitCents := 50 + 50`, which keeps every proof passing), re-points one link and adds a linked theorem nobody approved. It checks that the audit fails with `model-changed-since-approval`, `links-changed-since-approval` and `not-approved`, and reports no changed statement, missing proposition or toolchain change.
 
 ## Open Questions
 

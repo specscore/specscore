@@ -2,7 +2,8 @@ import Wallet.Credits.Model
 
 /-! Not acceptable under the default policy: `native_decide` trusts the
 compiler, and Lean records that trust as an extra axiom. The claim is true, but
-`formal-audit` reports the compiler axiom. A project may allow it explicitly. -/
+`formal-audit` reports the compiler axiom. The MVP allows no axiom beyond the
+standard three. -/
 
 namespace Failing.NativeDecide
 open Wallet.Credits

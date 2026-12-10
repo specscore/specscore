@@ -158,7 +158,7 @@ A model check is stamped `model_proved` only when it passes the proof policy, ev
 
 #### REQ: model-evidence-record
 
-Model evidence MUST record, per linked declaration: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint, model digest and the approved values they were compared with; axioms; placeholder use; non-vacuity result; policy identity and allowed extras; result; and the Git commit, dirty state and dependency manifest digest it was produced from.
+Model evidence MUST record, per linked declaration: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint, model digest and the approved values they were compared with; axioms; placeholder use; non-vacuity result; policy identity; result; and the Git commit, dirty state and dependency manifest digest it was produced from.
 
 #### REQ: conformance-evidence-record
 
@@ -206,7 +206,7 @@ Evidence whose recorded inputs (commit, fingerprints, toolchain, dependency dige
 
 #### REQ: untrusted-builds-sandboxed
 
-Building a formal project executes its code (Lean macros, `#eval`, `initialize`, Lake scripts). A formal project from an untrusted source MUST be built in an isolated environment with no credentials, network access limited to fetching pinned dependencies, and CPU, memory and time limits. For Lean, `lake check` and `lake comparator` (4.35 and later) build inside such a sandbox on Linux; on other platforms an untrusted project MUST be built in a container or virtual machine. Everything that loads or runs what such a build produced — a provider tool that loads compiled artifacts into its own process, an executable model used as an oracle, and the conformance tests that call it — MUST run inside the same isolation, because loading compiled artifacts trusts them and running them runs the project's code. When the change under test comes from an untrusted source, such as a pull request, the checker, the approval record, the oracle wrapper, the conformance test harness and the scenario definitions MUST come from the trusted base, not from the change: otherwise the change can edit the judge.
+Building a formal project executes its code (Lean macros, `#eval`, `initialize`, Lake scripts). A formal project from an untrusted source MUST be built in an isolated environment with no credentials, network access limited to fetching pinned dependencies, and CPU, memory and time limits. For Lean, `lake check` and `lake comparator` (4.35 and later) build inside such a sandbox on Linux; on other platforms an untrusted project MUST be built in a container or virtual machine. Everything that loads or runs what such a build produced — a provider tool that loads compiled artifacts into its own process, an executable model used as an oracle, and the conformance tests that call it — MUST also run in such an isolated environment, because loading compiled artifacts trusts them and running them runs the project's code. `lake check`'s sandbox covers only its own build, so on Linux too these steps need their own container, virtual machine or operating-system sandbox. When the change under test comes from an untrusted source, such as a pull request, the checker, the approval record, the oracle wrapper, the conformance test harness and the scenario definitions MUST come from the trusted base, not from the change: otherwise the change can edit the judge.
 
 #### REQ: pinned-toolchain-and-dependencies
 

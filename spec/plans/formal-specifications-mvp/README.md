@@ -149,7 +149,7 @@ Replace the example's `formal-audit` with a published check for Lean 4.35 or lat
 
 - runs `lake check` and maps its exit 2 to inconclusive;
 - rejects any linked declaration that is not a theorem;
-- reads `formalizes` links from the exported declarations instead of loading `.olean` files in its own process;
+- reads `formalizes` links from the `.lean` sources with task 5's parser, because Lean's kernel export carries no doc comments; any step that loads compiled `.olean` files runs inside the sandbox with the build;
 - checks non-vacuity witnesses and the approval record, including the model definitions behind each statement;
 - rejects compiler overrides of those definitions that the kernel does not check;
 - emits the evidence format from task 3.

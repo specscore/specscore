@@ -12,7 +12,7 @@ Scenario source: [../README.md](../README.md) → `### AC: unacceptable-proofs-r
 Scenario: a green build is not a verified proof
 Given formalizations in `Failing/` that each cheat in one way, a model whose compiled code is overridden, a model with a bonus-first bug, and a copy of the project in which, after approval, the model was changed, a link was re-pointed and a linked proposition was added
 When each is built with `lake build` and then audited with `formal-audit`
-Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, the copy fails the approval check for each change and for nothing else, and the buggy model fails to build.
+Then every cheating formalization builds with exit code 0, the audit fails each with the matching violation, the copy fails the approval check for each change, without reporting a changed statement, a missing proposition or a toolchain change, and the buggy model fails to build.
 
 ```bash
 set -euo pipefail
@@ -63,10 +63,10 @@ fi
 grep -q '"model-changed-since-approval"' "$WORK/changed.audit.json"
 grep -q '"links-changed-since-approval"' "$WORK/changed.audit.json"
 grep -q '"not-approved"' "$WORK/changed.audit.json"
-if grep -q '"statement-changed-since-approval"' "$WORK/changed.audit.json"; then
-  echo "no approved statement changed; only the model, a link and a new proposition did"; exit 1
+if grep -Eq '"(statement-changed-since-approval|approved-proposition-missing|toolchain-changed-since-approval)' "$WORK/changed.audit.json"; then
+  echo "only the model, a link and a new proposition changed; the audit reported something else"; cat "$WORK/changed.audit.json"; exit 1
 fi
-echo "changed model: proofs still build, audit fails with model-changed-since-approval"
+echo "changed copy: proofs still build, audit fails with model-changed-since-approval, links-changed-since-approval and not-approved"
 if lake build Failing.BonusFirst > "$WORK/bonus-first.log" 2>&1; then
   echo "the bonus-first model must not build"; exit 1
 fi

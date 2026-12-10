@@ -154,7 +154,7 @@ Almost everything already exists. The example uses:
 
 Nothing becomes a dependency for teams that do not opt in.
 
-**One warning.** Checking a Lean file runs code: `#eval`, macros and tactics execute during the build. Treat building someone else's Lean project, or a pull request to yours, like running their program: on a Linux runner inside `lake check`'s sandbox, not on your own machine. The same goes for everything that uses the build — an audit that loads it, the compiled oracle and the conformance tests — and the checker, approval record, oracle wrapper and test harness must come from your base branch, not from the pull request.
+**One warning.** Checking a Lean file runs code: `#eval`, macros and tactics execute during the build. Treat building someone else's Lean project, or a pull request to yours, like running their program: on a Linux runner inside `lake check`'s sandbox, not on your own machine. `lake check`'s sandbox covers only its own build. Everything that uses the build — an audit that loads it, the compiled oracle and the conformance tests — needs its own credential-free container or virtual machine, on Linux too. The checker, approval record, oracle wrapper, test harness and scenario definitions must come from your base branch, not from the pull request.
 
 ## AI writes the proofs; people approve the propositions
 
