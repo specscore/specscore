@@ -39,6 +39,6 @@ EARS keywords, example sentences, and the linted SpecsCore samples stay in Engli
 
 [`bmad/`](bmad/) is the English and Russian copy for `/articles/bmad-method/`.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

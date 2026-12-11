@@ -16,6 +16,6 @@ date: YYYY-MM-DD
 ---
 ```
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

@@ -19,6 +19,6 @@ One TypeScript module per locale. Each exports `page`, the full article for `/sp
 | `zh-tw.ts` | Traditional Chinese |
 | `ko.ts` | Korean |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

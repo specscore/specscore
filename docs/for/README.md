@@ -14,6 +14,6 @@ Role-based guides explaining how SpecsCore fits the day-to-day work of each role
 | [project-managers.md](project-managers.md) | SpecsCore for project managers |
 | [qas.md](qas.md) | SpecsCore for QA engineers |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

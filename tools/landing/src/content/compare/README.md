@@ -13,6 +13,6 @@ Source for the `/vs/` articles added after the original five (plain Markdown, Op
 
 `tools/landing/scripts/emit-compare-md.ts` writes `/{locale}/vs/{slug}.md` into the Astro build output. The HTML `<head>` points at that file with `rel="alternate" type="text/markdown"`.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

@@ -19,6 +19,6 @@ One module per locale for `/articles/claude-code-specs/`. The parent locale modu
 | `zh-tw.ts` | Traditional Chinese |
 | `ko.ts` | Korean |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

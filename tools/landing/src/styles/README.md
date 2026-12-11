@@ -10,6 +10,6 @@ All section-specific styles live as scoped `<style>` blocks inside each componen
 
 Brand source of truth: [`branding/palette.md`](https://github.com/specscore/marketing/blob/main/branding/palette.md) in the marketing repo. Hex values here mirror that doc; if they diverge, the marketing repo wins.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

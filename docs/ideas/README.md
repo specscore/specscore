@@ -12,6 +12,6 @@ For the top-level workflow overview, see [`workflow.md`](workflow.md).
 | [examples.md](examples.md) | Worked examples of Ideas — a richly annotated bad Idea as a calibration exercise, its repaired counterpart, and pointers to real good Ideas. |
 | [obsolete/](obsolete/README.md) | Archived pre-spec explorations retained for historical context. Not current guidance. |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

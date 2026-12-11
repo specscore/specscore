@@ -19,6 +19,6 @@ One directory per locale. English is the source draft; other locales match it se
 | [`zh-cn/`](zh-cn/) | Simplified Chinese comparison articles. |
 | [`zh-tw/`](zh-tw/) | Traditional Chinese comparison articles. |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

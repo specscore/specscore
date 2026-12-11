@@ -14,6 +14,6 @@ Files at this level hold copy for single homepage sections:
 |---|---|
 | [`lean-promo.ts`](lean-promo.ts) | The homepage's Lean as specification section, one copy object per locale, rendered by `LeanPromo.astro`. |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

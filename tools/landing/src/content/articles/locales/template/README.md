@@ -19,6 +19,6 @@ One module per locale for `/articles/feature-spec-template/`. The parent locale 
 | `zh-tw.ts` | Traditional Chinese |
 | `ko.ts` | Korean |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

@@ -38,6 +38,6 @@ One Astro component per IA section, in render order, plus a header and a footer.
 
 Source of truth for **what each section should contain** lives in the marketing repo: [`branding/website/homepage-ia.md`](https://github.com/specscore/marketing/blob/main/branding/website/homepage-ia.md) (structure) and [`branding/website/homepage-copy.md`](https://github.com/specscore/marketing/blob/main/branding/website/homepage-copy.md) (literal text).
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

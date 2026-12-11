@@ -8,6 +8,6 @@ Static assets copied verbatim into the built site by [`../build.js`](../build.js
 |------|---------|
 | [style.css](style.css) | Global stylesheet for [`https://specscore.md`](https://specscore.md) |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

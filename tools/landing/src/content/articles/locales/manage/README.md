@@ -19,6 +19,6 @@ One module per locale for `/articles/spec-management/`. The parent locale module
 | `zh-tw.ts` | Traditional Chinese |
 | `ko.ts` | Korean |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

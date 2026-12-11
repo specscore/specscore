@@ -9,6 +9,6 @@ Documentation related to Superpowers integration with SpecsCore.
 | [plans/](plans/README.md) | Planning documents for Superpowers-related work |
 | [specs/](specs/README.md) | Specifications for Superpowers integration |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

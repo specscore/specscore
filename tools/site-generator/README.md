@@ -31,6 +31,6 @@ pnpm clean          # remove ../../public
 
 The `chrome/` and `node_modules/` directories are local install artifacts and are not committed.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.
