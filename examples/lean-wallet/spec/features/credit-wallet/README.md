@@ -68,18 +68,44 @@ These are real concerns of a production wallet, deliberately left out of this ex
 
 ### Formalization
 
-The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The table below is a hand-kept view of those links; the proposal is that the CLI generates it as a reverse index, so the links in source stay the only authored copy.
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The index below is generated from those links, so the links in source stay the only authored copy. To regenerate it, run this in `examples/lean-wallet`:
 
-| REQ | Lean proposition(s) | Go symbol |
-|---|---|---|
-| paid-first | `Wallet.Credits.reserve_paid_first`, `Wallet.Credits.reserve_split` | `credits.Reserve` |
-| exact-deduction | `Wallet.Credits.reserve_exact` | `credits.Reserve` |
-| no-overdraft | `Wallet.Credits.reserve_never_overdraws` | `credits.Reserve` |
-| reject-insufficient | `Wallet.Credits.reserve_rejects_iff` | `credits.Reserve` |
-| sub-unit-remainder | `Wallet.Credits.reserve_keeps_remainder` | `credits.Reserve` |
-| release-restores | `Wallet.Credits.release_reserve` | `credits.Release` |
-| cash-out-paid-only | `Wallet.Credits.cashOut_paid_only`, `Wallet.Credits.cashOut_rejects_iff` | `credits.CashOutPaid` |
-| cash-out-forfeits-bonus | `Wallet.Credits.cashOut_forfeits_bonus` | `credits.CashOutPaid` |
+```bash
+specscore code deps --path 'Wallet/**/*.lean'
+```
+
+The `--path` filter keeps `Failing/` out, because its modules are deliberately bad and must not count as formalizing a REQ. Each `formalizes` line is a proposition in `Wallet/Credits/Properties.lean`, and the line number is where its link sits. The Go links (`specscore:implements`) show with `--path 'go/**/*.go'`.
+
+```text
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:cash-out-forfeits-bonus
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:cash-out-paid-only
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:exact-deduction
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:no-overdraft
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:paid-first
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:reject-insufficient
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:release-restores
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:sub-unit-remainder
+
+formalizes:
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:cash-out-forfeits-bonus
+    Wallet/Credits/Properties.lean:207
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:cash-out-paid-only
+    Wallet/Credits/Properties.lean:162
+    Wallet/Credits/Properties.lean:188
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:exact-deduction
+    Wallet/Credits/Properties.lean:69
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:no-overdraft
+    Wallet/Credits/Properties.lean:90
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:paid-first
+    Wallet/Credits/Properties.lean:30
+    Wallet/Credits/Properties.lean:50
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:reject-insufficient
+    Wallet/Credits/Properties.lean:111
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:release-restores
+    Wallet/Credits/Properties.lean:140
+  examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:sub-unit-remainder
+    Wallet/Credits/Properties.lean:120
+```
 
 `no-overdraft` is the honest form of "no balance can become negative". With `Nat`, a negative balance is unrepresentable and subtraction stops at zero, so the type alone would hide an over-deduction. The proposition states that nothing more is taken than is held.
 
