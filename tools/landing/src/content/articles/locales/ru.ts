@@ -760,7 +760,7 @@ export const locale: ArticleLocale = {
       },
       {
         href: '/articles/openspec/',
-        title: 'Что такое OpenSpec — фреймворк для ИИ',
+        title: 'Что такое OpenSpec: фреймворк для ИИ и как он работает',
         summary:
           'Что такое OpenSpec: лёгкий слой спецификации для ИИ-ассистентов, папки изменений, команды и чем он отличается от формата SpecsCore, который проверяется в CI.',
       },

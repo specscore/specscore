@@ -10,9 +10,9 @@ const landingSrc = join(here, '..');
 const ALT_TITLE = 'Аналоги OpenSpec: 7 инструментов SDD в сравнении';
 const ALT_DESCRIPTION =
   'Аналоги OpenSpec: сравнение SpecsCore, Spec Kit, Kiro, BMAD, Tessl, Task Master AI и Markdown по формату, проверке спецификаций в CI и лицензии.';
-const VS_TITLE = 'SpecsCore vs OpenSpec: что такое OpenSpec';
+const VS_TITLE = 'SpecsCore vs OpenSpec: сравнение форматов спецификаций';
 const VS_DESCRIPTION =
-  'Что такое OpenSpec? Сравнение SpecsCore и OpenSpec на русском: формат, проверка спецификаций, жизненный цикл и агенты.';
+  'Сравнение SpecsCore и OpenSpec на русском: формат, проверка спецификаций в CI, жизненный цикл и агенты.';
 const HUB_DESCRIPTION =
   'Статьи об аналогах инструментов разработки по спецификациям: OpenSpec, Spec Kit, Kiro, Tessl, BMAD Method, Task Master AI, Datarim и CodeSpeak.';
 const GENERIC_RU_TITLE = 'Аналоги ${target.name} в 2026: SpecsCore и другие';
@@ -73,7 +73,24 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(vs, new RegExp(`description="${escape(VS_DESCRIPTION)}"`));
     assert.doesNotMatch(vs, /title="[^"]*аналог/i);
     assert.doesNotMatch(vs, /description="[^"]*альтернатив/i);
-    assert.match(vs, /SpecsCore vs OpenSpec: что такое OpenSpec/);
+    assert.doesNotMatch(vs, /title="[^"]*что такое/i);
+    assert.doesNotMatch(vs, /description="[^"]*что такое/i);
+    assert.doesNotMatch(vs, /<h1[^>]*>[^<]*что такое/i);
+    assert.match(vs, /SpecsCore vs OpenSpec: сравнение форматов спецификаций/);
+    assert.match(vs, /Если вам нужно просто понять/);
+    assert.match(vs, /href="\/ru\/articles\/openspec\/"/);
+    assert.match(vs, /рядом с вашим кодом/);
+    assert.match(vs, /Они решают разные задачи:/);
+    assert.match(vs, /ИИ-ассистент программирования/);
+    assert.match(vs, /Разработка по спецификациям/);
+    assert.doesNotMatch(vs, /через спецификации/);
+    assert.match(vs, /определение, папки изменений и отличие от формата, который проверяется в CI/);
+    assert.doesNotMatch(vs, /см\. статью/);
+    assert.match(vs, /spec-driven development, SDD/);
+    assert.match(vs, /continuous integration, CI/);
+    assert.match(vs, /command-line interface, CLI/);
+    assert.match(vs, /artificial intelligence/);
+    assert.match(vs, /href="\/ru\/spec-driven-development\/"/);
     assert.match(vs, /href="\/ru\/alternatives\/openspec\/"/);
     assert.match(vs, /Полный список аналогов OpenSpec/);
   });

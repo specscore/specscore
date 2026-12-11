@@ -42,7 +42,23 @@ describe('OpenSpec explainer SEO copy', () => {
       assert.ok(description.length <= 155, `${locale} description is ${description.length} characters`);
       assert.match(description, /OpenSpec/);
     }
-    assert.match(titles.ru, /Что такое OpenSpec/);
+    assert.equal(titles.ru, 'Что такое OpenSpec: фреймворк для ИИ | SpecsCore');
+    assert.equal(stringField(ru, 'h1'), 'Что такое OpenSpec: фреймворк для ИИ и как он работает');
+    assert.match(descriptions.ru, /Что такое OpenSpec/);
+    assert.match(descriptions.ru, /Лёгкий слой спецификации для ИИ-ассистентов/);
+    assert.match(descriptions.ru, /папки изменений/);
+    assert.match(descriptions.ru, /команды/);
+    assert.match(descriptions.ru, /чем он отличается от SpecsCore/);
+    assert.doesNotMatch(titles.ru, /что это/);
+    assert.doesNotMatch(descriptions.ru, /и что это/);
+    assert.doesNotMatch(stringField(ru, 'h1'), /что это/);
+    const index = readFileSync(join(here, '../content/articles/locales/ru.ts'), 'utf8');
+    assert.match(index, /title: 'Что такое OpenSpec: фреймворк для ИИ и как он работает'/);
+    assert.match(
+      index,
+      /Что такое OpenSpec: лёгкий слой спецификации для ИИ-ассистентов, папки изменений, команды и чем он отличается от формата SpecsCore, который проверяется в CI\./,
+    );
+    assert.doesNotMatch(index, /Что такое OpenSpec и что это/);
     assert.match(titles.pl, /OpenSpec co to/);
     assert.notEqual(titles.en, titles.ru);
     assert.notEqual(titles.en, titles.pl);
@@ -61,9 +77,16 @@ describe('OpenSpec explainer SEO copy', () => {
 
     assert.match(ru, /OpenSpec — это/);
     assert.match(ru, /spec-driven development, SDD/);
+    assert.match(ru, /Разработка по спецификациям \(spec-driven development, SDD\)/);
+    assert.doesNotMatch(ru, /через спецификации/);
+    assert.match(ru, /Факты об OpenSpec сверены с README репозитория Fission-AI\/OpenSpec, лицензией MIT и openspec\.dev\/docs 4 декабря 2026 года/);
+    assert.match(ru, /Факты об OpenSpec сверены 4 декабря 2026 года\. Формулировка README «30\+ tools» и матрица поддерживаемых инструментов прочитаны в тот же день\. README не публикует цену\./);
     assert.match(ru, /ИИ-ассистент программирования/);
+    assert.match(ru, /artificial intelligence/);
     assert.match(ru, /continuous integration, CI/);
+    assert.match(ru, /command-line interface, CLI/);
     assert.match(ru, /href: '\/spec-driven-development\/'/);
+    assert.match(ru, /page\('Интерфейс командной строки', '\/cli\/'\)/);
     assert.match(ru, /href: '\/vs\/openspec\/'/);
     assert.match(ru, /href: '\/ru\/alternatives\/openspec\/'/);
     assert.match(ru, /open spec/);
@@ -83,6 +106,9 @@ describe('OpenSpec explainer SEO copy', () => {
     assert.match(en, /q: 'How is OpenSpec different from SpecsCore\?'/);
     assert.match(ru, /q: 'Что такое OpenSpec\?'/);
     assert.match(ru, /q: 'OpenSpec — это открытый исходный код\?'/);
+    assert.match(ru, /q: 'OpenSpec бесплатный\? Какая лицензия\?'/);
+    assert.match(ru, /q: 'Есть ли OpenSpec на русском\?'/);
+    assert.match(ru, /openspec\.dev\/ru\//);
     assert.match(ru, /q: 'Чем OpenSpec отличается от SpecsCore\?'/);
     assert.match(pl, /q: 'OpenSpec co to\?'/);
     assert.match(pl, /q: 'Czy OpenSpec jest open source\?'/);
