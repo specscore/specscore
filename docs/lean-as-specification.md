@@ -112,7 +112,7 @@ This proposal started from a first-draft wallet model, kept in the example as [`
 - the intended wallet can give an unused reservation back; the draft cannot;
 - three of the draft's theorems are proved by `rfl`, meaning they only restate their definitions; and "no balance is negative" holds because Lean's natural numbers cannot be negative — the model could take too much and the theorem would still hold.
 
-No proof can catch this. Whether a model means what the requirement means is a **human review**, and SpecsCore records it separately from whether the proofs check.
+No proof can catch this. Whether a model means what the requirement means is a **human review**, and SpecsCore keeps it separate from whether the proofs check.
 
 ## What each kind of evidence tells you
 
@@ -145,7 +145,7 @@ Lean is not the right tool for everything. A rough guide:
 
 ## How it plugs into SpecsCore
 
-Almost everything already exists. The example uses:
+Most of it is ordinary SpecsCore. The example uses:
 
 - **Lean's own files and tools** — a Lake project, the Lean editor extension, `lake build`, and `lake check` on a Linux CI runner. Core Lean only: **no Mathlib**, and the model and proofs build from scratch in about a second (under ten seconds with the two helper programs). The Lean toolchain itself takes 3 GB on disk, which is one reason it stays optional.
 - **One new link type**, `specscore:formalizes`, next to `implements`, `verifies` and `references`.
@@ -164,9 +164,9 @@ Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 r
 
 **Decided (approved 2026-12-11):** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
 
-**Shipped in specscore-cli 0.66.0:** the format changes are part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The CLI reads them. `specscore:formalizes` lines in `.lean` files link declarations to requirements and acceptance criteria; `specscore code deps` prints the reverse index, and `--check` validates the links and the `formal:` block. The published Lean check, `specscore-lean-check` (run by `lake check`, in a sandbox, with a reusable GitHub workflow), verifies that linked declarations are theorems with no `sorry` or extra axioms, that a person approved each statement and model by fingerprint, and that each has a non-vacuity witness. Rehearse records the evidence: a `**Formal:** model` scenario derives `model_proved` from that check, bound to the configured project, and never counts as verifying code; a `**Formal:** conformance` scenario tests the code against the executable model; and evidence goes stale when the model, the proofs or the linked requirement text change.
+**Shipped in specscore-cli 0.66.0:** the format changes are part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The CLI reads them. `specscore:formalizes` lines in `.lean` files link declarations to requirements and acceptance criteria; `specscore code deps` prints the reverse index, and `--check` validates the links and the `formal:` block. The published Lean check, `specscore-lean-check` (which runs `lake check` in its Linux sandbox, with a reusable GitHub workflow that runs the audit in a separate, network-less container), verifies that linked declarations are theorems with no `sorry` or extra axioms, that a person approved each statement and model by fingerprint, and that each proposition with hypotheses has a non-vacuity witness. Rehearse records the evidence: a `**Formal:** model` scenario derives `model_proved` from that check, bound to the configured project, and never counts as verifying code; a `**Formal:** conformance` scenario tests the code against the executable model; and evidence goes stale when the model, the proofs or the linked requirement text change.
 
-**Next:** the pilot on one real product rule set (plan tasks 8–10). How a statement is approved again after it changes is a proposal: [specscore-cli#266](https://github.com/specscore/specscore-cli/issues/266) suggests holding it in the committed approval record.
+**Next:** the pilot on one real product rule set (plan tasks 8–10). Changing a statement or model already needs a new approval. Requiring one when the linked requirement's text changes, so that a rerun alone cannot clear it, is in progress: [specscore-cli#266](https://github.com/specscore/specscore-cli/issues/266) holds the requirement-text fingerprint in the committed approval record.
 
 **Not planned:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
 
