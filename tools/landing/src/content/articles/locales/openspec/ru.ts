@@ -1,6 +1,7 @@
 import type { Block, OpenSpecArticleCopy } from '../../types.ts';
 
-// Официальные источники OpenSpec, сверены 4 декабря 2026 года.
+// Официальные источники OpenSpec. Определение, лицензия MIT и язык
+// официальных страниц сверены 11 декабря 2026 года; остальные факты — 4 декабря 2026 года.
 const repo = 'https://github.com/Fission-AI/OpenSpec';
 const readme = 'https://github.com/Fission-AI/OpenSpec/blob/main/README.md';
 const license = 'https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE';
@@ -17,20 +18,24 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const openSpec: OpenSpecArticleCopy = {
-  metaTitle: 'Что такое OpenSpec — фреймворк для ИИ | SpecsCore',
+  metaTitle: 'Что такое OpenSpec: что это и как работает | SpecsCore',
   metaDescription:
-    'Что такое OpenSpec? Лёгкий слой спецификации для ИИ-ассистентов: папки изменений, команды и чем он отличается от SpecsCore.',
-  h1: 'Что такое OpenSpec — фреймворк для ИИ',
+    'Что такое OpenSpec и что это: папки изменений, команды и сравнение формата со SpecsCore, который проверяет спецификации в CI.',
+  h1: 'Что такое OpenSpec: что это и как работает',
   updated:
-    'Обновлено: 4 декабря 2026. Факты об OpenSpec сверены с README репозитория Fission-AI/OpenSpec, лицензией MIT и openspec.dev/docs 4 декабря 2026 года.',
-  updatedDate: '2026-12-04',
+    'Обновлено: 11 декабря 2026. Определение, лицензия MIT и язык официальных страниц сверены с README репозитория Fission-AI/OpenSpec и openspec.dev 11 декабря 2026 года. Остальные факты об OpenSpec сверены 4 декабря 2026 года.',
+  updatedDate: '2026-12-11',
   breadcrumb: 'Статьи',
   hero: [
     'OpenSpec — это лёгкий слой спецификации: человек и ИИ-ассистент, который пишет код, согласовывают, что строить, до того как появится код. Так это описывает ',
     them('README OpenSpec', readme),
-    '. Разработка по спецификациям (spec-driven development, SDD) — практика, при которой сначала записывают, что программа должна делать, и оставляют эту запись документом, с которым сверяют реализацию. Подробнее — в руководстве ',
+    '. ИИ-ассистент программирования (ИИ, AI — artificial intelligence, искусственный интеллект) — программа, которая по запросу предлагает и правит код. Разработка через спецификации (spec-driven development, SDD) — практика, при которой сначала записывают, что программа должна делать, и оставляют эту запись документом, с которым сверяют реализацию. Подробнее — в руководстве ',
     page('«Разработка по спецификациям»', '/spec-driven-development/'),
-    '. ИИ-ассистент программирования — программа, которая по запросу предлагает и правит код. Непрерывная интеграция (continuous integration, CI) — автоматическая проверка каждого предлагаемого изменения. Статья ',
+    '. Непрерывная интеграция (continuous integration, CI) — автоматическая проверка каждого предлагаемого изменения. ',
+    page('Интерфейс командной строки', '/cli/'),
+    ' (command-line interface, CLI) — программа, которой управляют текстовыми командами в терминале; у OpenSpec это команда ',
+    { c: 'openspec' },
+    '. Статья ',
     page('«Линтовать спецификации в CI»', '/articles/lint-specs-in-ci/'),
     ' показывает такую проверку для файла спецификации. Полное сравнение — ',
     page('SpecsCore vs OpenSpec', '/vs/openspec/'),
@@ -310,6 +315,30 @@ export const openSpec: OpenSpecArticleCopy = {
       ],
     },
     {
+      q: 'OpenSpec бесплатный? Какая лицензия?',
+      a: [
+        'Публичный репозиторий ',
+        them('Fission-AI/OpenSpec', repo),
+        ' опубликован под ',
+        them('лицензией MIT', license),
+        '. В строке copyright указано FISSION AI INC, 2025. Лицензия разрешает использовать, копировать, изменять и распространять программу безвозмездно, если сохранены уведомления об авторском праве и разрешении. README не публикует отдельную цену.',
+      ],
+    },
+    {
+      q: 'Есть ли OpenSpec на русском?',
+      a: [
+        'Официальный ',
+        them('README', readme),
+        ' репозитория ',
+        them('Fission-AI/OpenSpec', repo),
+        ' и документация на ',
+        them('openspec.dev/docs', docs),
+        ' написаны на английском. 11 декабря 2026 года в README нет упоминания русского перевода, а адреса openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404. Эта страница SpecsCore объясняет OpenSpec по-русски. Сравнение форматов — ',
+        page('SpecsCore vs OpenSpec', '/vs/openspec/'),
+        '.',
+      ],
+    },
+    {
       q: 'Чем OpenSpec отличается от SpecsCore?',
       a: [
         'OpenSpec хранит предложение изменения в папке и проверяет эту структуру командой ',
@@ -326,7 +355,7 @@ export const openSpec: OpenSpecArticleCopy = {
   ],
   sourcesTitle: 'Источники',
   sourcesNote:
-    'Факты об OpenSpec сверены 4 декабря 2026 года. Формулировка README «30+ tools» и матрица поддерживаемых инструментов прочитаны в тот же день. README не публикует цену.',
+    'Определение, лицензия MIT и язык официальных страниц сверены 11 декабря 2026 года: README и документация на английском, openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404. Формулировка README «30+ tools» и матрица поддерживаемых инструментов прочитаны 4 декабря 2026 года. README не публикует цену.',
   sources: [
     { href: readme, label: 'Fission-AI/OpenSpec — README' },
     { href: repo, label: 'Репозиторий Fission-AI/OpenSpec' },

@@ -42,7 +42,11 @@ describe('OpenSpec explainer SEO copy', () => {
       assert.ok(description.length <= 155, `${locale} description is ${description.length} characters`);
       assert.match(description, /OpenSpec/);
     }
-    assert.match(titles.ru, /Что такое OpenSpec/);
+    assert.equal(titles.ru, 'Что такое OpenSpec: что это и как работает | SpecsCore');
+    assert.match(descriptions.ru, /что это/);
+    assert.match(descriptions.ru, /папки изменений/);
+    assert.match(descriptions.ru, /команды/);
+    assert.match(descriptions.ru, /SpecsCore/);
     assert.match(titles.pl, /OpenSpec co to/);
     assert.notEqual(titles.en, titles.ru);
     assert.notEqual(titles.en, titles.pl);
@@ -61,9 +65,13 @@ describe('OpenSpec explainer SEO copy', () => {
 
     assert.match(ru, /OpenSpec — это/);
     assert.match(ru, /spec-driven development, SDD/);
+    assert.match(ru, /Разработка через спецификации/);
     assert.match(ru, /ИИ-ассистент программирования/);
+    assert.match(ru, /artificial intelligence/);
     assert.match(ru, /continuous integration, CI/);
+    assert.match(ru, /command-line interface, CLI/);
     assert.match(ru, /href: '\/spec-driven-development\/'/);
+    assert.match(ru, /page\('Интерфейс командной строки', '\/cli\/'\)/);
     assert.match(ru, /href: '\/vs\/openspec\/'/);
     assert.match(ru, /href: '\/ru\/alternatives\/openspec\/'/);
     assert.match(ru, /open spec/);
@@ -83,6 +91,9 @@ describe('OpenSpec explainer SEO copy', () => {
     assert.match(en, /q: 'How is OpenSpec different from SpecsCore\?'/);
     assert.match(ru, /q: 'Что такое OpenSpec\?'/);
     assert.match(ru, /q: 'OpenSpec — это открытый исходный код\?'/);
+    assert.match(ru, /q: 'OpenSpec бесплатный\? Какая лицензия\?'/);
+    assert.match(ru, /q: 'Есть ли OpenSpec на русском\?'/);
+    assert.match(ru, /openspec\.dev\/ru\//);
     assert.match(ru, /q: 'Чем OpenSpec отличается от SpecsCore\?'/);
     assert.match(pl, /q: 'OpenSpec co to\?'/);
     assert.match(pl, /q: 'Czy OpenSpec jest open source\?'/);
