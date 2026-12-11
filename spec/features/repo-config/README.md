@@ -384,7 +384,7 @@ When `formal:` is absent, tools MUST NOT run any formal check and MUST NOT requi
 
 #### REQ: formal-block-shape
 
-When `formal:` is present, every key MUST be a supported provider name, and each provider MUST carry a non-empty `projects` list of repository-root-relative paths. Each path MUST exist, MUST contain the provider's pinned toolchain file (for `lean4`: `lean-toolchain`), and MUST NOT equal, contain or sit inside another listed path. An unknown provider name, an empty or missing `projects` list, an absolute path, a missing directory or a missing toolchain file is a hard error naming the offending entry. Unlike other unknown fields, an unknown provider is never preserved silently: a misspelt provider would otherwise switch formal checking off without notice.
+When `formal:` is present, it MUST name at least one provider, every key MUST be a supported provider name, and each provider MUST carry a non-empty `projects` list of repository-root-relative paths. Each path MUST NOT contain a `..` segment, MUST resolve (after following symlinks) to a directory inside the repository root, MUST contain the provider's pinned toolchain file (for `lean4`: `lean-toolchain`), and MUST NOT equal, contain or sit inside another listed path, under any provider. An empty `formal:` block, an unknown provider name, an empty or missing `projects` list, an absolute path, a `..` segment, a path that resolves outside the repository, a missing directory, a missing toolchain file, or a duplicate or nested path is a hard error naming the offending entry. Unlike other unknown fields, an unknown provider is never preserved silently: a misspelt provider would otherwise switch formal checking off without notice.
 
 ### Unknown fields
 
@@ -553,7 +553,7 @@ Modules resolve their specs, docs, and code paths relative to `module.path`. Mod
 
 **Requirements:** repo-config#req:unknown-fields-preserved
 
-Unknown fields at any level survive read/write without warnings. Orchestrators can extend the config without breaking SpecsCore validation.
+Unknown fields at any level survive read/write without warnings, except an unknown provider inside `formal:`, which is a hard error (`formal-block-shape`). Orchestrators can extend the config without breaking SpecsCore validation.
 
 ### AC: publication-block-delegated
 
@@ -583,7 +583,7 @@ Unknown fields at any level survive read/write without warnings. Orchestrators c
 
 **Requirements:** repo-config#req:formal-block-optional, repo-config#req:formal-block-shape
 
-**Given** a `specscore.yaml` with no `formal:` block; one with `formal: { lean4: { projects: [specs/credits/formal] } }` where that directory holds a `lean-toolchain` file; and one each with an unknown provider, an empty `projects` list, an absolute path, a missing directory, a directory without `lean-toolchain`, and two nested paths
+**Given** a `specscore.yaml` with no `formal:` block; one with `formal: { lean4: { projects: [specs/credits/formal] } }` where that directory holds a `lean-toolchain` file; and one each with an empty `formal:` block, an unknown provider, an empty `projects` list, an absolute path, a path containing `..`, a symlink that resolves outside the repository, a missing directory, a directory without `lean-toolchain`, the same path twice, and two nested paths
 **When** the config loader runs
 **Then** the first loads with formal checking off and no toolchain required, the second loads one `lean4` project, and each of the others fails with a hard error naming the offending entry.
 

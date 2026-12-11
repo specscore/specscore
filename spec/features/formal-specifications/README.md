@@ -326,7 +326,7 @@ Demonstrated by the [conformance](../../../examples/lean-wallet/spec/features/cr
 - Who may approve a proposition's statement: only the requirement owner, or anyone holding a formal-model reviewer role?
 - Where should a formal model shared by several products live (for example a Paymentus wallet model), and how do product specifications pin it?
 - Should `formalizes` also target a Decision or an Entity, or only REQ and AC?
-- Which approval record should the Lean provider use: fingerprints with a model digest (one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic), or a `lake comparator` challenge (the kernel compares statements exactly; generated from the approved commit, it could also protect the model and leave no stored copy; it runs only on Linux)?
+- Should a later version replace the approval record? For the MVP the founder chose fingerprints with a model digest (2026-12-11, decision dialog: "Fingerprints (Recommended)"): one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic. A `lake comparator` challenge compares statements exactly in the kernel and, generated from the approved commit, could also protect the model and leave no stored copy, but it runs only on Linux.
 - Should a later version allow axioms beyond the standard set, and how? `lake comparator`'s `permitted_axioms` would need to accept the per-use names of `native_decide` and `bv_decide` axioms; that was not tested.
 - Should the minimum supported Lean toolchain be 4.35, the first with `lake check` and `lake comparator`?
 

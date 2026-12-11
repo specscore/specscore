@@ -1095,7 +1095,7 @@ pre.terminal.terminal--window::after,
 .alternatives-page .faq-item__a { color: var(--mid-ink); line-height: 1.65; }
 .alternatives-page .recommendation { background: var(--cream-2); }
 
-/* Weekly delivery: an editorial continuation near the homepage's end. */
+/* Editorial bands near the homepage's end: weekly delivery and Lean as specification. */
 .delivery-promo h2,
 .lean-promo h2 {
   font-size: var(--fs-h2);

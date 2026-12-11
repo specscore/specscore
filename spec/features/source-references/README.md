@@ -84,7 +84,7 @@ A `verifies` directive MUST attach to an executable test symbol. A scanner that 
 
 #### REQ: formalizes-source
 
-A `formalizes` directive MUST be written on its own comment-prefixed line inside the documentation comment of the formal proposition it annotates (Lean: `-- specscore:formalizes {target}` inside `/-- ... -/`). A language-agnostic scanner MUST record the directive with its file and line, and MUST NOT require a parser for the formal language. Attaching the declaration name, and checking that the declaration is a proposition, belongs to the formal provider, which reads the documentation comment back from the compiled declaration. A `formalizes` link MUST NOT satisfy implementation-traceability or verification-completeness checks.
+A `formalizes` directive MUST be written on its own comment-prefixed line inside the documentation comment of the formal proposition it annotates (Lean: `-- specscore:formalizes {target}` inside `/-- ... -/`). A language-agnostic scanner MUST record the directive with its file and line, and MUST NOT require a parser for the formal language. Attaching the declaration name, and checking that the declaration is a proposition, belongs to the formal provider, which reads the documentation comment back from the compiled declaration and MUST reject a `formalizes` directive attached to anything other than a proposition (for example a model definition or an axiom). A `formalizes` link MUST NOT satisfy implementation-traceability or verification-completeness checks.
 
 #### REQ: formalizes-reverse-index
 

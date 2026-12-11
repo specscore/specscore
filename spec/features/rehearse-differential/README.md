@@ -111,7 +111,7 @@ Conformance evidence (a differential, property-based or model-based test of an i
 
 #### REQ: evidence-invalidation
 
-Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current.
+Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current. For formal records, `EvaluateStaleness` MUST compare each record's recorded inputs (statement fingerprint, model digest, requirement text, implementation commit, toolchain, dependency manifest digest) against the current ones, column by column as the table marks them: a change the table does not mark for a dimension leaves that dimension current, so an implementation-only commit never makes a model proof stale.
 
 #### REQ: formal-scenario-exclusion
 
@@ -145,7 +145,6 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 - [cci-action-envelope](../cci-action-envelope/README.md)
 - [openflange-references](../openflange-references/README.md)
 - [acceptance-criteria](../acceptance-criteria/README.md)
-- [formal-specifications](../formal-specifications/README.md)
 
 ## Interaction with Other Features
 

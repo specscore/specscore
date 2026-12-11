@@ -103,7 +103,8 @@ Extend [repo-config](../../features/repo-config/README.md) with the optional `fo
 **Id:** task-4
 **Verifies:** formal-specifications#ac:fail-closed-and-sandboxed
 **Depends-On:** task-1
-**Status:** planning
+**Status:** in_progress
+**Note:** Running in specscore/specscore-cli, branch cli-nested-projects-defects (umbrella sneat-co/backstage#890).
 
 File issues on `specscore/specscore-cli` for the three defects, and fix them:
 
@@ -148,7 +149,7 @@ Implement task 3's format in Rehearse: derive `model_proved` from the provider c
 **Depends-On:** task-2, task-3, task-4
 **Status:** planning
 
-Replace the example's `formal-audit` with a published check for Lean 4.35 or later. It:
+Replace the example's `formal-audit` with a published check for Lean 4.35 or later, shipped as a Lake package in `lean/` of `specscore/specscore-cli` and versioned with the CLI's tags (founder, 2026-12-11, decision dialog: "lean/ in specscore-cli (Recommended)"). It:
 
 - runs `lake check` and maps its exit 2 to inconclusive;
 - rejects any linked declaration that is not a theorem;
@@ -160,7 +161,7 @@ Replace the example's `formal-audit` with a published check for Lean 4.35 or lat
 Ship it with a CI recipe for a Linux runner with `bubblewrap`, which takes the checker, the approval record, the toolchain allow-list and the scenario definitions from the base branch.
 
 - **Observable result:** on that runner, every failing module in the wallet example is rejected, a model changed after approval fails, the real model passes, and a run without a working sandbox is inconclusive.
-- **Risk:** medium. The approval record (fingerprints or a `lake comparator` challenge) is still an open question.
+- **Risk:** medium. The approval record is fingerprints with a model digest, as in the proof of concept (founder, 2026-12-11: "Fingerprints (Recommended)"); a toolchain upgrade therefore asks for re-approval.
 - **Complexity:** M.
 
 ### Task 8: Pilot, part 1 — executable model and differential test
