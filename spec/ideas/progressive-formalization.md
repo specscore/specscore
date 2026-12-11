@@ -85,7 +85,7 @@ One requirement set formalized end to end in a real repository, with evidence a 
 
 ## Decision Summary
 
-As of 2026-12-11. The founder approved decisions 0016–0020, this Idea, the formal-specifications Feature and the MVP plan on 2026-12-11, and asked for the plan to be implemented. The strategic-document proposals below are not applied.
+As of 2026-12-11. The founder approved decisions 0016–0020 ("Approve all five") and then said "OK, plan and implement". Moving this Idea, the formal-specifications Feature and the MVP plan to Approved is the implementing agent's reading of that second instruction, not a separate ruling. The strategic-document proposals below are not applied.
 
 | Outcome | Items |
 |---|---|
@@ -94,7 +94,7 @@ As of 2026-12-11. The founder approved decisions 0016–0020, this Idea, the for
 | **Recommended against** | Mandatory formal methods; Mathlib by default; build success as proof; executable Lean in Markdown; a custom prover, editor or compiler; a "% verified" score; the seven-stage roadmap; a `lean` Rehearse step kind now; `wb specs` verbs; a provider abstraction before a second provider; AI-written statements without human approval |
 | **Deferred until the pilot** | TLA+ as a second provider; CLI verbs; Cockpit views; AI formalization lanes |
 | **Uncertain** | Fingerprints or a `lake comparator` challenge as the approval record; who approves statements; where shared models live; the real cost of proofs with agents; Linux sandbox availability in product CI |
-| **Next steps** | The [MVP plan](../plans/formal-specifications-mvp/README.md): tasks 2–4, which can run in parallel, then 5–7 |
+| **Next steps** | The [MVP plan](../plans/formal-specifications-mvp/README.md): tasks 1–3 are done (approvals and the format changes); task 4 (three CLI defects) is in progress; then the CLI tasks 5–7 and the pilot, tasks 8–10 |
 
 ## Strategic Document Proposals
 

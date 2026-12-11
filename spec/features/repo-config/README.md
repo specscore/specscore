@@ -12,7 +12,7 @@ status: Draft
 
 ## Summary
 
-Defines `specscore.yaml`, the single mandatory repository-level config file for SpecsCore projects. Specifies the file name, the mandatory schema-pointer header comment, the optional `project` identity block, related-project navigation hints, explicit Plan-repository routing, top-level dir-name overrides, modules with code roots, studio configuration, publication policy, and inference defaults.
+Defines `specscore.yaml`, the single mandatory repository-level config file for SpecsCore projects. Specifies the file name, the mandatory schema-pointer header comment, the optional `project` identity block, related-project navigation hints, explicit Plan-repository routing, top-level dir-name overrides, modules with code roots, studio configuration, publication policy, the optional formal-specification opt-in, and inference defaults.
 
 ## Contents
 
@@ -451,6 +451,11 @@ publication:
   push:
     allow_branches: ["feature/*"]
     deny_branches: ["main", "release/*"]
+
+formal:
+  lean4:
+    projects:
+      - specs/credits/formal
 
 modules:
   - name: Highlevel

@@ -81,7 +81,7 @@ Rehearse MUST apply the invalidation table of formal-specifications `invalidatio
 
 #### REQ: formal-scenario-exclusion
 
-`specscore rehearse run` MUST let a caller exclude formal scenarios explicitly, by path or by tag, so that a contributor without a formal toolchain can run everything else. Each excluded scenario MUST be reported as not run, never as passed, and the run summary MUST count it separately. Without an explicit exclusion, a scenario whose formal toolchain is missing or cannot start MUST be inconclusive (`fail-closed-status-inconclusive`).
+`specscore rehearse run` MUST let a caller exclude formal scenarios explicitly, by path or by tag, so that a contributor without a formal toolchain can run everything else. Each excluded scenario MUST be reported as not run, never as passed, and the run summary MUST count it separately. CI for a project that opts into formal specifications MUST run them. Without an explicit exclusion, a scenario whose formal toolchain is missing or cannot start MUST be inconclusive (`fail-closed-status-inconclusive`).
 
 ### Structured baseline-vs-proposed differential engine
 

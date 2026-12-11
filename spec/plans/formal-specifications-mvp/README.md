@@ -55,7 +55,7 @@ It replaces the brief's seven-stage roadmap. Everything after the pilot is plann
 **Verifies:** formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** —
 **Status:** complete
-**Note:** Decisions 0016-0020, the idea, the feature and the plan approved by the founder on 2026-12-11.
+**Note:** Founder, 2026-12-11: "Approve all five" (decisions 0016-0020), then "OK, plan and implement". Moving the Idea, the Feature and this plan to Approved is the implementing agent's reading of the second instruction, not a separate ruling.
 
 The founder reviews the idea, the feature and decisions 0016–0020, and approves, amends or rejects each through `specscore ... change-status`. The review checks in particular that nothing in the proposal makes Lean a dependency for teams that do not opt in.
 
