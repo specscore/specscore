@@ -55,5 +55,5 @@ Role-specific guides for adopting SpecsCore in your team.
 - [Ecosystem](/ecosystem) — SpecsCore Studio, Rehearse, Synchestra
 - [Rehearse — in plain language](/rehearse) — the acceptance-evidence layer: what it does, how, and why
 - [Rehearse vs. Established Testing Frameworks](/rehearse-vs-testing-frameworks) — why not just use pytest or Cucumber?
-- [Lean as Specification](/lean-as-specification/) — approved direction, not yet built, with a runnable proof of concept: optional Lean 4 models and proofs for a few critical requirements
+- [Lean as Specification](/lean-as-specification/) — available since specscore-cli 0.66.0, with a runnable example: optional Lean 4 models and proofs for a few critical requirements
 - [Blog](/blog/) — articles on spec-driven development

@@ -1,6 +1,6 @@
 # Lean as Specification
 
-> **Status: approved direction, not yet built.** Nothing on this page is a shipped SpecsCore capability yet. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) and the [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature were approved on 2026-12-11, and the [MVP plan](https://github.com/specscore/specscore/blob/main/spec/plans/formal-specifications-mvp/README.md) is under way. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
+> **Status: available since specscore-cli 0.66.0 (2026-12-11); a pilot on a real product is next.** The `specscore:formalizes` links, `specscore code deps`, the published Lean check and Rehearse formal evidence described here ship in specscore-cli 0.66.0, and all of it is optional. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) and the [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature were approved on 2026-12-11, and the [MVP plan](https://github.com/specscore/specscore/blob/main/spec/plans/formal-specifications-mvp/README.md) is still under way. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
 
 ## In one paragraph
 
@@ -116,7 +116,7 @@ No proof can catch this. Whether a model means what the requirement means is a *
 
 ## What each kind of evidence tells you
 
-For each requirement, SpecsCore would show separate answers, never one score:
+For each requirement, SpecsCore keeps separate answers, never one score:
 
 | Question | Answered by |
 |---|---|
@@ -143,7 +143,7 @@ Lean is not the right tool for everything. A rough guide:
 | Proving properties of the implementation code itself | Dafny, or Lean via a translator (for Rust, Aeneas) — costly; out of scope here |
 | Code matches a model on many inputs | differential or property-based testing against the executable model |
 
-## How it would plug into SpecsCore
+## How it plugs into SpecsCore
 
 Almost everything already exists. The example uses:
 
@@ -162,9 +162,11 @@ Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 r
 
 ## What is decided — and what is not
 
-**Decided (approved 2026-12-11), not yet built:** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
+**Decided (approved 2026-12-11):** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
 
-**Specified, not yet built:** the format changes are now part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The `specscore` CLI does not read them yet; that, the published Lean check and the pilot come next.
+**Shipped in specscore-cli 0.66.0:** the format changes are part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The CLI reads them. `specscore:formalizes` lines in `.lean` files link declarations to requirements and acceptance criteria; `specscore code deps` prints the reverse index, and `--check` validates the links and the `formal:` block. The published Lean check, `specscore-lean-check` (run by `lake check`, in a sandbox, with a reusable GitHub workflow), verifies that linked declarations are theorems with no `sorry` or extra axioms, that a person approved each statement and model by fingerprint, and that each has a non-vacuity witness. Rehearse records the evidence: a `**Formal:** model` scenario derives `model_proved` from that check, bound to the configured project, and never counts as verifying code; a `**Formal:** conformance` scenario tests the code against the executable model; and evidence goes stale when the model, the proofs or the linked requirement text change.
+
+**Next:** the pilot on one real product rule set (plan tasks 8–10). How a statement is approved again after it changes is a proposal: [specscore-cli#266](https://github.com/specscore/specscore-cli/issues/266) suggests holding it in the committed approval record.
 
 **Not planned:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
 
