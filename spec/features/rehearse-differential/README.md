@@ -71,6 +71,40 @@ A project that opts into [formal specifications](../formal-specifications/README
 
 A model evidence record MUST carry `evidence_class: model_proved` only when the provider's proof policy passed, every linked proposition is approved, and the run was on a clean working tree; a failing or inconclusive check MUST be recorded as failing or inconclusive with no `model_proved` class. The record MUST contain, per linked declaration, the fields listed in formal-specifications `model-evidence-record`: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint, model digest and the approved values they were compared with; axioms; placeholder use; non-vacuity result; policy identity; result; and the Git commit, dirty state and dependency manifest digest.
 
+The formal provider's check reports the facts per declaration and MUST NOT supply an `evidence_class`. Rehearse, as the executing runner, adds the provenance (commit, dirty state, dependency manifest digest) and derives the class from a formal-model artifact kind, the provider's result, the recorded approval of every linked proposition and the clean-tree state, as [cci-action-envelope](../cci-action-envelope/README.md) `derived-evidence-class` requires. Provider output that supplies an `evidence_class` MUST be rejected.
+
+An illustrative provider check output (one declaration) and the record Rehearse derives from it:
+
+```json
+{
+  "provider": "lean4",
+  "toolchain": "4.36.0",
+  "project": "specs/credits/formal",
+  "policy": { "id": "lean4-default", "allowedAxioms": ["propext", "Classical.choice", "Quot.sound"],
+              "requireTheorem": true, "requireNonvacuityWitness": true },
+  "declarations": [{
+    "declaration": "Credits.reserve_le_balance",
+    "kind": "theorem",
+    "formalizes": ["https://specscore.org/github.com/acme/orders/spec/features/credits#req:no-overdraft"],
+    "fingerprint": "9f2c…", "approvedFingerprint": "9f2c…",
+    "model": "41ab…", "approvedModel": "41ab…",
+    "axioms": ["propext"], "placeholders": false, "nonvacuous": true,
+    "violations": [], "result": "pass"
+  }],
+  "result": "pass"
+}
+```
+
+```json
+{
+  "evidence_class": "model_proved",
+  "commit": "<40-hex commit>",
+  "git_dirty": false,
+  "dependency_manifest_digest": "sha256:…",
+  "provider_output": { "…": "the provider output above, unchanged" }
+}
+```
+
 #### REQ: conformance-evidence-record
 
 Conformance evidence (a differential, property-based or model-based test of an implementation against a formal model) MUST keep the `evidence_class` its scenario run earns under this taxonomy, never `model_proved`, and MUST record: method; implementation under test and its commit; the reference model (provider, project, declarations, toolchain, commit); input generator, seed and case count; the declared input domain and its exclusions; mismatches; and result. Reports MUST present it as testing on the inputs tried, never as proof.

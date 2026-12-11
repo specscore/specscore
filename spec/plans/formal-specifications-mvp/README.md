@@ -135,7 +135,7 @@ Teach `specscore code deps` the `formalizes` relation: resolve each target to an
 **Depends-On:** task-3, task-4
 **Status:** planning
 
-Implement task 3's format in Rehearse: accept and emit `model_proved` under the extended guards, never derive an implementation status from it, record conformance evidence (method, seed, case count, input domain, mismatches) as testing, show evidence as stale when its recorded inputs changed, and support excluding formal scenarios with a not-run report.
+Implement task 3's format in Rehearse: derive `model_proved` from the provider check output (a provider-supplied class is rejected) under the extended guards, never derive an implementation status from it, record conformance evidence (method, seed, case count, input domain, mismatches) as testing, show evidence as stale when its recorded inputs changed, and support excluding formal scenarios with a not-run report.
 
 - **Observable result:** a run of the wallet example's scenarios records the model scenario as `model_proved` and the conformance scenario as testing; with the formal scenarios excluded, the report lists them as not run; and a project with no `formal:` block, on a machine with no Lean, runs exactly as before.
 - **Risk:** medium. Existing evidence consumers must be checked for an older Rehearse reading new records.
@@ -155,7 +155,7 @@ Replace the example's `formal-audit` with a published check for Lean 4.35 or lat
 - reads `formalizes` links, like compiler-override attributes, from the compiled environment, since Lean's kernel export carries neither; that step loads compiled `.olean` files, so it runs in its own credential-free container or virtual machine, separate from `lake check`'s build sandbox;
 - checks non-vacuity witnesses and the approval record, including the model definitions behind each statement;
 - rejects compiler overrides of those definitions that the kernel does not check;
-- emits the evidence format from task 3.
+- emits the provider check output from task 3: the facts per declaration, with no `evidence_class` (Rehearse derives it).
 
 Ship it with a CI recipe for a Linux runner with `bubblewrap`, which takes the checker, the approval record, the toolchain allow-list and the scenario definitions from the base branch.
 
