@@ -360,6 +360,32 @@ journal:
 
 Because `recaps.repo`, `recaps.user`, and `journal.repo` are per-user/per-machine values that MUST NOT be committed into a shared project `specscore.yaml`, the loader MUST reject them with a clear error pointing at the [**layered-config**](../layered-config/README.md) Feature (**Under Review; not yet implemented**) (`specscore.local.yaml` → `specscore.yaml` → `~/.specscore.yaml`) until that Feature ships. `recaps.enabled` / `journal.enabled` alone are accepted in the project file. This is the same posture the activity-journal cross-repo key carries.
 
+### Formal specifications
+
+The optional `formal:` block opts the project into [formal specifications](../formal-specifications/README.md). Each key names a formal provider; each provider lists the roots of its formal projects, relative to the repository root.
+
+```yaml
+formal:
+  lean4:
+    projects:
+      - specs/credits/formal
+```
+
+| Field | Required | Description |
+|-------|----------|-------------|
+| `formal.<provider>` | at least one provider when `formal:` is present | A supported provider name. The first release supports `lean4` only |
+| `formal.<provider>.projects` | yes | Non-empty list of repository-root-relative paths, each the root of one formal project |
+
+Toolchain and dependency versions are not repeated here: they stay pinned in the provider's own files (for `lean4`, `lean-toolchain` and `lake-manifest.json`).
+
+#### REQ: formal-block-optional
+
+When `formal:` is absent, tools MUST NOT run any formal check and MUST NOT require any formal toolchain. A project that never opts in sees no change in behaviour.
+
+#### REQ: formal-block-shape
+
+When `formal:` is present, every key MUST be a supported provider name, and each provider MUST carry a non-empty `projects` list of repository-root-relative paths. Each path MUST exist, MUST contain the provider's pinned toolchain file (for `lean4`: `lean-toolchain`), and MUST NOT equal, contain or sit inside another listed path. An unknown provider name, an empty or missing `projects` list, an absolute path, a missing directory or a missing toolchain file is a hard error naming the offending entry. Unlike other unknown fields, an unknown provider is never preserved silently: a misspelt provider would otherwise switch formal checking off without notice.
+
 ### Unknown fields
 
 Orchestration tools (e.g., Synchestra) MAY extend `specscore.yaml` with additional fields at any level. SpecsCore tooling preserves them.
@@ -454,6 +480,7 @@ modules:
 | [Publication Policy Config](../publication-policy-config/README.md) | The optional `publication:` block defined here carries project-level publication policy; that Feature owns policy shape, action validation, command/event scopes, branch rules, and user-config parity. |
 | [Layered Config](../layered-config/README.md) | Supplies local, repository, organization, and user origins and enforces that `repo_checkouts` never enters committed project config. |
 | [Plan](../plan/README.md) | Consumes the resolved destination and source identity to select the authoritative Plan namespace while leaving source Features read-only. |
+| [Formal Specifications](../formal-specifications/README.md) | The optional `formal:` block defined here opts a project in and locates its formal projects; that Feature owns the proof policy and evidence semantics. |
 
 ## Acceptance Criteria
 
@@ -546,6 +573,14 @@ Unknown fields at any level survive read/write without warnings. Orchestrators c
 **Given** a `specscore.yaml` with one module declaring `path_overrides.ideas_path: ideas` plus an unknown override key, one module with no `path_overrides`, and one module declaring `path_overrides.ideas_path: /ideas` (absolute)
 **When** the config loader runs
 **Then** the first module's `ideas_path` is read as `ideas` and its unknown key round-trips unchanged, the second module defaults to `spec/ideas`, and the third fails with a hard error naming that module and the absolute-path violation.
+
+### AC: formal-block-loaded
+
+**Requirements:** repo-config#req:formal-block-optional, repo-config#req:formal-block-shape
+
+**Given** a `specscore.yaml` with no `formal:` block; one with `formal: { lean4: { projects: [specs/credits/formal] } }` where that directory holds a `lean-toolchain` file; and one each with an unknown provider, an empty `projects` list, an absolute path, a missing directory, a directory without `lean-toolchain`, and two nested paths
+**When** the config loader runs
+**Then** the first loads with formal checking off and no toolchain required, the second loads one `lean4` project, and each of the others fails with a hard error naming the offending entry.
 
 ## Open Questions
 

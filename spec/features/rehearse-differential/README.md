@@ -11,7 +11,7 @@ status: Draft
 
 ## Summary
 
-Defines fail-closed provenance gating (`StatusInconclusive`, `EvaluateStaleness`), the 5-class `evidence_class` taxonomy with AI-proposal authority guards, structured baseline-vs-proposed differential verification (`--compare baseline..proposed`), decoupled impact selection (`--affected <impact.json>`), and Category F local/worktree CCI caching for `specscore rehearse`.
+Defines fail-closed provenance gating (`StatusInconclusive`, `EvaluateStaleness`), the `evidence_class` taxonomy (including `model_proved` for formal model checks) with AI-proposal authority guards, formal model and conformance evidence records, structured baseline-vs-proposed differential verification (`--compare baseline..proposed`), decoupled impact selection (`--affected <impact.json>`), and Category F local/worktree CCI caching for `specscore rehearse`.
 
 Together these contracts ensure Rehearse never silently passes stale, dirty, dependency-starved, or AI-self-certified evidence, and binds semantic regression verdicts directly to SpecsCore AC IDs (`**Verifies:**` / `**Validates:**`).
 
@@ -42,9 +42,9 @@ Running executable scenarios without strict provenance, differential comparison,
 
 `EvaluateStaleness` MUST be wired into both `specscore rehearse run` and the SpecsCore Studio report adapter. Both surfaces MUST evaluate report commit SHA, `git_dirty` state, and run timestamp against the target repository revision and MUST refuse blind ingestion of stale, dirty, or provenance-missing reports.
 
-### Five-class `evidence_class` taxonomy and AI authority guard
+### `evidence_class` taxonomy and AI authority guard
 
-Every verification report and scenario verdict carries a derived `evidence_class` from a closed 5-class taxonomy:
+Every verification report and scenario verdict carries a derived `evidence_class` from a closed taxonomy:
 
 | `evidence_class` | Epistemic / Execution Basis | Gating Eligibility |
 |---|---|---|
@@ -53,14 +53,35 @@ Every verification report and scenario verdict carries a derived `evidence_class
 | `runtime_observed` | Observed telemetry or runtime probe (`observed` mode) captured against a live deployment | Informational / drift detection only |
 | `discovered_candidate` | Statically inferred (`discovered`) expectation or assumption awaiting review | Never satisfies verification gates |
 | `proposed_unapproved` | Candidate (`proposed`) expectation or AI-authored proposal lacking explicit human approval | Never satisfies verification gates |
+| `model_proved` | A formal model check passed the proof policy, with every linked proposition approved, on a clean working tree ([formal-specifications](../formal-specifications/README.md)) | Model gates only; never satisfies an implementation verification gate |
 
-#### REQ: five-class-evidence-taxonomy
+#### REQ: evidence-class-taxonomy
 
-Verification outputs MUST classify every assertion using one of the five canonical `evidence_class` values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, or `proposed_unapproved`. Any unknown `evidence_class` token MUST fail validation.
+Verification outputs MUST classify every assertion using one of the six canonical `evidence_class` values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. Any unknown `evidence_class` token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 #### REQ: ai-proposal-authority-guard
 
-`discovered` or `proposed` expectations (including AI-generated proposals and inferred OpenFlange assumptions) MUST NOT be stamped `deterministically_verified` without an explicit recorded human approval. Any report, adapter payload, or ledger entry attempting to assign `deterministically_verified` to an unapproved `discovered` or `proposed` expectation MUST be rejected.
+`discovered` or `proposed` expectations (including AI-generated proposals and inferred OpenFlange assumptions) MUST NOT be stamped `deterministically_verified` without an explicit recorded human approval. Any report, adapter payload, or ledger entry attempting to assign `deterministically_verified` to an unapproved `discovered` or `proposed` expectation MUST be rejected. The same holds for `model_proved`: a formal proposition whose statement has no recorded human approval, including one an AI agent proposed, is `proposed_unapproved`, and any record assigning it `model_proved` MUST be rejected.
+
+### Formal model and conformance evidence
+
+A project that opts into [formal specifications](../formal-specifications/README.md) produces two kinds of evidence. Model evidence says what was established about the formal model; conformance evidence says how the implementation behaved against that model on the inputs tried.
+
+#### REQ: model-evidence-record
+
+A model evidence record MUST carry `evidence_class: model_proved` only when the provider's proof policy passed, every linked proposition is approved, and the run was on a clean working tree; a failing or inconclusive check MUST be recorded as failing or inconclusive with no `model_proved` class. The record MUST contain, per linked declaration, the fields listed in formal-specifications `model-evidence-record`: provider and toolchain version; formal project path; declaration identity; `formalizes` targets; statement fingerprint, model digest and the approved values they were compared with; axioms; placeholder use; non-vacuity result; policy identity; result; and the Git commit, dirty state and dependency manifest digest.
+
+#### REQ: conformance-evidence-record
+
+Conformance evidence (a differential, property-based or model-based test of an implementation against a formal model) MUST keep the `evidence_class` its scenario run earns under this taxonomy, never `model_proved`, and MUST record: method; implementation under test and its commit; the reference model (provider, project, declarations, toolchain, commit); input generator, seed and case count; the declared input domain and its exclusions; mismatches; and result. Reports MUST present it as testing on the inputs tried, never as proof.
+
+#### REQ: evidence-invalidation
+
+Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current.
+
+#### REQ: formal-scenario-exclusion
+
+`specscore rehearse run` MUST let a caller exclude formal scenarios explicitly, by path or by tag, so that a contributor without a formal toolchain can run everything else. Each excluded scenario MUST be reported as not run, never as passed, and the run summary MUST count it separately. Without an explicit exclusion, a scenario whose formal toolchain is missing or cannot start MUST be inconclusive (`fail-closed-status-inconclusive`).
 
 ### Structured baseline-vs-proposed differential engine
 
@@ -82,7 +103,7 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 
 #### REQ: category-f-cci-cache-and-dirty-guard
 
-`specscore rehearse run` MUST support Category F local/worktree caching conforming to [cci-action-envelope](../cci-action-envelope/README.md) via `--cache-dir` and `--cci-ledger` flags, falling back to `WB_CCI_DIR`, `CODEGRAPH_CCI_DIR`, and `~/.cache/specscore/cci`. Rehearse MUST enforce a strict `git_dirty == false` write guard: dirty working trees MAY evaluate scenarios locally with dirty/inconclusive provenance, and MUST NOT write reusable `deterministically_verified` cache or ledger entries.
+`specscore rehearse run` MUST support Category F local/worktree caching conforming to [cci-action-envelope](../cci-action-envelope/README.md) via `--cache-dir` and `--cci-ledger` flags, falling back to `WB_CCI_DIR`, `CODEGRAPH_CCI_DIR`, and `~/.cache/specscore/cci`. Rehearse MUST enforce a strict `git_dirty == false` write guard: dirty working trees MAY evaluate scenarios locally with dirty/inconclusive provenance, and MUST NOT write reusable `deterministically_verified` or `model_proved` cache or ledger entries.
 
 ## Dependencies
 
@@ -90,6 +111,7 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 - [cci-action-envelope](../cci-action-envelope/README.md)
 - [openflange-references](../openflange-references/README.md)
 - [acceptance-criteria](../acceptance-criteria/README.md)
+- [formal-specifications](../formal-specifications/README.md)
 
 ## Interaction with Other Features
 
@@ -99,6 +121,7 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 | [Scenario](../scenario/README.md) | Defines the `_tests/` Given/When/Then scenarios and `**Validates:**` / `**Verifies:**` bindings executed by `specscore rehearse run` |
 | [OpenFlange References](../openflange-references/README.md) | Connects `openflange://` flow contracts and `proposed` vs `declared` compatibility checks to AC-bound differential verdicts |
 | [Acceptance Criteria](../acceptance-criteria/README.md) | Supplies the canonical `{feature}#ac:{slug}` identifiers reported in differential verdicts |
+| [Formal Specifications](../formal-specifications/README.md) | Defines when a formal model check earns `model_proved`, the evidence it records, and the invalidation table Rehearse applies |
 
 ## Acceptance Criteria
 
@@ -112,11 +135,27 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 
 ### AC: evidence-taxonomy-and-ai-authority-guard
 
-**Requirements:** rehearse-differential#req:five-class-evidence-taxonomy, rehearse-differential#req:ai-proposal-authority-guard
+**Requirements:** rehearse-differential#req:evidence-class-taxonomy, rehearse-differential#req:ai-proposal-authority-guard
 
 **Given** an AI-proposed or statically `discovered` expectation without explicit human approval
 **When** Rehearse derives `evidence_class` or validates a verification payload claiming `deterministically_verified`
 **Then** the expectation remains `proposed_unapproved` or `discovered_candidate`, and any unapproved claim of `deterministically_verified` fails validation.
+
+### AC: model-evidence-never-verifies-code
+
+**Requirements:** rehearse-differential#req:evidence-class-taxonomy, rehearse-differential#req:ai-proposal-authority-guard, rehearse-differential#req:model-evidence-record, rehearse-differential#req:conformance-evidence-record, rehearse-differential#req:category-f-cci-cache-and-dirty-guard
+
+**Given** a passing, approved formal model check on a clean tree; the same check with one unapproved proposition; the same check on a dirty tree; and a passing differential test against the model
+**When** Rehearse records and validates their evidence
+**Then** only the first is `model_proved`, and it sets no implementation verification status; the unapproved proposition is `proposed_unapproved`; the dirty run writes no reusable cache entry; the differential test keeps its ordinary class with method, seed, case count, domain and mismatches recorded; and a reader that does not know `model_proved` rejects the record.
+
+### AC: formal-evidence-stale-or-excluded
+
+**Requirements:** rehearse-differential#req:evidence-invalidation, rehearse-differential#req:formal-scenario-exclusion, rehearse-differential#req:wired-evaluate-staleness
+
+**Given** model and conformance evidence recorded at one commit, and a run where formal scenarios are excluded by tag
+**When** the model definitions or the implementation change, and the run completes
+**Then** the affected evidence is shown as stale, never current, and the excluded scenarios are reported as not run and counted separately, never as passed.
 
 ### AC: compare-baseline-proposed-verdicts
 

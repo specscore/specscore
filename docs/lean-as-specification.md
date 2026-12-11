@@ -1,6 +1,6 @@
 # Lean as Specification
 
-> **Status: approved direction, not yet built.** Nothing on this page is a shipped SpecsCore capability yet. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) were approved on 2026-12-11; the detailed design is in the draft [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
+> **Status: approved direction, not yet built.** Nothing on this page is a shipped SpecsCore capability yet. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) and the [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature were approved on 2026-12-11, and the [MVP plan](https://github.com/specscore/specscore/blob/main/spec/plans/formal-specifications-mvp/README.md) is under way. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
 
 ## In one paragraph
 
@@ -163,6 +163,8 @@ Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 r
 ## What is decided — and what is not
 
 **Decided (approved 2026-12-11), not yet built:** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
+
+**Specified, not yet built:** the format changes are now part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The `specscore` CLI does not read them yet; that, the published Lean check and the pilot come next.
 
 **Not planned:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
 

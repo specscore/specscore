@@ -1,10 +1,10 @@
 ---
 format: https://specscore.md/plan-specification
-status: Draft
+status: Executing
 ---
 # Plan: Formal Specifications MVP
 
-**Status:** Draft
+**Status:** Executing
 **Source Feature:** formal-specifications
 **Date:** 2026-12-10
 **Owner:** claude
@@ -54,7 +54,8 @@ It replaces the brief's seven-stage roadmap. Everything after the pilot is plann
 **Id:** task-1
 **Verifies:** formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** —
-**Status:** planning
+**Status:** complete
+**Note:** Decisions 0016-0020, the idea, the feature and the plan approved by the founder on 2026-12-11.
 
 The founder reviews the idea, the feature and decisions 0016–0020, and approves, amends or rejects each through `specscore ... change-status`. The review checks in particular that nothing in the proposal makes Lean a dependency for teams that do not opt in.
 
@@ -67,7 +68,7 @@ The founder reviews the idea, the feature and decisions 0016–0020, and approve
 **Id:** task-2
 **Verifies:** formal-specifications#ac:one-source-linked-from-declarations
 **Depends-On:** task-1
-**Status:** planning
+**Status:** in_progress
 
 Extend the [source-references](../../features/source-references/README.md) feature with the `formalizes` relation: its source is a proposition, its target a REQ or AC, it is written on a comment-prefixed line in the proposition's doc comment, and the reverse index is generated.
 
@@ -80,7 +81,7 @@ Extend the [source-references](../../features/source-references/README.md) featu
 **Id:** task-3
 **Verifies:** formal-specifications#ac:model-evidence-never-verifies-code, formal-specifications#ac:conformance-is-testing, formal-specifications#ac:stale-evidence-shown-stale, formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** task-1
-**Status:** planning
+**Status:** in_progress
 
 Extend [rehearse-differential](../../features/rehearse-differential/README.md) with:
 

@@ -1,19 +1,19 @@
 ---
 format: https://specscore.md/feature-specification
-status: Draft
+status: Approved
 ---
 
 # Feature: Formal Specifications
 
 > [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=request-change) |
-**Status:** Draft
-**Source Ideas:** —
+**Status:** Approved
+**Source Ideas:** progressive-formalization
 
 ## Summary
 
 Optional, progressive formalization of SpecsCore requirements. A team may express a few critical requirements as a formal model with machine-checked propositions — Lean 4 first — while every other requirement stays in Markdown. Formal content lives in the formal tool's own source files; each proposition links back to the REQ or AC it formalizes. Evidence is reported along independent dimensions, and evidence about a formal model is never reported as verification of an implementation.
 
-Status: **proposal**, shaped by the Draft Idea [progressive-formalization](../../ideas/progressive-formalization.md); it becomes this Feature's source idea once approved. The decisions behind it ([0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md)) were approved on 2026-12-11; this Feature itself is still Draft. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
+Approved on 2026-12-11, with its source Idea [progressive-formalization](../../ideas/progressive-formalization.md) and decisions [0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md). Nothing here is shipped until the [MVP plan](../../plans/formal-specifications-mvp/README.md) delivers it. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
 
 ## Problem
 
@@ -148,7 +148,7 @@ When a required formal toolchain is missing or fails to run — including a chec
 
 #### REQ: model-evidence-class
 
-Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `five-class-evidence-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
+Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 A model check is stamped `model_proved` only when it passes the proof policy, every linked proposition is approved (`approved-statements`), and it ran on a clean working tree. Otherwise:
 

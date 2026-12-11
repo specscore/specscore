@@ -1,14 +1,14 @@
 ---
 format: https://specscore.md/idea-specification
-status: Draft
+status: Specified
 ---
 
 # Idea: Progressive Formalization with Lean 4
 
-**Status:** Draft
+**Status:** Specified
 **Date:** 2026-12-10
 **Owner:** claude
-**Promotes To:** —
+**Promotes To:** formal-specifications
 **Supersedes:** —
 **Related Ideas:** —
 
@@ -85,16 +85,16 @@ One requirement set formalized end to end in a real repository, with evidence a 
 
 ## Decision Summary
 
-As of 2026-12-11. The founder approved decisions 0016–0020 on 2026-12-11. This Idea, the feature and the plan are still Draft, and the strategic-document proposals below are not applied.
+As of 2026-12-11. The founder approved decisions 0016–0020, this Idea, the formal-specifications Feature and the MVP plan on 2026-12-11, and asked for the plan to be implemented. The strategic-document proposals below are not applied.
 
 | Outcome | Items |
 |---|---|
-| **Done in this change** (reversible, labelled as a proposal) | Research report; the runnable Lean wallet example; the [Lean as Specification](../../docs/lean-as-specification.md) page; this Idea and the formal-specifications Feature (Draft); decisions 0016–0020; the [MVP plan](../plans/formal-specifications-mvp/README.md) (Draft) |
+| **Done in this change** (reversible, labelled as a proposal) | Research report; the runnable Lean wallet example; the [Lean as Specification](../../docs/lean-as-specification.md) page; this Idea and the formal-specifications Feature; decisions 0016–0020; the [MVP plan](../plans/formal-specifications-mvp/README.md) |
 | **Approved 2026-12-11** | 0016 progressive formalization as a principle; 0017 Lean 4 as the first optional provider (core only, 4.35 minimum); 0018 native `.lean` files linked by `specscore:formalizes`; 0019 evidence semantics (exit code is not evidence, theorem-only, witnesses, approved statements and models, a separate evidence class for model results); 0020 responsibilities and the small MVP |
 | **Recommended against** | Mandatory formal methods; Mathlib by default; build success as proof; executable Lean in Markdown; a custom prover, editor or compiler; a "% verified" score; the seven-stage roadmap; a `lean` Rehearse step kind now; `wb specs` verbs; a provider abstraction before a second provider; AI-written statements without human approval |
 | **Deferred until the pilot** | TLA+ as a second provider; CLI verbs; Cockpit views; AI formalization lanes |
 | **Uncertain** | Fingerprints or a `lake comparator` challenge as the approval record; who approves statements; where shared models live; the real cost of proofs with agents; Linux sandbox availability in product CI |
-| **Next steps** | The [MVP plan](../plans/formal-specifications-mvp/README.md): finish task 1 (the Idea and Feature change status), then tasks 2–4, which can run in parallel |
+| **Next steps** | The [MVP plan](../plans/formal-specifications-mvp/README.md): tasks 2–4, which can run in parallel, then 5–7 |
 
 ## Strategic Document Proposals
 
