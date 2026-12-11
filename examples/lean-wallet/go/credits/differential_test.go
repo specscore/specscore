@@ -17,6 +17,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -223,7 +224,10 @@ func TestDifferentialAgainstLeanModel(t *testing.T) {
 	}
 }
 
-// writeEvidence records the run when WALLET_EVIDENCE names a file.
+// writeEvidence records the run when WALLET_EVIDENCE names a file, in the
+// conformance output that `**Formal:** conformance` Rehearse scenarios read.
+// It carries no evidence class: Rehearse records the run as testing and gives
+// the scenario the class its result earns.
 func writeEvidence(t *testing.T, seed uint64, cases, mismatches int) {
 	path := os.Getenv("WALLET_EVIDENCE")
 	if path == "" {
@@ -233,18 +237,33 @@ func writeEvidence(t *testing.T, seed uint64, cases, mismatches int) {
 	if mismatches > 0 {
 		verdict = "fail"
 	}
+	// The project and implementation paths are repository-root-relative.
+	pin, err := os.ReadFile(filepath.Join("..", "..", "lean-toolchain"))
+	if err != nil {
+		t.Errorf("read the Lean toolchain pin: %v", err)
+		return
+	}
 	ev := map[string]any{
-		"kind":          "implementation-conformance",
-		"method":        "differential-testing",
-		"subject":       "go:credits",
-		"reference":     "lean4:Wallet.Credits (wallet-oracle)",
-		"seed":          seed,
-		"cases":         cases,
-		"mismatches":    mismatches,
-		"result":        verdict,
-		"establishes":   "agreement with the model on the generated inputs only",
-		"doesNotProve":  "correctness of the Go code on all inputs",
-		"recordedAtUTC": time.Now().UTC().Format(time.RFC3339),
+		"method": "differential",
+		"implementation": map[string]any{
+			"name":  "go:credits",
+			"paths": []string{"examples/lean-wallet/go/credits"},
+		},
+		"reference_model": map[string]any{
+			"provider":     "lean4",
+			"project":      "examples/lean-wallet",
+			"toolchain":    strings.TrimPrefix(strings.TrimSpace(string(pin)), "leanprover/lean4:v"),
+			"declarations": []string{"Wallet.Credits.reserve", "Wallet.Credits.release", "Wallet.Credits.cashOut"},
+		},
+		"generator":    "edge cases plus seeded random requests (wallet-oracle)",
+		"seed":         seed,
+		"cases":        cases,
+		"domain":       "non-negative numbers, far from the int64 limits",
+		"exclusions":   []string{"negative numbers", "values near the int64 limits"},
+		"mismatches":   mismatches,
+		"result":       verdict,
+		"establishes":  "agreement with the model on the generated inputs only",
+		"doesNotProve": "correctness of the Go code on all inputs",
 	}
 	b, err := json.MarshalIndent(ev, "", "  ")
 	if err == nil {

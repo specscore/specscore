@@ -123,7 +123,10 @@ File issues on `specscore/specscore-cli` for the three defects, and fix them:
 **Id:** task-5
 **Verifies:** formal-specifications#ac:one-source-linked-from-declarations, formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** task-2, task-3, task-4
-**Status:** planning
+**Status:** complete
+**Implemented-by:** specscore/specscore-cli@b3fbf83c1547c44dfc9caaffeb43e213bf4ee750
+**Note:** Landed in specscore-cli#265, released in 0.66.0.
+**Evidence:** https://github.com/specscore/specscore-cli/pull/265
 
 Teach `specscore code deps` the `formalizes` relation: resolve each target to an existing REQ or AC, report an unresolvable one as an error, and list the directive locations (file and line) per requirement; the Lean check of task 7 attaches the declaration names, so SpecsCore needs no Lean parser. Teach the CLI's configuration loader the optional `formal:` block, validating that each listed project exists and pins its toolchain.
 
@@ -136,7 +139,10 @@ Teach `specscore code deps` the `formalizes` relation: resolve each target to an
 **Id:** task-6
 **Verifies:** formal-specifications#ac:model-evidence-never-verifies-code, formal-specifications#ac:conformance-is-testing, formal-specifications#ac:stale-evidence-shown-stale, formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** task-3, task-4
-**Status:** planning
+**Status:** complete
+**Implemented-by:** specscore/specscore-cli@b3fbf83c1547c44dfc9caaffeb43e213bf4ee750
+**Note:** Landed in specscore-cli#265, released in 0.66.0.
+**Evidence:** https://github.com/specscore/specscore-cli/pull/265
 
 Implement task 3's format in Rehearse: derive `model_proved` from the provider check output (a provider-supplied class is rejected) under the extended guards, never derive an implementation status from it, record conformance evidence (method, seed, case count, input domain, mismatches) as testing, show evidence as stale when its recorded inputs changed, and support excluding formal scenarios with a not-run report.
 
@@ -149,7 +155,10 @@ Implement task 3's format in Rehearse: derive `model_proved` from the provider c
 **Id:** task-7
 **Verifies:** formal-specifications#ac:green-build-is-not-proof, formal-specifications#ac:fail-closed-and-sandboxed
 **Depends-On:** task-2, task-3, task-4
-**Status:** planning
+**Status:** complete
+**Implemented-by:** specscore/specscore-cli@b3fbf83c1547c44dfc9caaffeb43e213bf4ee750
+**Note:** Landed in specscore-cli#265, released in 0.66.0.
+**Evidence:** https://github.com/specscore/specscore-cli/pull/265
 
 Replace the example's `formal-audit` with a published check for Lean 4.35 or later, shipped as a Lake package in `lean/` of `specscore/specscore-cli` and versioned with the CLI's tags (founder, 2026-12-11, decision dialog: "lean/ in specscore-cli (Recommended)"). It:
 

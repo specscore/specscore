@@ -148,7 +148,7 @@ When a required formal toolchain is missing or fails to run — including a chec
 
 #### REQ: model-evidence-class
 
-Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
+Evidence about a formal model MUST carry its own class, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth CCI class. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. Because unknown classes fail validation, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 A model check is stamped `model_proved` only when it passes the proof policy, every linked proposition is approved (`approved-statements`), and it ran on a clean working tree. Otherwise:
 
@@ -195,6 +195,8 @@ Changes invalidate evidence as follows; anything not marked stays valid.
 | Requirement text (REQ/AC) | — | **re-confirm** | **invalid** | — |
 | Implementation code | — | — | — | **invalid** |
 | Toolchain or formal dependency | re-check | **re-confirm** if the fingerprint changed | — | **invalid** |
+
+The MVP keeps no fidelity-review record, so the "invalid" in the Fidelity review column is not yet enforced; Rehearse reports only statement approval for a requirement text change.
 
 "re-check" means the evidence is stale until the provider runs again; the build already re-checks transitive proof dependencies. "invalid", "re-review" and "re-confirm" all mean the evidence is **stale** (`stale-evidence-not-current`) until, respectively, it is produced again, a person reviews fidelity again, or a person re-approves the record; a re-run that fails makes it **failing**, and one that cannot run makes it **inconclusive**.
 
@@ -275,7 +277,7 @@ flowchart LR
 **When** the sources are scanned
 **Then** each directive resolves to an existing REQ or AC, the reverse index lists the declarations per requirement, an unresolvable target is an error, and a scanner without `formalizes` support reports the relation instead of dropping it.
 
-Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md): `formal-audit` reads the directives back from the compiled project, and `specscore` 0.62.0 already reports `formalizes` as an unknown relation instead of dropping it. Resolution and the reverse index are not implemented; until they are, the example's formalization table is a hand-kept view.
+Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md): `formal-audit` reads the directives back from the compiled project, and `specscore` 0.62.0 already reports `formalizes` as an unknown relation instead of dropping it. The example's formalization index is now the output of `specscore code deps`, not a hand-kept table. Resolution and the reverse index ship with plan task 5, which is not yet released: a `specscore` release newer than 0.65.6 is needed to regenerate it.
 
 ### AC: green-build-is-not-proof
 

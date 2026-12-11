@@ -6,3 +6,9 @@
 
 project:
   title: Lean wallet example
+
+# Opts in to the Lean provider. Paths are relative to the repository root.
+formal:
+  lean4:
+    projects:
+      - examples/lean-wallet

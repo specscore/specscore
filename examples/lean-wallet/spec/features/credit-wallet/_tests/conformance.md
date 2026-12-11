@@ -5,6 +5,8 @@ format: https://specscore.md/scenario-specification
 # Rehearse: Go implementation conforms to the Lean model
 
 **Status:** pending
+**Formal:** conformance
+**Evidence-Output:** conformance.json
 **Verifies:** credit-wallet#ac:reservations, credit-wallet#ac:cash-outs
 
 Scenario source: [../README.md](../README.md) → `### AC: reservations`, `### AC: cash-outs`.

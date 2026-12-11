@@ -68,18 +68,20 @@ These are real concerns of a production wallet, deliberately left out of this ex
 
 ### Formalization
 
-The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The table below is a hand-kept view of those links; the proposal is that the CLI generates it as a reverse index, so the links in source stay the only authored copy.
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment, and the comment's closing `-/` is on its own line, never after the link. The Go implementation links here with `specscore:implements`. The index of those links is generated, so the links in source stay the only authored copy. It needs a `specscore` release newer than 0.65.6, the first with plan task 5; on earlier releases the command prints no `formalizes` index, and `code deps --check` rejects the lines. To print it, run this in `examples/lean-wallet`:
 
-| REQ | Lean proposition(s) | Go symbol |
-|---|---|---|
-| paid-first | `Wallet.Credits.reserve_paid_first`, `Wallet.Credits.reserve_split` | `credits.Reserve` |
-| exact-deduction | `Wallet.Credits.reserve_exact` | `credits.Reserve` |
-| no-overdraft | `Wallet.Credits.reserve_never_overdraws` | `credits.Reserve` |
-| reject-insufficient | `Wallet.Credits.reserve_rejects_iff` | `credits.Reserve` |
-| sub-unit-remainder | `Wallet.Credits.reserve_keeps_remainder` | `credits.Reserve` |
-| release-restores | `Wallet.Credits.release_reserve` | `credits.Release` |
-| cash-out-paid-only | `Wallet.Credits.cashOut_paid_only`, `Wallet.Credits.cashOut_rejects_iff` | `credits.CashOutPaid` |
-| cash-out-forfeits-bonus | `Wallet.Credits.cashOut_forfeits_bonus` | `credits.CashOutPaid` |
+```bash
+specscore code deps --path 'Wallet/**/*.lean'
+```
+
+The `--path` filter keeps `Failing/` out, because its modules are deliberately bad and must not count as formalizing a REQ. The Go links (`specscore:implements`) show with `--path 'go/**/*.go'`.
+
+Excerpt of the first block of that output, for two REQs. It is generated output that will drift as the sources change, not an identifier. The full output also lists the Lean file and line of each link; those locations are not durable and are left out here. Run the command for the current index.
+
+```text
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:no-overdraft
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:paid-first
+```
 
 `no-overdraft` is the honest form of "no balance can become negative". With `Nat`, a negative balance is unrepresentable and subtraction stops at zero, so the type alone would hide an over-deduction. The proposition states that nothing more is taken than is held.
 
