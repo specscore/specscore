@@ -5,6 +5,7 @@ format: https://specscore.md/scenario-specification
 # Rehearse: Formal model is sound
 
 **Status:** pending
+**Tags:** formal
 **Verifies:** credit-wallet#ac:formal-model-sound
 
 Scenario source: [../README.md](../README.md) → `### AC: formal-model-sound`.

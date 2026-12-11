@@ -5,6 +5,7 @@ format: https://specscore.md/scenario-specification
 # Rehearse: Unacceptable proofs are rejected
 
 **Status:** pending
+**Tags:** formal
 **Verifies:** credit-wallet#ac:unacceptable-proofs-rejected
 
 Scenario source: [../README.md](../README.md) → `### AC: unacceptable-proofs-rejected`.
