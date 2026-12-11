@@ -68,7 +68,8 @@ The founder reviews the idea, the feature and decisions 0016–0020, and approve
 **Id:** task-2
 **Verifies:** formal-specifications#ac:one-source-linked-from-declarations
 **Depends-On:** task-1
-**Status:** in_progress
+**Status:** complete
+**Evidence:** https://github.com/specscore/specscore/pull/128
 
 Extend the [source-references](../../features/source-references/README.md) feature with the `formalizes` relation: its source is a proposition, its target a REQ or AC, it is written on a comment-prefixed line in the proposition's doc comment, and the reverse index is generated.
 
@@ -81,7 +82,8 @@ Extend the [source-references](../../features/source-references/README.md) featu
 **Id:** task-3
 **Verifies:** formal-specifications#ac:model-evidence-never-verifies-code, formal-specifications#ac:conformance-is-testing, formal-specifications#ac:stale-evidence-shown-stale, formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** task-1
-**Status:** in_progress
+**Status:** complete
+**Evidence:** https://github.com/specscore/specscore/pull/128
 
 Extend [rehearse-differential](../../features/rehearse-differential/README.md) with:
 
