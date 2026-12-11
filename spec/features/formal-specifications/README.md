@@ -13,7 +13,7 @@ status: Draft
 
 Optional, progressive formalization of SpecsCore requirements. A team may express a few critical requirements as a formal model with machine-checked propositions — Lean 4 first — while every other requirement stays in Markdown. Formal content lives in the formal tool's own source files; each proposition links back to the REQ or AC it formalizes. Evidence is reported along independent dimensions, and evidence about a formal model is never reported as verification of an implementation.
 
-Status: **proposal**, shaped by the Draft Idea [progressive-formalization](../../ideas/progressive-formalization.md); it becomes this Feature's source idea once approved. The decisions behind it ([0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md)) are In Review. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
+Status: **proposal**, shaped by the Draft Idea [progressive-formalization](../../ideas/progressive-formalization.md); it becomes this Feature's source idea once approved. The decisions behind it ([0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md)) were approved on 2026-12-11; this Feature itself is still Draft. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
 
 ## Problem
 

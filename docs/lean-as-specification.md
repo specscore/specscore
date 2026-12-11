@@ -1,6 +1,6 @@
 # Lean as Specification
 
-> **Status: proposal, with a runnable proof of concept.** Nothing on this page is a shipped SpecsCore capability yet. The design is in the draft [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature and in [decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions), which are in review. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
+> **Status: approved direction, not yet built.** Nothing on this page is a shipped SpecsCore capability yet. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) were approved on 2026-12-11; the detailed design is in the draft [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
 
 ## In one paragraph
 
@@ -160,11 +160,11 @@ Nothing becomes a dependency for teams that do not opt in.
 
 Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 report that agents still rarely complete proofs about software (relayed in the research report, not re-run here), so the proposal does not depend on them; when they do succeed, Lean checks the result. The proposal lets agents write and repair proofs freely. What agents may **not** do is change *what* is being proved: every proposition's statement, and the model behind it, is approved by a person, and the audit fails if either changes or a proposition disappears. The agent is never the judge of its own proof (Lean is), and never the judge of whether it proved the right thing (a person is).
 
-## What is proposed — and what is not
+## What is decided — and what is not
 
-**Proposed (needs approval):** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
+**Decided (approved 2026-12-11), not yet built:** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
 
-**Not proposed:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
+**Not planned:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
 
 ## Try it
 
