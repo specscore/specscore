@@ -68,7 +68,7 @@ These are real concerns of a production wallet, deliberately left out of this ex
 
 ### Formalization
 
-The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The index of those links is generated, so the links in source stay the only authored copy. It needs a `specscore` release newer than 0.65.6, the first with plan task 5; on earlier releases the command prints no `formalizes` index, and `code deps --check` rejects the lines. To print it, run this in `examples/lean-wallet`:
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment, and the comment's closing `-/` is on its own line, never after the link. The Go implementation links here with `specscore:implements`. The index of those links is generated, so the links in source stay the only authored copy. It needs a `specscore` release newer than 0.65.6, the first with plan task 5; on earlier releases the command prints no `formalizes` index, and `code deps --check` rejects the lines. To print it, run this in `examples/lean-wallet`:
 
 ```bash
 specscore code deps --path 'Wallet/**/*.lean'
