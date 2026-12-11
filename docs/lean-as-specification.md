@@ -1,10 +1,10 @@
 # Lean as Specification
 
-> **Status: proposal, with a runnable proof of concept.** Nothing on this page is a shipped SpecsCore capability yet. The design is in the draft [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature and in [decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions), which are in review. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
+> **Status: approved direction, not yet built.** Nothing on this page is a shipped SpecsCore capability yet. [Decisions 0016–0020](https://github.com/specscore/specscore/tree/main/spec/decisions) and the [Formal Specifications](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) feature were approved on 2026-12-11, and the [MVP plan](https://github.com/specscore/specscore/blob/main/spec/plans/formal-specifications-mvp/README.md) is under way. Everything measured below comes from the [Lean wallet example](https://github.com/specscore/specscore/tree/main/examples/lean-wallet), which you can run.
 
 ## In one paragraph
 
-Most requirements are fine in Markdown. A few — money movements, exclusive allocation, lifecycle rules — are expensive to get wrong, and AI agents now write the code that must obey them. For those few, SpecsCore proposes an optional extra: describe the rule as a small **model** in [Lean 4](https://lean-lang.org/), state the properties it must have, and let Lean check the proofs for *every* input, not just the examples someone thought of. The same model then runs as a **referee** that the real Go or TypeScript code is tested against. Only the people who change the model, and CI, need Lean. Everyone else can leave the formal checks out of their local runs; those checks are then reported as not run, never as passed.
+Most requirements are fine in Markdown. A few — money movements, exclusive allocation, lifecycle rules — are expensive to get wrong, and AI agents now write the code that must obey them. For those few, SpecsCore adds an optional extra: describe the rule as a small **model** in [Lean 4](https://lean-lang.org/), state the properties it must have, and let Lean check the proofs for *every* input, not just the examples someone thought of. The same model then runs as a **referee** that the real Go or TypeScript code is tested against. Only the people who change the model, and CI, need Lean. Everyone else can leave the formal checks out of their local runs; those checks are then reported as not run, never as passed.
 
 The guiding idea is **progressive formalization**: a specification should be as informal as people need to understand it, and as formal as machines can practically check it. A product might have a thousand Markdown requirements and five formally checked invariants. That is the intended shape.
 
@@ -99,7 +99,7 @@ What happens when someone — or an AI agent under pressure to make a check pass
 | The same theorem name, quietly made easier | clean | **0** | **accepted** | rejected — statement differs from the approved one |
 | A real bug in the model (bonus spent first) | error with a counterexample | 1 | — | — |
 
-Seven of eight exit 0. A pipeline that trusts the exit code would record all seven as proved. A ninth trick aims at the referee instead of the proof: compiler overrides (`@[implemented_by]`, `@[csimp]`) can make the compiled model run different code from the definitions that were proved. The kernel never sees them; the example's audit rejects them. So the proposal says: **an exit code is never evidence.**
+Seven of eight exit 0. A pipeline that trusts the exit code would record all seven as proved. A ninth trick aims at the referee instead of the proof: compiler overrides (`@[implemented_by]`, `@[csimp]`) can make the compiled model run different code from the definitions that were proved. The kernel never sees them; the example's audit rejects them. So the rule is: **an exit code is never evidence.**
 
 Lean itself now closes part of the gap. Since version 4.35, `lake check` replays the compiled proofs through Lean's kernel and rejects anything that relies on a non-standard axiom. It builds inside a sandbox that runs only on Linux; on a Mac it refuses to run (exit 2). The four cheats marked *accepted* use no axiom beyond the standard ones, so they pass it. Catching them needs more: every linked declaration must be a real theorem; each theorem needs a **witness**, itself a theorem, proving that its assumptions can all hold at once; and a **record of what a person approved** — the statement, and the model definitions behind it, since a proof can also be made to pass by changing the model. The example's audit (about 340 lines of Lean) checks all of these, and Lean's `lake comparator` can check statements against an approved copy. The audit is a proof of concept, not a hardened checker: it loads the compiled project into its own process, so it is only for code you already trust.
 
@@ -158,13 +158,15 @@ Nothing becomes a dependency for teams that do not opt in.
 
 ## AI writes the proofs; people approve the propositions
 
-Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 report that agents still rarely complete proofs about software (relayed in the research report, not re-run here), so the proposal does not depend on them; when they do succeed, Lean checks the result. The proposal lets agents write and repair proofs freely. What agents may **not** do is change *what* is being proved: every proposition's statement, and the model behind it, is approved by a person, and the audit fails if either changes or a proposition disappears. The agent is never the judge of its own proof (Lean is), and never the judge of whether it proved the right thing (a person is).
+Proofs are tedious, and AI agents can draft them. Benchmarks published in 2025 report that agents still rarely complete proofs about software (relayed in the research report, not re-run here), so the design does not depend on them; when they do succeed, Lean checks the result. Agents may write and repair proofs freely. What agents may **not** do is change *what* is being proved: every proposition's statement, and the model behind it, is approved by a person, and the audit fails if either changes or a proposition disappears. The agent is never the judge of its own proof (Lean is), and never the judge of whether it proved the right thing (a person is).
 
-## What is proposed — and what is not
+## What is decided — and what is not
 
-**Proposed (needs approval):** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
+**Decided (approved 2026-12-11), not yet built:** progressive formalization as a principle; Lean 4 as the first optional provider; native `.lean` files linked by `specscore:formalizes`; the proof policy and evidence semantics above; a small MVP — the format changes, a published Lean check built on `lake check`, and one real product rule set as a pilot.
 
-**Not proposed:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
+**Specified, not yet built:** the format changes are now part of the specification: the `formalizes` relation in [source references](https://github.com/specscore/specscore/blob/main/spec/features/source-references/README.md), the `model_proved` evidence class and its records in [Rehearse differential verification](https://github.com/specscore/specscore/blob/main/spec/features/rehearse-differential/README.md), and the optional `formal:` block in [repo config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md). The `specscore` CLI does not read them yet; that, the published Lean check and the pilot come next.
+
+**Not planned:** mandatory formal methods; a custom prover, editor or Markdown-to-Lean compiler; formally verified production Go or TypeScript; a "% verified" score; a generic multi-tool plug-in interface before a second tool is needed.
 
 ## Try it
 
@@ -179,7 +181,7 @@ You need [elan](https://github.com/leanprover/elan) (it fetches the pinned Lean 
 
 ## Further reading
 
-- [Formal Specifications feature (draft)](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) — requirements, evidence semantics, invalidation rules
+- [Formal Specifications feature](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/README.md) — requirements, evidence semantics, invalidation rules
 - [Research report](https://github.com/specscore/specscore/blob/main/spec/features/formal-specifications/research.md) — Lean's capabilities and limits, industrial use, comparison with TLA+, Alloy, Dafny, F*, Rocq, SMT, contracts and property-based testing
 - [Progressive Formalization idea](https://github.com/specscore/specscore/blob/main/spec/ideas/progressive-formalization.md)
 - [Rehearse — in plain language](/rehearse)

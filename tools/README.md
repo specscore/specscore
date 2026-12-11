@@ -8,6 +8,6 @@ Repository tooling. Build, test, and supporting utilities that don't ship as par
 |------|-------------|
 | [site-generator/](site-generator/README.md) | Node.js (pnpm) static site builder for [`https://specscore.md`](https://specscore.md) — produces the contents of `public/` |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

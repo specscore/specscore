@@ -12,7 +12,7 @@ status: Amending
 
 ## Summary
 
-Source references are inline annotations in any source file that link code to SpecsCore resources. Untyped references record general context. Typed `implements` and `verifies` directives distinguish code that implements a requirement from executable tests that verify an acceptance criterion or requirement. Every committed target remains a clickable canonical `specscore.org` URL.
+Source references are inline annotations in any source file that link code to SpecsCore resources. Untyped references record general context. Typed `implements` and `verifies` directives distinguish code that implements a requirement from executable tests that verify an acceptance criterion or requirement; a typed `formalizes` directive links a formal proposition to the requirement it states. Every committed target remains a clickable canonical `specscore.org` URL.
 
 ## Problem
 
@@ -34,11 +34,12 @@ Two concrete gaps exist:
 
 ### Relation directives
 
-A source comment MAY qualify a reference with one of three relation directives:
+A source comment MAY qualify a reference with one of four relation directives:
 
 ```
 specscore:implements {target}
 specscore:verifies {target}
+specscore:formalizes {target}
 specscore:references {target}
 ```
 
@@ -52,25 +53,42 @@ func calculateTotal(...) { ... }
 func TestDiscountedTotal(t *testing.T) { ... }
 ```
 
+```lean
+/-- Spending never takes more than the balance.
+
+-- specscore:formalizes https://specscore.org/github.com/acme/orders/spec/features/credits#req:no-overdraft
+-/
+theorem reserve_le_balance ... := by ...
+```
+
 | Relation | Source | Allowed target | Meaning |
 |---|---|---|---|
 | `implements` | implementation symbol | REQ | The symbol participates in implementing the requirement |
 | `verifies` | executable test symbol | AC, or a REQ that has no useful AC grouping | The test is executable evidence for the target |
+| `formalizes` | formal proposition (a theorem in a formal language) | REQ or AC | The proposition states, in a formal model, what the target requires. It claims neither implementation nor verification of an implementation |
 | `references` | any source location or symbol | any SpecsCore resource | The source depends on or provides context for the resource without claiming implementation or verification |
 
-An existing unqualified source reference has `references` semantics. `implements` and `verifies` are accepted traceability claims and MUST be explicit in committed source. Inferred or agent-suggested pairs MUST NOT be reported as accepted claims until the corresponding directive is committed.
+An existing unqualified source reference has `references` semantics. `implements`, `verifies` and `formalizes` are accepted traceability claims and MUST be explicit in committed source. Inferred or agent-suggested pairs MUST NOT be reported as accepted claims until the corresponding directive is committed.
 
 #### REQ: typed-relations
 
-The relation set MUST be exactly `implements`, `verifies`, and `references`. An omitted relation MUST resolve to `references`. Unknown relation names MUST produce an error.
+The relation set MUST be exactly `implements`, `verifies`, `formalizes`, and `references`. An omitted relation MUST resolve to `references`. Unknown relation names MUST produce an error.
 
 #### REQ: relation-targets
 
-An `implements` directive MUST target a REQ. A `verifies` directive MUST target an AC or a directly verified REQ. A `references` directive MAY target any valid SpecsCore resource.
+An `implements` directive MUST target a REQ. A `verifies` directive MUST target an AC or a directly verified REQ. A `formalizes` directive MUST target a REQ or an AC. A `references` directive MAY target any valid SpecsCore resource.
 
 #### REQ: verification-source
 
 A `verifies` directive MUST attach to an executable test symbol. A scanner that can determine symbol kinds MUST reject a `verifies` directive attached to a non-test symbol. A language-agnostic fallback scanner MUST preserve the directive and report that symbol validation was not performed.
+
+#### REQ: formalizes-source
+
+A `formalizes` directive MUST be written on its own comment-prefixed line inside the documentation comment of the formal proposition it annotates (Lean: `-- specscore:formalizes {target}` inside `/-- ... -/`). A language-agnostic scanner MUST record the directive with its file and line, and MUST NOT require a parser for the formal language. Attaching the declaration name, and checking that the declaration is a proposition, belongs to the formal provider, which reads the documentation comment back from the compiled declaration and MUST reject a `formalizes` directive attached to anything other than a proposition (for example a model definition or an axiom). A `formalizes` link MUST NOT satisfy implementation-traceability or verification-completeness checks.
+
+#### REQ: formalizes-reverse-index
+
+Tooling MUST derive the reverse index of `formalizes` links: for each REQ or AC, the directive locations that formalize it, and the declaration names when a formal provider supplies them. A requirement file MUST NOT carry a hand-maintained list of formal declarations.
 
 #### REQ: accepted-not-inferred
 
@@ -207,7 +225,7 @@ A valid source reference or directive must be preceded on the same line by a rec
 **Detection regex (single line):**
 
 ```regex
-^\s*(//|#|--|[/*]|%|;)\s*(specscore:(implements|verifies|references)\s+|specscore:|https://specscore\.org/)
+^\s*(//|#|--|[/*]|%|;)\s*(specscore:(implements|verifies|formalizes|references)\s+|specscore:|https://specscore\.org/)
 ```
 
 **Recognized comment prefixes:**
@@ -216,7 +234,7 @@ A valid source reference or directive must be preceded on the same line by a rec
 |---|---|
 | `//` | Go, JS, TS, Java, C, C++, Rust, Swift, Kotlin |
 | `#` | Python, Ruby, YAML, Shell, Perl, Elixir |
-| `--` | SQL, Lua, Haskell |
+| `--` | SQL, Lua, Haskell, Lean |
 | `*` or `/*` | Block comments in C-family languages |
 | `%` | LaTeX, Erlang |
 | `;` | Lisp, Clojure, INI files |
@@ -371,6 +389,7 @@ Tooling SHOULD reuse one aggregate coverage artifact across all linked features 
 | [Plan](../plan/README.md) | Plans are a referenceable resource type |
 | [Requirement](../requirement/README.md) | Implementation symbols use `implements` links to REQs |
 | [Acceptance Criteria](../acceptance-criteria/README.md) | Executable tests use `verifies` links to ACs or directly verified REQs |
+| [Formal Specifications](../formal-specifications/README.md) | Formal propositions use `formalizes` links to REQs or ACs; the formal provider attaches declaration names and judges the propositions |
 
 ## Acceptance Criteria
 
@@ -409,6 +428,12 @@ Same-repo references resolve host/org/repo from git remote by default. Project c
 **Requirements:** source-references#req:typed-relations, source-references#req:relation-targets, source-references#req:verification-source, source-references#req:accepted-not-inferred
 
 An implementation symbol can explicitly link to the REQ it implements, and an executable test can explicitly link to the AC or standalone REQ it verifies. Invalid relation targets fail validation. Suggested pairs remain separate from accepted committed links.
+
+### AC: formal-proposition-links
+
+**Requirements:** source-references#req:typed-relations, source-references#req:relation-targets, source-references#req:formalizes-source, source-references#req:formalizes-reverse-index, source-references#req:comment-prefix-required
+
+A formal proposition can link to the REQ or AC it states with a comment-prefixed `specscore:formalizes` line in its documentation comment. The scanner records the link with its file and line without parsing the formal language, rejects a `formalizes` target that is not a REQ or AC, and lists the links per requirement. A `formalizes` link never counts as implementation or verification.
 
 ### AC: exact-revision-backlinks
 

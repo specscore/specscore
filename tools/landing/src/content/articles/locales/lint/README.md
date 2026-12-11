@@ -18,6 +18,6 @@ One module per locale for `/articles/lint-specs-in-ci/`. The parent locale modul
 | `zh-tw.ts` | Traditional Chinese |
 | `ko.ts` | Korean |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

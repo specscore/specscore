@@ -23,6 +23,6 @@ The Kiro explainer (`/articles/kiro/`) has English, Russian, and Polish copies i
 
 `delivery.ts` and [`locales/delivery/`](locales/delivery/) own the weekly delivery article and its homepage introduction in all 14 locales. `DeliveryArticle.astro` renders it; the shared emitter produces its Markdown companion and includes it in the localized article indexes.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

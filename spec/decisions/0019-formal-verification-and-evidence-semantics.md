@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/decision-specification
-status: In Review
+status: Approved
 ---
 
 # Decision: Formal Verification and Evidence Semantics
 
-**Status:** In Review
+**Status:** Approved
 **Date:** 2026-12-10
 **Owner:** claude
 **Tags:** evidence,verification,policy,ai-agents,rehearse

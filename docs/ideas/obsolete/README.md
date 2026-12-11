@@ -11,6 +11,6 @@ Current Ideas live as lint-clean artifacts under [`spec/ideas/`](../../../spec/i
 | [maestria-naming](maestria-naming.md) | Brand name exploration — superseded by Impresario |
 | [impresario-skills-architecture](impresario-skills-architecture.md) | Three-layer skills architecture exploration |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

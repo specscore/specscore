@@ -1,19 +1,19 @@
 ---
 format: https://specscore.md/feature-specification
-status: Draft
+status: Approved
 ---
 
 # Feature: Formal Specifications
 
 > [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specscore/spec/features/formal-specifications?op=request-change) |
-**Status:** Draft
-**Source Ideas:** —
+**Status:** Approved
+**Source Ideas:** progressive-formalization
 
 ## Summary
 
 Optional, progressive formalization of SpecsCore requirements. A team may express a few critical requirements as a formal model with machine-checked propositions — Lean 4 first — while every other requirement stays in Markdown. Formal content lives in the formal tool's own source files; each proposition links back to the REQ or AC it formalizes. Evidence is reported along independent dimensions, and evidence about a formal model is never reported as verification of an implementation.
 
-Status: **proposal**, shaped by the Draft Idea [progressive-formalization](../../ideas/progressive-formalization.md); it becomes this Feature's source idea once approved. The decisions behind it ([0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md)) are In Review. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
+The founder approved decisions [0016](../../decisions/0016-progressive-formalization.md)–[0020](../../decisions/0020-formal-specification-product-responsibilities-and-mvp.md) on 2026-12-11 ("Approve all five"). This Feature, its source Idea [progressive-formalization](../../ideas/progressive-formalization.md) and the MVP plan were moved to Approved the same day on the founder's "OK, plan and implement"; reading that as their approval is the implementing agent's. Nothing here is shipped until the [MVP plan](../../plans/formal-specifications-mvp/README.md) delivers it. A runnable proof of concept is in [`examples/lean-wallet`](../../../examples/lean-wallet/README.md); the research behind it is in [research.md](research.md).
 
 ## Problem
 
@@ -148,7 +148,7 @@ When a required formal toolchain is missing or fails to run — including a chec
 
 #### REQ: model-evidence-class
 
-Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `five-class-evidence-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
+Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 A model check is stamped `model_proved` only when it passes the proof policy, every linked proposition is approved (`approved-statements`), and it ran on a clean working tree. Otherwise:
 
@@ -216,7 +216,7 @@ A formal project MUST pin its toolchain (`lean-toolchain`) and its dependencies 
 
 #### REQ: minimal-provider-contract
 
-A provider is a command a Rehearse scenario can run, with two capabilities: **check** — build the formal project, run the toolchain's own kernel check where it has one, and emit model evidence per linked declaration as JSON (`model-evidence-record`); and, optionally, **execute** — run the formal model as a JSON-lines reference oracle. No provider-neutral abstraction beyond this contract is defined until a second provider is integrated.
+A provider is a command a Rehearse scenario can run, with two capabilities: **check** — build the formal project, run the toolchain's own kernel check where it has one, and emit the facts of model evidence per linked declaration as JSON, with no evidence class (Rehearse adds provenance and derives the class, rehearse-differential `model-evidence-record`); and, optionally, **execute** — run the formal model as a JSON-lines reference oracle. No provider-neutral abstraction beyond this contract is defined until a second provider is integrated.
 
 ## Product Responsibilities
 
@@ -326,7 +326,7 @@ Demonstrated by the [conformance](../../../examples/lean-wallet/spec/features/cr
 - Who may approve a proposition's statement: only the requirement owner, or anyone holding a formal-model reviewer role?
 - Where should a formal model shared by several products live (for example a Paymentus wallet model), and how do product specifications pin it?
 - Should `formalizes` also target a Decision or an Entity, or only REQ and AC?
-- Which approval record should the Lean provider use: fingerprints with a model digest (one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic), or a `lake comparator` challenge (the kernel compares statements exactly; generated from the approved commit, it could also protect the model and leave no stored copy; it runs only on Linux)?
+- Should a later version replace the approval record? For the MVP the founder chose fingerprints with a model digest (2026-12-11, decision dialog: "Fingerprints (Recommended)"): one line per statement, but a structural `Expr` hash is toolchain-specific and not cryptographic. A `lake comparator` challenge compares statements exactly in the kernel and, generated from the approved commit, could also protect the model and leave no stored copy, but it runs only on Linux.
 - Should a later version allow axioms beyond the standard set, and how? `lake comparator`'s `permitted_axioms` would need to accept the per-use names of `native_decide` and `bv_decide` axioms; that was not tested.
 - Should the minimum supported Lean toolchain be 4.35, the first with `lake check` and `lake comparator`?
 

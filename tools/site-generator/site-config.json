@@ -330,7 +330,7 @@
       "navGroup": "Resources",
       "navOrder": 20.8,
       "llmsGroup": "Guides",
-      "llmsDescription": "Proposal with a runnable proof of concept: optional Lean 4 formal models and machine-checked propositions for a few critical SpecsCore requirements, why a green build is not a proof, and how model evidence stays separate from implementation conformance."
+      "llmsDescription": "Approved direction (not yet built) with a runnable proof of concept: optional Lean 4 formal models and machine-checked propositions for a few critical SpecsCore requirements, why a green build is not a proof, and how model evidence stays separate from implementation conformance."
     },
     {
       "source": "docs/tech-stack.en.md",

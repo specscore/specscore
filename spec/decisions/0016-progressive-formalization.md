@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/decision-specification
-status: In Review
+status: Approved
 ---
 
 # Decision: Progressive Formalization Is Optional, Risk-Driven and Reported as Dimensions
 
-**Status:** In Review
+**Status:** Approved
 **Date:** 2026-12-10
 **Owner:** claude
 **Tags:** principles,formal-methods,evidence,verification

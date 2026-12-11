@@ -10,6 +10,6 @@ Node scripts run by the Astro config. They are not shipped to the browser.
 
 `check-delivery-campaign.mjs` verifies the generated weekly-delivery journey in every supported locale after `pnpm build`: homepage and index links, referral parameters, Markdown parity, canonical/OG metadata, structured data, sitemap, and reciprocal language alternates.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

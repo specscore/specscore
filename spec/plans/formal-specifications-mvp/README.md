@@ -1,10 +1,10 @@
 ---
 format: https://specscore.md/plan-specification
-status: Draft
+status: Executing
 ---
 # Plan: Formal Specifications MVP
 
-**Status:** Draft
+**Status:** Executing
 **Source Feature:** formal-specifications
 **Date:** 2026-12-10
 **Owner:** claude
@@ -54,7 +54,8 @@ It replaces the brief's seven-stage roadmap. Everything after the pilot is plann
 **Id:** task-1
 **Verifies:** formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** —
-**Status:** planning
+**Status:** complete
+**Note:** Founder, 2026-12-11: "Approve all five" (decisions 0016-0020), then "OK, plan and implement". Moving the Idea, the Feature and this plan to Approved is the implementing agent's reading of the second instruction, not a separate ruling.
 
 The founder reviews the idea, the feature and decisions 0016–0020, and approves, amends or rejects each through `specscore ... change-status`. The review checks in particular that nothing in the proposal makes Lean a dependency for teams that do not opt in.
 
@@ -67,7 +68,8 @@ The founder reviews the idea, the feature and decisions 0016–0020, and approve
 **Id:** task-2
 **Verifies:** formal-specifications#ac:one-source-linked-from-declarations
 **Depends-On:** task-1
-**Status:** planning
+**Status:** complete
+**Evidence:** https://github.com/specscore/specscore/pull/128
 
 Extend the [source-references](../../features/source-references/README.md) feature with the `formalizes` relation: its source is a proposition, its target a REQ or AC, it is written on a comment-prefixed line in the proposition's doc comment, and the reverse index is generated.
 
@@ -80,7 +82,8 @@ Extend the [source-references](../../features/source-references/README.md) featu
 **Id:** task-3
 **Verifies:** formal-specifications#ac:model-evidence-never-verifies-code, formal-specifications#ac:conformance-is-testing, formal-specifications#ac:stale-evidence-shown-stale, formal-specifications#ac:optional-for-everyone-else
 **Depends-On:** task-1
-**Status:** planning
+**Status:** complete
+**Evidence:** https://github.com/specscore/specscore/pull/128
 
 Extend [rehearse-differential](../../features/rehearse-differential/README.md) with:
 
@@ -100,7 +103,8 @@ Extend [repo-config](../../features/repo-config/README.md) with the optional `fo
 **Id:** task-4
 **Verifies:** formal-specifications#ac:fail-closed-and-sandboxed
 **Depends-On:** task-1
-**Status:** planning
+**Status:** in_progress
+**Note:** Running in specscore/specscore-cli, branch cli-nested-projects-defects.
 
 File issues on `specscore/specscore-cli` for the three defects, and fix them:
 
@@ -132,7 +136,7 @@ Teach `specscore code deps` the `formalizes` relation: resolve each target to an
 **Depends-On:** task-3, task-4
 **Status:** planning
 
-Implement task 3's format in Rehearse: accept and emit `model_proved` under the extended guards, never derive an implementation status from it, record conformance evidence (method, seed, case count, input domain, mismatches) as testing, show evidence as stale when its recorded inputs changed, and support excluding formal scenarios with a not-run report.
+Implement task 3's format in Rehearse: derive `model_proved` from the provider check output (a provider-supplied class is rejected) under the extended guards, never derive an implementation status from it, record conformance evidence (method, seed, case count, input domain, mismatches) as testing, show evidence as stale when its recorded inputs changed, and support excluding formal scenarios with a not-run report.
 
 - **Observable result:** a run of the wallet example's scenarios records the model scenario as `model_proved` and the conformance scenario as testing; with the formal scenarios excluded, the report lists them as not run; and a project with no `formal:` block, on a machine with no Lean, runs exactly as before.
 - **Risk:** medium. Existing evidence consumers must be checked for an older Rehearse reading new records.
@@ -145,19 +149,19 @@ Implement task 3's format in Rehearse: accept and emit `model_proved` under the 
 **Depends-On:** task-2, task-3, task-4
 **Status:** planning
 
-Replace the example's `formal-audit` with a published check for Lean 4.35 or later. It:
+Replace the example's `formal-audit` with a published check for Lean 4.35 or later, shipped as a Lake package in `lean/` of `specscore/specscore-cli` and versioned with the CLI's tags (founder, 2026-12-11, decision dialog: "lean/ in specscore-cli (Recommended)"). It:
 
 - runs `lake check` and maps its exit 2 to inconclusive;
 - rejects any linked declaration that is not a theorem;
 - reads `formalizes` links, like compiler-override attributes, from the compiled environment, since Lean's kernel export carries neither; that step loads compiled `.olean` files, so it runs in its own credential-free container or virtual machine, separate from `lake check`'s build sandbox;
 - checks non-vacuity witnesses and the approval record, including the model definitions behind each statement;
 - rejects compiler overrides of those definitions that the kernel does not check;
-- emits the evidence format from task 3.
+- emits the provider check output from task 3: the facts per declaration, with no `evidence_class` (Rehearse derives it).
 
 Ship it with a CI recipe for a Linux runner with `bubblewrap`, which takes the checker, the approval record, the toolchain allow-list and the scenario definitions from the base branch.
 
 - **Observable result:** on that runner, every failing module in the wallet example is rejected, a model changed after approval fails, the real model passes, and a run without a working sandbox is inconclusive.
-- **Risk:** medium. The approval record (fingerprints or a `lake comparator` challenge) is still an open question.
+- **Risk:** medium. The approval record is fingerprints with a model digest, as in the proof of concept (founder, 2026-12-11: "Fingerprints (Recommended)"); a toolchain upgrade therefore asks for re-approval.
 - **Complexity:** M.
 
 ### Task 8: Pilot, part 1 — executable model and differential test

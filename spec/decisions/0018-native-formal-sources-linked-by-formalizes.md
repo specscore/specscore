@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/decision-specification
-status: In Review
+status: Approved
 ---
 
 # Decision: Native Formal Sources, Linked to Requirements by specscore:formalizes
 
-**Status:** In Review
+**Status:** Approved
 **Date:** 2026-12-10
 **Owner:** claude
 **Tags:** lean4,source-references,authoring,ownership

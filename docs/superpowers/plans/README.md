@@ -2,6 +2,6 @@
 
 Planning documents for Superpowers-related work in SpecsCore.
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.

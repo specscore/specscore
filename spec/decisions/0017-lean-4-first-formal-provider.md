@@ -1,11 +1,11 @@
 ---
 format: https://specscore.md/decision-specification
-status: In Review
+status: Approved
 ---
 
 # Decision: Lean 4 Is the First, Optional Formal-Specification Provider
 
-**Status:** In Review
+**Status:** Approved
 **Date:** 2026-12-10
 **Owner:** claude
 **Tags:** lean4,formal-methods,providers,tooling

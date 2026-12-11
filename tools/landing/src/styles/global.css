@@ -1095,19 +1095,22 @@ pre.terminal.terminal--window::after,
 .alternatives-page .faq-item__a { color: var(--mid-ink); line-height: 1.65; }
 .alternatives-page .recommendation { background: var(--cream-2); }
 
-/* Weekly delivery: an editorial continuation near the homepage's end. */
-.delivery-promo h2 {
+/* Editorial bands near the homepage's end: weekly delivery and Lean as specification. */
+.delivery-promo h2,
+.lean-promo h2 {
   font-size: var(--fs-h2);
   line-height: 1.2;
   margin-bottom: var(--space-3);
   text-wrap: balance;
 }
-.delivery-promo p {
+.delivery-promo p,
+.lean-promo p {
   color: var(--mid-ink);
   line-height: 1.65;
   margin-bottom: var(--space-3);
 }
-.delivery-promo__links {
+.delivery-promo__links,
+.lean-promo__links {
   display: flex;
   flex-wrap: wrap;
   column-gap: var(--space-4);
@@ -1195,7 +1198,8 @@ pre.terminal.terminal--window::after,
 /* Subtle drafting callout accent on centered editorial prose bands. */
 .limits-teaser .section-inner--prose,
 .tool-agnostic .section-inner--prose,
-.delivery-promo .section-inner--prose {
+.delivery-promo .section-inner--prose,
+.lean-promo .section-inner--prose {
   border-left: 2px solid var(--hairline-strong);
   padding-left: var(--space-4);
 }

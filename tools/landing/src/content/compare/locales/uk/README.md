@@ -7,6 +7,6 @@
 | `bmad.ts` | `/uk/vs/bmad-method/` |
 | `task-master.ts` | `/uk/vs/task-master-ai/` |
 
-## Outstanding Questions
+## Open Questions
 
 None at this time.
