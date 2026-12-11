@@ -196,6 +196,8 @@ Changes invalidate evidence as follows; anything not marked stays valid.
 | Implementation code | — | — | — | **invalid** |
 | Toolchain or formal dependency | re-check | **re-confirm** if the fingerprint changed | — | **invalid** |
 
+The MVP keeps no fidelity-review record, so the "invalid" in the Fidelity review column is not yet enforced; Rehearse reports only statement approval for a requirement text change.
+
 "re-check" means the evidence is stale until the provider runs again; the build already re-checks transitive proof dependencies. "invalid", "re-review" and "re-confirm" all mean the evidence is **stale** (`stale-evidence-not-current`) until, respectively, it is produced again, a person reviews fidelity again, or a person re-approves the record; a re-run that fails makes it **failing**, and one that cannot run makes it **inconclusive**.
 
 #### REQ: stale-evidence-not-current
