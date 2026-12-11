@@ -20,7 +20,6 @@ This scenario is evidence about the **model**, not about the Go code.
 set -euo pipefail
 WORK="$PWD"
 cd "${LEAN_WALLET_DIR:?set LEAN_WALLET_DIR to the absolute path of examples/lean-wallet}"
-command -v lake >/dev/null || { echo "INCONCLUSIVE: lake (Lean 4) is not installed; nothing was verified"; exit 1; }
 lake build Wallet formal-audit
 if ! lake exe formal-audit --approvals formal-approvals.json Wallet > "$WORK/audit.json"; then
   echo "audit failed:"; cat "$WORK/audit.json"; exit 1

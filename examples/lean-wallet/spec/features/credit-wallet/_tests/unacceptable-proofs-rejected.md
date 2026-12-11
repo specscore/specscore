@@ -18,7 +18,6 @@ Then every cheating formalization builds with exit code 0, the audit fails each 
 set -euo pipefail
 WORK="$PWD"
 cd "${LEAN_WALLET_DIR:?set LEAN_WALLET_DIR to the absolute path of examples/lean-wallet}"
-command -v lake >/dev/null || { echo "INCONCLUSIVE: lake (Lean 4) is not installed; nothing was verified"; exit 1; }
 lake build formal-audit
 expect_audit() {
   mod="$1"; want="$2"; shift 2

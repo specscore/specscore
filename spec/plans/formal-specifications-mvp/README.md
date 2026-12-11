@@ -103,8 +103,10 @@ Extend [repo-config](../../features/repo-config/README.md) with the optional `fo
 **Id:** task-4
 **Verifies:** formal-specifications#ac:fail-closed-and-sandboxed
 **Depends-On:** task-1
-**Status:** in_progress
-**Note:** Running in specscore/specscore-cli, branch cli-nested-projects-defects.
+**Status:** complete
+**Implemented-by:** specscore/specscore-cli@7997615a35c6f50144534cbbc06712b58d786498
+**Note:** Landed in specscore-cli#258, released in 0.65.5; the wallet scenarios dropped their command -v guards in this repository's follow-up.
+**Evidence:** https://github.com/specscore/specscore-cli/pull/258
 
 File issues on `specscore/specscore-cli` for the three defects, and fix them:
 
