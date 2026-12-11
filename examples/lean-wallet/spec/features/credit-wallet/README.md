@@ -68,7 +68,7 @@ These are real concerns of a production wallet, deliberately left out of this ex
 
 ### Formalization
 
-The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The index of those links is generated, so the links in source stay the only authored copy. It needs a `specscore` release newer than 0.65.6, the first with plan task 5; earlier releases reject the `formalizes` lines. To print it, run this in `examples/lean-wallet`:
+The formal model is Lean 4, in [`Wallet/Credits/`](../../../Wallet/Credits/). Behaviour (`Model.lean`) and the propositions that constrain it (`Properties.lean`) are separate files. Each proposition links back here with a `-- specscore:formalizes` line in its doc comment. The Go implementation links here with `specscore:implements`. The index of those links is generated, so the links in source stay the only authored copy. It needs a `specscore` release newer than 0.65.6, the first with plan task 5; on earlier releases the command prints no `formalizes` index, and `code deps --check` rejects the lines. To print it, run this in `examples/lean-wallet`:
 
 ```bash
 specscore code deps --path 'Wallet/**/*.lean'
@@ -76,14 +76,11 @@ specscore code deps --path 'Wallet/**/*.lean'
 
 The `--path` filter keeps `Failing/` out, because its modules are deliberately bad and must not count as formalizing a REQ. The Go links (`specscore:implements`) show with `--path 'go/**/*.go'`.
 
-Excerpt of that output for two REQs. It is generated output that will drift as the sources change, not an identifier; the file and line locations are not durable. Run the command for the current index.
+Excerpt of the first block of that output, for two REQs. It is generated output that will drift as the sources change, not an identifier. The full output also lists the Lean file and line of each link; those locations are not durable and are left out here. Run the command for the current index.
 
 ```text
-examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:paid-first
-    Wallet/Credits/Properties.lean:30
-    Wallet/Credits/Properties.lean:50
 examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:no-overdraft
-    Wallet/Credits/Properties.lean:90
+examples/lean-wallet/spec/features/credit-wallet@github.com/specscore/specscore#req:paid-first
 ```
 
 `no-overdraft` is the honest form of "no balance can become negative". With `Nat`, a negative balance is unrepresentable and subtraction stops at zero, so the type alone would hide an over-deduction. The proposition states that nothing more is taken than is held.
