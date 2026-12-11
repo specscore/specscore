@@ -42,11 +42,23 @@ describe('OpenSpec explainer SEO copy', () => {
       assert.ok(description.length <= 155, `${locale} description is ${description.length} characters`);
       assert.match(description, /OpenSpec/);
     }
-    assert.equal(titles.ru, 'Что такое OpenSpec: что это и как работает | SpecsCore');
-    assert.match(descriptions.ru, /что это/);
+    assert.equal(titles.ru, 'Что такое OpenSpec: фреймворк для ИИ | SpecsCore');
+    assert.equal(stringField(ru, 'h1'), 'Что такое OpenSpec: фреймворк для ИИ и как он работает');
+    assert.match(descriptions.ru, /Что такое OpenSpec/);
+    assert.match(descriptions.ru, /Лёгкий слой спецификации для ИИ-ассистентов/);
     assert.match(descriptions.ru, /папки изменений/);
     assert.match(descriptions.ru, /команды/);
-    assert.match(descriptions.ru, /SpecsCore/);
+    assert.match(descriptions.ru, /чем он отличается от SpecsCore/);
+    assert.doesNotMatch(titles.ru, /что это/);
+    assert.doesNotMatch(descriptions.ru, /и что это/);
+    assert.doesNotMatch(stringField(ru, 'h1'), /что это/);
+    const index = readFileSync(join(here, '../content/articles/locales/ru.ts'), 'utf8');
+    assert.match(index, /title: 'Что такое OpenSpec: фреймворк для ИИ и как он работает'/);
+    assert.match(
+      index,
+      /Что такое OpenSpec: лёгкий слой спецификации для ИИ-ассистентов, папки изменений, команды и чем он отличается от формата SpecsCore, который проверяется в CI\./,
+    );
+    assert.doesNotMatch(index, /Что такое OpenSpec и что это/);
     assert.match(titles.pl, /OpenSpec co to/);
     assert.notEqual(titles.en, titles.ru);
     assert.notEqual(titles.en, titles.pl);
@@ -65,7 +77,10 @@ describe('OpenSpec explainer SEO copy', () => {
 
     assert.match(ru, /OpenSpec — это/);
     assert.match(ru, /spec-driven development, SDD/);
-    assert.match(ru, /Разработка через спецификации/);
+    assert.match(ru, /Разработка по спецификациям \(spec-driven development, SDD\)/);
+    assert.doesNotMatch(ru, /через спецификации/);
+    assert.match(ru, /Факты об OpenSpec сверены с README репозитория Fission-AI\/OpenSpec, лицензией MIT и openspec\.dev\/docs 4 декабря 2026 года/);
+    assert.match(ru, /Факты об OpenSpec сверены 4 декабря 2026 года\. Формулировка README «30\+ tools» и матрица поддерживаемых инструментов прочитаны в тот же день\. README не публикует цену\./);
     assert.match(ru, /ИИ-ассистент программирования/);
     assert.match(ru, /artificial intelligence/);
     assert.match(ru, /continuous integration, CI/);

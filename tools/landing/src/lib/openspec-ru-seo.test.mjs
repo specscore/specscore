@@ -79,6 +79,13 @@ describe('Russian OpenSpec alternatives CTR and query split', () => {
     assert.match(vs, /SpecsCore vs OpenSpec: сравнение форматов спецификаций/);
     assert.match(vs, /Если вам нужно просто понять/);
     assert.match(vs, /href="\/ru\/articles\/openspec\/"/);
+    assert.match(vs, /рядом с вашим кодом/);
+    assert.match(vs, /Они решают разные задачи:/);
+    assert.match(vs, /ИИ-ассистент программирования/);
+    assert.match(vs, /Разработка по спецификациям/);
+    assert.doesNotMatch(vs, /через спецификации/);
+    assert.match(vs, /определение, папки изменений и отличие от формата, который проверяется в CI/);
+    assert.doesNotMatch(vs, /см\. статью/);
     assert.match(vs, /spec-driven development, SDD/);
     assert.match(vs, /continuous integration, CI/);
     assert.match(vs, /command-line interface, CLI/);
