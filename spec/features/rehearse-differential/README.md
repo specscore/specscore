@@ -11,7 +11,7 @@ status: Draft
 
 ## Summary
 
-Defines fail-closed provenance gating (`StatusInconclusive`, `EvaluateStaleness`), the `evidence_class` taxonomy (including `model_proved` for formal model checks) with AI-proposal authority guards, formal model and conformance evidence records, structured baseline-vs-proposed differential verification (`--compare baseline..proposed`), decoupled impact selection (`--affected <impact.json>`), and Category F local/worktree CCI caching for `specscore rehearse`.
+Defines fail-closed provenance gating (`StatusInconclusive`, `EvaluateStaleness`), the evidence class taxonomy (including `model_proved` for formal model checks) with AI-proposal authority guards, formal model and conformance evidence records, structured baseline-vs-proposed differential verification (`--compare baseline..proposed`), decoupled impact selection (`--affected <impact.json>`), and Category F local/worktree CCI caching for `specscore rehearse`.
 
 Together these contracts ensure Rehearse never silently passes stale, dirty, dependency-starved, or AI-self-certified evidence, and binds semantic regression verdicts directly to SpecsCore AC IDs (`**Verifies:**` / `**Validates:**`).
 
@@ -44,9 +44,11 @@ Running executable scenarios without strict provenance, differential comparison,
 
 ### `evidence_class` taxonomy and AI authority guard
 
-Every verification report and scenario verdict carries a derived `evidence_class` from a closed taxonomy:
+Every verification report and scenario verdict carries a derived class from the closed CCI taxonomy below. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. The model evidence record has its own `evidence_class` field, which holds the same derived class.
 
-| `evidence_class` | Epistemic / Execution Basis | Gating Eligibility |
+The CCI classes:
+
+| CCI class | Epistemic / Execution Basis | Gating Eligibility |
 |---|---|---|
 | `deterministically_verified` | Category A deterministic scenario execution passed against clean git provenance (or explicit human approval) | Eligible for deterministic release gates |
 | `empirically_attested` | Reproducible non-deterministic / multi-run check satisfying `BLK-06` provenance and quorum | Eligible for empirical gates |
@@ -57,7 +59,7 @@ Every verification report and scenario verdict carries a derived `evidence_class
 
 #### REQ: evidence-class-taxonomy
 
-Verification outputs MUST classify every assertion using one of the six canonical `evidence_class` values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. Any unknown `evidence_class` token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
+Verification outputs MUST classify every assertion using one of the six canonical CCI class values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. In Rehearse reports `evidence_authority` carries the CCI class and `evidence_class` the epistemic class. Any unknown class token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 #### REQ: ai-proposal-authority-guard
 
@@ -107,7 +109,7 @@ An illustrative provider check output (one declaration) and the record Rehearse 
 
 #### REQ: conformance-evidence-record
 
-Conformance evidence (a differential, property-based or model-based test of an implementation against a formal model) MUST keep the `evidence_class` its scenario run earns under this taxonomy, never `model_proved`, and MUST record: method; implementation under test and its commit; the reference model (provider, project, declarations, toolchain, commit); input generator, seed and case count; the declared input domain and its exclusions; mismatches; and result. Reports MUST present it as testing on the inputs tried, never as proof.
+Conformance evidence (a differential, property-based or model-based test of an implementation against a formal model) MUST keep the evidence class its scenario run earns under this taxonomy, never `model_proved`, and MUST record: method; implementation under test and its commit; the reference model (provider, project, declarations, toolchain, commit); input generator, seed and case count; the declared input domain and its exclusions; mismatches; and result. Reports MUST present it as testing on the inputs tried, never as proof.
 
 #### REQ: evidence-invalidation
 
@@ -171,7 +173,7 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 **Requirements:** rehearse-differential#req:evidence-class-taxonomy, rehearse-differential#req:ai-proposal-authority-guard
 
 **Given** an AI-proposed or statically `discovered` expectation without explicit human approval
-**When** Rehearse derives `evidence_class` or validates a verification payload claiming `deterministically_verified`
+**When** Rehearse derives the evidence class or validates a verification payload claiming `deterministically_verified`
 **Then** the expectation remains `proposed_unapproved` or `discovered_candidate`, and any unapproved claim of `deterministically_verified` fails validation.
 
 ### AC: model-evidence-never-verifies-code

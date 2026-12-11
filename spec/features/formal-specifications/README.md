@@ -148,7 +148,7 @@ When a required formal toolchain is missing or fails to run — including a chec
 
 #### REQ: model-evidence-class
 
-Evidence about a formal model MUST carry its own `evidence_class`, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth class. Because unknown classes fail validation there, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
+Evidence about a formal model MUST carry its own class, `model_proved`, which rehearse-differential's `evidence-class-taxonomy` MUST add as a sixth CCI class. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. Because unknown classes fail validation, a reader that does not know the class rejects the record instead of counting it as verification of an implementation: the change fails closed. Evidence with class `model_proved` MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 A model check is stamped `model_proved` only when it passes the proof policy, every linked proposition is approved (`approved-statements`), and it ran on a clean working tree. Otherwise:
 
