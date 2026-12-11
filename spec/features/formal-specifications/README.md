@@ -275,7 +275,7 @@ flowchart LR
 **When** the sources are scanned
 **Then** each directive resolves to an existing REQ or AC, the reverse index lists the declarations per requirement, an unresolvable target is an error, and a scanner without `formalizes` support reports the relation instead of dropping it.
 
-Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md): `formal-audit` reads the directives back from the compiled project, and `specscore` 0.62.0 already reports `formalizes` as an unknown relation instead of dropping it. Resolution and the reverse index are not implemented; until they are, the example's formalization table is a hand-kept view.
+Partly demonstrated by [`examples/lean-wallet`](../../../examples/lean-wallet/README.md): `formal-audit` reads the directives back from the compiled project, and `specscore` 0.62.0 already reports `formalizes` as an unknown relation instead of dropping it. The example's formalization index is now the output of `specscore code deps`, not a hand-kept table. Resolution and the reverse index ship with plan task 5, which is not yet released: a `specscore` release newer than 0.65.6 is needed to regenerate it.
 
 ### AC: green-build-is-not-proof
 

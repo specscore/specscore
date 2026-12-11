@@ -42,9 +42,9 @@ Running executable scenarios without strict provenance, differential comparison,
 
 `EvaluateStaleness` MUST be wired into both `specscore rehearse run` and the SpecsCore Studio report adapter. Both surfaces MUST evaluate report commit SHA, `git_dirty` state, and run timestamp against the target repository revision and MUST refuse blind ingestion of stale, dirty, or provenance-missing reports.
 
-### `evidence_class` taxonomy and AI authority guard
+### Evidence class taxonomy and AI authority guard
 
-Every verification report and scenario verdict carries a derived class from the closed CCI taxonomy below. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. The model evidence record has its own `evidence_class` field, which holds the same derived class.
+Every verification report and scenario verdict carries a derived class from the closed CCI taxonomy below. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. The model evidence record has its own `evidence_class` field, which holds the same derived class. `evidence_authority` is omitted from a failing or inconclusive scenario that is not a formal model scenario.
 
 The CCI classes:
 
@@ -59,7 +59,7 @@ The CCI classes:
 
 #### REQ: evidence-class-taxonomy
 
-Verification outputs MUST classify every assertion using one of the six canonical CCI class values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. In Rehearse reports `evidence_authority` carries the CCI class and `evidence_class` the epistemic class. Any unknown class token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
+Verification outputs MUST classify every assertion using one of the six canonical CCI class values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. In Rehearse reports `evidence_authority` carries the CCI class (omitted from a failing or inconclusive scenario that is not a formal model scenario) and `evidence_class` the epistemic class. Any unknown class token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 #### REQ: ai-proposal-authority-guard
 
@@ -75,7 +75,7 @@ A model evidence record MUST carry `evidence_class: model_proved` only when the 
 
 The formal provider's check reports the facts per declaration and MUST NOT supply an `evidence_class`. Rehearse, as the executing runner, adds the provenance (commit, dirty state, dependency manifest digest) and derives the class from a formal-model artifact kind, the provider's result, the recorded approval of every linked proposition and the clean-tree state, as [cci-action-envelope](../cci-action-envelope/README.md) `derived-evidence-class` requires. Provider output that supplies an `evidence_class` MUST be rejected.
 
-An illustrative provider check output (one declaration) and the record Rehearse derives from it. Keys are snake_case, as in the rest of the evidence record:
+An illustrative provider check output (one declaration) and the record Rehearse derives from it. Keys are snake_case, as in the rest of the evidence record. The record is `model_proved` only because the provider output carries a `kernel_check` that passed with exit code 0 and no reason; without one, Rehearse derives `proposed_unapproved`:
 
 ```json
 {
@@ -84,6 +84,7 @@ An illustrative provider check output (one declaration) and the record Rehearse 
   "project": "specs/credits/formal",
   "policy": { "id": "lean4-default", "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
               "require_theorem": true, "require_nonvacuity_witness": true },
+  "kernel_check": { "command": "lake check", "source": "run", "exit_code": 0, "result": "pass", "reason": null },
   "declarations": [{
     "declaration": "Credits.reserve_le_balance",
     "kind": "theorem",
@@ -99,10 +100,24 @@ An illustrative provider check output (one declaration) and the record Rehearse 
 
 ```json
 {
+  "about": "formal_model",
   "evidence_class": "model_proved",
+  "result": "pass",
   "commit": "<40-hex commit>",
   "git_dirty": false,
   "dependency_manifest_digest": "sha256:…",
+  "inputs": {
+    "provider": "lean4", "project": "specs/credits/formal",
+    "source_digest": "sha256:…", "toolchain_pin": "leanprover/lean4:v4.36.0",
+    "dependency_manifest_digest": "sha256:…",
+    "fingerprints": { "Credits.reserve_le_balance": "9f2c…" },
+    "model_digests": { "Credits.reserve_le_balance": "41ab…" }
+  },
+  "declarations": [{
+    "declaration": "Credits.reserve_le_balance",
+    "formalizes": ["https://specscore.org/github.com/acme/orders/spec/features/credits#req:no-overdraft"],
+    "approved": true, "evidence_class": "model_proved"
+  }],
   "provider_output": { "…": "the provider output above, unchanged" }
 }
 ```
@@ -113,7 +128,7 @@ Conformance evidence (a differential, property-based or model-based test of an i
 
 #### REQ: evidence-invalidation
 
-Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current. For formal records, `EvaluateStaleness` MUST compare each record's recorded inputs (digest of the formal project's sources including proofs, statement fingerprint, model digest, requirement text, implementation commit, toolchain, dependency manifest digest) against the current ones, column by column as the table marks them: a change the table does not mark for a dimension leaves that dimension current, so an implementation-only commit never makes a model proof stale.
+Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale until it is produced again, re-reviewed or re-approved, and never as current. `EvaluateStaleness` judges a report's commit and dirty state only. For formal records, `EvaluateFormalStaleness` MUST compare each record's recorded inputs (digest of the formal project's sources including proofs, statement fingerprint, model digest, implementation digest, toolchain pin, dependency manifest digest) against the current ones, column by column as the table marks them: a change the table does not mark for a dimension leaves that dimension current, so an implementation-only commit never makes a model proof stale. Requirement text is not among the inputs Rehearse records, so a change to it makes no Rehearse record stale.
 
 #### REQ: formal-scenario-exclusion
 
