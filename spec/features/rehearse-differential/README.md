@@ -44,7 +44,7 @@ Running executable scenarios without strict provenance, differential comparison,
 
 ### Evidence class taxonomy and AI authority guard
 
-Every verification report and scenario verdict carries a derived class from the closed CCI taxonomy below. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. The model evidence record has its own `evidence_class` field, which holds the same derived class. `evidence_authority` is always set for a formal model scenario. For any other scenario it is set only when the scenario passed or is an unapproved (`discovered` or `proposed`) one; a failing, inconclusive, skipped, not-run or no-steps scenario otherwise omits it.
+Every verification report and scenario verdict carries a derived class from the closed CCI taxonomy below. In Rehearse reports `evidence_class` carries the epistemic class and `evidence_authority` the CCI class; a formal model scenario writes its derived CCI class (`model_proved` or `proposed_unapproved`) into both. The model evidence record has its own `evidence_class` field, which holds the same derived class. `evidence_authority` is always set for a formal model scenario that runs (an excluded or skipped one omits it). For any other scenario it is set only when the scenario passed or is an unapproved (`discovered` or `proposed`) one; a failing, inconclusive, skipped, not-run or no-steps scenario otherwise omits it.
 
 The CCI classes:
 
@@ -59,7 +59,7 @@ The CCI classes:
 
 #### REQ: evidence-class-taxonomy
 
-Verification outputs MUST classify every assertion using one of the six canonical CCI class values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. In Rehearse reports `evidence_authority` carries the CCI class (always set for a formal model scenario, otherwise set only for a passing or unapproved scenario) and `evidence_class` the epistemic class. Any unknown class token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
+Verification outputs MUST classify every assertion using one of the six canonical CCI class values: `deterministically_verified`, `empirically_attested`, `runtime_observed`, `discovered_candidate`, `proposed_unapproved`, or `model_proved`. In Rehearse reports `evidence_authority` carries the CCI class (always set for a formal model scenario that runs (an excluded or skipped one omits it), otherwise set only for a passing or unapproved scenario) and `evidence_class` the epistemic class. Any unknown class token MUST fail validation, so a reader that predates a class rejects records that carry it. Evidence with class `model_proved` is about a formal model, not the implementation: it MUST NOT set or imply an implementation verification status for any REQ or AC.
 
 #### REQ: ai-proposal-authority-guard
 
