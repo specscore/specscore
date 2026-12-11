@@ -1,0 +1,15 @@
+---
+import { localeFromPath } from '../lib/languages.ts';
+import { leanExampleHref, leanPageRoute, leanPromoCopy } from '../content/lean-promo.ts';
+const copy = leanPromoCopy(localeFromPath(Astro.url.pathname));
+---
+<section class="section lean-promo" aria-labelledby="lean-promo-title">
+  <div class="section-inner section-inner--prose">
+    <h2 id="lean-promo-title">{copy.title}</h2>
+    <p>{copy.body}</p>
+    <div class="lean-promo__links">
+      <a class="xref" href={leanPageRoute} hreflang="en">{copy.howItWorks} →</a>
+      <a class="xref" href={leanExampleHref} target="_blank">{copy.example} →</a>
+    </div>
+  </div>
+</section>

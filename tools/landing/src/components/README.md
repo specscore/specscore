@@ -26,6 +26,7 @@ One Astro component per IA section, in render order, plus a header and a footer.
 | `EarsArticle.astro` | — | `/articles/ears-requirements/`. Copy comes from `src/content/articles/`. |
 | `DeliveryArticle.astro` | — | Localized weekly delivery article, worksheet, and CommittedMe introduction. |
 | `DeliveryPromo.astro` | — | Quiet homepage entry to the localized delivery article. |
+| `LeanPromo.astro` | — | Homepage entry to the English Lean as Specification page and the runnable example, after What ships. Copy for every locale lives in `src/content/lean-promo.ts`. |
 | `ArticlesIndex.astro` | — | Index of `/articles/`. |
 | `DriftArticle.astro` | — | `/articles/spec-drift/`. English only. Copy comes from `src/content/articles/locales/drift/`. |
 | `TesslArticle.astro` | — | `/articles/tessl/`. English only. Copy comes from `src/content/articles/locales/tessl/`. |
