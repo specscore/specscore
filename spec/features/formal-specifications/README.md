@@ -216,7 +216,7 @@ A formal project MUST pin its toolchain (`lean-toolchain`) and its dependencies 
 
 #### REQ: minimal-provider-contract
 
-A provider is a command a Rehearse scenario can run, with two capabilities: **check** — build the formal project, run the toolchain's own kernel check where it has one, and emit model evidence per linked declaration as JSON (`model-evidence-record`); and, optionally, **execute** — run the formal model as a JSON-lines reference oracle. No provider-neutral abstraction beyond this contract is defined until a second provider is integrated.
+A provider is a command a Rehearse scenario can run, with two capabilities: **check** — build the formal project, run the toolchain's own kernel check where it has one, and emit the facts of model evidence per linked declaration as JSON, with no evidence class (Rehearse adds provenance and derives the class, rehearse-differential `model-evidence-record`); and, optionally, **execute** — run the formal model as a JSON-lines reference oracle. No provider-neutral abstraction beyond this contract is defined until a second provider is integrated.
 
 ## Product Responsibilities
 

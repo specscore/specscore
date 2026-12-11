@@ -73,21 +73,21 @@ A model evidence record MUST carry `evidence_class: model_proved` only when the 
 
 The formal provider's check reports the facts per declaration and MUST NOT supply an `evidence_class`. Rehearse, as the executing runner, adds the provenance (commit, dirty state, dependency manifest digest) and derives the class from a formal-model artifact kind, the provider's result, the recorded approval of every linked proposition and the clean-tree state, as [cci-action-envelope](../cci-action-envelope/README.md) `derived-evidence-class` requires. Provider output that supplies an `evidence_class` MUST be rejected.
 
-An illustrative provider check output (one declaration) and the record Rehearse derives from it:
+An illustrative provider check output (one declaration) and the record Rehearse derives from it. Keys are snake_case, as in the rest of the evidence record:
 
 ```json
 {
   "provider": "lean4",
   "toolchain": "4.36.0",
   "project": "specs/credits/formal",
-  "policy": { "id": "lean4-default", "allowedAxioms": ["propext", "Classical.choice", "Quot.sound"],
-              "requireTheorem": true, "requireNonvacuityWitness": true },
+  "policy": { "id": "lean4-default", "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+              "require_theorem": true, "require_nonvacuity_witness": true },
   "declarations": [{
     "declaration": "Credits.reserve_le_balance",
     "kind": "theorem",
     "formalizes": ["https://specscore.org/github.com/acme/orders/spec/features/credits#req:no-overdraft"],
-    "fingerprint": "9f2c…", "approvedFingerprint": "9f2c…",
-    "model": "41ab…", "approvedModel": "41ab…",
+    "fingerprint": "9f2c…", "approved_fingerprint": "9f2c…",
+    "model": "41ab…", "approved_model": "41ab…",
     "axioms": ["propext"], "placeholders": false, "nonvacuous": true,
     "violations": [], "result": "pass"
   }],
@@ -111,7 +111,7 @@ Conformance evidence (a differential, property-based or model-based test of an i
 
 #### REQ: evidence-invalidation
 
-Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current. For formal records, `EvaluateStaleness` MUST compare each record's recorded inputs (statement fingerprint, model digest, requirement text, implementation commit, toolchain, dependency manifest digest) against the current ones, column by column as the table marks them: a change the table does not mark for a dimension leaves that dimension current, so an implementation-only commit never makes a model proof stale.
+Rehearse MUST apply the invalidation table of formal-specifications `invalidation-rules` to model and conformance evidence: when an input a record depends on changes (proof, statement, model definitions, requirement text, implementation code, toolchain or formal dependency), the affected evidence MUST be shown as stale through `EvaluateStaleness` until it is produced again, re-reviewed or re-approved, and never as current. For formal records, `EvaluateStaleness` MUST compare each record's recorded inputs (digest of the formal project's sources including proofs, statement fingerprint, model digest, requirement text, implementation commit, toolchain, dependency manifest digest) against the current ones, column by column as the table marks them: a change the table does not mark for a dimension leaves that dimension current, so an implementation-only commit never makes a model proof stale.
 
 #### REQ: formal-scenario-exclusion
 
@@ -178,9 +178,9 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 
 **Requirements:** rehearse-differential#req:evidence-class-taxonomy, rehearse-differential#req:ai-proposal-authority-guard, rehearse-differential#req:model-evidence-record, rehearse-differential#req:conformance-evidence-record, rehearse-differential#req:category-f-cci-cache-and-dirty-guard
 
-**Given** a passing, approved formal model check on a clean tree; the same check with one unapproved proposition; the same check on a dirty tree; and a passing differential test against the model
+**Given** a passing, approved formal model check on a clean tree; the same check with one unapproved proposition; the same check on a dirty tree; provider output that supplies its own `evidence_class`; and a passing differential test against the model
 **When** Rehearse records and validates their evidence
-**Then** only the first is `model_proved`, and it sets no implementation verification status; the unapproved proposition is `proposed_unapproved`; the dirty run writes no reusable cache entry; the differential test keeps its ordinary class with method, seed, case count, domain and mismatches recorded; and a reader that does not know `model_proved` rejects the record.
+**Then** only the first is `model_proved`, and it sets no implementation verification status; the unapproved proposition is `proposed_unapproved`; the dirty run writes no reusable cache entry; the provider output that supplies a class is rejected; the differential test keeps its ordinary class with method, seed, case count, domain and mismatches recorded; and a reader that does not know `model_proved` rejects the record.
 
 ### AC: formal-evidence-stale-or-excluded
 

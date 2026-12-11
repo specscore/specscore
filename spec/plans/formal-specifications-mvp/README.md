@@ -104,7 +104,7 @@ Extend [repo-config](../../features/repo-config/README.md) with the optional `fo
 **Verifies:** formal-specifications#ac:fail-closed-and-sandboxed
 **Depends-On:** task-1
 **Status:** in_progress
-**Note:** Running in specscore/specscore-cli, branch cli-nested-projects-defects (umbrella sneat-co/backstage#890).
+**Note:** Running in specscore/specscore-cli, branch cli-nested-projects-defects.
 
 File issues on `specscore/specscore-cli` for the three defects, and fix them:
 
