@@ -51,7 +51,7 @@ LEAN_WALLET_DIR="$PWD/examples/lean-wallet" specscore rehearse run examples/lean
 
 ## The approval record and requirement text
 
-This record is a `formal-audit` record, with 32-bit hashes and no digest scheme, so `specscore-lean-check` does not read it, Rehearse does not use it, and it holds no requirement-text digests. The example does not record the text of the linked REQs today. A `**Formal:** model` scenario that uses `specscore-lean-check` would approve in three steps: `lake exe specscore-lean-check --project-path examples/lean-wallet --write-approvals formal-approvals.json Wallet`, then `specscore rehearse requirement-digests examples/lean-wallet/formal-approvals.json` (specscore 0.67.0 or later), then a person reviews and commits the record.
+This record is a `formal-audit` record, with non-cryptographic Lean expression hashes and no digest scheme, so `specscore-lean-check` does not read it, Rehearse does not use it, and it holds no requirement-text digests. The example does not record the text of the linked REQs today. A `**Formal:** model` scenario that uses `specscore-lean-check` would approve in three steps: `lake exe specscore-lean-check --project-path examples/lean-wallet --write-approvals formal-approvals.json Wallet`, then `specscore rehearse requirement-digests examples/lean-wallet/formal-approvals.json` (specscore 0.67.0 or later), then a person reviews and commits the record.
 
 ## Results
 
