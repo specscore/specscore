@@ -309,7 +309,7 @@ Full detail is in the [Lean wallet example](../../../examples/lean-wallet/README
 - **Differential test:**
   - Seed 20261210: 5,039 cases and 0 mismatches.
   - With a seeded bug (a part unit rounded up): 874 of 5,039 cases disagree, and Go produces negative balances the model cannot express.
-- **Three defects in `specscore` 0.62.0:**
+- **Three defects in `specscore` 0.62.0**, all fixed in 0.65.5 ([specscore-cli#258](https://github.com/specscore/specscore-cli/pull/258)):
   - nested projects resolve links against the repository root;
   - Rehearse reports a missing binary as `skipped` with exit 0;
   - `code deps` scans gitignored build output and fails on Lean's compiled binaries.

@@ -21,8 +21,6 @@ This is evidence that Go agrees with the model on the inputs tried. It is not a 
 ```bash
 set -euo pipefail
 cd "${LEAN_WALLET_DIR:?set LEAN_WALLET_DIR to the absolute path of examples/lean-wallet}"
-command -v lake >/dev/null || { echo "INCONCLUSIVE: lake (Lean 4) is not installed; nothing was verified"; exit 1; }
-command -v go >/dev/null || { echo "INCONCLUSIVE: go is not installed; nothing was verified"; exit 1; }
 lake build wallet-oracle
 ```
 

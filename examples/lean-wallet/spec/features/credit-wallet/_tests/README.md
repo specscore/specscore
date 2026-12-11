@@ -16,7 +16,7 @@ LEAN_WALLET_DIR="$PWD/examples/lean-wallet" specscore rehearse run examples/lean
 | [conformance](conformance.md) | [credit-wallet#ac:reservations](../README.md#ac-reservations), [credit-wallet#ac:cash-outs](../README.md#ac-cash-outs) |
 | [unacceptable-proofs-rejected](unacceptable-proofs-rejected.md) | [credit-wallet#ac:unacceptable-proofs-rejected](../README.md#ac-unacceptable-proofs-rejected) |
 
-A missing `lake` or `go` makes a scenario fail with `INCONCLUSIVE`; it never passes. (Rehearse's own handling of a missing binary reports `skipped` and exits 0, which is why these scenarios check for the tools themselves.)
+A missing `lake` or `go` makes a scenario `inconclusive` and the run exit 1; it never passes. This needs `specscore` 0.65.5 or later, which reports a step whose command is not found as inconclusive.
 
 ## Open Questions
 

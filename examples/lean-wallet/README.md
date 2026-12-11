@@ -33,7 +33,7 @@ A proof here is about the Lean model. It is never presented as a proof about the
 
 ## Run it
 
-Needs [elan](https://github.com/leanprover/elan) (it installs the pinned Lean on first use) and Go 1.26+.
+Needs [elan](https://github.com/leanprover/elan) (it installs the pinned Lean on first use) and Go 1.26+. The Rehearse run needs `specscore` 0.65.5 or later, which reports a scenario whose tool is missing as inconclusive.
 
 ```bash
 cd examples/lean-wallet
@@ -67,8 +67,9 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
 | A copy with a re-pointed link and a new, unapproved linked theorem | the audit fails with `links-changed-since-approval` and `not-approved` |
 | A copy with `unitCents := 50 + 50` (every proof still passes) | the audit fails with `model-changed-since-approval` |
 | `formal-approvals.json` with another toolchain version | the audit fails with `toolchain-changed-since-approval` |
-| `specscore rehearse run` on the three scenarios | 3 pass |
-| Same, `lake` removed from `PATH` | fails with `INCONCLUSIVE` (never passes) |
+| `specscore rehearse run` on the three scenarios (`specscore` 0.65.5, 2026-12-11) | 3 pass |
+| Same, `lake` removed from `PATH` | 3 `inconclusive`, each naming `lake`; exit 1 (never passes) |
+| Same, only `go` removed from `PATH` | `conformance` is `inconclusive`, naming `go`; exit 1 |
 
 ## What it showed
 
@@ -80,10 +81,10 @@ Recorded on 2026-12-10 with Lean 4.36.0, Lake 5.0.0, Go 1.27.3 and `specscore` 0
    - SpecsCore has no relation for "this proposition formalizes that REQ" (`specscore:formalizes` is used here ahead of the format).
    - The format has no evidence class for "about the model". The `formal-model-sound` AC exists only so that a proof check does not mark the behaviour ACs as verified.
    - `specscore code deps --check` reports every `-- specscore:formalizes` line as `unknown source relation "formalizes"` and exits non-zero. That is correct until the format adopts the relation, as source-references `typed-relations` requires. (An earlier draft said the relation was dropped silently; the directives tested then lacked the required comment prefix, so they were not directives at all.)
-5. **Tooling defects found in `specscore` 0.62.0** (to be filed against `specscore-cli`):
-   - `code deps` scans files that `.gitignore` excludes. After a build here it reads Lean's compiled binaries under `.lake/build/bin/` and fails with `bufio.Scanner: token too long`; run it with `--path` until fixed.
-   - A SpecsCore project nested in a subdirectory gets Studio links and `code deps` resolution for the repository root, not for the subdirectory. That is why `spec lint --project .` here reports one `studio-toolbar` error, and why `lint --fix` would write a broken link.
-   - A Rehearse scenario whose required binary is missing is reported `skipped` with exit 0. The scenarios here check for `lake` and `go` themselves to fail closed.
+5. **Tooling defects found in `specscore` 0.62.0, fixed in 0.65.5** ([specscore-cli#258](https://github.com/specscore/specscore-cli/pull/258)):
+   - `code deps` scanned files that `.gitignore` excludes, so after a build it read Lean's compiled binaries under `.lake/build/bin/` and failed with `bufio.Scanner: token too long`. It now reads only files git does not ignore, and skips an over-long file with a warning ([#257](https://github.com/specscore/specscore-cli/issues/257)).
+   - A SpecsCore project nested in a subdirectory got Studio links and `code deps` resolution for the repository root. It now resolves against itself, and `spec lint` here reports no errors ([#255](https://github.com/specscore/specscore-cli/issues/255)).
+   - A Rehearse scenario whose required binary was missing was reported `skipped` with exit 0. It is now `inconclusive`, and the run exits 1, so the scenarios here no longer check for `lake` and `go` themselves ([#256](https://github.com/specscore/specscore-cli/issues/256)).
 
 ## Running it on pull requests
 
@@ -106,4 +107,4 @@ A pull request can change the judge as easily as the code. Before the scenarios 
 
 ## Open Questions
 
-- Should the example move to its own repository once the CLI supports nested projects, so it can be cloned and run alone?
+- Should the example move to its own repository, so it can be cloned and run alone? The CLI supports nested projects since 0.65.5, so it can also stay.
