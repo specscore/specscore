@@ -16,7 +16,13 @@ LEAN_WALLET_DIR="$PWD/examples/lean-wallet" specscore rehearse run examples/lean
 | [conformance](conformance.md) | [credit-wallet#ac:reservations](../README.md#ac-reservations), [credit-wallet#ac:cash-outs](../README.md#ac-cash-outs) |
 | [unacceptable-proofs-rejected](unacceptable-proofs-rejected.md) | [credit-wallet#ac:unacceptable-proofs-rejected](../README.md#ac-unacceptable-proofs-rejected) |
 
-A missing `lake` or `go` makes a scenario `inconclusive` and the run exit 1; it never passes. The `**Formal:**` and `**Evidence-Output:**` fields need a `specscore` release that has formal evidence in Rehearse (plan task 6). `formal-model-sound` is not a `**Formal:** model` scenario. Rehearse would derive a class for a model check only from a provider output that carries a passing kernel check (`lake check`), and `formal-audit` does not produce one; see [Open Questions](#open-questions).
+A missing `lake` or `go` makes a scenario `inconclusive` and the run exit 1; it never passes. The `**Formal:**` and `**Evidence-Output:**` fields need a `specscore` release that has formal evidence in Rehearse (plan task 6). `formal-model-sound` is not a `**Formal:** model` scenario. For a model scenario Rehearse always derives a class: `model_proved` needs a provider output with a passing `kernel_check` (`lake check`, Linux only), and anything else is `proposed_unapproved`. `formal-audit` output would be rejected earlier, as malformed provider output (it has no `project`, and its policy keys are camelCase). Both Lean scenarios carry `**Tags:** formal`, so a contributor without Lean can leave them out:
+
+```bash
+specscore rehearse run examples/lean-wallet/spec/features/credit-wallet/_tests/ --exclude-tag formal
+```
+
+Excluded scenarios are reported as not run, never as passed.
 
 ## Open Questions
 
