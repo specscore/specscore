@@ -9,7 +9,7 @@ import { compareMdHref } from '../src/content/compare/catalog.ts';
 function markdownFor(locale: LangCode, slug: string): string | undefined {
   const page = pages[slug]?.[locale];
   if (!page) return undefined;
-  const canonical = `https://specscore.md${localeHref(locale, `/vs/${slug}/`)}`;
+  const canonical = `https://specscore.org${localeHref(locale, `/vs/${slug}/`)}`;
   return renderCompareMarkdown(page, chrome[locale], canonical);
 }
 

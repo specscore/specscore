@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' e Open Questions deve allora includere ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' Il piè è l’ultima riga, e il suo URL è ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ' o ',
       { c: 'inherit' },
       '). Una directory che contiene directory di attività figlie è un piano, non un’attività. Il file di attività sotto usa quei campi per la prima attività di checkout. Non era nell’esecuzione di lint del 2 novembre. L’URL del piè di un documento di attività è ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

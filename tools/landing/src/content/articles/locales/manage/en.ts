@@ -82,7 +82,7 @@ export const manage: ManageArticleCopy = {
       title: 'Install the CLI',
       body: [
         'The CLI README documents a Linux install: ',
-        { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' },
+        { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' },
         '. macOS, Windows, and a pinned version are on the ',
         t('install page', manageHref.cliInstall),
         '. The program is ',

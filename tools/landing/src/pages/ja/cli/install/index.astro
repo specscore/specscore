@@ -11,7 +11,7 @@ import InstallFromSourceJa from '../../../../components/InstallFromSourceJa.astr
   lang="ja"
   title="SpecsCore CLIのインストール"
   description="macOS、Linux、WindowsにspecscoreCLIをインストール。curl、Homebrew、PowerShell、WinGet、Scoop、またはソースからビルド。"
-  canonical="https://specscore.md/ja/cli/install/"
+  canonical="https://specscore.org/ja/cli/install/"
   markdownHref="/ja/cli/install.md"
 >
   <SiteHeader />
@@ -36,7 +36,7 @@ import InstallFromSourceJa from '../../../../components/InstallFromSourceJa.astr
     <section class="section" id="quick-install" aria-labelledby="quick-title">
       <div class="section-inner section-inner--prose">
         <h2 id="quick-title" class="section-title">クイックインストール (macOS & Linux)</h2>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | sh</pre>
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | sh</pre>
         <p class="method-desc">
           スクリプトがOSとアーキテクチャを検出し、最新のGitHubリリースから
           該当するアーカイブをダウンロードし、SHA-256チェックサムを検証して、
@@ -65,12 +65,12 @@ import InstallFromSourceJa from '../../../../components/InstallFromSourceJa.astr
         </table>
 
         <p class="method-desc">特定のバージョンを<code>~/.local/bin</code>にインストール：</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | \
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | \
   SPECSCORE_VERSION=v0.1.0 SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh</pre>
 
         <h3 class="subsection-title">実行前にスクリプトを確認</h3>
         <p class="method-desc">シェルにパイプする前にスクリプトを確認したい場合：</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli -o get-cli.sh
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli -o get-cli.sh
 <span class="prompt">$</span> less get-cli.sh
 <span class="prompt">$</span> sh get-cli.sh</pre>
       </div>
@@ -98,7 +98,7 @@ import InstallFromSourceJa from '../../../../components/InstallFromSourceJa.astr
         </p>
 
         <h3 class="subsection-title">PowerShell</h3>
-<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.md/install/get-cli.ps1 | iex"</pre>
+<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.org/install/get-cli.ps1 | iex"</pre>
         <p class="method-desc">
           スクリプトがアーキテクチャを検出し、最新リリースから該当する
           <code>.zip</code>をダウンロードし、SHA-256チェックサムを検証して、

@@ -1,6 +1,6 @@
 # site-generator
 
-Static site builder for [`https://specscore.md`](https://specscore.md). Reads the repo's Markdown (specs, docs, blog) plus [`site-config.json`](site-config.json) and writes the generated site into the repo root's `public/` directory, which GitHub Actions assembles with the Astro landing and publishes as a saved artifact to Cloudflare Workers.
+Static site builder for [`https://specscore.org`](https://specscore.org). Reads the repo's Markdown (specs, docs, blog) plus [`site-config.json`](site-config.json) and writes the generated site into the repo root's `public/` directory, which GitHub Actions assembles with the Astro landing and publishes as a saved artifact to Cloudflare Workers.
 
 ## Quick start
 

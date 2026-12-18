@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'Instalar a CLI',
       body: [
-        'A README da CLI documenta uma instalação no Linux: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows e uma versão fixada estão na página de instalação. Confira com ', { c: 'specscore --version' }, '.',
+        'A README da CLI documenta uma instalação no Linux: ', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '. macOS, Windows e uma versão fixada estão na página de instalação. Confira com ', { c: 'specscore --version' }, '.',
       ],
     },
     {

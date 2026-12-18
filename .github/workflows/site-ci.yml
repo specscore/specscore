@@ -70,23 +70,23 @@ jobs:
           test -s public/index.html
           test -s public/sitemap.xml
           test -s public/robots.txt
-          grep -q 'Sitemap: https://specscore.md/sitemap.xml' public/robots.txt
+          grep -q 'Sitemap: https://specscore.org/sitemap.xml' public/robots.txt
           grep -q 'User-agent: GPTBot' public/robots.txt
-          grep -q 'https://specscore.md/llms.txt' public/robots.txt
+          grep -q 'https://specscore.org/llms.txt' public/robots.txt
           test -s public/llms.txt
           test -s public/llms-full.txt
           grep -q '^# SpecsCore' public/llms.txt
-          grep -q 'https://specscore.md/index.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/acceptance-criteria.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/acceptance-criteria.md' public/llms-full.txt
-          grep -q 'https://specscore.md/articles/lint-specs-in-ci.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/lint-specs-in-ci/' public/sitemap.xml
+          grep -q 'https://specscore.org/index.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/acceptance-criteria.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/acceptance-criteria.md' public/llms-full.txt
+          grep -q 'https://specscore.org/articles/lint-specs-in-ci.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/lint-specs-in-ci/' public/sitemap.xml
           test -s public/alternatives/openspec/index.html
           test -s public/ru/alternatives/openspec/index.html
-          grep -q 'https://specscore.md/alternatives/openspec/' public/sitemap.xml
-          grep -q 'https://specscore.md/ru/alternatives/openspec/' public/sitemap.xml
-          grep -q 'https://specscore.md/alternatives/openspec.md' public/llms.txt
-          grep -q 'https://specscore.md/ru/alternatives/openspec.md' public/llms.txt
+          grep -q 'https://specscore.org/alternatives/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.org/ru/alternatives/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.org/alternatives/openspec.md' public/llms.txt
+          grep -q 'https://specscore.org/ru/alternatives/openspec.md' public/llms.txt
           grep -q 'FAQPage' public/alternatives/openspec/index.html
           grep -q '"@type":"Article"' public/ru/alternatives/openspec/index.html
           test ! -e public/alternatives/README/index.html
@@ -94,53 +94,53 @@ jobs:
           for slug in spec-kit kiro tessl bmad-method task-master-ai datarim codespeak; do
             for prefix in '' 'ru/'; do
               test -s "public/${prefix}alternatives/${slug}/index.html"
-              grep -q "https://specscore.md/${prefix}alternatives/${slug}/" public/sitemap.xml
-              grep -q "https://specscore.md/${prefix}alternatives/${slug}.md" public/llms.txt
+              grep -q "https://specscore.org/${prefix}alternatives/${slug}/" public/sitemap.xml
+              grep -q "https://specscore.org/${prefix}alternatives/${slug}.md" public/llms.txt
               grep -q 'FAQPage' "public/${prefix}alternatives/${slug}/index.html"
               grep -q '"@type":"Article"' "public/${prefix}alternatives/${slug}/index.html"
               grep -q '"@type":"BreadcrumbList"' "public/${prefix}alternatives/${slug}/index.html"
               test ! -e "public/${prefix}alternatives/${slug}/README/index.html"
             done
-            grep -q "https://specscore.md/ru/alternatives/${slug}/" "public/alternatives/${slug}/index.html"
-            grep -q "https://specscore.md/alternatives/${slug}/" "public/ru/alternatives/${slug}/index.html"
+            grep -q "https://specscore.org/ru/alternatives/${slug}/" "public/alternatives/${slug}/index.html"
+            grep -q "https://specscore.org/alternatives/${slug}/" "public/ru/alternatives/${slug}/index.html"
           done
           test -s public/articles/lint-specs-in-ci/index.html
           test -s public/articles/task-master-ai/index.html
           test -s public/articles/task-master-ai.md
-          grep -q 'https://specscore.md/articles/task-master-ai/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/task-master-ai.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/task-master-ai.md' public/llms-full.txt
-          grep -q 'Canonical: https://specscore.md/articles/task-master-ai/' public/articles/task-master-ai.md
+          grep -q 'https://specscore.org/articles/task-master-ai/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/task-master-ai.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/task-master-ai.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.org/articles/task-master-ai/' public/articles/task-master-ai.md
           grep -q 'Task Master AI' public/articles/task-master-ai/index.html
           grep -q 'FAQPage' public/articles/task-master-ai/index.html
           grep -q '"@type":"Article"' public/articles/task-master-ai/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/task-master-ai/index.html
           test -s public/articles/spec-drift/index.html
           test -s public/articles/spec-drift.md
-          grep -q 'https://specscore.md/articles/spec-drift/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/spec-drift.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/spec-drift.md' public/llms-full.txt
-          grep -q 'Canonical: https://specscore.md/articles/spec-drift/' public/articles/spec-drift.md
+          grep -q 'https://specscore.org/articles/spec-drift/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/spec-drift.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/spec-drift.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.org/articles/spec-drift/' public/articles/spec-drift.md
           grep -q 'Spec drift' public/articles/spec-drift/index.html
           grep -q 'FAQPage' public/articles/spec-drift/index.html
           grep -q '"@type":"Article"' public/articles/spec-drift/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/spec-drift/index.html
           test -s public/articles/tessl/index.html
           test -s public/articles/tessl.md
-          grep -q 'https://specscore.md/articles/tessl/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/tessl.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/tessl.md' public/llms-full.txt
-          grep -q 'Canonical: https://specscore.md/articles/tessl/' public/articles/tessl.md
+          grep -q 'https://specscore.org/articles/tessl/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/tessl.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/tessl.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.org/articles/tessl/' public/articles/tessl.md
           grep -q 'What is Tessl' public/articles/tessl/index.html
           grep -q 'FAQPage' public/articles/tessl/index.html
           grep -q '"@type":"Article"' public/articles/tessl/index.html
           grep -q '"@type":"BreadcrumbList"' public/articles/tessl/index.html
           test -s public/articles/codespeak/index.html
           test -s public/articles/codespeak.md
-          grep -q 'https://specscore.md/articles/codespeak/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/codespeak.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/codespeak.md' public/llms-full.txt
-          grep -q 'Canonical: https://specscore.md/articles/codespeak/' public/articles/codespeak.md
+          grep -q 'https://specscore.org/articles/codespeak/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/codespeak.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/codespeak.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.org/articles/codespeak/' public/articles/codespeak.md
           grep -q 'What is CodeSpeak' public/articles/codespeak/index.html
           grep -q 'FAQPage' public/articles/codespeak/index.html
           grep -q '"@type":"Article"' public/articles/codespeak/index.html
@@ -151,14 +151,14 @@ jobs:
           test -s public/ru/articles/openspec.md
           test -s public/pl/articles/openspec/index.html
           test -s public/pl/articles/openspec.md
-          grep -q 'https://specscore.md/articles/openspec/' public/sitemap.xml
-          grep -q 'https://specscore.md/ru/articles/openspec/' public/sitemap.xml
-          grep -q 'https://specscore.md/pl/articles/openspec/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/openspec.md' public/llms.txt
-          grep -q 'https://specscore.md/articles/openspec.md' public/llms-full.txt
-          grep -q 'Canonical: https://specscore.md/articles/openspec/' public/articles/openspec.md
-          grep -q 'Canonical: https://specscore.md/ru/articles/openspec/' public/ru/articles/openspec.md
-          grep -q 'Canonical: https://specscore.md/pl/articles/openspec/' public/pl/articles/openspec.md
+          grep -q 'https://specscore.org/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.org/ru/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.org/pl/articles/openspec/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/openspec.md' public/llms.txt
+          grep -q 'https://specscore.org/articles/openspec.md' public/llms-full.txt
+          grep -q 'Canonical: https://specscore.org/articles/openspec/' public/articles/openspec.md
+          grep -q 'Canonical: https://specscore.org/ru/articles/openspec/' public/ru/articles/openspec.md
+          grep -q 'Canonical: https://specscore.org/pl/articles/openspec/' public/pl/articles/openspec.md
           grep -q 'What is OpenSpec' public/articles/openspec/index.html
           grep -q 'Что такое OpenSpec' public/ru/articles/openspec/index.html
           grep -q 'OpenSpec co to' public/pl/articles/openspec/index.html
@@ -171,11 +171,11 @@ jobs:
           test -s public/articles/bmad-method.md
           test -s public/ru/articles/bmad-method/index.html
           test -s public/ru/articles/bmad-method.md
-          grep -q 'https://specscore.md/articles/bmad-method/' public/sitemap.xml
-          grep -q 'https://specscore.md/ru/articles/bmad-method/' public/sitemap.xml
-          grep -q 'https://specscore.md/articles/bmad-method.md' public/llms.txt
-          grep -q 'Canonical: https://specscore.md/articles/bmad-method/' public/articles/bmad-method.md
-          grep -q 'Canonical: https://specscore.md/ru/articles/bmad-method/' public/ru/articles/bmad-method.md
+          grep -q 'https://specscore.org/articles/bmad-method/' public/sitemap.xml
+          grep -q 'https://specscore.org/ru/articles/bmad-method/' public/sitemap.xml
+          grep -q 'https://specscore.org/articles/bmad-method.md' public/llms.txt
+          grep -q 'Canonical: https://specscore.org/articles/bmad-method/' public/articles/bmad-method.md
+          grep -q 'Canonical: https://specscore.org/ru/articles/bmad-method/' public/ru/articles/bmad-method.md
           grep -q 'What is the BMAD Method' public/articles/bmad-method/index.html
           grep -q 'Что такое BMAD Method' public/ru/articles/bmad-method/index.html
           grep -q 'FAQPage' public/articles/bmad-method/index.html
@@ -185,22 +185,22 @@ jobs:
           grep -q 'hreflang="x-default"' public/ru/articles/bmad-method/index.html
           ! grep -q 'hreflang="es"' public/articles/bmad-method/index.html
           test -s public/what-is-specscore/index.html
-          grep -q 'https://specscore.md/what-is-specscore/' public/sitemap.xml
-          grep -q 'https://specscore.md/what-is-specscore.md' public/llms.txt
+          grep -q 'https://specscore.org/what-is-specscore/' public/sitemap.xml
+          grep -q 'https://specscore.org/what-is-specscore.md' public/llms.txt
           grep -q 'FAQPage' public/what-is-specscore/index.html
           grep -q '"@type":"Article"' public/what-is-specscore/index.html
           grep -q '"@type":"BreadcrumbList"' public/what-is-specscore/index.html
           grep -q 'FAQPage' public/index.html
           grep -q 'Organization' public/index.html
           grep -q 'text/markdown' public/index.html
-          grep -q 'https://specscore.md/' public/sitemap.xml
+          grep -q 'https://specscore.org/' public/sitemap.xml
           grep -q 'hreflang="x-default"' public/index.html
-          grep -q 'https://specscore.md/hero-og.jpg' public/index.html
+          grep -q 'https://specscore.org/hero-og.jpg' public/index.html
           test -s public/docs/index.html
           test ! -e public/docs.html
           test -s public/blog/index.html
           test ! -e public/blog.html
-          grep -q 'rel="canonical" href="https://specscore.md/docs/"' public/docs/index.html
+          grep -q 'rel="canonical" href="https://specscore.org/docs/"' public/docs/index.html
           grep -q 'name="description"' public/feature-specification.html
           grep -q 'application/ld+json' public/feature-specification.html
           grep -q 'FAQPage' public/faq/index.html
@@ -250,7 +250,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: production
-      url: https://specscore.md
+      url: https://specscore.org
     concurrency:
       group: specscore-md-production
       cancel-in-progress: false

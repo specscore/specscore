@@ -49,10 +49,10 @@ describe('buildLlmsIndex', () => {
     assert.ok(gettingIdx > specsIdx, 'Specifications group should appear before Getting Started');
   });
 
-  it('emits absolute .md URLs to specscore.md', () => {
+  it('emits absolute .md URLs to specscore.org', () => {
     const out = buildLlmsIndex(config);
-    assert.ok(out.includes('https://specscore.md/feature-specification.md'));
-    assert.ok(out.includes('https://specscore.md/install.md'));
+    assert.ok(out.includes('https://specscore.org/feature-specification.md'));
+    assert.ok(out.includes('https://specscore.org/install.md'));
   });
 
   it('uses an Unknown group bucket when llmsGroup is missing', () => {

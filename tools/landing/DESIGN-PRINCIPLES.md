@@ -1,6 +1,6 @@
 # Website Design Principles
 
-> Conventions and locked-in decisions for the specscore.md website. Read this before changing any component in `tools/landing/src/`.
+> Conventions and locked-in decisions for the specscore.org website. Read this before changing any component in `tools/landing/src/`.
 
 This doc is for engineers and AI agents touching the **code** of the site. It captures:
 
@@ -13,7 +13,7 @@ It is **not** a brand spec. Visual identity (palette, hero composition, IA, page
 
 ## The frame
 
-The specscore.md site has a deliberate editorial register: **paper, ink, hairlines, native-language labels.** Five colours total, no dark mode, no gradients, no rounded boxes, no decorative icons. The single graphical accent is the clef glyph (𝄞) in the wordmark. Everything that gets added competes with that quiet for attention — keep it earning its place.
+The specscore.org site has a deliberate editorial register: **paper, ink, hairlines, native-language labels.** Five colours total, no dark mode, no gradients, no rounded boxes, no decorative icons. The single graphical accent is the clef glyph (𝄞) in the wordmark. Everything that gets added competes with that quiet for attention — keep it earning its place.
 
 The site has two stacks ([`WEBSITE-STACK.md`](../../WEBSITE-STACK.md)):
 
@@ -139,13 +139,13 @@ This is *not* a blanket ban on line-length caps. Standalone prose with no full-w
 
 ### 14. Same-site links are root-relative, not absolute
 
-Links to pages on `specscore.md` (the Astro landing *and* the docs site both live there) must use **root-relative** hrefs — `href="/"`, `href="/docs/"`, `href="/cli/"` — never `href="https://specscore.md/…"`. Absolute self-links break local development (clicking one jumps you from `localhost` to the live site) and force a needless redirect in production.
+Links to pages on `specscore.org` (the Astro landing *and* the docs site both live there) must use **root-relative** hrefs — `href="/"`, `href="/docs/"`, `href="/cli/"` — never `href="https://specscore.org/…"`. Absolute self-links break local development (clicking one jumps you from `localhost` to the live site) and force a needless redirect in production.
 
 Absolute URLs are correct only for:
 - **Genuinely cross-domain** targets — `specscore.studio`, GitHub, external sites.
 - **`<link rel="canonical">` and Open Graph (`og:url`) tags** — these *must* be absolute. They are not navigable links, so they're exempt from this rule.
 
-If you're typing `https://specscore.md` into an `href`/`src`, stop — use the path.
+If you're typing `https://specscore.org` into an `href`/`src`, stop — use the path.
 
 ---
 

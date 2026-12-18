@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const landingSrc = join(here, '..');
 const repoRoot = join(landingSrc, '../../..');
 
-const EN_TITLE = 'SpecsCore (Specs Core): a lintable spec format, validated in CI';
+const EN_TITLE = 'SpecsCore: a lintable spec format, validated in CI';
 const EN_DESCRIPTION =
   'A spec score is how SpecsCore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.';
 
@@ -37,7 +37,8 @@ describe('homepage title and meta', () => {
     assert.match(layout, new RegExp(`description = '${EN_DESCRIPTION.replace(/[()]/g, '\\$&')}'`));
     assert.ok(EN_TITLE.length <= 70, `title is ${EN_TITLE.length} characters`);
     assert.ok(EN_DESCRIPTION.length <= 155, `description is ${EN_DESCRIPTION.length} characters`);
-    assert.match(EN_TITLE, /SpecsCore \(Specs Core\)/);
+    assert.match(EN_TITLE, /^SpecsCore:/);
+    assert.doesNotMatch(EN_TITLE, /\(Specs Core\)/);
     assert.match(EN_DESCRIPTION, /spec score/i);
     assert.match(EN_TITLE, /\bCI\b/);
     assert.match(EN_DESCRIPTION, /\bCI\b/);

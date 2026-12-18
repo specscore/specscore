@@ -17,14 +17,14 @@ describe('_headers', () => {
   it('points markdown twins at the HTML URL and keeps them fetchable', () => {
     const markdown = block('/*.md');
     assert.match(markdown, /Content-Type: text\/markdown; charset=utf-8/);
-    assert.match(markdown, /Link: <https:\/\/specscore\.md\/:splat>; rel="canonical"/);
+    assert.match(markdown, /Link: <https:\/\/specscore\.org\/:splat>; rel="canonical"/);
     assert.ok(!/noindex/.test(markdown));
   });
 
   it('canonicalizes /docs.md to the trailing-slash HTML page', () => {
     const docs = block('/docs.md');
     assert.match(docs, /! Link/);
-    assert.match(docs, /Link: <https:\/\/specscore\.md\/docs\/>; rel="canonical"/);
+    assert.match(docs, /Link: <https:\/\/specscore\.org\/docs\/>; rel="canonical"/);
   });
 
   it('points every markdown twin at its final HTML URL', () => {
@@ -65,23 +65,23 @@ describe('_headers', () => {
       return value && value.slice(1, value.indexOf('>'));
     }
     const expected = {
-      '/index.md': 'https://specscore.md/',
-      '/what-is-specscore.md': 'https://specscore.md/what-is-specscore/',
-      '/alternatives.md': 'https://specscore.md/alternatives/',
-      '/articles.md': 'https://specscore.md/articles/',
-      '/docs.md': 'https://specscore.md/docs/',
-      '/vs.md': 'https://specscore.md/vs/',
-      '/spec-driven-development.md': 'https://specscore.md/spec-driven-development/',
-      '/spec-driven-development/tools.md': 'https://specscore.md/spec-driven-development/tools/',
-      '/vs/openspec.md': 'https://specscore.md/vs/openspec/',
-      '/articles/acceptance-criteria.md': 'https://specscore.md/articles/acceptance-criteria/',
-      '/alternatives/openspec.md': 'https://specscore.md/alternatives/openspec/',
-      '/cli/install.md': 'https://specscore.md/cli/install/',
-      '/ru/index.md': 'https://specscore.md/ru/',
-      '/ru/what-is-specscore.md': 'https://specscore.md/ru/what-is-specscore/',
-      '/ru/alternatives/openspec.md': 'https://specscore.md/ru/alternatives/openspec/',
-      '/feature-specification.md': 'https://specscore.md/feature-specification',
-      '/for/developers.md': 'https://specscore.md/for/developers',
+      '/index.md': 'https://specscore.org/',
+      '/what-is-specscore.md': 'https://specscore.org/what-is-specscore/',
+      '/alternatives.md': 'https://specscore.org/alternatives/',
+      '/articles.md': 'https://specscore.org/articles/',
+      '/docs.md': 'https://specscore.org/docs/',
+      '/vs.md': 'https://specscore.org/vs/',
+      '/spec-driven-development.md': 'https://specscore.org/spec-driven-development/',
+      '/spec-driven-development/tools.md': 'https://specscore.org/spec-driven-development/tools/',
+      '/vs/openspec.md': 'https://specscore.org/vs/openspec/',
+      '/articles/acceptance-criteria.md': 'https://specscore.org/articles/acceptance-criteria/',
+      '/alternatives/openspec.md': 'https://specscore.org/alternatives/openspec/',
+      '/cli/install.md': 'https://specscore.org/cli/install/',
+      '/ru/index.md': 'https://specscore.org/ru/',
+      '/ru/what-is-specscore.md': 'https://specscore.org/ru/what-is-specscore/',
+      '/ru/alternatives/openspec.md': 'https://specscore.org/ru/alternatives/openspec/',
+      '/feature-specification.md': 'https://specscore.org/feature-specification',
+      '/for/developers.md': 'https://specscore.org/for/developers',
       '/new/feature.md': undefined,
     };
     for (const [path, url] of Object.entries(expected)) {

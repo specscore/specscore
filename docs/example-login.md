@@ -14,7 +14,7 @@ Before there's a feature, there's an [Idea](/ideas/workflow) — a one-page `spe
 
 ```markdown
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -46,7 +46,7 @@ Ideas don't all move at the same speed. Alongside the approved one, the team has
 
 ```markdown
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -106,7 +106,7 @@ Somewhere in building OAuth, the team hits a fork with real consequences and pic
 
 ```markdown
 ---
-format: https://specscore.md/decision-specification
+format: https://specscore.org/decision-specification
 status: Approved
 ---
 
@@ -141,7 +141,7 @@ First, the change-request idea (still `Draft` — it's a proposal, not yet accep
 
 ```markdown
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 

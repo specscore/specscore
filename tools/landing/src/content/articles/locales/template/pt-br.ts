@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' e Open Questions deve então incluir ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' O rodapé é a última linha, e a URL dele é ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ' ou ',
       { c: 'inherit' },
       '). Um diretório que contém diretórios de tarefas filhas é um plano, não uma tarefa. O arquivo de tarefa abaixo usa esses campos para a primeira tarefa de checkout. Ele não estava na execução de lint de 2 de novembro. A URL do rodapé de um documento de tarefa é ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

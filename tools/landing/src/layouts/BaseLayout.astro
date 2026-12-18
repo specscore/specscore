@@ -5,7 +5,7 @@ import FooterLanguages from '../components/FooterLanguages.astro';
 import { localeFromPath } from '../lib/languages';
 import { alternatesForPath } from '../lib/alternates.mjs';
 
-const ogImage = 'https://specscore.md/hero-og.jpg';
+const ogImage = 'https://specscore.org/hero-og.jpg';
 const alternates = alternatesForPath(Astro.url.pathname);
 
 interface Props {
@@ -18,9 +18,9 @@ interface Props {
 }
 
 const {
-  title = 'SpecsCore (Specs Core): a lintable spec format, validated in CI',
+  title = 'SpecsCore: a lintable spec format, validated in CI',
   description = 'A spec score is how SpecsCore checks a specification: the linter passes or fails structure, references and status in CI. See what a spec score means.',
-  canonical = 'https://specscore.md/',
+  canonical = 'https://specscore.org/',
   lang = 'en',
   markdownHref,
   ogType = 'website',

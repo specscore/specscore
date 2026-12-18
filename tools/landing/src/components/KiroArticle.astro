@@ -32,7 +32,7 @@ function localize(parts: Block): Block {
 }
 
 const Footer = locale === 'ru' ? SiteFooterRu : locale === 'pl' ? SiteFooterPl : SiteFooter;
-const canonical = `https://specscore.md${localeHref(locale, '/articles/kiro/')}`;
+const canonical = `https://specscore.org${localeHref(locale, '/articles/kiro/')}`;
 const mdHref = localeHref(locale, '/articles/kiro.md');
 ---
 

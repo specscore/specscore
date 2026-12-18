@@ -72,7 +72,7 @@ export function deliveryMarkdown(locale: LangCode): string {
   const copy = deliveryCopy(locale);
   return [
     `# ${copy.title}`, '',
-    `Canonical: https://specscore.md${localeHref(locale, deliveryRoute)}`, '',
+    `Canonical: https://specscore.org${localeHref(locale, deliveryRoute)}`, '',
     copy.intro, '',
     ...copy.sections.flatMap((section) => [`## ${section.title}`, '', ...section.paragraphs.flatMap((paragraph) => [paragraph, ''])]),
     `## ${copy.reviewTitle}`, '', ...copy.reviewLines.map((line) => `- ${line}`), '',
@@ -81,6 +81,6 @@ export function deliveryMarkdown(locale: LangCode): string {
     copy.mentorBody, '', `[${copy.mentorLink}](${committedMeHref(locale, 'article_mentor')})`, '',
     copy.disclosure, '',
     `## ${copy.relatedTitle}`, '',
-    `[${copy.relatedLink}](https://specscore.md${localeHref(locale, '/articles/acceptance-criteria/')})`, '',
+    `[${copy.relatedLink}](https://specscore.org${localeHref(locale, '/articles/acceptance-criteria/')})`, '',
   ].join('\n');
 }

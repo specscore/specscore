@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/task-specification
+format: https://specscore.org/task-specification
 ---
 # <Task Title>
 

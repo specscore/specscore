@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'Zainstaluj CLI',
       body: [
-        'README CLI dokumentuje instalację na Linuksie: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows i przypięta wersja są na stronie instalacji. Sprawdź przez ', { c: 'specscore --version' }, '.',
+        'README CLI dokumentuje instalację na Linuksie: ', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '. macOS, Windows i przypięta wersja są na stronie instalacji. Sprawdź przez ', { c: 'specscore --version' }, '.',
       ],
     },
     {

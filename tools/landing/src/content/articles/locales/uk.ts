@@ -259,7 +259,7 @@ const ears: EarsArticleCopy = {
         '; ',
         { c: '—' },
         ' — порожнє значення. Індексу функцій також потрібне поле frontmatter ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '.',
       ],
       [

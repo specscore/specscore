@@ -9,7 +9,7 @@ This repository holds the SpecsCore **specification format** and the public webs
 - `spec/` — technical source of truth for the SpecsCore format (features, acceptance criteria, plans, project definition, source references). Linted via `specscore spec lint`.
 - `docs/` — user-facing explanations and role-based guides under `docs/for/`.
 - `blog/` — long-form articles published to the site.
-- `tools/site-generator/` — Node.js (pnpm) static site builder for `https://specscore.md`.
+- `tools/site-generator/` — Node.js (pnpm) static site builder for `https://specscore.org`.
 - `public/` — generated site output (gitignored build artifact); GitHub Actions builds and archives it for Cloudflare Workers publication.
 - `.github/workflows/` — `dogfood.yml` (installs the released `specscore` binary and lints `spec/`); `site-ci.yml` (builds and deploys the site).
 
@@ -19,11 +19,11 @@ This repository holds the SpecsCore **specification format** and the public webs
 - `pnpm test` (run inside `tools/site-generator/`) — site-generator unit tests.
 - `pnpm build` (run inside `tools/site-generator/`) — produce `public/`.
 
-The `specscore` CLI is installed via `curl -fsSL https://specscore.md/install/get-cli | sh` (legacy `/get-cli` 301-redirects to `/install/get-cli`); the dogfood workflow pins `SPECSCORE_VERSION` and uses the same install command.
+The `specscore` CLI is installed via `curl -fsSL https://specscore.org/install/get-cli | sh` (legacy `/get-cli` 301-redirects to `/install/get-cli`); the dogfood workflow pins `SPECSCORE_VERSION` and uses the same install command.
 
 ## Website architecture — two systems, both must be updated
 
-The specscore.md website has **two separate rendering systems**. Any change to user-facing content on the home page or landing pages must touch both:
+The specscore.org website has **two separate rendering systems**. Any change to user-facing content on the home page or landing pages must touch both:
 
 1. **Landing pages** (`tools/landing/`) — **Astro app with i18n. The `/` home page is an Astro page**, not the docs site. Landing page sections are Astro components in `tools/landing/src/components/`, with per-language variants suffixed by locale (e.g., `FinalCta.astro`, `FinalCtaRu.astro`, `FinalCtaEs.astro`). **7 languages**: En (base), Es, Ja, Ko, Pt-BR, Ru, Uk, Zh-CN. Pages are composed in `tools/landing/src/pages/` with locale subdirectories. Global styles live in `tools/landing/src/styles/global.css` — put shared styles there, not duplicated in each component.
 

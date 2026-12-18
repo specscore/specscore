@@ -30,6 +30,7 @@ Decisions are durable, lintable records of choices made between two or more opti
 | [0018](0018-native-formal-sources-linked-by-formalizes.md) | Native Formal Sources, Linked to Requirements by specscore:formalizes | Approved | 2026-12-10 | lean4,source-references,authoring,ownership | formal-specifications, source-references |
 | [0019](0019-formal-verification-and-evidence-semantics.md) | Formal Verification and Evidence Semantics | Approved | 2026-12-10 | evidence,verification,policy,ai-agents,rehearse | formal-specifications, rehearse-differential, source-references |
 | [0020](0020-formal-specification-product-responsibilities-and-mvp.md) | Formal Specifications: Product Responsibilities, Conformance Strategy and MVP | Approved | 2026-12-10 | architecture,rehearse,codegrapher,workbench,cockpit,mvp | formal-specifications, source-references, rehearse-differential, repo-config |
+| [0021](0021-canonical-domain-specscore-org.md) | Canonical Domain Migration from specscore.md to specscore.org | Approved | 2026-12-18 | domain,seo,infrastructure,website,branding | — |
 
 ## Open Questions
 

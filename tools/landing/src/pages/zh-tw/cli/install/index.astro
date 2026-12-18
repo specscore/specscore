@@ -11,7 +11,7 @@ import InstallFromSourceZhTw from '../../../../components/InstallFromSourceZhTw.
   lang="zh-TW"
   title="安裝 SpecsCore CLI"
   description="在 macOS、Linux 或 Windows 上透過 curl、Homebrew、PowerShell、WinGet、Scoop 或從原始碼安裝 specscore CLI。"
-  canonical="https://specscore.md/zh-tw/cli/install/"
+  canonical="https://specscore.org/zh-tw/cli/install/"
   markdownHref="/zh-tw/cli/install.md"
 >
   <SiteHeader />
@@ -34,7 +34,7 @@ import InstallFromSourceZhTw from '../../../../components/InstallFromSourceZhTw.
     <section class="section" id="quick-install" aria-labelledby="quick-title">
       <div class="section-inner section-inner--prose">
         <h2 id="quick-title" class="section-title">快速安裝（macOS 和 Linux）</h2>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | sh</pre>
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | sh</pre>
         <p class="method-desc">
           指令稿自動偵測作業系統和架構，從 GitHub 最新發布中下載對應的壓縮檔，
           驗證 SHA-256 總和檢查碼，然後將 <code>specscore</code> 二進位檔案安裝到
@@ -62,12 +62,12 @@ import InstallFromSourceZhTw from '../../../../components/InstallFromSourceZhTw.
         </table>
 
         <p class="method-desc">安裝指定版本到 <code>~/.local/bin</code>：</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | \
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | \
   SPECSCORE_VERSION=v0.1.0 SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh</pre>
 
         <h3 class="subsection-title">執行前檢查指令稿</h3>
         <p class="method-desc">如果你希望在執行前審查指令稿：</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli -o get-cli.sh
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli -o get-cli.sh
 <span class="prompt">$</span> less get-cli.sh
 <span class="prompt">$</span> sh get-cli.sh</pre>
       </div>
@@ -92,7 +92,7 @@ import InstallFromSourceZhTw from '../../../../components/InstallFromSourceZhTw.
         </p>
 
         <h3 class="subsection-title">PowerShell</h3>
-<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.md/install/get-cli.ps1 | iex"</pre>
+<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.org/install/get-cli.ps1 | iex"</pre>
         <p class="method-desc">
           指令稿偵測架構，從最新發布中下載對應的 <code>.zip</code>，
           驗證 SHA-256 總和檢查碼，將 <code>specscore.exe</code> 安裝到

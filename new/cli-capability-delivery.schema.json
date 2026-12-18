@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://specscore.md/new/cli-capability-delivery.schema.json",
+  "$id": "https://specscore.org/new/cli-capability-delivery.schema.json",
   "title": "SpecScore CLI Capability Delivery Manifest",
   "description": "Deterministic traceability from a CLI capability to runtime, built-in help, AI skills, and executable tests.",
   "x-specscore-unique-key": "capabilities[].id",
@@ -11,7 +11,7 @@
   "required": ["$schema", "schema_version", "binary", "capabilities"],
   "properties": {
     "$schema": {
-      "const": "https://specscore.md/new/cli-capability-delivery.schema.json"
+      "const": "https://specscore.org/new/cli-capability-delivery.schema.json"
     },
     "schema_version": {
       "const": 1

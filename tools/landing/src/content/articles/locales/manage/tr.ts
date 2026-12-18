@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'CLI’yi kurun',
       body: [
-        'CLI README bir Linux kurulumunu belgeler: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows ve sabitlenmiş bir sürüm kurulum sayfasındadır. ', { c: 'specscore --version' }, ' ile doğrulayın.',
+        'CLI README bir Linux kurulumunu belgeler: ', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '. macOS, Windows ve sabitlenmiş bir sürüm kurulum sayfasındadır. ', { c: 'specscore --version' }, ' ile doğrulayın.',
       ],
     },
     {

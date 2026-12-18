@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/issue-specification
+format: https://specscore.org/issue-specification
 type: issue
 slug: <slug>
 status: open
@@ -22,4 +22,4 @@ captured_by: <your-handle>
 <!-- Describe what you expected and what happened instead. -->
 
 ---
-*This document follows the https://specscore.md/issue-specification*
+*This document follows the https://specscore.org/issue-specification*

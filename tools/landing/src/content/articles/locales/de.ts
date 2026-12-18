@@ -262,7 +262,7 @@ const ears: EarsArticleCopy = {
         '; ',
         { c: '—' },
         ' ist der leere Wert. Der Feature-Index brauchte außerdem das Frontmatter-Feld ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '.',
       ],
       [

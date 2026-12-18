@@ -28,7 +28,7 @@ jobs:
         env:
           SPECSCORE_VERSION: v0.65.3
         run: |
-          curl -fsSL https://specscore.md/install/get-cli | \
+          curl -fsSL https://specscore.org/install/get-cli | \
             SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           specscore --version

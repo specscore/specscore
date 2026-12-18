@@ -29,7 +29,7 @@ async function build() {
 
   await cp(join(__dirname, 'assets', 'feedback.js'), join(OUTPUT, 'assets', 'feedback.js'));
 
-  // Adopter-facing badge served at https://specscore.md/badge.svg.
+  // Adopter-facing badge served at https://specscore.org/badge.svg.
   // Referenced from README badges in projects that adopt SpecsCore.
   await cp(
     join(__dirname, 'assets', 'badge.svg'),

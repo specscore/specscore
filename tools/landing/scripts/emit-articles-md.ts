@@ -36,66 +36,66 @@ import { renderAcceptanceMarkdown, renderAgentsMarkdown, renderBmadMarkdown, ren
 function markdownFor(locale: LangCode, slug: string | undefined): string | undefined {
   if (slug === deliverySlug) return deliveryMarkdown(locale);
   if (slug === undefined) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/')}`;
     return renderIndexMarkdown(indexCopy(locale), locale, canonical);
   }
   if (slug === earsSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/ears-requirements/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/ears-requirements/')}`;
     return renderEarsMarkdown(earsCopy(locale), locale, canonical);
   }
   if (slug === acceptanceSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/acceptance-criteria/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/acceptance-criteria/')}`;
     return renderAcceptanceMarkdown(acceptanceCopy(locale), locale, canonical);
   }
   if (slug === lintSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/lint-specs-in-ci/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/lint-specs-in-ci/')}`;
     return renderLintMarkdown(lintCopy(locale), locale, canonical);
   }
   if (slug === templateSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/feature-spec-template/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/feature-spec-template/')}`;
     return renderTemplateMarkdown(templateCopy(locale), locale, canonical);
   }
   if (slug === agentsSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/claude-code-specs/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/claude-code-specs/')}`;
     return renderAgentsMarkdown(agentsCopy(locale), locale, canonical);
   }
   if (slug === bmadSlug) {
     if (locale !== 'en' && locale !== 'ru') return undefined;
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/bmad-method/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/bmad-method/')}`;
     return renderBmadMarkdown(bmadCopy(locale), canonical, locale);
   }
   if (slug === specKitSlug) {
     if (locale !== 'en') return undefined;
-    return renderSpecKitMarkdown(specKitCopy(), 'https://specscore.md/articles/spec-kit/');
+    return renderSpecKitMarkdown(specKitCopy(), 'https://specscore.org/articles/spec-kit/');
   }
   if (slug === taskMasterSlug) {
     if (locale !== 'en') return undefined;
-    return renderTaskMasterMarkdown(taskMasterCopy(), 'https://specscore.md/articles/task-master-ai/');
+    return renderTaskMasterMarkdown(taskMasterCopy(), 'https://specscore.org/articles/task-master-ai/');
   }
   if (slug === tesslSlug) {
     if (locale !== 'en') return undefined;
-    return renderTesslMarkdown(tesslCopy(), 'https://specscore.md/articles/tessl/');
+    return renderTesslMarkdown(tesslCopy(), 'https://specscore.org/articles/tessl/');
   }
   if (slug === codeSpeakSlug) {
     if (locale !== 'en') return undefined;
-    return renderCodeSpeakMarkdown(codeSpeakCopy(), 'https://specscore.md/articles/codespeak/');
+    return renderCodeSpeakMarkdown(codeSpeakCopy(), 'https://specscore.org/articles/codespeak/');
   }
   if (slug === openSpecSlug) {
     if (locale !== 'en' && locale !== 'ru' && locale !== 'pl') return undefined;
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/openspec/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/openspec/')}`;
     return renderOpenSpecMarkdown(openSpecCopy(locale), canonical, locale);
   }
   if (slug === kiroSlug) {
     if (locale !== 'en' && locale !== 'ru' && locale !== 'pl') return undefined;
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/kiro/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/kiro/')}`;
     return renderKiroMarkdown(kiroCopy(locale), canonical, locale);
   }
   if (slug === driftSlug) {
     if (locale !== 'en') return undefined;
-    return renderDriftMarkdown(driftCopy(), 'https://specscore.md/articles/spec-drift/');
+    return renderDriftMarkdown(driftCopy(), 'https://specscore.org/articles/spec-drift/');
   }
   if (slug === manageSlug) {
-    const canonical = `https://specscore.md${localeHref(locale, '/articles/spec-management/')}`;
+    const canonical = `https://specscore.org${localeHref(locale, '/articles/spec-management/')}`;
     return renderManageMarkdown(manageCopy(locale), locale, canonical);
   }
   return undefined;

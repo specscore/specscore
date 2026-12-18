@@ -1,6 +1,6 @@
 # Blog
 
-Blog posts for specscore.md. Each post is a Markdown file with YAML frontmatter.
+Blog posts for specscore.org. Each post is a Markdown file with YAML frontmatter.
 
 ## Naming Convention
 

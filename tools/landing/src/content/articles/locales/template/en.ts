@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' and Open Questions must then include ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' The footer is the last line, and its URL is ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ', or ',
       { c: 'inherit' },
       '). A directory that contains child task directories is a plan, not a task. The task file below uses those fields for the first checkout task. It was not in the 2 November lint run. The footer URL for a task document is ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' et Open Questions doit alors inclure ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' Le pied est la dernière ligne, et son URL est ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ' ou ',
       { c: 'inherit' },
       '). Un répertoire qui contient des répertoires de tâches enfants est un plan, pas une tâche. Le fichier de tâche ci-dessous utilise ces champs pour la première tâche de checkout. Il n’était pas dans le passage de lint du 2 novembre. L’URL de pied d’un document de tâche est ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

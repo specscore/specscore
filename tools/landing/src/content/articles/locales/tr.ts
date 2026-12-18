@@ -260,7 +260,7 @@ const ears: EarsArticleCopy = {
         ' ile düştü; ',
         { c: '—' },
         ' boş değerdir. Özellik dizini ayrıca ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         ' ön bilgi alanına ihtiyaç duydu.',
       ],
       [

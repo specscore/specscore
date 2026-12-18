@@ -74,7 +74,7 @@ function compareMarkdown() {
 // pipeline merges into the parent repo's `public/` folder.
 
 export default defineConfig({
-  site: 'https://specscore.md',
+  site: 'https://specscore.org',
   trailingSlash: 'always',
   // Astro's HTML compressor collapses source newlines right before inline tags
   // (<a>, <strong>, <em>, <code>), fusing adjacent words across components.

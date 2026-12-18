@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' a Open Questions musi wtedy zawierać ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' Stopka jest ostatnią linią, a jej URL to ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' albo ',
       { c: 'inherit' },
       '). Katalog, który zawiera katalogi zadań potomnych, jest planem, a nie zadaniem. Plik zadania poniżej używa tych pól dla pierwszego zadania checkout. Nie było go w przebiegu lint z 2 listopada. URL stopki dokumentu zadania to ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

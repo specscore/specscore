@@ -4,7 +4,7 @@ import { toolOrder } from './facts.ts';
 import type { Block, Inline, RoundupPage } from './types.ts';
 
 function abs(href: string, locale: LangCode): string {
-  if (href.startsWith('/') && !href.startsWith('//')) return `https://specscore.md${localeHref(locale, href)}`;
+  if (href.startsWith('/') && !href.startsWith('//')) return `https://specscore.org${localeHref(locale, href)}`;
   return href;
 }
 

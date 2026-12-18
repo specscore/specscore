@@ -11,7 +11,7 @@ import InstallFromSourcePtBr from '../../../../components/InstallFromSourcePtBr.
   lang="pt-BR"
   title="Instalar a CLI do SpecsCore"
   description="Instale a CLI specscore no macOS, Linux ou Windows via curl, Homebrew, PowerShell, WinGet, Scoop ou a partir do codigo-fonte."
-  canonical="https://specscore.md/pt-br/cli/install/"
+  canonical="https://specscore.org/pt-br/cli/install/"
   markdownHref="/pt-br/cli/install.md"
 >
   <SiteHeader />
@@ -34,7 +34,7 @@ import InstallFromSourcePtBr from '../../../../components/InstallFromSourcePtBr.
     <section class="section" id="quick-install" aria-labelledby="quick-title">
       <div class="section-inner section-inner--prose">
         <h2 id="quick-title" class="section-title">Instalacao rapida (macOS e Linux)</h2>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | sh</pre>
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | sh</pre>
         <p class="method-desc">
           O script detecta seu OS e arquitetura, baixa o arquivo correspondente
           do ultimo release no GitHub, verifica o checksum SHA-256 e instala o
@@ -62,12 +62,12 @@ import InstallFromSourcePtBr from '../../../../components/InstallFromSourcePtBr.
         </table>
 
         <p class="method-desc">Instalar uma versao especifica em <code>~/.local/bin</code>:</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | \
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | \
   SPECSCORE_VERSION=v0.1.0 SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh</pre>
 
         <h3 class="subsection-title">Inspecionar antes de executar</h3>
         <p class="method-desc">Se voce prefere revisar o script antes de executa-lo:</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli -o get-cli.sh
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli -o get-cli.sh
 <span class="prompt">$</span> less get-cli.sh
 <span class="prompt">$</span> sh get-cli.sh</pre>
       </div>
@@ -93,7 +93,7 @@ import InstallFromSourcePtBr from '../../../../components/InstallFromSourcePtBr.
         </p>
 
         <h3 class="subsection-title">PowerShell</h3>
-<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.md/install/get-cli.ps1 | iex"</pre>
+<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.org/install/get-cli.ps1 | iex"</pre>
         <p class="method-desc">
           O script detecta sua arquitetura, baixa o <code>.zip</code>
           correspondente do ultimo release, verifica o checksum SHA-256,

@@ -1,6 +1,6 @@
-# https://specscore.md/robots.txt
-# Curated Markdown index for language models: https://specscore.md/llms.txt
-# Full Markdown corpus: https://specscore.md/llms-full.txt
+# https://specscore.org/robots.txt
+# Curated Markdown index for language models: https://specscore.org/llms.txt
+# Full Markdown corpus: https://specscore.org/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -55,4 +55,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://specscore.md/sitemap.xml
+Sitemap: https://specscore.org/sitemap.xml

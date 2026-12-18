@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' der ve Open Questions o zaman ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' cümlesini içermelidir. Altbilgi son satırdır ve URL’si ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       ' adresidir.',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' ya da ',
       { c: 'inherit' },
       ') alanlarıdır. Alt görev dizinleri içeren bir dizin bir plandır, görev değildir. Aşağıdaki görev dosyası bu alanları ilk checkout görevi için kullanır. 2 Kasım lint çalıştırmasında yoktu. Bir görev belgesinin altbilgi URL’si ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       ' adresidir.',
     ],
   ],

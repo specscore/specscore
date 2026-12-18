@@ -54,7 +54,7 @@ function fullCapability() {
 
 function manifest(capability = fullCapability()) {
   return {
-    $schema: 'https://specscore.md/new/cli-capability-delivery.schema.json',
+    $schema: 'https://specscore.org/new/cli-capability-delivery.schema.json',
     schema_version: 1,
     binary: 'wb',
     capabilities: [capability],
@@ -66,12 +66,12 @@ describe('CLI capability delivery schema', () => {
     const schema = JSON.parse(await readFile(schemaUrl, 'utf8'));
     const capability = schema.$defs.capability;
 
-    assert.equal(schema.$id, 'https://specscore.md/new/cli-capability-delivery.schema.json');
+    assert.equal(schema.$id, 'https://specscore.org/new/cli-capability-delivery.schema.json');
     assert.equal(schema.additionalProperties, false);
     assert.deepEqual(schema.required, ['$schema', 'schema_version', 'binary', 'capabilities']);
     assert.equal(
       schema.properties.$schema.const,
-      'https://specscore.md/new/cli-capability-delivery.schema.json',
+      'https://specscore.org/new/cli-capability-delivery.schema.json',
     );
     assert.equal(schema.properties.schema_version.const, 1);
     assert.equal(capability.additionalProperties, false);
