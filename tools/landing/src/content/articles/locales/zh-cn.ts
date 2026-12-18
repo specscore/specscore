@@ -259,7 +259,7 @@ const ears: EarsArticleCopy = {
         ' 失败；空值是 ',
         { c: '—' },
         '。功能索引还需要前言字段 ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '。',
       ],
       [

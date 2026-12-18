@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' y Open Questions debe incluir entonces ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' El pie es la última línea y su URL es ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ' o ',
       { c: 'inherit' },
       '). Un directorio que contiene directorios de tareas hijas es un plan, no una tarea. El archivo de tarea de abajo usa esos campos para la primera tarea de checkout. No estuvo en la ejecución del 2 de noviembre. La URL del pie de un documento de tarea es ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

@@ -259,7 +259,7 @@ const ears: EarsArticleCopy = {
         '로 실패했습니다. 빈 값은 ',
         { c: '—' },
         '입니다. 기능 색인에는 프론트매터 ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '도 필요했습니다.',
       ],
       [

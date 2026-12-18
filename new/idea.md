@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 # Idea: <Idea Name>
@@ -54,4 +54,4 @@ status: Draft
 - <question that must be answered before promotion to a Feature>
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

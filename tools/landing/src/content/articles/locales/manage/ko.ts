@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'CLI를 설치한다',
       body: [
-        'CLI README는 Linux 설치를 적습니다: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows, 고정한 버전은 설치 페이지에 있습니다. ', { c: 'specscore --version' }, '으로 확인합니다.',
+        'CLI README는 Linux 설치를 적습니다: ', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '. macOS, Windows, 고정한 버전은 설치 페이지에 있습니다. ', { c: 'specscore --version' }, '으로 확인합니다.',
       ],
     },
     {

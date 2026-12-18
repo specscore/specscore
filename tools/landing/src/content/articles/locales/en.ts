@@ -265,7 +265,7 @@ const ears: EarsArticleCopy = {
         '; ',
         { c: '—' },
         ' is the empty value. The features index also needed the frontmatter field ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '.',
       ],
       [

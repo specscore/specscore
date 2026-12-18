@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildLlmsFull, buildLlmsIndex } from '../../../site-generator/lib/build-llms.js';
 import { firstBlock, htmlToMarkdown, sectionMarkdown } from './html-to-md.mjs';
 
-const ORIGIN = 'https://specscore.md';
+const ORIGIN = 'https://specscore.org';
 const LOCALES = ['es', 'de', 'fr', 'it', 'pl', 'pt-br', 'ru', 'tr', 'uk', 'ja', 'zh-cn', 'zh-tw', 'ko'];
 const ALTERNATIVE_SLUGS = ['openspec', 'spec-kit', 'kiro', 'tessl', 'bmad-method', 'task-master-ai', 'datarim', 'codespeak'];
 

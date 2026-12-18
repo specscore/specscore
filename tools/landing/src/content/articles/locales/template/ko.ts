@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       '라고 쓰고, Open Questions에는 다음을 넣어야 합니다. ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' 바닥글은 마지막 줄이고, 그 URL은 ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '입니다.',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' 또는 ',
       { c: 'inherit' },
       ')입니다. 하위 작업 디렉터리를 담은 디렉터리는 계획이지 작업이 아닙니다. 아래 작업 파일은 checkout의 첫 작업에 그 필드를 씁니다. 2026년 11월 2일 린트 실행에는 들어 있지 않았습니다. 작업 문서의 바닥글 URL은 ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '입니다.',
     ],
   ],

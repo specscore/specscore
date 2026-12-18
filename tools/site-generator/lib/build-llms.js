@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const SITE_URL = 'https://specscore.md';
+const SITE_URL = 'https://specscore.org';
 
 /**
  * Builds a line entry for llms.txt.
@@ -63,7 +63,7 @@ export async function buildLlmsFull(config, rootDir) {
   const header = [
     '# SpecsCore — Full Documentation',
     '',
-    '> Concatenated source Markdown of every SpecsCore specification plus install and demo guides. Intended as a one-shot context warm-up for AI agents. Canonical, rendered HTML and per-page raw Markdown live at https://specscore.md/.',
+    '> Concatenated source Markdown of every SpecsCore specification plus install and demo guides. Intended as a one-shot context warm-up for AI agents. Canonical, rendered HTML and per-page raw Markdown live at https://specscore.org/.',
     '',
     '',
   ].join('\n');

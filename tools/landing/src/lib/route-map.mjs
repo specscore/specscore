@@ -81,7 +81,7 @@ export function alternatesForPath(inventory, pathname) {
   const available = set ? langs.filter((lang) => set.has(lang.code)) : langs;
   const links = available.map((lang) => ({
     hreflang: lang.tag,
-    href: `https://specscore.md${localeHref(lang.code, route)}`,
+    href: `https://specscore.org${localeHref(lang.code, route)}`,
   }));
   const english = links.find((link) => link.hreflang === 'en');
   const fallback = english?.href ?? links[0]?.href;

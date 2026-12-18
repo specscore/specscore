@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' и Open Questions должен тогда включать ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' Колонтитул — последняя строка, и его URL — ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' или ',
       { c: 'inherit' },
       '). Каталог, который содержит каталоги дочерних задач, — это план, а не задача. Файл задачи ниже использует эти поля для первой задачи checkout. Его не было в запуске lint 2 ноября. URL колонтитула документа задачи — ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

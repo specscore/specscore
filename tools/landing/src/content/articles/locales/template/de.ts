@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' und Open Questions muss dann ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' enthalten. Die Fußzeile ist die letzte Zeile, und ihre URL ist ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -307,7 +307,7 @@ export const template: TemplateArticleCopy = {
       ' oder ',
       { c: 'inherit' },
       '). Ein Verzeichnis, das Unterverzeichnisse von Aufgaben enthält, ist ein Plan, keine Aufgabe. Die Aufgabendatei unten verwendet diese Felder für die erste Aufgabe von checkout. Sie war nicht im Lint-Lauf vom 2. November. Die URL der Fußzeile eines Aufgabendokuments ist ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],

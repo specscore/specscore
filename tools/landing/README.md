@@ -1,6 +1,6 @@
 # SpecsCore Landing
 
-The new homepage for [`specscore.md`](https://specscore.md/), built with [Astro](https://astro.build/).
+The new homepage for [`specscore.org`](https://specscore.org/), built with [Astro](https://astro.build/).
 
 Lives alongside the existing markdown-driven `tools/site-generator/`. **Both stacks coexist on purpose.** This Astro sub-project owns *only* the landing page (`/`). Every other path — docs, blog, ideas, specifications — keeps using the custom Node.js generator. See [`../../WEBSITE-STACK.md`](../../WEBSITE-STACK.md) for the broader stack rationale.
 
@@ -45,7 +45,7 @@ The hero images are **optimized WebP derivatives** of the marketing repo's `imag
 
 - `src/assets/hero.webp` — 1400px master, ~72 KB. Imported by every `Hero*.astro` variant and processed by Astro's `<Image />` component at build time. Astro auto-generates a 700w/1050w/1400w srcset (content-hashed filenames under `dist/_astro/`).
 - `public/hero-og.webp` — 1200px-wide source image. Not referenced by meta tags.
-- `public/hero-og.jpg` — the Open Graph / Twitter image (same pixels, JPEG). `og:image` and `twitter:image` use the absolute URL `https://specscore.md/hero-og.jpg`. JPEG is what more crawlers accept. Stays in `public/` because scrapers need a stable URL; not processed by Astro.
+- `public/hero-og.jpg` — the Open Graph / Twitter image (same pixels, JPEG). `og:image` and `twitter:image` use the absolute URL `https://specscore.org/hero-og.jpg`. JPEG is what more crawlers accept. Stays in `public/` because scrapers need a stable URL; not processed by Astro.
 
 The raw PNG source is intentionally NOT tracked in this repo. Gemini watermark + a faint residual drop shadow are known artifacts in the source; they propagate through the optimization step and need post-processing (clone-stamp the watermark, soften the shadow) before public launch. See the marketing repo's iteration log for detail.
 
@@ -108,7 +108,7 @@ One Astro component per IA section, plus a layout + a header + a footer + global
 These are flagged in `homepage-copy.md` § *Open questions for engineering*. They are content-layer concerns the page renders verbatim from the copy doc; fixing them requires editing this codebase too.
 
 1. **Example spec syntax.** The idea / feature / plan tabs in `WhatSpecsCoreIs.astro` (and `WhatSpecsCoreIsRu.astro`) are rendered from files that lint clean under `specscore spec lint` (specscore 0.55.0); the idea tab shows an excerpt (through Recommended Direction) of the full idea file. All three follow `new/feature.md`, `new/idea.md` and `new/plan.md`. Re-check them against the templates whenever the format changes.
-2. **Install endpoint URLs.** `https://specscore.md/install.sh` and `https://specscore.md/install.ps1` are placeholders. Either stand them up at those URLs (and ensure `Content-Type: text/x-shellscript` per `_headers`) or repoint the install commands in `Quickstart.astro` at GitHub Releases.
+2. **Install endpoint URLs.** `https://specscore.org/install.sh` and `https://specscore.org/install.ps1` are placeholders. Either stand them up at those URLs (and ensure `Content-Type: text/x-shellscript` per `_headers`) or repoint the install commands in `Quickstart.astro` at GitHub Releases.
 3. **Footer link targets.** Every footer link assumes destinations like `/docs/`, `/cli/`, and `/ai/`. Drop any that don't exist by ship.
 4. **Linter output.** The terminal in `LintExample.astro` is real `specscore spec lint` output captured from specscore 0.55.0; the Quickstart blocks show real `specscore init` / `specscore spec lint` output. Re-capture them when lint rules or messages change. (`ScoreExample.astro` is an illustrative preview of the AI `/score` pass, not CLI output.)
 

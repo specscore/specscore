@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: '安裝 CLI',
       body: [
-        'CLI README 記錄了 Linux 安裝：', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '。macOS、Windows 和固定版本在安裝頁。用 ', { c: 'specscore --version' }, ' 確認。',
+        'CLI README 記錄了 Linux 安裝：', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '。macOS、Windows 和固定版本在安裝頁。用 ', { c: 'specscore --version' }, ' 確認。',
       ],
     },
     {

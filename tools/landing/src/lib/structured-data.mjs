@@ -2,7 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ORIGIN = 'https://specscore.md';
+const ORIGIN = 'https://specscore.org';
 const ORG_ID = `${ORIGIN}/#organization`;
 const STUDIO_URL = 'https://specscore.studio/';
 const PUBLISHER = {
@@ -11,7 +11,7 @@ const PUBLISHER = {
   name: 'Sneat Co.',
   url: `${ORIGIN}/`,
 };
-const HOME_URL = /^https:\/\/specscore\.md\/(?:(?:es|de|fr|it|pl|pt-br|ru|tr|uk|ja|zh-cn|zh-tw|ko)\/)?$/;
+const HOME_URL = /^https:\/\/specscore\.org\/(?:(?:es|de|fr|it|pl|pt-br|ru|tr|uk|ja|zh-cn|zh-tw|ko)\/)?$/;
 const COMPARE_PATH = /\/(?:vs\/(?:[^/]+\/)?|spec-driven-development\/tools\/|articles\/(?:[^/]+\/)?|alternatives\/[^/]+\/|what-is-specscore\/)$/;
 
 export function stripTags(html) {
@@ -252,7 +252,7 @@ export function injectHtml(html) {
   }
 
   if (!isHome && h1) {
-    const crumbs = [{ name: 'SpecsCore.md', url: wordmarkUrl(html) }];
+    const crumbs = [{ name: 'SpecsCore', url: wordmarkUrl(html) }];
     const middle = breadcrumbLink(html);
     if (middle) crumbs.push(middle);
     crumbs.push({ name: h1, url });

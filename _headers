@@ -10,7 +10,7 @@
 # :splat is the path without the .md suffix (it may contain slashes).
 /*.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://specscore.md/:splat>; rel="canonical"
+  Link: <https://specscore.org/:splat>; rel="canonical"
 
 # Pages in a sub-directory (every locale, /vs/, /articles/, /alternatives/,
 # /about/, /cli/, /spec-driven-development/) are Astro directory pages.
@@ -19,32 +19,32 @@
 # order: the more specific rules below override this one.
 /:dir/*.md
   ! Link
-  Link: <https://specscore.md/:dir/:splat/>; rel="canonical"
+  Link: <https://specscore.org/:dir/:splat/>; rel="canonical"
 
 # /for/* pages come from the docs generator as /for/<page>.html. Their
 # final URL has no trailing slash.
 /for/*.md
   ! Link
-  Link: <https://specscore.md/for/:splat>; rel="canonical"
+  Link: <https://specscore.org/for/:splat>; rel="canonical"
 
 # Top-level Astro directory pages: canonical is the trailing-slash URL.
 /what-is-specscore.md
   ! Link
-  Link: <https://specscore.md/what-is-specscore/>; rel="canonical"
+  Link: <https://specscore.org/what-is-specscore/>; rel="canonical"
 
 /alternatives.md
   ! Link
-  Link: <https://specscore.md/alternatives/>; rel="canonical"
+  Link: <https://specscore.org/alternatives/>; rel="canonical"
 
 /articles.md
   ! Link
-  Link: <https://specscore.md/articles/>; rel="canonical"
+  Link: <https://specscore.org/articles/>; rel="canonical"
 
 # /docs is a directory index. Detach the splat canonical (no slash) and
 # replace it with the trailing-slash HTML URL.
 /docs.md
   ! Link
-  Link: <https://specscore.md/docs/>; rel="canonical"
+  Link: <https://specscore.org/docs/>; rel="canonical"
 
 # Templates under /new/*.md are the resource themselves. They have no
 # HTML twin, so drop the canonical the splat rule would invent.
@@ -114,14 +114,14 @@
 
 /index.md
   ! Link
-  Link: <https://specscore.md/>; rel="canonical"
+  Link: <https://specscore.org/>; rel="canonical"
 
 /spec-driven-development/
   Link: </spec-driven-development.md>; rel="alternate"; type="text/markdown"
 
 /spec-driven-development.md
   ! Link
-  Link: <https://specscore.md/spec-driven-development/>; rel="canonical"
+  Link: <https://specscore.org/spec-driven-development/>; rel="canonical"
 
 /spec-driven-development/tools/
   Link: </spec-driven-development/tools.md>; rel="alternate"; type="text/markdown"
@@ -131,14 +131,14 @@
 
 /cli/install.md
   ! Link
-  Link: <https://specscore.md/cli/install/>; rel="canonical"
+  Link: <https://specscore.org/cli/install/>; rel="canonical"
 
 /vs/
   Link: </vs.md>; rel="alternate"; type="text/markdown"
 
 /vs.md
   ! Link
-  Link: <https://specscore.md/vs/>; rel="canonical"
+  Link: <https://specscore.org/vs/>; rel="canonical"
 
 /vs/:slug/
   Link: </vs/:slug.md>; rel="alternate"; type="text/markdown"
@@ -151,7 +151,7 @@
 
 /what-specscore-is.md
   ! Link
-  Link: <https://specscore.md/#what-is-title>; rel="canonical"
+  Link: <https://specscore.org/#what-is-title>; rel="canonical"
 
 /es/
   Link: </es/index.md>; rel="alternate"; type="text/markdown"
@@ -194,14 +194,14 @@
 
 /:locale/index.md
   ! Link
-  Link: <https://specscore.md/:locale/>; rel="canonical"
+  Link: <https://specscore.org/:locale/>; rel="canonical"
 
 /:locale/spec-driven-development/
   Link: </:locale/spec-driven-development.md>; rel="alternate"; type="text/markdown"
 
 /:locale/spec-driven-development.md
   ! Link
-  Link: <https://specscore.md/:locale/spec-driven-development/>; rel="canonical"
+  Link: <https://specscore.org/:locale/spec-driven-development/>; rel="canonical"
 
 /:locale/spec-driven-development/tools/
   Link: </:locale/spec-driven-development/tools.md>; rel="alternate"; type="text/markdown"
@@ -211,14 +211,14 @@
 
 /:locale/cli/install.md
   ! Link
-  Link: <https://specscore.md/:locale/cli/install/>; rel="canonical"
+  Link: <https://specscore.org/:locale/cli/install/>; rel="canonical"
 
 /:locale/vs/
   Link: </:locale/vs.md>; rel="alternate"; type="text/markdown"
 
 /:locale/vs.md
   ! Link
-  Link: <https://specscore.md/:locale/vs/>; rel="canonical"
+  Link: <https://specscore.org/:locale/vs/>; rel="canonical"
 
 /:locale/vs/:slug/
   Link: </:locale/vs/:slug.md>; rel="alternate"; type="text/markdown"

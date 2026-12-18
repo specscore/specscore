@@ -69,18 +69,18 @@ describe('lesson template and occurrence schema', () => {
   it('publishes a directory-form Lesson scaffold that points to the occurrence schema', async () => {
     const template = await readFile(lessonTemplateUrl, 'utf8');
 
-    assert.match(template, /^format: https:\/\/specscore\.md\/lesson-specification$/m);
+    assert.match(template, /^format: https:\/\/specscore\.org\/lesson-specification$/m);
     assert.match(template, /^status: Recorded$/m);
     assert.match(template, /^\*\*Status:\*\* Recorded$/m);
     assert.match(template, /^- \*\*Occurrence store:\*\* `occurrences\/`$/m);
-    assert.match(template, /^- \*\*Occurrence schema:\*\* `https:\/\/specscore\.md\/new\/lesson-occurrence\.schema\.json`$/m);
-    assert.match(template, /\*This document follows the https:\/\/specscore\.md\/lesson-specification\*/);
+    assert.match(template, /^- \*\*Occurrence schema:\*\* `https:\/\/specscore\.org\/new\/lesson-occurrence\.schema\.json`$/m);
+    assert.match(template, /\*This document follows the https:\/\/specscore\.org\/lesson-specification\*/);
   });
 
   it('defines a strict, versioned occurrence schema', async () => {
     const schema = JSON.parse(await readFile(occurrenceSchemaUrl, 'utf8'));
 
-    assert.equal(schema.$id, 'https://specscore.md/new/lesson-occurrence.schema.json');
+    assert.equal(schema.$id, 'https://specscore.org/new/lesson-occurrence.schema.json');
     assert.equal(schema['x-specscore-filename-matches'], 'id');
     assert.equal(
       schema['x-specscore-content-policy'].scanner,

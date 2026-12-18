@@ -11,7 +11,7 @@ import InstallFromSourceUk from '../../../../components/InstallFromSourceUk.astr
   lang="uk"
   title="Встановлення SpecsCore CLI"
   description="Встановіть specscore CLI на macOS, Linux або Windows через curl, Homebrew, PowerShell, WinGet, Scoop або з вихідного коду."
-  canonical="https://specscore.md/uk/cli/install/"
+  canonical="https://specscore.org/uk/cli/install/"
   markdownHref="/uk/cli/install.md"
 >
   <SiteHeader />
@@ -34,7 +34,7 @@ import InstallFromSourceUk from '../../../../components/InstallFromSourceUk.astr
     <section class="section" id="quick-install" aria-labelledby="quick-title">
       <div class="section-inner section-inner--prose">
         <h2 id="quick-title" class="section-title">Швидке встановлення (macOS та Linux)</h2>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | sh</pre>
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | sh</pre>
         <p class="method-desc">
           Скрипт визначає ОС та архітектуру, завантажує відповідний архів
           з останнього релізу на GitHub, перевіряє SHA-256 контрольну суму
@@ -62,12 +62,12 @@ import InstallFromSourceUk from '../../../../components/InstallFromSourceUk.astr
         </table>
 
         <p class="method-desc">Встановити конкретну версію в <code>~/.local/bin</code>:</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli | \
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli | \
   SPECSCORE_VERSION=v0.1.0 SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh</pre>
 
         <h3 class="subsection-title">Перевірити скрипт перед запуском</h3>
         <p class="method-desc">Якщо ви бажаєте переглянути скрипт перед виконанням:</p>
-<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.md/install/get-cli -o get-cli.sh
+<pre class="terminal"><span class="prompt">$</span> curl -fsSL https://specscore.org/install/get-cli -o get-cli.sh
 <span class="prompt">$</span> less get-cli.sh
 <span class="prompt">$</span> sh get-cli.sh</pre>
       </div>
@@ -93,7 +93,7 @@ import InstallFromSourceUk from '../../../../components/InstallFromSourceUk.astr
         </p>
 
         <h3 class="subsection-title">PowerShell</h3>
-<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.md/install/get-cli.ps1 | iex"</pre>
+<pre class="terminal"><span class="prompt">PS&gt;</span> powershell -c "irm https://specscore.org/install/get-cli.ps1 | iex"</pre>
         <p class="method-desc">
           Скрипт визначає архітектуру, завантажує відповідний <code>.zip</code>
           з останнього релізу, перевіряє SHA-256 контрольну суму, встановлює

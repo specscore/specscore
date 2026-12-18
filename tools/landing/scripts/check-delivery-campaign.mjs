@@ -24,14 +24,14 @@ for (const locale of langs) {
   assert(links(index).includes(path), `${locale.code}: article index entry`);
   assert(indexMarkdown.includes(path), `${locale.code}: Markdown index entry`);
   assert(html.includes(`<html lang="${locale.tag}"`), `${locale.code}: document language`);
-  assert(html.includes(`<link rel="canonical" href="https://specscore.md${path}"`), `${locale.code}: canonical`);
+  assert(html.includes(`<link rel="canonical" href="https://specscore.org${path}"`), `${locale.code}: canonical`);
   assert(html.includes('property="og:type" content="article"'), `${locale.code}: article OG type`);
   assert(html.includes('property="og:description"'), `${locale.code}: OG description`);
   assert(html.includes('"@type":"Article"'), `${locale.code}: article schema`);
   assert(html.includes('"@type":"BreadcrumbList"'), `${locale.code}: breadcrumbs`);
-  assert(sitemap.includes(`https://specscore.md${path}`), `${locale.code}: sitemap`);
+  assert(sitemap.includes(`https://specscore.org${path}`), `${locale.code}: sitemap`);
   for (const alternate of langs) {
-    assert(html.includes(`hreflang="${alternate.tag}" href="https://specscore.md${localeHref(alternate.code, route)}"`), `${locale.code}: alternate ${alternate.code}`);
+    assert(html.includes(`hreflang="${alternate.tag}" href="https://specscore.org${localeHref(alternate.code, route)}"`), `${locale.code}: alternate ${alternate.code}`);
   }
   const heading = decode(html.match(/<h1\b[^>]*>([^<]+)<\/h1>/)?.[1] ?? '');
   assert(heading, `${locale.code}: heading`);
@@ -52,5 +52,5 @@ for (const locale of langs) {
     }
   }
 }
-assert(llms.includes('https://specscore.md/articles/weekly-delivery.md'), 'LLM article discovery');
+assert(llms.includes('https://specscore.org/articles/weekly-delivery.md'), 'LLM article discovery');
 console.log(`PASS: ${langs.length} localized homepage → article → CommittedMe journeys, indexes, Markdown, metadata, schema, sitemap and reciprocal hreflang.`);

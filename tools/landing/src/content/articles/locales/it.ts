@@ -264,7 +264,7 @@ const ears: EarsArticleCopy = {
         '; ',
         { c: '—' },
         ' è il valore vuoto. L’indice delle funzionalità aveva anche bisogno del campo di frontmatter ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '.',
       ],
       [

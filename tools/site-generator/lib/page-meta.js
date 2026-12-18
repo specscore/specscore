@@ -1,4 +1,4 @@
-const ORIGIN = 'https://specscore.md';
+const ORIGIN = 'https://specscore.org';
 
 // Slugs served as directory indexes (`slug/index.html`). Cloudflare's
 // default html_handling then keeps the trailing slash, matching Astro pages.
@@ -7,7 +7,7 @@ const isDirectoryIndexSlug = (slug) => DIRECTORY_INDEX_SLUGS.has(slug) || /^(?:[
 const TECH_STACK_LOCALES = ['en', 'es', 'de', 'fr', 'it', 'pl', 'pt-br', 'ru', 'tr', 'uk', 'ja', 'zh-cn', 'zh-tw', 'ko'];
 const techStackSlug = (locale) => locale === 'en' ? 'about/tech-stack' : `${locale}/about/tech-stack`;
 
-const OG_IMAGE = 'https://specscore.md/hero-og.jpg';
+const OG_IMAGE = 'https://specscore.org/hero-og.jpg';
 const OG_WIDTH = '1200';
 const OG_HEIGHT = '1608';
 
@@ -214,7 +214,7 @@ export function jsonLdScript(opts) {
         {
           '@type': 'ListItem',
           position: 1,
-          name: 'SpecsCore.md',
+          name: 'SpecsCore',
           item: locale === 'en' ? `${ORIGIN}/` : `${ORIGIN}/${locale}/`,
         },
         {

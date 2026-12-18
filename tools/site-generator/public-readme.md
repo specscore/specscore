@@ -37,4 +37,4 @@ This file is excluded from the deployed site — [`../tools/cf-build.sh`](../too
 removes it as the final step before Cloudflare Pages takes its publish-dir snapshot.
 
 So it's only here for local-development clarity. Visiting
-`https://specscore.md/README.md` will return 404.
+`https://specscore.org/README.md` will return 404.

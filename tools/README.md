@@ -6,7 +6,7 @@ Repository tooling. Build, test, and supporting utilities that don't ship as par
 
 | Path | Description |
 |------|-------------|
-| [site-generator/](site-generator/README.md) | Node.js (pnpm) static site builder for [`https://specscore.md`](https://specscore.md) — produces the contents of `public/` |
+| [site-generator/](site-generator/README.md) | Node.js (pnpm) static site builder for [`https://specscore.org`](https://specscore.org) — produces the contents of `public/` |
 
 ## Open Questions
 

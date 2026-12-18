@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' と書き、Open Questions には次を含めなければなりません。',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' フッターは最後の行で、その URL は ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       ' です。',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       '、または ',
       { c: 'inherit' },
       '）です。子タスクのディレクトリを含むディレクトリはプランであり、タスクではありません。下のタスクファイルは、checkout の最初のタスクにそれらのフィールドを使います。2026年11月2日のリント実行には含まれていません。タスク文書のフッター URL は ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       ' です。',
     ],
   ],

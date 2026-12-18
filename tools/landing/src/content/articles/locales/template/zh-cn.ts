@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       '，并且 Open Questions 必须随后包含 ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' 页脚是最后一行，它的 URL 是 ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '。',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' 或 ',
       { c: 'inherit' },
       '）。包含子任务目录的目录是计划，不是任务。下面的任务文件把这些字段用于 checkout 的第一个任务。它不在 2026年11月2日的那次检查里。任务文档的页脚 URL 是 ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '。',
     ],
   ],

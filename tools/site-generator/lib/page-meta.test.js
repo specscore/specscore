@@ -13,14 +13,14 @@ import {
 
 describe('canonical URLs', () => {
   it('uses a trailing slash for directory indexes and the site root', () => {
-    assert.equal(canonicalUrlForSlug('index'), 'https://specscore.md/');
-    assert.equal(canonicalUrlForSlug('docs'), 'https://specscore.md/docs/');
-    assert.equal(canonicalUrlForSlug('blog'), 'https://specscore.md/blog/');
-    assert.equal(canonicalUrlForSlug('new'), 'https://specscore.md/new/');
+    assert.equal(canonicalUrlForSlug('index'), 'https://specscore.org/');
+    assert.equal(canonicalUrlForSlug('docs'), 'https://specscore.org/docs/');
+    assert.equal(canonicalUrlForSlug('blog'), 'https://specscore.org/blog/');
+    assert.equal(canonicalUrlForSlug('new'), 'https://specscore.org/new/');
   });
 
   it('leaves spec pages without a trailing slash', () => {
-    assert.equal(canonicalUrlForSlug('feature-specification'), 'https://specscore.md/feature-specification');
+    assert.equal(canonicalUrlForSlug('feature-specification'), 'https://specscore.org/feature-specification');
     assert.equal(publicHrefForSlug('feature-specification'), '/feature-specification');
     assert.equal(htmlOutputRelative('feature-specification'), 'feature-specification.html');
   });
@@ -33,7 +33,7 @@ describe('canonical URLs', () => {
   });
 
   it('serves the Lean as Specification guide at a trailing-slash URL', () => {
-    assert.equal(canonicalUrlForSlug('lean-as-specification'), 'https://specscore.md/lean-as-specification/');
+    assert.equal(canonicalUrlForSlug('lean-as-specification'), 'https://specscore.org/lean-as-specification/');
     assert.equal(htmlOutputRelative('lean-as-specification'), 'lean-as-specification/index.html');
     assert.equal(publicHrefForSlug('lean-as-specification'), '/lean-as-specification/');
   });
@@ -41,7 +41,7 @@ describe('canonical URLs', () => {
   it('writes every localized tech stack route as a directory index', () => {
     for (const slug of ['about/tech-stack', 'ru/about/tech-stack', 'pt-br/about/tech-stack']) {
       assert.equal(htmlOutputRelative(slug), `${slug}/index.html`);
-      assert.equal(canonicalUrlForSlug(slug), `https://specscore.md/${slug}/`);
+      assert.equal(canonicalUrlForSlug(slug), `https://specscore.org/${slug}/`);
     }
   });
 });
@@ -49,7 +49,7 @@ describe('canonical URLs', () => {
 describe('descriptionFromMarkdown', () => {
   it('uses the Summary section when one is present', () => {
     const markdown = `---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 ---
 
 # Feature: Feature
@@ -95,15 +95,15 @@ describe('head tags', () => {
   });
 
   it('emits en and x-default hreflang for an English docs page', () => {
-    const tags = hreflangLinkTags('https://specscore.md/feature-specification');
+    const tags = hreflangLinkTags('https://specscore.org/feature-specification');
     assert.match(tags, /hreflang="en"/);
     assert.match(tags, /hreflang="x-default"/);
     assert.equal((tags.match(/feature-specification/g) || []).length, 2);
   });
 
   it('advertises all translated tech stack pages', () => {
-    const tags = hreflangLinkTags('https://specscore.md/about/tech-stack/', 'about/tech-stack');
-    assert.match(tags, /hreflang="ru" href="https:\/\/specscore\.md\/ru\/about\/tech-stack\/"/);
+    const tags = hreflangLinkTags('https://specscore.org/about/tech-stack/', 'about/tech-stack');
+    assert.match(tags, /hreflang="ru" href="https:\/\/specscore\.org\/ru\/about\/tech-stack\/"/);
     assert.match(tags, /hreflang="pt-BR"/);
     assert.equal((tags.match(/rel="alternate"/g) || []).length, 15);
   });
@@ -113,11 +113,11 @@ describe('head tags', () => {
       slug: 'ru/about/tech-stack',
       title: 'Технологии SpecsCore',
       content: '<h1>Технологии SpecsCore</h1>',
-      canonical: 'https://specscore.md/ru/about/tech-stack/',
+      canonical: 'https://specscore.org/ru/about/tech-stack/',
     });
     assert.match(script, /"@type":"AboutPage"/);
     assert.match(script, /"inLanguage":"ru"/);
-    assert.match(script, /"item":"https:\/\/specscore\.md\/ru\/"/);
+    assert.match(script, /"item":"https:\/\/specscore\.org\/ru\/"/);
   });
 
   it('builds TechArticle JSON-LD from the visible heading and description', () => {
@@ -125,14 +125,14 @@ describe('head tags', () => {
       slug: 'feature-specification',
       title: 'Feature Specification',
       content: '<h1>Feature: Feature</h1><p>A feature is the atomic unit.</p>',
-      canonical: 'https://specscore.md/feature-specification',
+      canonical: 'https://specscore.org/feature-specification',
       description: 'A feature is the atomic unit.',
     });
     assert.match(script, /"@type":"TechArticle"/);
     assert.match(script, /"headline":"Feature: Feature"/);
     assert.match(script, /"description":"A feature is the atomic unit\."/);
     assert.match(script, /"@type":"BreadcrumbList"/);
-    assert.match(script, /"name":"SpecsCore\.md"/);
+    assert.match(script, /"name":"SpecsCore"/);
     assert.ok(!script.includes('aggregateRating'));
   });
 
@@ -141,7 +141,7 @@ describe('head tags', () => {
       slug: 'blog/what-is-spec-driven-development',
       title: 'What Is Spec-Driven Development?',
       content: '<h1>What Is Spec-Driven Development?</h1>',
-      canonical: 'https://specscore.md/blog/what-is-spec-driven-development',
+      canonical: 'https://specscore.org/blog/what-is-spec-driven-development',
       description: 'Running one AI agent on one task works fine.',
       datePublished: '2026-04-14',
     });

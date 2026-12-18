@@ -22,8 +22,8 @@ const DIRECTORY_INDEX_SLUGS = new Set(['docs', 'blog', 'new']);
 const PREFIXES = Object.keys(SITEMAP_LOCALES).filter((code) => code !== 'en').sort((a, b) => b.length - a.length);
 
 export function urlForDocsSlug(slug) {
-  if (DIRECTORY_INDEX_SLUGS.has(slug) || slug.endsWith('about/tech-stack')) return `https://specscore.md/${slug}/`;
-  return `https://specscore.md/${slug}`;
+  if (DIRECTORY_INDEX_SLUGS.has(slug) || slug.endsWith('about/tech-stack')) return `https://specscore.org/${slug}/`;
+  return `https://specscore.org/${slug}`;
 }
 
 export function blogSlugFromFilename(file) {
@@ -47,7 +47,7 @@ export function urlsFromPages(pages, blogFiles) {
   }
   for (const file of blogFiles) {
     if (file === 'README.md' || !file.endsWith('.md')) continue;
-    urls.push(`https://specscore.md/${blogSlugFromFilename(file)}`);
+    urls.push(`https://specscore.org/${blogSlugFromFilename(file)}`);
   }
   return [...new Set(urls)].sort();
 }

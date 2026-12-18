@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       '，並且 Open Questions 必須隨後包含 ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' 頁尾是最後一行，它的 URL 是 ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '。',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' 或 ',
       { c: 'inherit' },
       '）。包含子任務目錄的目錄是計畫，不是任務。下面的任務檔案把這些欄位用於 checkout 的第一個任務。它不在 2026年11月2日的那次檢查裡。任務文件的頁尾 URL 是 ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '。',
     ],
   ],

@@ -6,7 +6,7 @@ import { pageFor } from '../src/content/roundup/pages.ts';
 import { renderRoundupMarkdown } from '../src/content/roundup/render-md.ts';
 
 function markdownFor(locale: LangCode): string {
-  const canonical = `https://specscore.md${localeHref(locale, '/spec-driven-development/tools/')}`;
+  const canonical = `https://specscore.org${localeHref(locale, '/spec-driven-development/tools/')}`;
   return renderRoundupMarkdown(pageFor(locale), locale, canonical);
 }
 

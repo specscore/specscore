@@ -53,14 +53,14 @@ describe('alternates', () => {
     assert.ok(tags.includes('en'));
     assert.ok(tags.includes('zh-CN'));
     assert.equal(tags.at(-1), 'x-default');
-    assert.equal(links.find((link) => link.hreflang === 'x-default').href, 'https://specscore.md/');
-    assert.equal(links.find((link) => link.hreflang === 'zh-CN').href, 'https://specscore.md/zh-cn/');
+    assert.equal(links.find((link) => link.hreflang === 'x-default').href, 'https://specscore.org/');
+    assert.equal(links.find((link) => link.hreflang === 'zh-CN').href, 'https://specscore.org/zh-cn/');
     assert.equal(links.filter((link) => link.hreflang === 'es').length, 0);
   });
 
   it('points x-default at the English URL of the same route', () => {
     const links = alternatesForPath(inventory, '/zh-cn/');
-    assert.equal(links.find((link) => link.hreflang === 'x-default').href, 'https://specscore.md/');
+    assert.equal(links.find((link) => link.hreflang === 'x-default').href, 'https://specscore.org/');
   });
 
   it('does not advertise a locale that has no translation of the page', () => {

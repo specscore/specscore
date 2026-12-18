@@ -1,4 +1,4 @@
-# [SpecsCore.md](https://specscore.md)
+# [SpecsCore](https://specscore.org)
 
 **An open standard for AI-readable software specifications.**
 
@@ -6,7 +6,7 @@ SpecsCore is a structured Markdown + YAML format for software specifications —
 
 The format is portable by construction. Adopt SpecsCore with any AI-coding tool, or none. Leave it any time — your specs come with you.
 
-> [Read the specification](spec/README.md) · [specscore.md](https://specscore.md) · [Ecosystem](docs/ecosystem.md)
+> [Read the specification](spec/README.md) · [specscore.org](https://specscore.org) · [Ecosystem](docs/ecosystem.md)
 
 ---
 
@@ -26,7 +26,7 @@ The format is portable by construction. Adopt SpecsCore with any AI-coding tool,
 
 We build with our own tooling:
 
-- **[SpecsCore](https://specscore.md)** — specify requirements as `SpecsCore.md` artifacts
+- **[SpecsCore](https://specscore.org)** — specify requirements as `SpecsCore.md` artifacts
 - **[ModelSpec](https://github.com/specscore/modelspec)** — define application data models once
 - **[SpecStudio](https://specscore.studio)** — author & manage specs across their lifecycle
 - **[inGitDB](https://ingitdb.com)** — store structured data in Git where applicable
@@ -53,7 +53,7 @@ Free forever, including for private repos. Source: [`specstudio-skills`](https:/
 The reference SpecsCore CLI lives in [`specscore/specscore-cli`](https://github.com/specscore/specscore-cli).
 
 ```bash
-curl -fsSL https://specscore.md/install/get-cli | sh
+curl -fsSL https://specscore.org/install/get-cli | sh
 ```
 
 ```bash
@@ -80,7 +80,7 @@ A spec tree contains:
 - **[Source References](spec/features/source-references/README.md)** — traceable links from specs to code and back
 - **[Repo Config](spec/features/repo-config/README.md)** — root configuration in `specscore.yaml` that ties a project together
 
-The schema is published; every `specscore.yaml` carries `# SpecsCore Repo Config Schema: https://specscore.md/repo-config` on line one as a self-identifying header.
+The schema is published; every `specscore.yaml` carries `# SpecsCore Repo Config Schema: https://specscore.org/repo-config` on line one as a self-identifying header.
 
 ---
 
@@ -166,7 +166,7 @@ Using SpecsCore in your project? Open a PR.
 
 ## The `.md` is the format
 
-SpecsCore specifications are Markdown files. SpecsCore lives at [`specscore.md`](https://specscore.md). The naming is deliberate.
+SpecsCore specifications are Markdown files. SpecsCore lives at [`specscore.org`](https://specscore.org). The naming is deliberate.
 
 ---
 
@@ -175,7 +175,7 @@ SpecsCore specifications are Markdown files. SpecsCore lives at [`specscore.md`]
 - [The SpecsCore specification](spec/README.md)
 - [Installation guide](docs/installation.md)
 - [Ecosystem](docs/ecosystem.md)
-- [specscore.md/principles](https://specscore.md/principles) — the SpecsCore worldview
+- [specscore.org/principles](https://specscore.org/principles) — the SpecsCore worldview
 
 ## Design history
 

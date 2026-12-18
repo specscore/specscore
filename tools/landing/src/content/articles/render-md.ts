@@ -31,7 +31,7 @@ function isLanding(href: string): boolean {
 function abs(href: string, locale: LangCode): string {
   if (href.startsWith('/') && !href.startsWith('//')) {
     const path = isLanding(href) ? localeHref(locale, href) : href;
-    return `https://specscore.md${path}`;
+    return `https://specscore.org${path}`;
   }
   return href;
 }

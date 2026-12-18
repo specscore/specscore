@@ -2,7 +2,7 @@ import type { Block, ComparePage, Inline } from './types.ts';
 import type { CompareChrome } from './chrome.ts';
 
 function abs(href: string): string {
-  if (href.startsWith('/')) return `https://specscore.md${href}`;
+  if (href.startsWith('/')) return `https://specscore.org${href}`;
   return href;
 }
 

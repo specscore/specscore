@@ -198,7 +198,7 @@ const ears: EarsArticleCopy = {
       ],
       [
         'Kiro の製品、3つの仕様ファイル、EARS、ステアリング、フック、そして CI で検証される仕様フォーマットとの違いは',
-        t('What is Kiro?', 'https://specscore.md/articles/kiro/'),
+        t('What is Kiro?', 'https://specscore.org/articles/kiro/'),
         '（英語）にあります。',
       ],
     ],
@@ -268,7 +268,7 @@ const ears: EarsArticleCopy = {
         ' で失敗しました。空の値は ',
         { c: '—' },
         ' です。機能索引にはフロントマター ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         ' も必要でした。',
       ],
       [

@@ -264,7 +264,7 @@ const ears: EarsArticleCopy = {
         ' ; ',
         { c: '—' },
         ' est la valeur vide. L’index des fonctionnalités avait aussi besoin du champ d’en-tête ',
-        { c: 'format: https://specscore.md/features-index-specification' },
+        { c: 'format: https://specscore.org/features-index-specification' },
         '.',
       ],
       [

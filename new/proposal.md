@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/proposal-specification
+format: https://specscore.org/proposal-specification
 status: Draft
 ---
 # Proposal: <Proposal Name>

@@ -66,7 +66,7 @@ const footers = {
   ko: SiteFooterKo,
 };
 const Footer = footers[locale];
-const canonical = `https://specscore.md${localeHref(locale, '/articles/lint-specs-in-ci/')}`;
+const canonical = `https://specscore.org${localeHref(locale, '/articles/lint-specs-in-ci/')}`;
 const mdHref = lintArticleMdHref(locale);
 const samples = [
   { caption: page.workflowCaption, text: dogfoodLintSteps, lang: 'yaml' },

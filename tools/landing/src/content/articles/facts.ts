@@ -99,7 +99,7 @@ export const patternOrder: PatternId[] = ['ubiquitous', 'event', 'state', 'unwan
  * together with the index, spec README, and specscore.yaml below.
  */
 export const featureReadme = `---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -145,11 +145,11 @@ Submitting the checkout form with invalid data shows a validation error next to 
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*
 `;
 
 export const featuresIndex = `---
-format: https://specscore.md/features-index-specification
+format: https://specscore.org/features-index-specification
 ---
 
 # Features
@@ -163,7 +163,7 @@ format: https://specscore.md/features-index-specification
 None at this time.
 
 ---
-*This document follows the https://specscore.md/features-index-specification*
+*This document follows the https://specscore.org/features-index-specification*
 `;
 
 export const specReadme = `# Checkout specification
@@ -173,7 +173,7 @@ export const specReadme = `# Checkout specification
 None at this time.
 `;
 
-export const repoConfig = `# SpecsCore Repo Config Schema: https://specscore.md/repo-config
+export const repoConfig = `# SpecsCore Repo Config Schema: https://specscore.org/repo-config
 
 project:
   title: Checkout sample
@@ -384,7 +384,7 @@ jobs:
         env:
           SPECSCORE_VERSION: v0.39.1
         run: |
-          curl -fsSL https://specscore.md/install/get-cli | \\
+          curl -fsSL https://specscore.org/install/get-cli | \\
             SPECSCORE_INSTALL_DIR="$HOME/.local/bin" sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           specscore --version
@@ -419,7 +419,7 @@ export const lintCleanOutput = `0 violations found
  * 2 November 2026 lint run described on `featureReadme`.
  */
 export const planReadme = `---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 
@@ -458,7 +458,7 @@ If the submitted email is not a valid address, reject the form.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*
 `;
 
 /**
@@ -468,7 +468,7 @@ None at this time.
  * artifact-frontmatter convention. Not part of the 2 November 2026 lint run.
  */
 export const taskReadme = `---
-format: https://specscore.md/task-specification
+format: https://specscore.org/task-specification
 status: queued
 ---
 
@@ -487,7 +487,7 @@ status: queued
 None at this time.
 
 ---
-*This document follows the https://specscore.md/task-specification*
+*This document follows the https://specscore.org/task-specification*
 `;
 
 export const templateHref = {
@@ -564,7 +564,7 @@ export const agentSetupCommand = `specscore agent setup claude,cursor
  */
 export const agentSetupPaths = `CLAUDE.md
 .claude/skills/
-.cursor/rules/specscore.mdc
+.cursor/rules/specscore.orgc
 .cursor/skills/
 `;
 

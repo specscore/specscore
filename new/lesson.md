@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/lesson-specification
+format: https://specscore.org/lesson-specification
 status: Recorded
 ---
 
@@ -26,7 +26,7 @@ status: Recorded
 
 - **Occurrence store:** `occurrences/`
 - **Recurrence metadata:** derived from child JSON; never hand-maintained here.
-- **Occurrence schema:** `https://specscore.md/new/lesson-occurrence.schema.json`
+- **Occurrence schema:** `https://specscore.org/new/lesson-occurrence.schema.json`
 
 ## Enforcement
 
@@ -39,4 +39,4 @@ status: Recorded
 None at this time.
 
 ---
-*This document follows the https://specscore.md/lesson-specification*
+*This document follows the https://specscore.org/lesson-specification*

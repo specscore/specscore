@@ -87,7 +87,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'Установите CLI',
       body: [
-        'README CLI документирует установку в Linux: ', { c: 'curl -fsSL https://specscore.md/install/get-cli | sh' }, '. macOS, Windows и закреплённая версия — на странице установки. Проверьте через ', { c: 'specscore --version' }, '.',
+        'README CLI документирует установку в Linux: ', { c: 'curl -fsSL https://specscore.org/install/get-cli | sh' }, '. macOS, Windows и закреплённая версия — на странице установки. Проверьте через ', { c: 'specscore --version' }, '.',
       ],
     },
     {

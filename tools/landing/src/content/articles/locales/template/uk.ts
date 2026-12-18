@@ -107,7 +107,7 @@ export const template: TemplateArticleCopy = {
       ' і Open Questions тоді мусить містити ',
       { c: 'Acceptance criteria not yet defined for this feature.' },
       ' Нижній рядок — останній, і його URL — ',
-      { c: 'https://specscore.md/feature-specification' },
+      { c: 'https://specscore.org/feature-specification' },
       '.',
     ],
     [
@@ -302,7 +302,7 @@ export const template: TemplateArticleCopy = {
       ' або ',
       { c: 'inherit' },
       '). Каталог, який містить дочірні каталоги завдань, є планом, а не завданням. Файл завдання нижче використовує ці поля для першого завдання checkout. Його не було в запуску lint 2 листопада. URL нижнього рядка документа завдання — ',
-      { c: 'https://specscore.md/task-specification' },
+      { c: 'https://specscore.org/task-specification' },
       '.',
     ],
   ],
