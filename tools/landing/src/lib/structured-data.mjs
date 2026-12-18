@@ -3,7 +3,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ORIGIN = 'https://specscore.md';
+const ORG_ID = `${ORIGIN}/#organization`;
 const STUDIO_URL = 'https://specscore.studio/';
+const PUBLISHER = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'Sneat Co.',
+  url: `${ORIGIN}/`,
+};
 const HOME_URL = /^https:\/\/specscore\.md\/(?:(?:es|de|fr|it|pl|pt-br|ru|tr|uk|ja|zh-cn|zh-tw|ko)\/)?$/;
 const COMPARE_PATH = /\/(?:vs\/(?:[^/]+\/)?|spec-driven-development\/tools\/|articles\/(?:[^/]+\/)?|alternatives\/[^/]+\/|what-is-specscore\/)$/;
 
@@ -139,8 +146,8 @@ export function injectHtml(html) {
   if (isHome) {
     const org = {
       '@type': 'Organization',
-      '@id': `${ORIGIN}/#organization`,
-      name: 'SpecsCore',
+      '@id': ORG_ID,
+      name: 'Sneat Co.',
       url: `${ORIGIN}/`,
     };
     // Raster logo rendered from favicon.svg: search engines need a PNG of
@@ -160,7 +167,7 @@ export function injectHtml(html) {
       name: 'SpecsCore',
       url: `${ORIGIN}/`,
       inLanguage: lang,
-      publisher: { '@id': `${ORIGIN}/#organization` },
+      publisher: { '@id': ORG_ID },
     });
   }
 
@@ -172,7 +179,8 @@ export function injectHtml(html) {
       description: heroSub,
       url,
       inLanguage: lang,
-      author: { '@id': `${ORIGIN}/#organization` },
+      author: { '@id': ORG_ID },
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     };
     if (sameAs.length) app.sameAs = sameAs;
     graph.push(app);
@@ -185,7 +193,7 @@ export function injectHtml(html) {
         url,
         codeRepository: 'https://github.com/specscore/specscore',
         license: 'https://github.com/specscore/specscore/blob/main/LICENSE',
-        author: { '@id': `${ORIGIN}/#organization` },
+        author: { '@id': ORG_ID },
       };
       if (/\bMarkdown\b/.test(html)) format.programmingLanguage = 'Markdown';
       graph.push(format);
@@ -197,7 +205,7 @@ export function injectHtml(html) {
         url: `${ORIGIN}/cli/`,
         codeRepository: 'https://github.com/specscore/specscore-cli',
         license: 'https://github.com/specscore/specscore-cli/blob/main/LICENSE',
-        author: { '@id': `${ORIGIN}/#organization` },
+        author: { '@id': ORG_ID },
       };
       if (html.includes('Go CLI')) cli.programmingLanguage = 'Go';
       graph.push(cli);
@@ -209,8 +217,8 @@ export function injectHtml(html) {
       url: STUDIO_URL,
       applicationCategory: 'DeveloperApplication',
       description: 'SpecsCore Studio connects the open SpecsCore format, agent skills for writing specifications, and a browser workspace for browsing specs in GitHub repositories.',
-      author: { '@id': `${ORIGIN}/#organization` },
-      publisher: { '@id': `${ORIGIN}/#organization` },
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
     });
   }
 
@@ -237,8 +245,8 @@ export function injectHtml(html) {
       inLanguage: lang,
       url,
       mainEntityOfPage: url,
-      author: { '@type': 'Organization', name: 'SpecsCore', url: `${ORIGIN}/` },
-      publisher: { '@type': 'Organization', name: 'SpecsCore', url: `${ORIGIN}/` },
+      author: { ...PUBLISHER },
+      publisher: { ...PUBLISHER },
       ...contentDates(html),
     });
   }

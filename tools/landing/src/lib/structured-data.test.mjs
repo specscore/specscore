@@ -34,7 +34,8 @@ describe('injectHtml', () => {
     const app = data['@graph'].find((node) => node['@type'] === 'SoftwareApplication');
     const org = data['@graph'].find((node) => node['@type'] === 'Organization');
     const code = data['@graph'].find((node) => node['@type'] === 'SoftwareSourceCode');
-    assert.equal(org.name, 'SpecsCore');
+    assert.equal(org.name, 'Sneat Co.');
+    assert.equal(org['@id'], 'https://specscore.md/#organization');
     assert.equal(org.url, 'https://specscore.md/');
     assert.deepEqual(org.logo, {
       '@type': 'ImageObject',
@@ -61,7 +62,7 @@ describe('injectHtml', () => {
     assert.equal(code.codeRepository, 'https://github.com/specscore/specscore');
     assert.equal(code.license, 'https://github.com/specscore/specscore/blob/main/LICENSE');
     assert.ok(!data['@graph'].some((node) => node['@type'] === 'BreadcrumbList'));
-    assert.equal(app.offers, undefined);
+    assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
     assert.equal(app.aggregateRating, undefined);
     JSON.parse(JSON.stringify(data));
   });
@@ -280,6 +281,54 @@ describe('injectHtml', () => {
     const names = data['@graph'].find((node) => node['@type'] === 'FAQPage')
       .mainEntity.map((item) => item.name);
     assert.deepEqual(names, ['First question?', 'Second question?']);
+  });
+
+  it('names the organization Sneat Co. and prices the SpecsCore application at zero', () => {
+    const home = `<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://specscore.md/"></head><body>
+<a href="/" class="wordmark"><span class="wordmark__name">SpecsCore.md</span></a>
+<h1 class="hero__headline">Every ambiguity in your spec</h1>
+<p class="hero__sub">SpecsCore is an open, lintable file format for specifications.</p>
+<a href="https://github.com/specscore/specscore">Open-source on GitHub</a>
+</body></html>`;
+    const homeGraph = graph(home)['@graph'];
+    const org = homeGraph.find((node) => node['@type'] === 'Organization');
+    const site = homeGraph.find((node) => node['@type'] === 'WebSite');
+    const app = homeGraph.find((node) => node['@type'] === 'SoftwareApplication' && node.name === 'SpecsCore');
+    const studio = homeGraph.find((node) => node.name === 'SpecsCore Studio');
+    assert.equal(org.name, 'Sneat Co.');
+    assert.equal(org['@id'], 'https://specscore.md/#organization');
+    assert.equal(org.url, 'https://specscore.md/');
+    assert.equal(site.name, 'SpecsCore');
+    assert.deepEqual(site.publisher, { '@id': 'https://specscore.md/#organization' });
+    assert.deepEqual(app.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
+    assert.equal(studio.offers, undefined);
+    assert.equal(studio.aggregateRating, undefined);
+
+    const publisher = {
+      '@type': 'Organization',
+      '@id': 'https://specscore.md/#organization',
+      name: 'Sneat Co.',
+      url: 'https://specscore.md/',
+    };
+    const pages = [
+      ['https://specscore.md/articles/openspec/', 'Article', 'What is OpenSpec'],
+      ['https://specscore.md/vs/spec-kit/', 'Article', 'SpecsCore vs Spec Kit'],
+      ['https://specscore.md/alternatives/openspec/', 'Article', 'OpenSpec alternatives'],
+      ['https://specscore.md/spec-driven-development/tools/', 'TechArticle', 'Best spec-driven development tools'],
+    ];
+    for (const [url, type, headline] of pages) {
+      const html = `<!doctype html>
+<html lang="en"><head><link rel="canonical" href="${url}"></head><body>
+<a href="/" class="wordmark">SpecsCore.md</a>
+<h1 class="hero__headline">${headline}</h1>
+<p class="hero__sub">A written specification is the source of truth.</p>
+</body></html>`;
+      const article = graph(html)['@graph'].find((node) => node['@type'] === type);
+      assert.equal(article.headline, headline);
+      assert.deepEqual(article.author, publisher);
+      assert.deepEqual(article.publisher, publisher);
+    }
   });
 
   it('leaves pages that already have JSON-LD unchanged', () => {
