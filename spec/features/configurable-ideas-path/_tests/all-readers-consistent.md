@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: every reader honors the override, none falls back to `spec/ideas`
@@ -16,4 +16,4 @@ AND the rendered index MUST link to `ideas/<slug>.md`
 AND none of these readers fall back to `spec/ideas`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

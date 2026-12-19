@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -69,4 +69,4 @@ None at this time. All three pre-spec questions were resolved by the [Grade body
 - **Placement:** `**Grade:**` is the last header-block line, after `**Status:**` and any `**Source Ideas:**` / `**Supersedes:**`.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

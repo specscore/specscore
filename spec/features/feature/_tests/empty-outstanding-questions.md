@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Open Questions with no items uses placeholder text
@@ -15,4 +15,4 @@ THEN the section contains the text "None at this time."
 AND the spec linter accepts the feature as valid
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

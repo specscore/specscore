@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Omitted `project:` block infers from git remote and working directory
@@ -18,4 +18,4 @@ AND the effective `project.org` MUST be `acme`
 AND the effective `project.repo` MUST be `my-service`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

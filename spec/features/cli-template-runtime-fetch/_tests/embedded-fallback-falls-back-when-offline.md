@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `idea new` falls back to the embedded template when offline
@@ -14,4 +14,4 @@ THEN the file `spec/ideas/my-idea.md` is created from the embedded template
 AND the command exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

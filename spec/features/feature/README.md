@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -439,4 +439,4 @@ A Feature MAY declare zero or more source Ideas via a `**Source Ideas:**` header
 - How should features handle versioning? When a feature undergoes a major redesign, should the old spec be archived or superseded in place?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

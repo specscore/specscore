@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Grade validated against a repo-configured value set
@@ -15,4 +15,4 @@ THEN the `3` grade passes against the configured set
 AND the `A` grade fails with a hard error naming the value and the configured set
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

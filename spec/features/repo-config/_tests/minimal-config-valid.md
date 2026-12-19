@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Minimal config (header only) is valid
@@ -25,4 +25,4 @@ THEN it MUST NOT recognize the file
 AND validation MUST report that no `specscore.yaml` is present at the repository root
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

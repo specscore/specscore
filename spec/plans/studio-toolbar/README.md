@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 
@@ -167,4 +167,4 @@ Once green on `main`, this plan is complete.
 - The studio web app's readiness for `?op=ask` and `?op=request-change` is tracked outside both plans. If those endpoints are not live by T7, the toolbar will render but two of its links return 404. The plan still completes; the studio side catches up post-merge.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

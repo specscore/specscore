@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Editing the body of an Approved Decision is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: Decision `0001-approved` is Approved; section 
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

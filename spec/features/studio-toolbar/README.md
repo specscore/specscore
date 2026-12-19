@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -283,4 +283,4 @@ The `--fix` autofix MUST remove any pre-existing toolbar line at file position 3
 - Rehearse stub coverage for each AC is deferred to the implementation plan; the `_tests/` directory is not yet scaffolded in this Feature.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: The /new/ index lists and links every supported template
@@ -14,4 +14,4 @@ THEN the page renders one entry per supported artefact type
 AND each entry links to its `/new/<type>.md` template
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

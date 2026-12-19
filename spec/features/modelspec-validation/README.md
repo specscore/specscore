@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -116,3 +116,6 @@ machine-readable AST serialization.
 
 - What exact CLI spelling should explicitly target ModelSpec validation?
 - Should the first implementation validate HCL source, compiled JSON AST serialization, or both in one release?
+
+---
+*This document follows the https://specscore.org/feature-specification*

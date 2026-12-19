@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Archived decisions index out of chronological order is rejected
@@ -16,4 +16,4 @@ AND the validation fails
 AND `specscore spec lint --fix` reorders the entries to chronological order
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

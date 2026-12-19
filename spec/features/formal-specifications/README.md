@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -333,4 +333,4 @@ Demonstrated by the [conformance](../../../examples/lean-wallet/spec/features/cr
 - Should the minimum supported Lean toolchain be 4.35, the first with `lake check` and `lake comparator`?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

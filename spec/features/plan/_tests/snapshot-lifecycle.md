@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Snapshot lifecycle
@@ -31,4 +31,4 @@ WHEN the snapshot table is validated
 THEN validation passes because user-defined actions are permitted
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

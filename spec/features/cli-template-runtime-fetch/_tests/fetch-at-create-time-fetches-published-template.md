@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `idea new` fetches the published template before writing
@@ -15,4 +15,4 @@ THEN the server records a GET request for `/new/idea.md`
 AND the request occurs before the file `spec/ideas/my-idea.md` is written
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

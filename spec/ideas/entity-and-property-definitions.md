@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -92,4 +92,4 @@ One cycle. Two new top-level Document-Kind features in spec/features/ (entity an
 - **Behavior when an inherited entity's parent is modified** — does the child auto-inherit additions, or pin to a snapshot? MVP position: live inheritance (child always reflects current parent). Confirm at spec time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

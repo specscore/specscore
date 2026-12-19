@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Executing
 ---
 # Plan: MeaningGraph Linkage, Domain Behavior and GraphSpec Removal
@@ -113,4 +113,4 @@ Delete `spec/features/graphspec/`, archive the `graphspec` idea and the `v1-read
 None at this time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

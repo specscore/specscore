@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Plan step AC references a feature AC
@@ -16,4 +16,4 @@ AND the plan step AC is captured in plan snapshots
 AND the feature AC continues to evolve independently
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

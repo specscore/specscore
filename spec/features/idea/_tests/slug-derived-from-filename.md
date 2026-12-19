@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Idea id is derived from the filename
@@ -15,4 +15,4 @@ THEN the linter accepts the file
 AND the idea's canonical id is reported as `team-billing`, matching the filename without `.md`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Board format validation
@@ -51,4 +51,4 @@ WHEN the section is validated
 THEN each entry includes a Task column, a Status column, and a Completed date column
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implementing
 ---
 
@@ -82,4 +82,4 @@ One cycle, documented and dogfooded on a single real capability. Define the **Ca
 - Should `Implements:` references be versioned/pinned (a CLI Implementation implementing v1 of a Capability while Web has moved to v2), or always track the Capability's head?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

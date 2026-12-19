@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Shorthand publication choices persist as canonical actions
@@ -17,4 +17,4 @@ actions: [stage, commit, push]
 AND the durable config does not contain the scalar value `commit-and-push`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

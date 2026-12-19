@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -182,4 +182,4 @@ None at this time.
 | 2026-05-26 | `123bf97` | approved | Plan approved by alexander.trakhimenok. All spec-repo tasks (1–6) complete. CLI implementation tracked via Issues #12–#15 on specscore/specscore-cli. |
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

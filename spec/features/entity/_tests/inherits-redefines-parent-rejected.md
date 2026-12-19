@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: A child entity that redefines a parent property is rejected
@@ -22,4 +22,4 @@ WHEN the spec linter validates the child entity file
 THEN the linter exits clean — pure-additive inheritance is permitted
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

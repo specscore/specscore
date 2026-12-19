@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Type prefix expands to correct repo path
@@ -15,4 +15,4 @@ THEN the reference resolves to the repo path `spec/features/cli/task/claim`
 AND the type prefix `feature/` does not appear in the resolved path
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Hand-edit inside the managed `## Referenced by` section is rejected
@@ -19,4 +19,4 @@ WHEN `specscore spec lint --fix` runs
 THEN the linter rewrites the managed body from a fresh scan, removing the hand-added line, and exits clean
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Type prefix expansion falls back when expanded path does not exist
@@ -16,4 +16,4 @@ THEN the resolver falls back to treating `feature/nonexistent` as a repo-root-re
 AND the reference resolves to `feature/nonexistent`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

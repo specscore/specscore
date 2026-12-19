@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Partially-specified `studio:` block is a hard error
@@ -32,4 +32,4 @@ WHEN SpecsCore validates the project
 THEN it MUST emit a hard error indicating that `studio.name` is required when `studio:` is present as a mapping
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

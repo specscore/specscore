@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Project publication event policy is valid
@@ -21,4 +21,4 @@ THEN validation succeeds
 AND consumers can read `publication.events.idea.approved.actions` as `[stage, commit]`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

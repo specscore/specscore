@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -183,4 +183,4 @@ Then the plan's status rolls up to `Implemented` (which the legacy `done` token 
 - Should the legacy-token `lint --fix` migration be permanent, or removed after a deprecation window once no plan in the corpus carries legacy tokens? (Deferred — keep it indefinitely for safety in the MVP.)
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

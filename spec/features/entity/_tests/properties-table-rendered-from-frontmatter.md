@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: The managed `## Properties` table is rendered from frontmatter on every `--fix` run
@@ -26,4 +26,4 @@ WHEN `specscore spec lint --fix` runs
 THEN the rendered `## Properties` table lists the parent's four properties first (in the parent's order) followed by the child's three new properties (in the child's order)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

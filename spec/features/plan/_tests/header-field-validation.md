@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Header field validation
@@ -25,4 +25,4 @@ WHEN the document is validated
 THEN validation passes (the source line satisfies the source-binding requirement without a `Source Feature` line)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

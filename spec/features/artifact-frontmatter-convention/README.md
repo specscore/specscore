@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -162,4 +162,4 @@ Inherited from the source Idea and pinned here:
 - **Status-concept source of truth** — whether the per-type Status-concept flag lives in the document-types registry, each type's spec page, or a static loader list; decide at plan time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

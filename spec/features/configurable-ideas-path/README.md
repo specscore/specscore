@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -144,4 +144,4 @@ All six ACs are testable (config-load + path-resolution + CLI/fs surface). Scena
 - Does studio keep zero-config path discovery, or must it parse `specscore.yaml` per repo to locate ideas?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

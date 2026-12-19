@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -146,4 +146,4 @@ The CCI ledger MUST be an append-only JSON Lines (`.jsonl`) file where each newl
 - Should `environment_fingerprint` normalize macOS/Linux host differences via an explicit platform-neutral profile for cross-OS `ActionDigest` hits?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

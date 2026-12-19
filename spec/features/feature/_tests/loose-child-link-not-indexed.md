@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Loose child link does not satisfy the Contents index
@@ -16,4 +16,4 @@ THEN the linter reports that `hub` is missing from the canonical Contents table
 AND the loose link does not satisfy the child-index requirement
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

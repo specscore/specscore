@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Idea slug with invalid characters is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: slug "Payment_Fraud" contains invalid characte
 AND the error message indicates that idea slugs must be lowercase, hyphen-separated, and URL-safe
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

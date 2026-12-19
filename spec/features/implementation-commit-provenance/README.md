@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -203,4 +203,4 @@ Then the Snapshots Git Hash and the implementation-commit references are surface
 - ~~Whether `<repo>` should also accept a full clone URL~~ — **Resolved:** yes, `<repo>` is a repo slug **or** a full clone URL, per [provenance-ref-format](#req-provenance-ref-format).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

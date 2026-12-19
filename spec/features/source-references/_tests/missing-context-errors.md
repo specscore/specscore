@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Missing host/org/repo context produces an error
@@ -16,4 +16,4 @@ THEN the linter reports an error indicating that host/org/repo cannot be resolve
 AND expansion does not proceed
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

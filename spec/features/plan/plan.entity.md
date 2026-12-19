@@ -60,7 +60,7 @@ properties:
     checks:
       required: false
       max_length: 256
-format: https://specscore.md/entity-specification
+format: https://specscore.org/entity-specification
 ---
 
 # Entity: Plan
@@ -98,4 +98,4 @@ recursive definition.
 <!-- end-managed -->
 
 ---
-*This document follows the https://specscore.md/entity-specification*
+*This document follows the https://specscore.org/entity-specification*

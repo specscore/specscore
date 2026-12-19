@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 
@@ -70,4 +70,4 @@ Ship the enforcing rules (Tasks 1–4) behind a grace period (disabled or warnin
 - **Status-concept source of truth.** Whether the per-type Status-concept flag lives in the document-types registry, each type's spec page, or a static loader list (carried from the Feature) is settled in Task 1's design.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

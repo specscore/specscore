@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Dependency resolution
@@ -58,4 +58,4 @@ WHEN the task attempts to transition to `in_progress`
 THEN the transition is blocked because not all dependencies are `complete`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

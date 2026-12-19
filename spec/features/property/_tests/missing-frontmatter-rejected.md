@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Property file without a YAML frontmatter block is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: property file `email.property.md` is missing i
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

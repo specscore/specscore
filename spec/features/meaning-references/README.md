@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -169,4 +169,4 @@ Adding a spec → concept link in a graph view produces a change to the Feature 
 - Should `// modelspec: implements` code annotations move to the same `modelspec:{relation}` grammar at the same time?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

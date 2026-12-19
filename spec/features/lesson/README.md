@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -75,7 +75,7 @@ status: Recorded
 ## Tracking
 - **Occurrence store:** `occurrences/`
 - **Recurrence metadata:** derived from child JSON; never hand-maintained here.
-- **Occurrence schema:** `https://specscore.md/new/lesson-occurrence.schema.json`
+- **Occurrence schema:** `https://specscore.org/new/lesson-occurrence.schema.json`
 
 ## Enforcement
 **Control:** —
@@ -265,4 +265,4 @@ Given a repository without `specscore.yaml` or without a non-empty `lessons.clas
 - Should occurrence evidence support a content digest beside `evidence.ref` in v1, or wait for a generic evidence-reference structure?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

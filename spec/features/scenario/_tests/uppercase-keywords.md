@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Step keywords must be uppercase
@@ -19,4 +19,4 @@ THEN a validation error is reported indicating keywords must be uppercase
 AND the scenario is rejected
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

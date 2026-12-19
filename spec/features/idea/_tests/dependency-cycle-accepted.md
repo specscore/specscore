@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `depends_on` cycle between ideas is accepted
@@ -15,4 +15,4 @@ THEN the linter accepts both files without error or warning about the cycle
 AND any traversal tooling terminates safely rather than looping forever
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

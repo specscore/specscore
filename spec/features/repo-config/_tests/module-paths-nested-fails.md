@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Nested explicit module paths are a hard error
@@ -22,4 +22,4 @@ THEN it MUST emit a hard error indicating that one explicit module path is an an
 AND the error MUST identify both module entries
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

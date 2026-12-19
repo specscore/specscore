@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -363,4 +363,4 @@ Every entity file ends with the adherence footer pointing to `https://specscore.
 - **Acceptance criteria not yet covering `## Properties` row order** — should there be an AC that pins the rendered row order to frontmatter order (already a REQ) with a scenario? Decide during plan-writing.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

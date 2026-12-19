@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -242,4 +242,4 @@ Differential execution MUST use `--compare baseline..proposed` (a `--alternative
 - Should `EvaluateStaleness` surface a distinct warning code for `stale_commit` vs `dirty_worktree` in Studio's evidence panel?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

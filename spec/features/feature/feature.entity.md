@@ -60,7 +60,7 @@ properties:
         data_type: ref
         checks:
           entity_ref: ./feature.entity.md
-format: https://specscore.md/entity-specification
+format: https://specscore.org/entity-specification
 ---
 
 # Entity: Feature
@@ -102,4 +102,4 @@ co-location convention from the
 <!-- end-managed -->
 
 ---
-*This document follows the https://specscore.md/entity-specification*
+*This document follows the https://specscore.org/entity-specification*

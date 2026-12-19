@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implemented
 ---
 
@@ -67,4 +67,4 @@ A two-week slice that proves the publish→fetch→scaffold contract end-to-end 
 - Caching policy: TTL, cache location, and offline-fallback freshness — when does the embedded fallback get refreshed relative to CLI releases?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

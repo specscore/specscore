@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Rehearse block uses correct format
@@ -22,4 +22,4 @@ AND the shebang `#!/bin/bash` is detected as the script language
 AND the block is accepted as a valid rehearse script
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

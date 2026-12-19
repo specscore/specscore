@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Executing
 ---
 # Plan: Formal Specifications MVP
@@ -231,4 +231,4 @@ Compare part 2's cost with what it found beyond part 1, and use part 1's estimat
 - Is a Linux runner with unprivileged user namespaces available in the CI used by the pilot product?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

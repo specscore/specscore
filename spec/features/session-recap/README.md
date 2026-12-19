@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: In Review
 ---
 
@@ -204,4 +204,4 @@ Every AC above is testable through `specscore spec lint` (frontmatter / body / r
 - **Forward dependency:** [`artifact-frontmatter-convention`](../artifact-frontmatter-convention/README.md) is now a Feature (Under Review; not yet implemented); and the `recaps.repo`/`recaps.user` keys depend on the [layered-config](../layered-config/README.md) Feature (**Under Review; not yet implemented**) — they remain rejected until it ships. Sequence accordingly at plan time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

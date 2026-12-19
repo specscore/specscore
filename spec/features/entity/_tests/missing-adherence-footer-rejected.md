@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Entity file without an adherence footer is rejected
@@ -20,4 +20,4 @@ THEN the linter reports an error: adherence-footer URL does not match the entity
 AND `specscore lint --fix` does NOT auto-rewrite the wrong URL (per [adherence-footer#req:fix-inserts-only](../../adherence-footer/README.md#req-fix-inserts-only))
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

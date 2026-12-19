@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Module `code:` paths are the lint scan roots for source references
@@ -37,4 +37,4 @@ THEN no code attribution MUST be assigned to the `SpecOnly` module
 AND validation MUST succeed
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

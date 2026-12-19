@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/ideas-index-specification
+format: https://specscore.org/ideas-index-specification
 ---
 
 # SpecsCore Ideas
@@ -45,4 +45,4 @@ Archived Ideas are indexed separately at [archived/README.md](archived/README.md
 None at this time.
 
 ---
-*This document follows the https://specscore.md/ideas-index-specification*
+*This document follows the https://specscore.org/ideas-index-specification*

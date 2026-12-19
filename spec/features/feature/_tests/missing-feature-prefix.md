@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: README without Feature prefix in title is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: title must use `# Feature: {Title}` format
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

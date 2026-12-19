@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -84,4 +84,4 @@ Rules:
 - When lifecycle-state fragments on graph references arrive, should clause operands accept them as an alternative spelling?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

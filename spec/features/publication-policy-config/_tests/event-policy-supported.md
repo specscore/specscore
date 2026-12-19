@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Event policies resolve independently
@@ -28,4 +28,4 @@ WHEN a consumer resolves policy for `idea.approved`
 THEN the resolved action list is `[stage, commit, push]`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

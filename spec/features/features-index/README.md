@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -110,4 +110,4 @@ Every features index ends with a footer containing the bare URL `https://specsco
 - Should the features index track additional columns analogous to [ideas-index](../ideas-index/README.md) (`Date`, `Owner`), so `feature-index-row-sync` covers more than just `Status`? Current position: `Status` only — feature READMEs do not carry `Date` or `Owner` fields in the front-matter today, so there is nothing to sync beyond `Status`. Revisit if feature front-matter gains those fields.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

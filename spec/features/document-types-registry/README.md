@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -157,4 +157,4 @@ Given a Document-Kind row whose `Consumer Path` cell is the comma-separated valu
 - When a Document-Kind feature is renamed (e.g., `plan` → `development-plan`), does the URL change (breaking every existing consumer document) or stay stable (breaking the terminal-slug-equals-URL convention)? Current lean: favor URL stability; rename-without-URL-change requires an explicit registry entry decoupling the two.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Flow files live in flows subdirectory
@@ -26,4 +26,4 @@ THEN the flow file is accepted as valid (correct location and format)
 AND the scenario's flow reference is resolved successfully
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

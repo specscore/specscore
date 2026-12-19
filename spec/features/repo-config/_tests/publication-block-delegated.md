@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Publication block is delegated to publication policy config
@@ -31,4 +31,4 @@ AND known publication fields are available to consumers under the Publication Po
 AND `publication.events.idea.approved.future_event_field` round-trips unchanged
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

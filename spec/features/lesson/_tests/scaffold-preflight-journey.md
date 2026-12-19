@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Lesson scaffolding preflights configuration without mutation
@@ -23,4 +23,4 @@ WHEN `specscore lesson new review-before-merge` runs
 THEN it creates `spec/lessons/review-before-merge/README.md` and an empty `occurrences/` directory only
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

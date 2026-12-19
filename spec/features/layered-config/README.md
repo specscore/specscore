@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: In Review
 ---
 
@@ -157,4 +157,4 @@ Every AC above is testable through fixture config trees (combinations of `specsc
 - Whether to also honor an `XDG_CONFIG_HOME`-based location (`~/.config/specscore/config.yaml`) as an alias for the home layer; defer unless requested.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

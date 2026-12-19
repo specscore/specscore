@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: In Review
 ---
 
@@ -129,4 +129,4 @@ Every AC above is testable through `specscore spec lint` against fixture drift-r
 - **Forward dependency:** [`artifact-frontmatter-convention`](../artifact-frontmatter-convention/README.md) is now a Feature (Under Review; not yet implemented). The generic `format:` lint rule and the Status-concept classification this Feature's `format-frontmatter`/`status-less` REQs rely on land when that convention is **implemented**. Sequence accordingly at plan time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

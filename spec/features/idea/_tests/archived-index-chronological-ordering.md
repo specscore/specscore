@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Archived idea index entries out of chronological order are rejected and auto-fixed
@@ -18,4 +18,4 @@ THEN the linter rewrites `spec/ideas/archived/README.md` so entries appear oldes
 AND a subsequent `specscore lint` run passes
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

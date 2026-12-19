@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -97,4 +97,4 @@ None at this time. All original open questions were resolved during Feature spec
 - **Affected Features index column** → Included. See `decisions-index` REQ: index-columns.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Strict lint fails on sync drift; `--fix` repairs it
@@ -16,4 +16,4 @@ AND re-running `specscore lint --fix` rewrites the idea header to `**Status:** S
 AND a subsequent `specscore lint` run succeeds
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

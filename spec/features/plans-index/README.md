@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -130,4 +130,4 @@ Every plans index ends with a footer containing the bare URL `https://specscore.
 - Should status vocabulary in the Status column be constrained to the SpecsCore canonical set (`draft | in_review | approved`), or explicitly permit project-extended values (`paused`, `superseded`, `completed`)? Current position: permit project-extended; tooling treats anything beyond the canonical set as project-specific.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

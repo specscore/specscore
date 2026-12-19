@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Draft
 ---
 # Plan: V1 Readiness
@@ -186,3 +186,6 @@ Cross-repo graph roots; `?ref=` honoring beyond syntax; lifecycle transitions;
 union/polymorphic references; per-value enum metadata; multi-target `applies`
 and policies as navigation edges; a self-hosting graph for the ecosystem's own
 tooling; 50-module scale characterization; feature-side model-reference lint.
+
+---
+*This document follows the https://specscore.org/plan-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Grade must carry exactly one token
@@ -19,4 +19,4 @@ WHEN `specscore spec lint` runs
 THEN lint fails with the same single-value hard error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

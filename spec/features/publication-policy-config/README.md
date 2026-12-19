@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -194,4 +194,4 @@ SpecsCore tooling that reads and writes `specscore.yaml` or user config MUST pre
 - Should project config be able to require a minimum publication behavior, such as "must commit on approval," or only constrain unsafe behavior? Lean: constrain unsafe behavior only in MVP.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

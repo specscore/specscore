@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Parallel eligibility
@@ -18,4 +18,4 @@ AND Task 3 is sequenced after Task 1
 AND the critical path includes Task 1 followed by Task 3
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Hand-authored and scaffolded Decisions produce identical lint results
@@ -15,4 +15,4 @@ THEN both files produce identical lint results (both pass or both fail with the 
 AND no lint rule distinguishes between hand-authored and scaffolded provenance
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

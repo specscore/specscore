@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Explicit `project.host`/`org`/`repo` override git remote inference
@@ -23,4 +23,4 @@ THEN the expanded URL MUST use the config values, not the git remote
 AND the expanded URL MUST be `https://specscore.org/github.com/acme/my-service/spec/features/cli/task/claim`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

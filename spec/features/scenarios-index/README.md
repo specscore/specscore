@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -104,4 +104,4 @@ Every scenarios index ends with a footer containing the bare URL `https://specsc
 - Should cross-feature scenarios appear in the scenarios indexes of all features they touch, or only the parent feature's index (the current position per [Scenario#req:cross-feature-placement](../scenario/README.md#req-cross-feature-placement))?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/decisions-index-specification
+format: https://specscore.org/decisions-index-specification
 ---
 
 # SpecsCore Decisions
@@ -37,4 +37,4 @@ Decisions are durable, lintable records of choices made between two or more opti
 None at this time.
 
 ---
-*This document follows the https://specscore.md/decisions-index-specification*
+*This document follows the https://specscore.org/decisions-index-specification*

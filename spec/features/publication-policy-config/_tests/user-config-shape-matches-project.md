@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: User publication config uses the project policy shape
@@ -22,4 +22,4 @@ THEN the `publication:` subtree validates with the same schema shape as project-
 AND consumers treat the user config path as an implementation detail until the user-config contract defines it
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

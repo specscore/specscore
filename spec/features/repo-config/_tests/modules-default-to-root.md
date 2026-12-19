@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Omitted `modules:` behaves as a single implicit-root module
@@ -18,4 +18,4 @@ AND specs MUST resolve at `./specs/`
 AND docs MUST resolve at `./docs/`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

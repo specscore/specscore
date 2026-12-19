@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -173,4 +173,4 @@ Tasks 3, 4, and 5 are parallelisable once Task 2 lands.
 | 2026-05-18 | `9e65e75` | approved | Plan approved by alexander.trakhimenok in same session as draft + checkpoint. CLI implementation work (Task 5) still deferred and tracked as outstanding. |
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

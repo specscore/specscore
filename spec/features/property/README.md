@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -303,4 +303,4 @@ Every Property reference from an Entity's `properties` list resolves to an exist
 - **`Not described yet.` placeholder** — should `specscore lint` emit a warning when a property file ships with the placeholder still in place (as a quality signal), or stay silent (as a deliberate parking slot)?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

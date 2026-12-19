@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unrecognized status value is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: "Ready" is not a valid status
 AND the error message lists the valid values: Draft, In Review, Approved, Implementing, Stable, Amending, Rejected, Deprecated
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Scenario without title prefix is rejected
@@ -15,4 +15,4 @@ THEN a validation error is reported indicating the `Scenario:` prefix is missing
 AND the file is rejected
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

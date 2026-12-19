@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Invalid publication action sequence is rejected
@@ -21,4 +21,4 @@ THEN validation fails with a hard error identifying the invalid `actions` sequen
 AND the error explains that `push` requires `stage` and `commit`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

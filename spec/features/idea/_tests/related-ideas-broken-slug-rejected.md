@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `Related Ideas` entry with a non-existent slug is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: `Related Ideas` target "ghost-idea" does not r
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

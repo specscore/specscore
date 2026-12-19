@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Underscore-prefixed directory excluded from feature index
@@ -16,4 +16,4 @@ AND `_acs` and `_tests` do not appear in the feature tree
 AND `_acs` and `_tests` do not appear in the Contents table
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Task verifies feature AC
@@ -25,4 +25,4 @@ WHEN the plan is validated
 THEN `P-001` does not apply and the plan passes
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

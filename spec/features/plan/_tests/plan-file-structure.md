@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Plan file structure
@@ -27,4 +27,4 @@ WHEN the slug is validated
 THEN validation rejects the slug with an error indicating it must be lowercase, hyphen-separated, and URL-safe
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*
