@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: location validation uses the resolved path
@@ -14,4 +14,4 @@ THEN the file under `ideas/` MUST pass location validation
 AND the file under `spec/ideas/` MUST be rejected as a wrong-location Idea
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

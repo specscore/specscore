@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Missing schema-header comment is a hard error
@@ -20,4 +20,4 @@ WHEN SpecsCore validates the project
 THEN it MUST emit the same hard error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

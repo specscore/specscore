@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -171,4 +171,4 @@ The release ships no studio UI changes (the toolbar verb `?op=request-change` is
 None at this time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

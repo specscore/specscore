@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `docs_dir_name` defaults to `docs` when omitted
@@ -26,4 +26,4 @@ THEN it MUST use `./frontend/documentation/` as the path
 AND the same `docs_dir_name` MUST apply to every module
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

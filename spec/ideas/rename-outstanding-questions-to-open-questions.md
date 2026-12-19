@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -65,4 +65,4 @@ Convention spec changes in the specscore meta-repo (`AGENTS.md`, `spec/features/
 None at this time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

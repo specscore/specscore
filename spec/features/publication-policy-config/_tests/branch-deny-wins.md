@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Branch deny policy wins over allow policy
@@ -24,4 +24,4 @@ THEN push is refused because `main` matches `deny_branches`
 AND the denial is not weakened by the matching allow rule or by the action policy including `push`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

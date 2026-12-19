@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Explicit `studio:` values are used as-is
@@ -34,4 +34,4 @@ WHEN SpecsCore reads the file and writes it back unchanged
 THEN the `studio:` block MUST round-trip with both fields intact
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

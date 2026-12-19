@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Plan repository routing is explicit and layered
@@ -31,4 +31,4 @@ WHEN Plan routing is resolved
 THEN it fails as ambiguous
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

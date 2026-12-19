@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: External Plan checkout paths stay machine-local
@@ -23,4 +23,4 @@ WHEN external Plan storage is resolved
 THEN it fails without reading or writing Plan artifacts
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

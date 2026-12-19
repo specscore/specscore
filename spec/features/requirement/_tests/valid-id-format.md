@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Requirement is addressable by canonical ID
@@ -15,4 +15,4 @@ THEN the tool locates the requirement heading in `spec/features/todo-item/manage
 AND returns the requirement body text
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

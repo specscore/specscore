@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -63,3 +63,6 @@ The canonical 7-value enum documented as the sole task-status vocabulary (plan f
 - Migration mechanism: should `lint --fix` auto-migrate legacy `pending`/`done` plan-task tokens, or is it a one-time scripted rewrite (less magic, but manual)?
 - Does the implement skill adopt `queued` as a real state, or collapse it into `planning` for the MVP?
 - Where exactly does the specstudio `implement` skill's status vocabulary live, and is it shipped from a repo we control end-to-end?
+
+---
+*This document follows the https://specscore.org/idea-specification*

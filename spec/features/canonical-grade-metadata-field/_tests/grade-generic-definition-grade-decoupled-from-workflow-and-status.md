@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Grade is decoupled from reviewer-gate workflow and from Status
@@ -15,4 +15,4 @@ THEN lint accepts the grade
 AND neither the absence of a reviewer-gate workflow nor the `Draft` status causes a Grade-related error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

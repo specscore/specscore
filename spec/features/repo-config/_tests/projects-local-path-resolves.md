@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `projects:` local-path entry resolves to a nested SpecsCore project
@@ -22,4 +22,4 @@ THEN validation MUST succeed
 AND each local-path entry MUST be recognized as a nested SpecsCore project
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

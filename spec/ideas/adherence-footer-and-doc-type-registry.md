@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -87,4 +87,4 @@ One cycle. Scope is the two new Meta features (`adherence-footer` and `document-
 - Are `requirement` and `acceptance-criteria` Structure Kind or Document Kind? They describe embedded constructs inside a Feature README, but their format pages have their own adherence-footer-able URL (for educational linking). Current position: Structure Kind — the URL exists, but consumers don't write standalone files.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -80,4 +80,4 @@ One cycle after `adherence-footer-and-doc-type-registry` has shipped and at leas
 - Should `index/` define a machine-readable format for the delegation (e.g., a required Interaction table row pointing at `index/`), or rely on convention alone?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

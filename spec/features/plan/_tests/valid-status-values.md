@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Valid status values
@@ -37,4 +37,4 @@ WHEN `specscore spec lint --fix` runs
 THEN the execution band is never hand-honored; `lint --fix` derives execution status only from `Approved` onward and leaves prep states untouched
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

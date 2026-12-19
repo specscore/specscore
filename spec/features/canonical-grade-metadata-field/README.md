@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -181,4 +181,4 @@ Every acceptance criterion has a lint (CLI) surface, so a stub Scenario was scaf
 None at this time. (Resolved: the default value set is `A, B, C, D, F` — no `E` — per [REQ: grade-values-default](#req-grade-values-default); and `**Grade:**` placement is auto-normalized by `specscore spec lint --fix` per [REQ: grade-placement](#req-grade-placement).)
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

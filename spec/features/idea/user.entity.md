@@ -27,7 +27,7 @@ properties:
     description: When this owner first appeared as the author of a SpecsCore artifact.
     checks:
       required: false
-format: https://specscore.md/entity-specification
+format: https://specscore.org/entity-specification
 ---
 
 # Entity: User
@@ -69,4 +69,4 @@ move it as they adopt their own placement convention.
 <!-- end-managed -->
 
 ---
-*This document follows the https://specscore.md/entity-specification*
+*This document follows the https://specscore.org/entity-specification*

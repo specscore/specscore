@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Problem Statement without `How Might We` framing emits a warning
@@ -15,4 +15,4 @@ THEN the linter emits a warning (not an error): Problem Statement should contain
 AND the validation succeeds at error severity
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

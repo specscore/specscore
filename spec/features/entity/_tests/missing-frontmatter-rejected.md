@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Entity file without a YAML frontmatter block is rejected
@@ -20,4 +20,4 @@ THEN the linter reports an error: entity frontmatter is missing required field `
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Amending
 ---
 
@@ -458,4 +458,4 @@ One aggregate coverage artifact can be attributed through linked symbols to feat
 - Which coverage formats should the first provider contract support beyond Go cover profiles?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

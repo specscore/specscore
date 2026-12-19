@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Rejected idea without a disposition reason is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: rejecting idea "offline-mode" must carry a dis
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

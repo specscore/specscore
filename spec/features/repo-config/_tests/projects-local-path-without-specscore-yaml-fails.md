@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `projects:` local path without nested `specscore.yaml` is a hard error
@@ -31,4 +31,4 @@ WHEN SpecsCore validates the project
 THEN it MUST emit a hard error indicating the directory has no nested SpecsCore config
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

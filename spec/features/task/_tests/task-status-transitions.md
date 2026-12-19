@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Task status transitions
@@ -73,4 +73,4 @@ WHEN the status is changed to `invalid_status`
 THEN the status is rejected with an error indicating the value is not a valid task status
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

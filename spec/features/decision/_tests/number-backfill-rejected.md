@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Decision backfilling a gap in the number sequence is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: Decision number `0002` backfills a gap; new De
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

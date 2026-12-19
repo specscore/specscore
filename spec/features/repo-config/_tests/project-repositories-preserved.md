@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `project.repositories` round-trips on read/write
@@ -22,4 +22,4 @@ THEN the `project.repositories` list MUST be preserved with the same entries in 
 AND validation MUST succeed without warnings about `repositories`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

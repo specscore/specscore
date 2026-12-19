@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -71,4 +71,4 @@ Update the Task entity: depends_on becomes required (empty equals explicit none)
 - How does an empty `depends_on` render in the plan markdown (literal `none`?) and round-trip through the CLI parser?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: absolute or escaping `ideas_path` is a hard error
@@ -20,4 +20,4 @@ WHEN a tool loads the config
 THEN the load MUST fail with the same hard error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

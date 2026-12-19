@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Key Assumptions table without a Must-be-true row is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: `Key Assumptions to Validate` must list at lea
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

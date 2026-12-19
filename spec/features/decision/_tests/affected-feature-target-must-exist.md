@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Decision referencing non-existent affected Feature is rejected
@@ -16,4 +16,4 @@ THEN the linter reports an error: Decision `0099-test-decision` references affec
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

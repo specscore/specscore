@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Author-edited `Promotes To` is rejected
@@ -16,4 +16,4 @@ THEN the linter reports an error: `Promotes To` disagrees with referencing featu
 AND the error message notes that `Promotes To` is managed state and must not be edited manually
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

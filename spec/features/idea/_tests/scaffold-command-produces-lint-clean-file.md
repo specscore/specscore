@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `specscore idea new` scaffold is lint-clean on exit
@@ -15,4 +15,4 @@ AND `**Promotes To:**`, `**Supersedes:**`, and `**Related Ideas:**` are set to `
 AND running `specscore lint` against the new file succeeds with no errors (placeholder rule U-005 does not trip on the HTML-comment prompts)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

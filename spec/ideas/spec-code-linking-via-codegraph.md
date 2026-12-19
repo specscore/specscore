@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -87,3 +87,6 @@ Coverage of implementation code MUST NOT by itself prove an AC. Every coverage r
 - How should mappings be recorded for generated source that cannot carry comments?
 - Which coverage formats must the first provider contract support beyond Go cover profiles?
 - When is per-test coverage worth its additional execution cost?
+
+---
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Valid scenario file accepted
@@ -23,4 +23,4 @@ THEN the file is accepted as a valid scenario
 AND no validation errors are reported
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

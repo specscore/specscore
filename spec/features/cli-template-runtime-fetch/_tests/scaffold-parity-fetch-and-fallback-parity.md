@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Fetch path and fallback path produce byte-identical files
@@ -15,4 +15,4 @@ THEN both created `my-idea.md` files are lint-clean Ideas with the same Title, D
 AND section-body wording may differ between the two (independently-maintained templates)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

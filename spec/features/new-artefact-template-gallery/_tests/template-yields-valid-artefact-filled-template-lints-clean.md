@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: A filled-in idea template passes lint
@@ -15,4 +15,4 @@ WHEN `specscore spec lint` runs
 THEN the lint passes with zero violations
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

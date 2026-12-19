@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Superseded Decision listed in active index is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: Decision `0001-old-choice` has status `Superse
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `ideas_path` override resolves relative to the module root
@@ -24,4 +24,4 @@ THEN the root module MUST resolve to `./ideas`
 AND the `backend` module MUST resolve to `./backend/ideas`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

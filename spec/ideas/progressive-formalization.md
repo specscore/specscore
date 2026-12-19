@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -110,4 +110,4 @@ Proposals only. Each document has its own owner and change process, and none is 
 - Where should shared formal models live when several products reuse one (for example a Paymentus wallet model)?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

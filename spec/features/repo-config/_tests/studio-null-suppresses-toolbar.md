@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `studio: null` suppresses the toolbar in artifact documents
@@ -31,4 +31,4 @@ WHEN SpecsCore resolves studio settings
 THEN the result MUST be identical to `studio: null` — the toolbar suppressed
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

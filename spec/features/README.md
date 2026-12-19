@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/features-index-specification
+format: https://specscore.org/features-index-specification
 ---
 
 # SpecsCore Features
@@ -108,4 +108,4 @@ See [synchestra.io](https://synchestra.io) for orchestration on top of SpecsCore
 None at this time.
 
 ---
-*This document follows the https://specscore.md/features-index-specification*
+*This document follows the https://specscore.org/features-index-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `specscore decision new` produces a lint-clean file
@@ -19,4 +19,4 @@ AND the file has the adherence footer with `https://specscore.md/decision-specif
 AND `specscore spec lint` reports `0 violations found`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

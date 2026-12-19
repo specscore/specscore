@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Falling back prints a one-line stderr warning and still succeeds
@@ -18,4 +18,4 @@ WHEN the user runs `specscore idea new my-idea`
 THEN no fallback warning is printed
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

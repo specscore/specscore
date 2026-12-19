@@ -9,7 +9,7 @@ checks:
   pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
   trim: true
   lowercase: true
-format: https://specscore.md/property-specification
+format: https://specscore.org/property-specification
 ---
 
 # Property: email
@@ -38,4 +38,4 @@ for the open repo-wide discussion.
 <!-- end-managed -->
 
 ---
-*This document follows the https://specscore.md/property-specification*
+*This document follows the https://specscore.org/property-specification*

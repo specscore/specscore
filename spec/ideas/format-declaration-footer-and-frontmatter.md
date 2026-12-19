@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -69,4 +69,4 @@ A focused change that makes every artifact carry both a frontmatter format: fiel
 - Whether the SDD-association wording varies by artifact type or is a single shared template.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

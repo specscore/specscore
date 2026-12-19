@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Creating a feature that references an idea transitions it to `Implementing` or `Specified`
@@ -23,4 +23,4 @@ THEN the idea's `**Status:**` is updated to `Specified` (every referencing Featu
 AND the idea's `**Promotes To:**` still lists `offline-sync`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

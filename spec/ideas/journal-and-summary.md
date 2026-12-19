@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -136,4 +136,4 @@ The MVP intentionally ships no pre-aggregated artifacts, no versioned weekly sum
 - Should `specscore journal write` accept an event from stdin (`--data-file=-`) as well as `--data='{...}'`, to make it ergonomic for long structured payloads in scripts? Likely yes, but defer to Feature spec.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Short notation is auto-expanded to canonical URL before commit
@@ -16,4 +16,4 @@ THEN the comment is replaced with `// https://specscore.org/github.com/acme/mypr
 AND no `specscore:` prefixed reference remains in the file
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

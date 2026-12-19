@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -68,4 +68,4 @@ Add an integration test for the single-repository special case: a Capability and
 - The three cross-repo open questions carried from the Feature (reconciliation mechanism, Capability repo ownership, version-pinning) are out of this Plan's scope; they remain Feature-level and would seed a follow-on Plan if pursued.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

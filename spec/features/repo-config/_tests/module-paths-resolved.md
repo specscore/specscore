@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Module specs, docs, and code paths resolve relative to `module.path`
@@ -41,4 +41,4 @@ THEN the specs directory MUST resolve to `./specs/`
 AND the docs directory MUST resolve to `./docs/`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

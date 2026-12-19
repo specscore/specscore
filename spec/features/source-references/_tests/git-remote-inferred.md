@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Host/org/repo inferred from git remote origin
@@ -18,4 +18,4 @@ AND the repo is resolved as `myproject`
 AND the expanded URL is `https://specscore.org/github.com/acme/myproject/spec/features/cli/task/claim`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

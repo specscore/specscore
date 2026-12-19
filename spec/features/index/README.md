@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -191,4 +191,4 @@ When an Index-Kind feature's overrides become empty (no per-domain sections, no 
 - How should cross-repo Index-Kind features be handled when consumer repos define custom Document Kinds with their own indexes? This requires the Document Types Registry's consumer-extension mechanism (currently out of scope for v1).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Append-only recurrence becomes deterministic enforcement
@@ -26,4 +26,4 @@ WHEN it declares a stable control, deterministic scenario or command, and immuta
 THEN lint accepts the Enforced Lesson
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

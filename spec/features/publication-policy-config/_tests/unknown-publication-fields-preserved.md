@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unknown publication fields round-trip unchanged
@@ -36,4 +36,4 @@ AND `publication.commands.implement.events.feature.approved.future_command_event
 AND `publication.push.future_push_field` and `publication.future_root_field` round-trip unchanged
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

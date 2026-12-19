@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Status transition rules
@@ -33,4 +33,4 @@ WHEN the status is changed back to `Approved` (resurrection)
 THEN the transition is rejected — re-pursuing the work means authoring a new plan
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

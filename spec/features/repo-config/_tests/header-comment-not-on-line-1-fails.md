@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Schema-header comment must be on line 1
@@ -21,4 +21,4 @@ THEN it MUST emit a hard error indicating that the schema-header comment is miss
 AND validation MUST NOT proceed
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

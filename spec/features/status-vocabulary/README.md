@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 # Feature: Status Vocabulary
@@ -218,4 +218,4 @@ This Feature governs status **names and legal sets** only. Whether a status is h
 - **Self-referential bootstrap.** This Feature defines `In Review`, but its own `**Status:**` must use the currently-CLI-enforced Feature vocabulary (`Under Review` during its own review) until the CLI enum migration (program Phase 2) lands; the document's status field follows the old vocabulary until then even though its content defines the new one.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

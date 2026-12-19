@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Sub-feature must explicitly reference parent requirement
@@ -17,4 +17,4 @@ THEN the linter reports an error: requirement `billing/payments#req:currency-req
 AND suggests referencing the parent requirement as `billing#req:currency-required`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

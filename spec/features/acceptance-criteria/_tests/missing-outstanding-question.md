@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Undefined ACs without corresponding Open Question fails validation
@@ -15,4 +15,4 @@ THEN the linter reports an error: missing required Open Question for undefined A
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

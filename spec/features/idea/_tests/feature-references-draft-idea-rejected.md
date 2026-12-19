@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Feature referencing a `Draft` idea is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: feature "offline-sync" references idea "offlin
 AND the error message notes that referenced ideas must have `Status ∈ {Approved, Specified}`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

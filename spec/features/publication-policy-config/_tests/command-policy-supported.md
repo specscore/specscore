@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Command-scoped event policy is available
@@ -26,4 +26,4 @@ THEN `publication.commands.implement.events.feature.approved.actions` is availab
 AND it can override the broader `publication.events.feature.approved.actions` policy
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

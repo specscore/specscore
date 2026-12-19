@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: AC containing Given/When/Then steps is rejected
@@ -14,4 +14,4 @@ WHEN the spec linter validates the feature
 THEN the linter reports a warning: AC should remain abstract and not contain Given/When/Then steps
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

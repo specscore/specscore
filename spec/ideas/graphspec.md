@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -62,3 +62,6 @@ Bootstrap GraphSpec with README files for ModuleSpec, EntitySpec, ValueObjectSpe
 - Should PropertySpec be part of GraphSpec v0.1?
 - Which GraphSpec concepts should become first-class specification kinds versus embedded metadata?
 - How should multiple `graph/` roots be discovered and indexed across repositories?
+
+---
+*This document follows the https://specscore.org/idea-specification*

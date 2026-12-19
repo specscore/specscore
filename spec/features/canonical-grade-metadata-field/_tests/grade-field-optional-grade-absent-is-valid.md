@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: A gradeable artifact with no Grade line lints clean
@@ -14,4 +14,4 @@ THEN lint passes
 AND no warning or error references a missing Grade field
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

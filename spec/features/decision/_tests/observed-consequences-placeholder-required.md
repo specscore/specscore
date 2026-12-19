@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: New Decision must have Observed Consequences placeholder
@@ -15,4 +15,4 @@ THEN the linter reports an error: Decision `0099-test-decision` Observed Consequ
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

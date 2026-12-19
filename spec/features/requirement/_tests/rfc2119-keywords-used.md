@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Requirement without RFC 2119 keywords triggers a warning
@@ -19,4 +19,4 @@ THEN the linter reports a warning: requirement "title-required" does not use RFC
 AND the warning suggests rephrasing with MUST, SHOULD, or MAY
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

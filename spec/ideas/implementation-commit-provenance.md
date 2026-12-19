@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -70,3 +70,6 @@ A new optional Task field holding one cross-repo implementation-commit reference
 - How should the plan-level rollup surface its tasks' implementation commits — a derived list in the plan body, frontmatter, or only on demand?
 - Should `<repo>` be a repo slug (matching the cross-repo `<repo-slug>:` convention) or a full clone URL, and how does that interact with same-repo (spec == code) projects where `<repo>` is implicit?
 - Should this Idea ship together with the `task change-status` verb in one effort, or strictly sequence behind it (the verb gates the capture mechanism)?
+
+---
+*This document follows the https://specscore.org/idea-specification*

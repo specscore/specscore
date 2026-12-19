@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Status rollup
@@ -29,4 +29,4 @@ WHEN `specscore spec lint --fix` runs
 THEN the rollup leaves the status untouched — `lint --fix` derives execution status only from `Approved` onward and never overwrites a human-authored prep state
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

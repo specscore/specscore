@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -133,4 +133,4 @@ Lint matches footers by URL string (not prose), errors on missing or mismatched 
 - When `specscore lint --fix` inserts a missing footer, how does it decide which URL to use? Presumably from the document's Kind and Consumer Path in the registry — but this needs to be stated explicitly and tested.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Archived idea outside `archived/` subdirectory is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: archived idea "offline-mode" must reside at `s
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

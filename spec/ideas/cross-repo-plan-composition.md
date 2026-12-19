@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -95,3 +95,6 @@ Prove it by executing this Idea's own master plan: CLI-lint sub-plan first, then
 - Whether integration-and-tests is a dedicated terminal sub-plan or a phase in the master coordinator.
 - **CLI scope:** MVP needs new lint *behavior* (rules) **and** one new flag — `--parent <plan-ref>` on the existing `specscore plan new` (`cli/plan/new`), so sub-plans are scaffolded with their parent set via the required-CLI per-type path. Open: whether the FACET C coordinator also needs `specscore plan info`/`list` enriched to surface `parent`/children/cross-repo refs for tree traversal (dovetails with `specscore-cli-should-expose-a-plan-verb`), or can walk files directly and defer that.
 - **`ai-plugin-specscore` is conditional, not core:** it only changes if the CLI contract changes (see SpecsCore Integration). Resolve at specify whether MVP touches it at all.
+
+---
+*This document follows the https://specscore.org/idea-specification*

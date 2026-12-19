@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -50,4 +50,4 @@ Wire the Grade lint rule so it applies uniformly to every artifact kind that has
 None at this time. (Resolved: the built-in default value set is `A, B, C, D, F` — no `E` — following the academic letter-grade convention; repos needing a different scale declare `grade.values`.)
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

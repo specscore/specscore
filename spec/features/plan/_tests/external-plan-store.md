@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: External Plan store preserves source boundaries
@@ -34,4 +34,4 @@ WHEN Plan operations acquire and release the lock
 THEN the inode remains present for later operations
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

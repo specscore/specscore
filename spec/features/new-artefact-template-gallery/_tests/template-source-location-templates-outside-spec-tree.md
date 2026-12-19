@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Template sources do not pollute the spec lint tree
@@ -15,4 +15,4 @@ THEN the lint passes with zero violations
 AND no file under `new/` is reported as an artefact violation
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

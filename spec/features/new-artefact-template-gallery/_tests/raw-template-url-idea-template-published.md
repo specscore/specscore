@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: The idea template is published verbatim at /new/idea.md
@@ -15,4 +15,4 @@ THEN the response is served as Markdown
 AND the response body is byte-identical to the `new/idea.md` source file
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

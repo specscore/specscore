@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Reference inside string literal is not detected
@@ -14,4 +14,4 @@ WHEN the detector scans the file
 THEN the line is not detected as a source reference
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

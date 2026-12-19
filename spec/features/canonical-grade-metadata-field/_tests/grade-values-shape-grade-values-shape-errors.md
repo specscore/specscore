@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Malformed grade.values is a hard error
@@ -20,4 +20,4 @@ WHEN `specscore spec lint` runs
 THEN the load fails with the same `grade-values-shape` hard error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -276,4 +276,4 @@ When a rehearse block is present, it uses the `rehearse` fence tag, starts with 
 - How should scenario failures be reported — per-step or pass/fail for the whole scenario?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

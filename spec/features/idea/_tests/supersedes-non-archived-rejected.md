@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `Supersedes` target that is not archived is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: `Supersedes` target "offline-mode" must exist 
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

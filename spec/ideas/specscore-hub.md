@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -78,4 +78,4 @@ A ~1–2 week spike: a read-only `specscore hub` surface (e.g. `hub status` + `h
 - How does Hub define a "session" for its digest given the producing layers may key sessions differently (Hub should consume whatever session identity `recap-artifacts` / the journal settle on, not invent its own)?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unknown `Related Ideas` relationship is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: relationship "blocks" is not a recognized `Rel
 AND the error message lists the valid relationships: depends_on, alternative_to, extends, conflicts_with
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Scenarios outside _tests are rejected
@@ -15,4 +15,4 @@ THEN a validation error is reported indicating scenarios must live in `_tests/`
 AND the file is not recognized as a valid scenario
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

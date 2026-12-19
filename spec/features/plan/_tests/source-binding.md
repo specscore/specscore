@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Plan source binding
@@ -33,4 +33,4 @@ WHEN the document is validated
 THEN validation rejects it with an error indicating the two source bindings are mutually exclusive
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

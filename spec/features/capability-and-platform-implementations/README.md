@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
@@ -182,4 +182,4 @@ The Idea's "might-be-true" assumptions (CI reconciliation demand; whether `## Ot
 - Should `**Implements:**` references be version-pinned (a CLI Implementation tracking v1 while Web moves to v2), or always track the Capability's head?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

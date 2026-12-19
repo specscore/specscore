@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Hand-authored idea lints identically to a skill-authored idea
@@ -15,4 +15,4 @@ THEN the linter accepts the file without error or warning
 AND no lint rule inspects or references authoring provenance
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

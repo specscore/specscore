@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Requirement slug with invalid characters is rejected
@@ -14,4 +14,4 @@ THEN the linter reports an error: slug "Title_Required" contains invalid charact
 AND the error message indicates that slugs must be lowercase, hyphen-separated, and URL-safe
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

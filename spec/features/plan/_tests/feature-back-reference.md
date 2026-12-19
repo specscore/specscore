@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Feature back-reference
@@ -18,4 +18,4 @@ WHEN the feature README is checked
 THEN both the plan and the sub-plan appear as separate rows in the Plans table
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

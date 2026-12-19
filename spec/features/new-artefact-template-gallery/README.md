@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -160,4 +160,4 @@ From the source Idea `new-artefact-templates`:
 - **`proposal` classification + spec page.** `proposal` is treated as status-bearing here but is not yet in the convention's `status-concept-by-type` list, and no `https://specscore.md/proposal-specification` page is published yet — so its `format:` URL is pattern-derived pending that page, and its footer alignment follows the convention's `footer-format-mirror` rollout. Recommend the convention Feature formally add `proposal` and the page be published. (Tracked.)
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

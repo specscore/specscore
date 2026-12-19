@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Validates field uses correct link format
@@ -21,4 +21,4 @@ THEN no validation error is reported for the missing field
 AND the scenario is accepted as an exploratory or cross-feature example
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

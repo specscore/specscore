@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Idea title without `Idea:` prefix is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: idea title must use the `# Idea: <Title>` form
 AND the error message notes that the `Idea:` prefix is required to dispatch the idea rule set
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

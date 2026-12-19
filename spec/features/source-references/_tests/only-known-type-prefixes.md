@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Only known type prefixes are recognized
@@ -15,4 +15,4 @@ THEN the resolver does not attempt type prefix expansion
 AND the reference is treated as the repo-root-relative path `config/database`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

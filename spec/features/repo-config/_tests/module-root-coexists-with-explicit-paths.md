@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Implicit-root module coexists with explicit-path modules
@@ -26,4 +26,4 @@ AND the `Backend` module's specs MUST resolve at `./backend/specs/`
 AND the `frontend` module's specs MUST resolve at `./frontend/specs/`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

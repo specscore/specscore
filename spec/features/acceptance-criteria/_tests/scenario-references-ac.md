@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Scenario correctly references an AC in its Validates field
@@ -15,4 +15,4 @@ THEN the reference resolves to the AC heading in the feature README
 AND validation passes
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

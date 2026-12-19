@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -214,4 +214,4 @@ An indexing provider exposes accepted spec → flow and code → flow edges sepa
 - Should a future `Feature` amendment promote `**Flows:**` directly into the `feature.entity.md` typed schema?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

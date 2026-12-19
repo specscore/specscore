@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -124,4 +124,4 @@ That is the entire MVP. No new schema, no new lint rules, no new artifacts.
 - Are there other lint rules that share the same Deferred-section parser and would benefit from the same regex fix? Worth a sweep at fix time rather than a follow-up issue.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

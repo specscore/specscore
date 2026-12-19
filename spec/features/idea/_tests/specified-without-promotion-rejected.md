@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `Implementing` or `Specified` status without a `Promotes To` target is rejected
@@ -21,4 +21,4 @@ THEN the linter reports an error: an idea with `Status: Specified` must have a n
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

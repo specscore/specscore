@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Legacy lesson migration and supersession preserve history
@@ -25,4 +25,4 @@ WHEN a relation cycle is introduced or a duplicate Lesson claims `Enforced`
 THEN lint rejects the tree
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Omitted `studio:` block applies SpecsCore.Studio defaults
@@ -22,4 +22,4 @@ THEN the toolbar MUST be emitted at file position 3 using the default `studio.na
 AND the brand attribution prefix MUST render as `[SpecsCore.**Studio**](https://specscore.studio):` with `Studio` bolded as the segment after the last `.`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

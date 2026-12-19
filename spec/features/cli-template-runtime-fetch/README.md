@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -138,4 +138,4 @@ From the source Idea `new-artefact-templates`:
 - Should a successful fetch whose content differs from the embedded copy notify the user that a newer template was used? (Out of scope for the MVP.)
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

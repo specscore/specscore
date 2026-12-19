@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/lessons-index-specification
+format: https://specscore.org/lessons-index-specification
 ---
 
 # SpecsCore Lessons
@@ -16,4 +16,4 @@ _No lessons recorded yet._
 None at this time.
 
 ---
-*This document follows the https://specscore.md/lessons-index-specification*
+*This document follows the https://specscore.org/lessons-index-specification*

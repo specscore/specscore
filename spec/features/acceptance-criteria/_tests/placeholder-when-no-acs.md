@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Empty AC section displays placeholder text
@@ -15,4 +15,4 @@ THEN the linter reports an error: Acceptance Criteria section with no ACs must s
 AND the validation fails
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

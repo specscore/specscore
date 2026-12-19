@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Cross-repo reference requires @host/org/repo suffix
@@ -15,4 +15,4 @@ AND the resolved path is `spec/features/agent-skills`
 AND the expanded URL is `https://specscore.org/github.com/acme/orchestrator/spec/features/agent-skills`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

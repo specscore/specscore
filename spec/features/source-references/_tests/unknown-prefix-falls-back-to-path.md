@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unknown prefix falls back to repo-root-relative path
@@ -15,4 +15,4 @@ WHEN the resolver processes the reference
 THEN the reference resolves to the repo path `spec/features/cli/task/claim`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Project config overrides git remote inference
@@ -22,4 +22,4 @@ THEN the expanded URL uses the config values, not the git remote
 AND the expanded URL is `https://specscore.org/github.com/acme/myproject/spec/features/cli/task/claim`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

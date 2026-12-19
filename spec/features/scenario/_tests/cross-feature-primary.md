@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Cross-feature scenario placed in primary feature
@@ -17,4 +17,4 @@ AND both cross-feature validates references are resolved
 AND no duplicate scenario exists in `spec/features/todo-list/_tests/`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

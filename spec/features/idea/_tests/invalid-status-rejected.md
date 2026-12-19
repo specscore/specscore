@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unrecognized idea status value is rejected
@@ -15,4 +15,4 @@ THEN the linter reports an error: "Pending" is not a valid idea status
 AND the error message lists the valid values: Draft, In Review, Approved, Specifying, Specified, Implementing, Implemented, Rejected, Stale
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

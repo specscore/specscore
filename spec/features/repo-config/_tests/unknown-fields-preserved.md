@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Unknown fields at any level are preserved
@@ -27,4 +27,4 @@ THEN validation MUST succeed without warnings
 AND `state_repo`, `planning`, `project.custom_orchestrator_field`, and the module-level `custom_module_field` MUST round-trip unchanged on write
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

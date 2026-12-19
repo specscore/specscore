@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: In Review
 ---
 
@@ -184,4 +184,4 @@ Inherited from the source Idea and pinned here:
 - **Dependencies / forward work:** the inGitDB Go library API + on-disk format stability (Must-be-true assumptions in the source Idea); the [**layered-config**](../layered-config/README.md) Feature (**Under Review; not yet implemented**) is a hard prerequisite for the Phase 2 proposal; emitting the `agent.session-end` signal requires a Claude Code SessionEnd hook (producer-side, coordinated with session-recap).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

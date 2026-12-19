@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -109,4 +109,4 @@ Every ideas index ends with a footer containing the bare URL `https://specscore.
 - Archive policy atomicity: when an Idea is archived, should removing the active-index row and adding the archived-index entry be enforced as atomic (one commit), convention-driven, or lint-enforced?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

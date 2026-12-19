@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: ideas path defaults to `spec/ideas` when unset
@@ -13,4 +13,4 @@ WHEN a tool resolves the ideas directory for the implicit root module
 THEN it MUST use `spec/ideas` relative to the module root, identical to current behavior
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

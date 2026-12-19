@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -65,3 +65,6 @@ specscore.yaml accepts module.path_overrides.ideas_path (default spec/ideas); a 
 - How does `path_overrides` reconcile with the existing repo-wide, name-only `specs_dir_name`/`docs_dir_name` — supersede, coexist, or fold them in? And the documented `specs` default conflicts with the lived `spec/` convention (drift to resolve).
 - Does studio keep zero-config path discovery, or must it parse `specscore.yaml` to locate ideas?
 - Do seeds (`spec/ideas/seeds/`) relocate with ideas under the same override?
+
+---
+*This document follows the https://specscore.org/idea-specification*

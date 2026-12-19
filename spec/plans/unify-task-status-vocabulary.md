@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 # Plan: Unify Task Status Vocabulary
@@ -57,4 +57,4 @@ In the specstudio `implement` skill, replace the `{pending, in-progress, done, b
 None at this time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

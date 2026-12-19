@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Recursive nesting
@@ -29,4 +29,4 @@ THEN it resolves only `platform/bootstrap/database`
 AND never substitutes the leaf-name match `legacy/database`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

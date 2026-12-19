@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Reference to non-existent resource produces an error
@@ -17,4 +17,4 @@ AND the error indicates that the referenced resource does not exist
 AND the validation fails (not a warning)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*
