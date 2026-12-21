@@ -1,11 +1,12 @@
 import type { Block, BmadArticleCopy } from '../../types.ts';
 
-// Официальные источники BMAD, сверены 8 декабря 2026 года.
+// Официальные источники BMAD, сверены 21 декабря 2026 года.
 const repo = 'https://github.com/bmad-code-org/BMAD-METHOD';
 const readme = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/README.md';
 const license = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE';
 const docs = 'https://docs.bmad-method.org/';
 const how = 'https://docs.bmad-method.org/start/how-bmad-works/';
+const install = 'https://docs.bmad-method.org/start/install-bmad/';
 const agents = 'https://docs.bmad-method.org/agents/agents/';
 const skills = 'https://docs.bmad-method.org/reference/skills-and-agents/';
 
@@ -20,16 +21,16 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmad: BmadArticleCopy = {
-  metaTitle: 'Что такое BMAD Method — агенты и SDD | SpecsCore',
+  metaTitle: 'BMAD Method: BMAD метод, роли агентов, фазы, файлы и SDD | SpecsCore',
   metaDescription:
-    'Что такое BMAD Method? BMAD — это гибкий метод разработки с ИИ-агентами: роли, фазы, файлы и отличие от SpecsCore, который проверяет спецификации в CI.',
-  h1: 'Что такое BMAD Method — агенты и SDD',
+    'BMAD Method (BMAD метод) — это метод разработки с ИИ-агентами: роли, фазы цикла, файлы, SDD и отличие от SpecsCore, который проверяет спецификации в CI.',
+  h1: 'Что такое BMAD Method — BMAD метод, агенты и SDD',
   updated:
-    'Обновлено: 8 декабря 2026. Факты о BMAD сверены с README репозитория bmad-code-org/BMAD-METHOD, лицензией MIT и docs.bmad-method.org.',
-  updatedDate: '2026-12-08',
+    'Обновлено: 21 декабря 2026. Факты о BMAD сверены с README репозитория bmad-code-org/BMAD-METHOD, лицензией MIT и docs.bmad-method.org.',
+  updatedDate: '2026-12-21',
   breadcrumb: 'Статьи',
   hero: [
-    'BMAD Method — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
+    'BMAD Method (BMAD метод) — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
     them('README репозитория', readme),
     ', а на странице ',
     them('bmad-code-org/BMAD-METHOD', repo),
@@ -45,7 +46,116 @@ export const bmad: BmadArticleCopy = {
     page('аналогов BMAD Method', '/ru/alternatives/bmad-method/'),
     '.',
   ],
+  glance: {
+    title: 'Коротко о BMAD Method',
+    rows: [
+      {
+        label: 'Расшифровка',
+        value: [
+          'Breakthrough Method for Agile Ai Driven Development — так имя записано на странице ',
+          them('bmad-code-org/BMAD-METHOD', repo),
+          '. В документации проект пишет BMad.',
+        ],
+      },
+      {
+        label: 'Тип',
+        value: [
+          'Метод разработки с ИИ-агентами: навыки (skills) внутри инструмента вроде Claude Code, Codex или Cursor. Так его описывает ',
+          them('главная страница документации', docs),
+          '.',
+        ],
+      },
+      {
+        label: 'Роли и агенты',
+        value: [
+          'Агент BMad (',
+          { c: 'bmad' },
+          ') и шесть специалистов: Mary, John, Sofia, Sally, Winston и Amelia. Список — на странице ',
+          them('Meet the Agents', agents),
+          '.',
+        ],
+      },
+      {
+        label: 'Фазы цикла',
+        value: [
+          'Clarify, Plan, Build and verify, Learn and adjust. ',
+          them('How BMad Works', how),
+          ' описывает их как действия, а не как жёсткую очередь.',
+        ],
+      },
+      {
+        label: 'Лицензия',
+        value: [
+          them('MIT', license),
+          ', код в публичном репозитории ',
+          them('bmad-code-org/BMAD-METHOD', repo),
+          '. ',
+          them('README', readme),
+          ' называет метод бесплатным и с открытым исходным кодом.',
+        ],
+      },
+      {
+        label: 'Отличие от SpecsCore',
+        value: [
+          'SpecsCore — формат спецификации. Команда ',
+          { c: 'specscore spec lint' },
+          ' проверяет дерево в CI. Подробнее — на странице ',
+          page('CLI SpecsCore', '/cli/'),
+          ' и в сравнении ',
+          page('SpecsCore vs BMAD Method', '/vs/bmad-method/'),
+          '.',
+        ],
+      },
+    ],
+  },
   sections: [
+    {
+      id: 'start',
+      title: 'Как устроен старт с BMAD',
+      paragraphs: [
+        [
+          them('README', readme),
+          ' и страница ',
+          them('How to Install BMad', install),
+          ' требуют инструмент с поддержкой навыков (в примерах — Claude Code, Codex или Cursor), ',
+          { c: 'uv' },
+          ' для настройки и скриптов на Python, Node.js 22 или новее с npm и Git. Рекомендуемый установщик — ',
+          { c: 'npx bmad-method' },
+          ': он всегда ставит модуль Core Tools и предлагает выбрать модули и инструменты. Для скриптов README даёт команду ',
+          { c: 'npx bmad-method install -m method -t claude-code -y' },
+          '.',
+        ],
+        [
+          'После установки открывают инструмент в каталоге проекта и просят агента ',
+          { c: 'bmad' },
+          ' выполнить ',
+          { c: 'bmad setup' },
+          '. Страница установки пишет, что setup кладёт конфигурацию и вспомогательные скрипты в ',
+          { c: '_bmad/' },
+          ', а документы планирования и тикеты — в ',
+          { c: '_bmad-output/' },
+          '. Дальше либо передают изменение навыку ',
+          { c: 'bmad-build' },
+          ', либо спрашивают ',
+          { c: 'bmad' },
+          ', с чего начать. Проверить состав установки можно командой ',
+          { c: 'bmad status' },
+          ' или ',
+          { c: 'npx bmad-method status' },
+          '.',
+        ],
+        [
+          them('README', readme),
+          ' делит работу по объёму. Небольшое изменение идёт сразу в ',
+          { c: 'bmad-build' },
+          '. Для более крупной инициативы появляются общие спецификации, проектирование пользовательского опыта (user experience, UX), архитектура и тикеты, если работе это нужно. Текущая линия в README — v7. Прежнюю v6.12 ставят командой ',
+          { c: 'npx bmad-method@6 install' },
+          '. Перед переходом с v6 README просит сохранить ',
+          { c: '_bmad/' },
+          ' и каталог вывода.',
+        ],
+      ],
+    },
     {
       id: 'what',
       title: 'Что такое BMAD Method',
@@ -57,16 +167,9 @@ export const bmad: BmadArticleCopy = {
           ' передают изменение, и он планирует его, пишет код, проверяет результат и делает коммит.',
         ],
         [
-          them('README', readme),
-          ' делит работу по объёму. Небольшое изменение идёт сразу в ',
-          { c: 'bmad-build' },
-          '. Для более крупной инициативы появляются общие спецификации, проектирование пользовательского опыта (user experience, UX), архитектура и тикеты, если работе это нужно. Тот же README рекомендует установщик ',
-          { c: 'npx bmad-method' },
-          '. Там же текущая версия названа v7, а v6.12 — прежней: её ставят командой ',
-          { c: 'npx bmad-method@6 install' },
-          '. Для установщика нужен инструмент с поддержкой навыков (в примерах README — Claude Code, Codex или Cursor), ',
-          { c: 'uv' },
-          ' для настройки и скриптов на Python, Node.js 22 или новее с npm и Git.',
+          'BMAD метод в этой схеме — не отдельный формат файла, а способ вести работу с агентами. Сравнение с практикой SDD и с форматом SpecsCore — ниже и на странице ',
+          page('SpecsCore vs BMAD Method', '/vs/bmad-method/'),
+          '.',
         ],
       ],
     },
@@ -215,7 +318,9 @@ export const bmad: BmadArticleCopy = {
           us('specscore/specscore-cli', cliRepo),
           ' под ',
           us('лицензией Apache-2.0', cliLicense),
-          '.',
+          '. Страница ',
+          page('CLI SpecsCore', '/cli/'),
+          ' описывает эту проверку.',
         ],
         [
           'Проверка SpecsCore запускается в CI. В репозитории формата файл ',
@@ -239,7 +344,9 @@ export const bmad: BmadArticleCopy = {
           page('Раздел «Аналоги»', '/ru/alternatives/'),
           ' собирает такие обзоры, а страница ',
           page('инструментов разработки по спецификациям', '/spec-driven-development/tools/'),
-          ' показывает те же инструменты в одной таблице.',
+          ' показывает те же инструменты в одной таблице. Другие статьи — в ',
+          page('разделе «Статьи»', '/articles/'),
+          '.',
         ],
       ],
     },
@@ -254,6 +361,26 @@ export const bmad: BmadArticleCopy = {
         '. На странице репозитория ',
         them('BMAD-METHOD', repo),
         ' аббревиатура раскрывается как Breakthrough Method for Agile Ai Driven Development. В документации имя пишут BMad.',
+      ],
+    },
+    {
+      q: 'Как расшифровывается BMAD метод?',
+      a: [
+        'BMAD метод расшифровывается как Breakthrough Method for Agile Ai Driven Development. Так имя записано на странице репозитория ',
+        them('bmad-code-org/BMAD-METHOD', repo),
+        '. Документация пишет то же имя как BMad.',
+      ],
+    },
+    {
+      q: 'Какие агенты входят в BMAD Method?',
+      a: [
+        'Модуль Core Tools ставит агента BMad (',
+        { c: 'bmad' },
+        '). Модуль BMad Method добавляет Mary, John, Sofia, Sally, Winston и Amelia. Роли и идентификаторы навыков перечислены на страницах ',
+        them('Meet the Agents', agents),
+        ' и ',
+        them('Skills and Agents', skills),
+        '.',
       ],
     },
     {
@@ -277,18 +404,21 @@ export const bmad: BmadArticleCopy = {
         { c: 'specscore spec lint' },
         ' проверяет в CI. Сравнение — на странице ',
         page('SpecsCore vs BMAD Method', '/vs/bmad-method/'),
+        '. Установка и запуск линтера — на странице ',
+        page('CLI SpecsCore', '/cli/'),
         '.',
       ],
     },
   ],
   sourcesTitle: 'Источники',
-  sourcesNote: 'Факты о BMAD сверены 8 декабря 2026 года с README, лицензией MIT и документацией docs.bmad-method.org. Отдельной цены в README нет: там сказано только, что метод бесплатный.',
+  sourcesNote: 'Факты о BMAD сверены 21 декабря 2026 года с README, лицензией MIT и документацией docs.bmad-method.org. Отдельной цены в README нет: там сказано только, что метод бесплатный.',
   sources: [
     { href: readme, label: 'bmad-code-org/BMAD-METHOD — README' },
     { href: repo, label: 'Репозиторий bmad-code-org/BMAD-METHOD' },
     { href: license, label: 'BMAD-METHOD — лицензия MIT' },
     { href: docs, label: 'Документация BMad: Build Software with BMad' },
     { href: how, label: 'BMad: How BMad Works' },
+    { href: install, label: 'BMad: How to Install BMad' },
     { href: agents, label: 'BMad: Meet the Agents' },
     { href: skills, label: 'BMad: Skills and Agents' },
     { href: formatRepo, label: 'Репозиторий формата SpecsCore' },
@@ -302,8 +432,10 @@ export const bmad: BmadArticleCopy = {
     { href: '/vs/bmad-method/', label: 'SpecsCore vs BMAD Method' },
     { href: '/ru/alternatives/bmad-method/', label: 'Аналоги BMAD Method' },
     { href: '/ru/alternatives/', label: 'Аналоги' },
-    { href: '/spec-driven-development/tools/', label: 'Инструменты разработки по спецификациям' },
     { href: '/spec-driven-development/', label: 'Разработка по спецификациям' },
+    { href: '/spec-driven-development/tools/', label: 'Инструменты разработки по спецификациям' },
+    { href: '/cli/', label: 'CLI SpecsCore' },
+    { href: '/articles/', label: 'Статьи' },
     { href: '/articles/lint-specs-in-ci/', label: 'Линтовать спецификации в CI' },
     { href: '/articles/openspec/', label: 'Что такое OpenSpec' },
   ],

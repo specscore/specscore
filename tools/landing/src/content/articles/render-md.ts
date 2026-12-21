@@ -411,6 +411,15 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
 
 export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string, locale: LangCode = 'en'): string {
   const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
+  if (copy.glance) {
+    lines.push(`## ${copy.glance.title}`, '');
+    lines.push('| | |', '| --- | --- |');
+    for (const row of copy.glance.rows) {
+      const cell = block(row.value, locale).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+      lines.push(`| ${row.label} | ${cell} |`);
+    }
+    lines.push('');
+  }
   for (const section of copy.sections) {
     lines.push(`## ${section.title}`, '');
     for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');

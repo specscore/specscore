@@ -26,19 +26,20 @@ describe('BMAD Method explainer SEO copy', () => {
   it('keeps a unique Russian title and description within the length limits', () => {
     const title = stringField(ru, 'metaTitle');
     const description = stringField(ru, 'metaDescription');
-    assert.ok(title.length <= 60, `ru title is ${title.length} characters`);
-    assert.ok(description.length <= 155, `ru description is ${description.length} characters`);
-    assert.match(title, /BMAD/);
-    assert.match(title, /Что такое BMAD/);
-    assert.match(description, /BMAD/);
-    assert.match(description, /BMAD — это/);
-    assert.match(description, /Что такое BMAD Method/);
+    const titleLead = title.replace(/ \| SpecsCore$/, '');
+    assert.ok(titleLead.length >= 55 && titleLead.length <= 65, `ru title lead is ${titleLead.length} characters`);
+    assert.ok(description.length >= 145 && description.length <= 158, `ru description is ${description.length} characters`);
+    assert.match(title, /^BMAD Method/);
+    assert.match(title, /BMAD метод/);
+    assert.match(description, /BMAD Method/);
+    assert.match(description, /BMAD метод/);
+    assert.match(description, /SpecsCore/);
     assert.notEqual(title, stringField(en, 'metaTitle'));
     assert.notEqual(description, stringField(en, 'metaDescription'));
   });
 
   it('defines BMAD, SDD, the assistant, PRD and CI in the first paragraph and links the required pages', () => {
-    assert.match(ru, /BMAD Method — это/);
+    assert.match(ru, /BMAD Method \(BMAD метод\) — это/);
     assert.match(ru, /Breakthrough Method for Agile Ai Driven Development/);
     assert.match(ru, /spec-driven development, SDD/);
     assert.match(ru, /ИИ-ассистент программирования/);
@@ -50,8 +51,32 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(ru, /https:\/\/github.com\/bmad-code-org\/BMAD-METHOD'/);
   });
 
-  it('asks the three FAQ questions and links the public repository for open source and the licence', () => {
+  it('adds a Russian at-a-glance table, a dated start section, and the extra FAQ questions', () => {
+    assert.match(ru, /title: 'Коротко о BMAD Method'/);
+    assert.match(ru, /label: 'Расшифровка'/);
+    assert.match(ru, /label: 'Тип'/);
+    assert.match(ru, /label: 'Роли и агенты'/);
+    assert.match(ru, /label: 'Фазы цикла'/);
+    assert.match(ru, /label: 'Лицензия'/);
+    assert.match(ru, /label: 'Отличие от SpecsCore'/);
+    assert.match(ru, /title: 'Как устроен старт с BMAD'/);
+    assert.match(ru, /updatedDate: '2026-12-21'/);
+    assert.match(ru, /21 декабря 2026/);
+    assert.match(ru, /npx bmad-method'/);
+    assert.match(ru, /bmad setup/);
+    assert.match(ru, /href: '\/cli\/'/);
+    assert.match(ru, /href: '\/articles\/'/);
+    const component = read(join(landingSrc, 'components/BmadArticle.astro'));
+    const markdown = read(join(landingSrc, 'content/articles/render-md.ts'));
+    assert.match(component, /page\.glance/);
+    assert.match(component, /article-glance/);
+    assert.match(markdown, /copy\.glance/);
+  });
+
+  it('asks the FAQ questions and links the public repository for open source and the licence', () => {
     assert.match(ru, /q: 'Что такое BMAD Method\?'/);
+    assert.match(ru, /q: 'Как расшифровывается BMAD метод\?'/);
+    assert.match(ru, /q: 'Какие агенты входят в BMAD Method\?'/);
     assert.match(ru, /q: 'BMAD — это open source\?'/);
     assert.match(ru, /q: 'Чем BMAD отличается от SpecsCore\?'/);
     assert.match(ru, /https:\/\/github.com\/bmad-code-org\/BMAD-METHOD'/);

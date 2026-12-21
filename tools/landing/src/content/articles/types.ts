@@ -451,6 +451,10 @@ export interface BmadArticleCopy {
   updated: string;
   breadcrumb: string;
   hero: Block;
+  glance?: {
+    title: string;
+    rows: { label: string; value: Block }[];
+  };
   sections: {
     id: string;
     title: string;
