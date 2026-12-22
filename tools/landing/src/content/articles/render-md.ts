@@ -456,6 +456,11 @@ export function renderKiroMarkdown(copy: KiroArticleCopy, canonical: string, loc
 
 export function renderOpenSpecMarkdown(copy: OpenSpecArticleCopy, canonical: string, locale: LangCode): string {
   const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
+  if (copy.tocTitle) {
+    lines.push(`## ${copy.tocTitle}`, '');
+    for (const section of copy.sections) lines.push(`- [${section.title}](#${section.id})`);
+    lines.push('');
+  }
   for (const section of copy.sections) {
     lines.push(`## ${section.title}`, '');
     for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');

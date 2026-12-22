@@ -1,11 +1,13 @@
 import type { Block, OpenSpecArticleCopy } from '../../types.ts';
 
-// Oficjalne źródła OpenSpec, sprawdzone 4 grudnia 2026.
+// Oficjalne źródła OpenSpec, sprawdzone 22 grudnia 2026.
 const repo = 'https://github.com/Fission-AI/OpenSpec';
 const readme = 'https://github.com/Fission-AI/OpenSpec/blob/main/README.md';
 const license = 'https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE';
 const docs = 'https://openspec.dev/docs';
 const install = 'https://openspec.dev/docs/installation';
+const setup = 'https://openspec.dev/docs/setup';
+const quickstart = 'https://openspec.dev/docs/quickstart';
 const cli = 'https://openspec.dev/docs/cli';
 const tools = 'https://openspec.dev/docs/supported-tools';
 const glossary = 'https://openspec.dev/docs/glossary';
@@ -22,9 +24,10 @@ export const openSpec: OpenSpecArticleCopy = {
     'OpenSpec co to? Lekka warstwa specyfikacji dla asystentów AI: pliki zmiany, polecenia i czym różni się od SpecsCore.',
   h1: 'OpenSpec co to? Pliki i polecenia',
   updated:
-    'Ostatnia aktualizacja: 4 grudnia 2026. Fakty o OpenSpec sprawdzone z README repozytorium Fission-AI/OpenSpec, licencją MIT i openspec.dev/docs 4 grudnia 2026.',
-  updatedDate: '2026-12-04',
+    'Ostatnia aktualizacja: 22 grudnia 2026. Fakty o OpenSpec sprawdzone z README repozytorium Fission-AI/OpenSpec, licencją MIT, openspec.dev/docs, openspec.dev/docs/installation i openspec.dev/docs/quickstart 22 grudnia 2026.',
+  updatedDate: '2026-12-22',
   breadcrumb: 'Artykuły',
+  tocTitle: 'Spis treści',
   hero: [
     'OpenSpec to lekka warstwa specyfikacji: człowiek i asystent AI, który pisze kod, ustalają, co zbudować, zanim powstanie kod. Tak opisuje to ',
     them('README OpenSpec', readme),
@@ -55,6 +58,80 @@ export const openSpec: OpenSpecArticleCopy = {
           ' wymienia FISSION AI INC, 2025. Dokumentacja jest na ',
           them('openspec.dev/docs', docs),
           '.',
+        ],
+      ],
+    },
+    {
+      id: 'quick-start',
+      title: 'Jak korzystać z OpenSpec: szybki start',
+      paragraphs: [
+        [
+          'Żeby korzystać z OpenSpec, najpierw instaluje się interfejs wiersza poleceń, potem inicjuje projekt i prowadzi każdą zmianę w folderze ',
+          { c: 'openspec/changes/' },
+          '. Tak opisują start ',
+          them('README', readme),
+          ', ',
+          them('strona instalacji', install),
+          ' i ',
+          them('oficjalny quickstart', quickstart),
+          '.',
+        ],
+        [
+          'Instalacja CLI. Na macOS i Linuksie w terminalu: ',
+          { c: 'curl -fsSL https://openspec.dev/cli/install.sh | sh' },
+          '. Na Windows w PowerShell: ',
+          { c: 'irm https://openspec.dev/cli/install.ps1 | iex' },
+          '. Przez npm: ',
+          { c: 'npm install -g @fission-ai/openspec@latest' },
+          ' — potrzebny jest Node.js 22.20.0 albo nowszy. Przez Homebrew: ',
+          { c: 'brew install openspec' },
+          '. Sprawdzenie: ',
+          { c: 'openspec --version' },
+          ' powinno wypisać numer wersji. Jeśli instalator wypisze linię ',
+          { c: 'export PATH=...' },
+          ', trzeba ją wykonać i sprawdzić ponownie.',
+        ],
+        [
+          'Inicjacja projektu. W katalogu głównym repozytorium: ',
+          { c: 'cd your-project' },
+          ' i ',
+          { c: 'openspec init' },
+          '. ',
+          them('Strona konfiguracji projektu', setup),
+          ' mówi, że init tworzy folder ',
+          { c: 'openspec/' },
+          ' z ',
+          { c: 'config.yaml' },
+          ', pustymi ',
+          { c: 'specs/' },
+          ' i ',
+          { c: 'changes/' },
+          ' oraz instaluje umiejętności dla wybranych narzędzi. Jeśli narzędzie działa w IDE, trzeba je uruchomić ponownie, żeby umiejętności się wczytały.',
+        ],
+        [
+          'Pierwsza zmiana. Jeśli nie wiadomo jeszcze, co zbudować, w czacie asystenta zaczyna się od ',
+          { c: '/openspec-explore' },
+          '. Jeśli zmiana jest już jasna — od ',
+          { c: '/openspec-propose' },
+          ' i nazwy zmiany. Przykład z README to ',
+          { c: '/openspec-propose add-dark-mode' },
+          ': powstaje folder ',
+          { c: 'openspec/changes/add-dark-mode/' },
+          ' z ',
+          { c: 'proposal.md' },
+          ', katalogiem ',
+          { c: 'specs/' },
+          ', ',
+          { c: 'design.md' },
+          ' i ',
+          { c: 'tasks.md' },
+          '. Quickstart każe przeczytać plan przed kodem: propozycję, specyfikacje i zadania. Potem ',
+          { c: '/openspec-apply-change' },
+          ' wykonuje zadania, a ',
+          { c: '/openspec-archive-change' },
+          ' przenosi folder do archiwum i aktualizuje specyfikacje główne. Większość narzędzi wywołuje umiejętności z ukośnikiem; Codex — jako ',
+          { c: '$openspec-propose' },
+          '. Te same kroki można też poprosić zwykłymi słowami.',
         ],
       ],
     },
@@ -298,6 +375,36 @@ export const openSpec: OpenSpecArticleCopy = {
       ],
     },
     {
+      q: 'Jak korzystać z OpenSpec?',
+      a: [
+        'Zainstaluj CLI, uruchom ',
+        { c: 'openspec init' },
+        ' w projekcie i przeprowadź zmianę przez explore albo propose, potem apply i archive. Kroki są w sekcji ',
+        page('Jak korzystać z OpenSpec: szybki start', '/articles/openspec/#quick-start'),
+        '. Polecenia sprawdzono z ',
+        them('README OpenSpec', readme),
+        ' i ',
+        them('oficjalnym quickstartem', quickstart),
+        '.',
+      ],
+    },
+    {
+      q: 'Jak zainstalować OpenSpec?',
+      a: [
+        'Na macOS i Linuksie: ',
+        { c: 'curl -fsSL https://openspec.dev/cli/install.sh | sh' },
+        '. Przez npm: ',
+        { c: 'npm install -g @fission-ai/openspec@latest' },
+        ' przy Node.js 22.20.0 albo nowszym. Potem ',
+        { c: 'openspec --version' },
+        '. Szczegóły są w sekcji ',
+        page('Jak korzystać z OpenSpec: szybki start', '/articles/openspec/#quick-start'),
+        ' i na ',
+        them('stronie instalacji', install),
+        '.',
+      ],
+    },
+    {
       q: 'Czy OpenSpec jest open source?',
       a: [
         'Tak. Publiczne repozytorium ',
@@ -324,13 +431,15 @@ export const openSpec: OpenSpecArticleCopy = {
   ],
   sourcesTitle: 'Źródła',
   sourcesNote:
-    'Fakty o OpenSpec sprawdzone 4 grudnia 2026. Sformułowanie README „30+ tools” i macierz obsługiwanych narzędzi przeczytano tego samego dnia. README nie publikuje ceny.',
+    'Fakty o OpenSpec sprawdzone 22 grudnia 2026. Sformułowanie README „30+ tools” i macierz obsługiwanych narzędzi przeczytano tego samego dnia. README nie publikuje ceny.',
   sources: [
     { href: readme, label: 'Fission-AI/OpenSpec — README' },
     { href: repo, label: 'Repozytorium Fission-AI/OpenSpec' },
     { href: license, label: 'Fission-AI/OpenSpec — licencja MIT' },
     { href: docs, label: 'Dokumentacja OpenSpec' },
     { href: install, label: 'OpenSpec — instalacja' },
+    { href: setup, label: 'OpenSpec — konfiguracja projektu' },
+    { href: quickstart, label: 'OpenSpec — quickstart' },
     { href: cli, label: 'OpenSpec — opis CLI' },
     { href: tools, label: 'OpenSpec — obsługiwane narzędzia' },
     { href: glossary, label: 'OpenSpec — słownik' },

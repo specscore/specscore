@@ -1,12 +1,14 @@
 import type { Block, OpenSpecArticleCopy } from '../../types.ts';
 
-// Официальные источники OpenSpec. Определение, лицензия MIT и язык
-// официальных страниц сверены 11 декабря 2026 года; остальные факты — 4 декабря 2026 года.
+// Официальные источники OpenSpec. Определение, установка, быстрый старт,
+// лицензия MIT и язык официальных страниц сверены 22 декабря 2026 года.
 const repo = 'https://github.com/Fission-AI/OpenSpec';
 const readme = 'https://github.com/Fission-AI/OpenSpec/blob/main/README.md';
 const license = 'https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE';
 const docs = 'https://openspec.dev/docs';
 const install = 'https://openspec.dev/docs/installation';
+const setup = 'https://openspec.dev/docs/setup';
+const quickstart = 'https://openspec.dev/docs/quickstart';
 const cli = 'https://openspec.dev/docs/cli';
 const tools = 'https://openspec.dev/docs/supported-tools';
 const glossary = 'https://openspec.dev/docs/glossary';
@@ -18,14 +20,15 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const openSpec: OpenSpecArticleCopy = {
-  metaTitle: 'Что такое OpenSpec: фреймворк для ИИ | SpecsCore',
+  metaTitle: 'OpenSpec: что это и как пользоваться (2026) | SpecsCore',
   metaDescription:
-    'Что такое OpenSpec? Лёгкий слой спецификации для ИИ-ассистентов: папки изменений, команды и чем он отличается от SpecsCore.',
-  h1: 'Что такое OpenSpec: фреймворк для ИИ и как он работает',
+    'OpenSpec — что это и как пользоваться: установка, первые команды, папки изменений и сравнение со SpecsCore, который проверяет спецификации в CI.',
+  h1: 'OpenSpec: что это и как пользоваться (2026)',
   updated:
-    'Обновлено: 11 декабря 2026. Определение, лицензия MIT и язык официальных страниц сверены с README репозитория Fission-AI/OpenSpec и openspec.dev 11 декабря 2026 года. Факты об OpenSpec сверены с README репозитория Fission-AI/OpenSpec, лицензией MIT и openspec.dev/docs 4 декабря 2026 года.',
-  updatedDate: '2026-12-11',
+    'Обновлено: 22 декабря 2026. Определение, установка, быстрый старт, лицензия MIT и язык официальных страниц сверены с README репозитория Fission-AI/OpenSpec, openspec.dev/docs, openspec.dev/docs/installation и openspec.dev/docs/quickstart 22 декабря 2026 года.',
+  updatedDate: '2026-12-22',
   breadcrumb: 'Статьи',
+  tocTitle: 'Содержание',
   hero: [
     'OpenSpec — это лёгкий слой спецификации: человек и ИИ-ассистент, который пишет код, согласовывают, что строить, до того как появится код. Так это описывает ',
     them('README OpenSpec', readme),
@@ -35,6 +38,8 @@ export const openSpec: OpenSpecArticleCopy = {
     page('Интерфейс командной строки', '/cli/'),
     ' (command-line interface, CLI) — программа, которой управляют текстовыми командами в терминале; у OpenSpec это команда ',
     { c: 'openspec' },
+    '. Как установить OpenSpec и пройти первые команды — в разделе ',
+    page('«Как пользоваться OpenSpec: быстрый старт»', '/articles/openspec/#quick-start'),
     '. Статья ',
     page('«Линтовать спецификации в CI»', '/articles/lint-specs-in-ci/'),
     ' показывает такую проверку для файла спецификации. Полное сравнение — ',
@@ -49,7 +54,7 @@ export const openSpec: OpenSpecArticleCopy = {
       title: 'Что такое OpenSpec',
       paragraphs: [
         [
-          'В поиске название пишут и как OpenSpec, и как open spec. ',
+          'В поиске название пишут и как OpenSpec, и как Open Spec или open spec, и как опенспек. ',
           them('README', readme),
           ' говорит, что ИИ-ассистенты непредсказуемы, когда требования живут только в истории чата, и что OpenSpec добавляет лёгкий слой спецификации, чтобы договориться, что строить, до написания кода. Там четыре пункта. Согласовать до сборки — человек и ассистент сходятся в спецификациях до кода. Держать порядок — у каждого изменения своя папка с предложением, спецификациями, дизайном и задачами. Работать свободно — любой артефакт можно обновить в любой момент, без жёстких фаз. Пользоваться своими инструментами — OpenSpec работает с 30+ ИИ-ассистентами через навыки (skills).',
         ],
@@ -61,6 +66,80 @@ export const openSpec: OpenSpecArticleCopy = {
           ' указано FISSION AI INC, 2025. Документация — на ',
           them('openspec.dev/docs', docs),
           '.',
+        ],
+      ],
+    },
+    {
+      id: 'quick-start',
+      title: 'Как пользоваться OpenSpec: быстрый старт',
+      paragraphs: [
+        [
+          'Чтобы пользоваться OpenSpec, сначала ставят интерфейс командной строки, затем инициализируют проект и ведут каждое изменение через папку в ',
+          { c: 'openspec/changes/' },
+          '. Так описывают старт ',
+          them('README', readme),
+          ', ',
+          them('страница установки', install),
+          ' и ',
+          them('официальный quickstart', quickstart),
+          '.',
+        ],
+        [
+          'Установка CLI. На macOS и Linux в терминале: ',
+          { c: 'curl -fsSL https://openspec.dev/cli/install.sh | sh' },
+          '. На Windows в PowerShell: ',
+          { c: 'irm https://openspec.dev/cli/install.ps1 | iex' },
+          '. Через npm: ',
+          { c: 'npm install -g @fission-ai/openspec@latest' },
+          ' — нужен Node.js 22.20.0 или новее. Через Homebrew: ',
+          { c: 'brew install openspec' },
+          '. Проверка: ',
+          { c: 'openspec --version' },
+          ' должна напечатать номер версии. Если установщик печатает строку ',
+          { c: 'export PATH=...' },
+          ', её выполняют и проверяют снова.',
+        ],
+        [
+          'Инициализация проекта. В корне репозитория: ',
+          { c: 'cd your-project' },
+          ' и ',
+          { c: 'openspec init' },
+          '. ',
+          them('Страница настройки проекта', setup),
+          ' говорит, что init создаёт папку ',
+          { c: 'openspec/' },
+          ' с ',
+          { c: 'config.yaml' },
+          ', пустыми ',
+          { c: 'specs/' },
+          ' и ',
+          { c: 'changes/' },
+          ' и ставит навыки для выбранных инструментов. Если инструмент работает в IDE, её перезапускают, чтобы навыки подхватились.',
+        ],
+        [
+          'Первое изменение. Если ещё неясно, что строить, в чате ассистента начинают с ',
+          { c: '/openspec-explore' },
+          '. Если изменение уже понятно — с ',
+          { c: '/openspec-propose' },
+          ' и имени изменения. README показывает пример ',
+          { c: '/openspec-propose add-dark-mode' },
+          ': появляется папка ',
+          { c: 'openspec/changes/add-dark-mode/' },
+          ' с ',
+          { c: 'proposal.md' },
+          ', каталогом ',
+          { c: 'specs/' },
+          ', ',
+          { c: 'design.md' },
+          ' и ',
+          { c: 'tasks.md' },
+          '. Quickstart просит прочитать план до кода: предложение, спецификации и задачи. Затем ',
+          { c: '/openspec-apply-change' },
+          ' выполняет задачи, а ',
+          { c: '/openspec-archive-change' },
+          ' переносит папку в архив и обновляет основные спецификации. Большинство инструментов вызывают навыки со слэшем; Codex — как ',
+          { c: '$openspec-propose' },
+          '. Те же шаги можно попросить обычными словами.',
         ],
       ],
     },
@@ -305,6 +384,36 @@ export const openSpec: OpenSpecArticleCopy = {
       ],
     },
     {
+      q: 'Как пользоваться OpenSpec?',
+      a: [
+        'Поставьте CLI, выполните ',
+        { c: 'openspec init' },
+        ' в проекте и ведите изменение через explore или propose, затем apply и archive. Пошагово — в разделе ',
+        page('«Как пользоваться OpenSpec: быстрый старт»', '/articles/openspec/#quick-start'),
+        '. Команды сверены с ',
+        them('README OpenSpec', readme),
+        ' и ',
+        them('официальным quickstart', quickstart),
+        '.',
+      ],
+    },
+    {
+      q: 'Как установить OpenSpec?',
+      a: [
+        'На macOS и Linux: ',
+        { c: 'curl -fsSL https://openspec.dev/cli/install.sh | sh' },
+        '. Через npm: ',
+        { c: 'npm install -g @fission-ai/openspec@latest' },
+        ' при Node.js 22.20.0 или новее. Затем ',
+        { c: 'openspec --version' },
+        '. Подробности — в разделе ',
+        page('«Как пользоваться OpenSpec: быстрый старт»', '/articles/openspec/#quick-start'),
+        ' и на ',
+        them('странице установки', install),
+        '.',
+      ],
+    },
+    {
       q: 'OpenSpec — это открытый исходный код?',
       a: [
         'Да. Публичный репозиторий ',
@@ -333,7 +442,7 @@ export const openSpec: OpenSpecArticleCopy = {
         them('Fission-AI/OpenSpec', repo),
         ' и документация на ',
         them('openspec.dev/docs', docs),
-        ' написаны на английском. 11 декабря 2026 года в README нет упоминания русского перевода, а адреса openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404. Эта страница SpecsCore объясняет OpenSpec по-русски. Сравнение форматов — ',
+        ' написаны на английском. 22 декабря 2026 года в README нет упоминания русского перевода, а адреса openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404. Эта страница SpecsCore объясняет OpenSpec по-русски. Сравнение форматов — ',
         page('SpecsCore vs OpenSpec', '/vs/openspec/'),
         '.',
       ],
@@ -355,13 +464,15 @@ export const openSpec: OpenSpecArticleCopy = {
   ],
   sourcesTitle: 'Источники',
   sourcesNote:
-    'Факты об OpenSpec сверены 4 декабря 2026 года. Формулировка README «30+ tools» и матрица поддерживаемых инструментов прочитаны в тот же день. README не публикует цену. Определение, лицензия MIT и язык официальных страниц сверены 11 декабря 2026 года: README и документация на английском, openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404.',
+    'Факты об OpenSpec сверены 22 декабря 2026 года. Формулировка README «30+ tools» и матрица поддерживаемых инструментов прочитаны в тот же день. README не публикует цену. README и документация на английском; openspec.dev/ru/ и openspec.dev/docs/ru/ отвечали 404.',
   sources: [
     { href: readme, label: 'Fission-AI/OpenSpec — README' },
     { href: repo, label: 'Репозиторий Fission-AI/OpenSpec' },
     { href: license, label: 'Fission-AI/OpenSpec — лицензия MIT' },
     { href: docs, label: 'Документация OpenSpec' },
     { href: install, label: 'OpenSpec — установка' },
+    { href: setup, label: 'OpenSpec — настройка проекта' },
+    { href: quickstart, label: 'OpenSpec — quickstart' },
     { href: cli, label: 'OpenSpec — справка по CLI' },
     { href: tools, label: 'OpenSpec — поддерживаемые инструменты' },
     { href: glossary, label: 'OpenSpec — глоссарий' },

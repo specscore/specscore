@@ -50,8 +50,21 @@ const mdHref = localeHref(locale, '/articles/openspec.md');
       </div>
     </section>
 
+    {page.tocTitle && (
+      <nav class="section article-toc" aria-labelledby="toc-title">
+        <div class="section-inner section-inner--prose">
+          <h2 id="toc-title" class="section-title">{page.tocTitle}</h2>
+          <ol class="article-toc__list">
+            {page.sections.map((section) => (
+              <li><a href={`#${section.id}`} class="xref">{section.title}</a></li>
+            ))}
+          </ol>
+        </div>
+      </nav>
+    )}
+
     {page.sections.map((section) => (
-      <section class="section" aria-labelledby={`${section.id}-title`}>
+      <section class="section" id={section.id} aria-labelledby={`${section.id}-title`}>
         <div class="section-inner section-inner--prose">
           <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
           {section.paragraphs.map((paragraph) => (
@@ -151,6 +164,15 @@ const mdHref = localeHref(locale, '/articles/openspec.md');
     font-family: var(--font-code);
     font-size: var(--fs-small);
     color: var(--pale-ink);
+  }
+  .article-toc__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--mid-ink);
+    line-height: 1.65;
+  }
+  .article-toc__list li {
+    margin-bottom: var(--space-2);
   }
   .section-title {
     font-size: var(--fs-h2);
