@@ -161,6 +161,9 @@ jobs:
           grep -q 'Canonical: https://specscore.org/pl/articles/openspec/' public/pl/articles/openspec.md
           grep -q 'What is OpenSpec' public/articles/openspec/index.html
           grep -q 'Что такое OpenSpec' public/ru/articles/openspec/index.html
+          grep -q 'OpenSpec: что это и как пользоваться' public/ru/articles/openspec/index.html
+          grep -q 'Как пользоваться OpenSpec: быстрый старт' public/ru/articles/openspec/index.html
+          grep -q 'Как пользоваться OpenSpec: быстрый старт' public/ru/articles/openspec.md
           grep -q 'OpenSpec co to' public/pl/articles/openspec/index.html
           grep -q 'FAQPage' public/articles/openspec/index.html
           grep -q 'FAQPage' public/ru/articles/openspec/index.html
