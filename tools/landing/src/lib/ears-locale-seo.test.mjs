@@ -36,10 +36,10 @@ const expected = {
     whatIsAnchor: 'SpecsCore 是什麼',
   },
   ja: {
-    title: 'EARS記法とは：要件の書き方と例 | SpecsCore',
+    title: 'EARS記法とは？5つの文型・書き方・読み方と要件定義の例 | SpecsCore',
     description:
-      'EARS記法（Easy Approach to Requirements Syntax）とは、要件を書くための文型です。書き方、例、リンターを通るSpecsCoreの要件。',
-    h1: 'EARS記法とは：要件の書き方と例',
+      'EARS記法（EARS形式）の読み方（イアーズ）と、要件定義の5つの文型と例。KiroでのEARSの使い方と、CIで検査されるSpecsCoreのREQも紹介します。',
+    h1: 'EARS記法とは？5つの文型・書き方・読み方と要件定義の例',
     term: 'EARS記法',
     lintAnchor: 'CIで仕様をリントする方法',
     whatIsAnchor: 'SpecsCoreとは',
@@ -58,8 +58,8 @@ describe('EARS article locale SEO', () => {
   it('sets Spanish, Brazilian Portuguese, Traditional Chinese and Japanese title and meta to the searched terms', () => {
     for (const [code, want] of Object.entries(expected)) {
       const block = earsBlock(code);
-      assert.match(block, new RegExp(`metaTitle: '${want.title.replace(/[()]/g, '\\$&')}'`));
-      assert.match(block, new RegExp(`h1: '${want.h1.replace(/[()：]/g, '\\$&')}'`));
+      assert.match(block, new RegExp(`metaTitle: '${want.title.replace(/[()?？|]/g, '\\$&')}'`));
+      assert.match(block, new RegExp(`h1: '${want.h1.replace(/[()：?？]/g, '\\$&')}'`));
       assert.ok(block.includes(want.description), `${code} meta description`);
       assert.ok(want.title.length <= 70, `${code} title is ${want.title.length} characters`);
       assert.ok(want.description.length <= 155, `${code} description is ${want.description.length} characters`);
@@ -83,10 +83,27 @@ describe('EARS article locale SEO', () => {
     }
   });
 
-  it('leaves the English and Korean EARS titles unchanged', () => {
+  it('leaves the English EARS title unchanged', () => {
     const en = earsBlock('en');
-    const ko = earsBlock('ko');
     assert.match(en, /metaTitle: 'EARS Requirements Syntax Explained, with Examples \| SpecsCore'/);
-    assert.match(ko, /metaTitle: 'EARS 요구사항 구문을 예와 함께 설명 \| SpecsCore'/);
+  });
+
+  it('leads the Korean title, H1 and meta with EARS 표기법', () => {
+    const ko = earsBlock('ko');
+    assert.ok(ko.includes("metaTitle: 'EARS 표기법이란? 5가지 문장 패턴·작성법·예제 | SpecsCore'"));
+    assert.ok(ko.includes("h1: 'EARS 표기법이란? 5가지 문장 패턴·작성법·예제'"));
+    assert.ok(ko.includes("'EARS 표기법(Easy Approach to Requirements Syntax): "));
+  });
+
+  it('gives JA and KO a five-pattern quick-reference table and JA a reading FAQ', () => {
+    for (const code of ['ja', 'ko']) {
+      const src = readFileSync(join(localesDir, `${code}.ts`), 'utf8');
+      for (const kw of ['The <system> shall', 'When <trigger>', 'While <precondition>', 'If <trigger>, then', 'Where <feature is included>']) {
+        assert.ok(src.includes(kw), `${code} table has ${kw}`);
+      }
+    }
+    const ja = readFileSync(join(localesDir, 'ja.ts'), 'utf8');
+    assert.ok(ja.includes("q: 'EARS記法の読み方は？'"));
+    assert.ok(ja.includes('イアーズ'));
   });
 });
