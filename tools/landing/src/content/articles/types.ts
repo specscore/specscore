@@ -35,6 +35,12 @@ export interface EarsArticleCopy {
   origin: Block[];
   patternsTitle: string;
   patternsIntro: Block[];
+  /** Optional at-a-glance table of the five official EARS patterns. */
+  patternsTable?: {
+    caption: string;
+    cols: [string, string, string];
+    rows: { name: string; en: string; local: string }[];
+  };
   patternName: Record<PatternId, string>;
   patternBody: Record<PatternId, Block>;
   exampleLabel: string;

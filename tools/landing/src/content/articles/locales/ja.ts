@@ -9,17 +9,17 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS記法とは：要件の書き方と例 | SpecsCore',
+    metaTitle: 'EARS記法とは？5つの文型・書き方・読み方と要件定義の例 | SpecsCore',
     metaDescription:
-      'EARS記法（Easy Approach to Requirements Syntax）とは、要件を書くための文型です。書き方、例、リンターを通るSpecsCoreの要件。',
-    h1: 'EARS記法とは：要件の書き方と例',
-    updated: '最終更新: 2026年11月2日',
+      'EARS記法（EARS形式）の読み方（イアーズ）と、要件定義の5つの文型と例。KiroでのEARSの使い方と、CIで検査されるSpecsCoreのREQも紹介します。',
+    h1: 'EARS記法とは？5つの文型・書き方・読み方と要件定義の例',
+    updated: '最終更新: 2026年12月23日',
     breadcrumb: '記事',
     hero: [
       t('EARS', earsHref.mavin),
-      '（Easy Approach to Requirements Syntax）は、要件を書くための記法（EARS記法）です。条件、契機、システムの応答を決まった順に置く、英語の文型の小さな集合で、EARS形式またはEARS構文とも呼びます。要件とは、システムが満たさなければならない検証可能な義務が一つあることです。',
+      '（Easy Approach to Requirements Syntax、読み方は「イアーズ」）は、要件を書くための記法（EARS記法）です。条件、契機、システムの応答を決まった順に置く、英語の文型の小さな集合で、EARS形式またはEARS構文とも呼びます。要件とは、システムが満たさなければならない検証可能な義務が一つあることです。',
       t('仕様駆動開発', earsHref.sdd),
-      '（SDD、spec-driven development）は、その義務をコードの前に仕様へ書き、仕様を真実の源として扱うやり方です。製品要求文書（PRD、product requirements document）は、作業をタスクに分ける前に問題と範囲を述べる散文です。',
+      '（SDD、spec-driven development）は、その義務をコードの前に仕様へ書き、仕様を真実の源として扱うやり方です。EARSは要件定義の文を揃えるための記法です。製品要求文書（PRD、product requirements document）は、作業をタスクに分ける前に問題と範囲を述べる散文です。',
       t('SpecsCore', earsHref.home),
       'では、要件（REQ）は機能の中の名前付き規則で、受け入れ基準（AC、acceptance criterion）はそれらの規則の一つ以上を指す、任意の抽象的な条件です。',
       t('継続的インテグレーション', earsHref.validators),
@@ -63,6 +63,17 @@ const ears: EarsArticleCopy = {
         ' を、その方が読みやすいときに使ってよいとしています。例文は型の説明であり、論文からの引用ではありません。Kiroは事象駆動の型を大文字で書きます。元の記法は文頭を大文字にします。例は英語のままです。EARS構文は英語だからです。',
       ],
     ],
+    patternsTable: {
+      caption: 'EARSの5つの文型（早見表）',
+      cols: ['文型', '英語のテンプレート', '日本語での読み方'],
+      rows: [
+        { name: '常時（Ubiquitous）', en: 'The <system> shall <response>', local: '<システム>は<応答>しなければならない' },
+        { name: '事象駆動（Event-driven）', en: 'When <trigger>, the <system> shall <response>', local: '<契機>が起きたとき、<システム>は<応答>しなければならない' },
+        { name: '状態駆動（State-driven）', en: 'While <precondition>, the <system> shall <response>', local: '<状態>の間、<システム>は<応答>しなければならない' },
+        { name: '望ましくない振る舞い（Unwanted behavior）', en: 'If <trigger>, then the <system> shall <response>', local: 'もし<望ましくない契機>が起きたら、<システム>は<応答>しなければならない' },
+        { name: '任意機能（Optional feature）', en: 'Where <feature is included>, the <system> shall <response>', local: '<機能>を含む場合、<システム>は<応答>しなければならない' },
+      ],
+    },
     patternName: {
       ubiquitous: '常時',
       event: '事象駆動',
@@ -279,6 +290,12 @@ const ears: EarsArticleCopy = {
     ],
     faqTitle: '質問',
     faqs: [
+      {
+        q: 'EARS記法の読み方は？',
+        a: [
+          '日本語では「イアーズ」と読むのが一般的で、英語の ears と同じ発音です。EARSは Easy Approach to Requirements Syntax の略です。',
+        ],
+      },
       {
         q: 'EARSとは何の略ですか',
         a: [

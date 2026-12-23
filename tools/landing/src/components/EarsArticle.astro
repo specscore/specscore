@@ -98,6 +98,19 @@ const samples = [
         {page.patternsIntro.map((paragraph) => (
           <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
         ))}
+        {page.patternsTable && (
+          <div class="ears-table-wrap">
+            <table class="ears-table">
+              <caption>{page.patternsTable.caption}</caption>
+              <thead><tr>{page.patternsTable.cols.map((col) => <th scope="col">{col}</th>)}</tr></thead>
+              <tbody>
+                {page.patternsTable.rows.map((row) => (
+                  <tr><th scope="row">{row.name}</th><td><code>{row.en}</code></td><td>{row.local}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         {patternsFor(page).map((pattern) => (
           <article class="pattern" id={pattern.id}>
             <h3 class="pattern__name">{pattern.name}</h3>
@@ -232,6 +245,27 @@ const samples = [
     font-size: 1.125rem;
     color: var(--mid-ink);
     line-height: 1.55;
+  }
+  .ears-table-wrap {
+    overflow-x: auto;
+    margin: var(--space-3) 0;
+  }
+  .ears-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+  }
+  .ears-table caption {
+    text-align: left;
+    color: var(--mid-ink);
+    margin-bottom: var(--space-1);
+  }
+  .ears-table th,
+  .ears-table td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--hairline);
+    text-align: left;
+    vertical-align: top;
   }
   .article-updated {
     margin-top: var(--space-3);

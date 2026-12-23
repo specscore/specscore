@@ -9,11 +9,11 @@ const t = (a: string, url: string, kind?: 'us' | 'them'): Block[number] =>
   kind ? { a, href: url, kind } : { a, href: url };
 
 const ears: EarsArticleCopy = {
-    metaTitle: 'EARS 요구사항 구문을 예와 함께 설명 | SpecsCore',
+    metaTitle: 'EARS 표기법이란? 5가지 문장 패턴·작성법·예제 | SpecsCore',
     metaDescription:
-      'EARS 요구사항 표기법(Easy Approach to Requirements Syntax): 문장 패턴, 예, 흔한 실수, Kiro의 EARS 사용, 린터를 통과하는 SpecsCore REQ.',
-    h1: 'EARS 요구사항 구문을 예와 함께 설명',
-    updated: '마지막 업데이트: 2026년 11월 2일',
+      'EARS 표기법(Easy Approach to Requirements Syntax): 5가지 문장 패턴과 작성 예제, Kiro의 EARS 사용, CI에서 검사되는 SpecsCore REQ까지 정리했습니다.',
+    h1: 'EARS 표기법이란? 5가지 문장 패턴·작성법·예제',
+    updated: '마지막 업데이트: 2026년 12월 23일',
     breadcrumb: '글',
     hero: [
       t('EARS', earsHref.mavin),
@@ -59,6 +59,17 @@ const ears: EarsArticleCopy = {
         '을, 더 잘 읽힐 때 허용합니다. 예문은 틀을 보여 주며 논문 인용이 아닙니다. Kiro는 사건 주도 패턴을 대문자로 씁니다. 원래 표기법은 문장 첫 글자를 대문자로 합니다. 예는 영어로 둡니다. EARS 구문이 영어이기 때문입니다.',
       ],
     ],
+    patternsTable: {
+      caption: 'EARS 5가지 문장 패턴 한눈에 보기',
+      cols: ['패턴', '영어 템플릿', '한국어로 풀면'],
+      rows: [
+        { name: '항상(Ubiquitous)', en: 'The <system> shall <response>', local: '<시스템>은 <응답>해야 한다' },
+        { name: '사건 주도(Event-driven)', en: 'When <trigger>, the <system> shall <response>', local: '<트리거>가 발생하면, <시스템>은 <응답>해야 한다' },
+        { name: '상태 주도(State-driven)', en: 'While <precondition>, the <system> shall <response>', local: '<상태>인 동안, <시스템>은 <응답>해야 한다' },
+        { name: '바라지 않는 동작(Unwanted behavior)', en: 'If <trigger>, then the <system> shall <response>', local: '<원치 않는 트리거>가 발생하면, <시스템>은 <응답>해야 한다' },
+        { name: '선택 기능(Optional feature)', en: 'Where <feature is included>, the <system> shall <response>', local: '<기능>이 포함된 경우, <시스템>은 <응답>해야 한다' },
+      ],
+    },
     patternName: {
       ubiquitous: '항상',
       event: '사건 주도',
