@@ -451,7 +451,26 @@ export function renderCodeSpeakMarkdown(copy: CodeSpeakArticleCopy, canonical: s
 }
 
 export function renderKiroMarkdown(copy: KiroArticleCopy, canonical: string, locale: LangCode): string {
-  return renderOpenSpecMarkdown(copy, canonical, locale);
+  if (!copy.glance) return renderOpenSpecMarkdown(copy, canonical, locale);
+  const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
+  lines.push(`## ${copy.glance.title}`, '', '| | |', '| --- | --- |');
+  for (const row of copy.glance.rows) {
+    const cell = block(row.value, locale).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+    lines.push(`| ${row.label} | ${cell} |`);
+  }
+  lines.push('');
+  for (const section of copy.sections) {
+    lines.push(`## ${section.title}`, '');
+    for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');
+  }
+  lines.push(`## ${copy.faqTitle}`, '');
+  for (const faq of copy.faqs) lines.push(`### ${faq.q}`, '', block(faq.a, locale), '');
+  lines.push(`## ${copy.sourcesTitle}`, '', copy.sourcesNote, '');
+  for (const source of copy.sources) lines.push(`- [${source.label}](${linked(source.href, locale)})`);
+  lines.push('', `## ${copy.relatedTitle}`, '');
+  for (const link of copy.related) lines.push(`- [${link.label}](${abs(link.href, locale)})`);
+  lines.push('');
+  return lines.join('\n');
 }
 
 export function renderOpenSpecMarkdown(copy: OpenSpecArticleCopy, canonical: string, locale: LangCode): string {

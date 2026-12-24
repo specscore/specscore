@@ -50,6 +50,26 @@ const mdHref = localeHref(locale, '/articles/kiro.md');
       </div>
     </section>
 
+    {page.glance && (
+      <section class="section" aria-labelledby="glance-title">
+        <div class="section-inner section-inner--prose">
+          <h2 id="glance-title" class="section-title">{page.glance.title}</h2>
+          <div class="article-glance-wrap">
+            <table class="article-glance">
+              <tbody>
+                {page.glance.rows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.label}</th>
+                    <td><Inlines parts={localize(row.value)} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )}
+
     {page.sections.map((section) => (
       <section class="section" aria-labelledby={`${section.id}-title`}>
         <div class="section-inner section-inner--prose">
@@ -151,6 +171,30 @@ const mdHref = localeHref(locale, '/articles/kiro.md');
     font-family: var(--font-code);
     font-size: var(--fs-small);
     color: var(--pale-ink);
+  }
+  .article-glance-wrap {
+    overflow-x: auto;
+  }
+  .article-glance {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .article-glance th,
+  .article-glance td {
+    text-align: left;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .article-glance th {
+    color: var(--ink);
+    font-weight: 600;
+    width: 12rem;
+  }
+  .article-glance td {
+    color: var(--mid-ink);
   }
   .section-title {
     font-size: var(--fs-h2);
