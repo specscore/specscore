@@ -11,19 +11,25 @@ const mcp = 'https://kiro.dev/docs/mcp/';
 const acp = 'https://kiro.dev/docs/acp/';
 const pricing = 'https://kiro.dev/pricing/';
 const license = 'https://kiro.dev/license/';
+// Official Kiro pages read again on 24 December 2026 for the CLI, models, Crew, and licence.
+const cli = 'https://kiro.dev/docs/cli/';
+const models = 'https://kiro.dev/docs/models/';
+const crew = 'https://kiro.dev/crew/';
+const crewRepo = 'https://github.com/kirodotdev/KiroCrew';
+const faq = 'https://kiro.dev/faq/';
 
 const them = (a: string, href: string): Block[number] => ({ a, href, kind: 'them' });
 const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' });
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const kiro: KiroArticleCopy = {
-  metaTitle: 'What is Kiro? AWS’s spec-driven AI IDE (2026) | SpecsCore',
+  metaTitle: 'What is Kiro? AWS’s agentic IDE and CLI | SpecsCore',
   metaDescription:
-    'What is Kiro? AWS’s agentic IDE for spec-driven development: Kiro specs, EARS requirements, and how a CI-linted SpecsCore spec differs.',
-  h1: 'What is Kiro? AWS’s spec-driven AI IDE explained',
+    'What is Kiro? AWS’s agentic IDE and CLI for spec-driven development: .kiro specs, EARS requirements, AI models, licensing, and CI-linted SpecsCore specs.',
+  h1: 'What is Kiro? AWS’s agentic IDE and CLI explained',
   updated:
-    'Last updated: 10 December 2026. Kiro facts checked against kiro.dev, the specs, steering, hooks, and MCP docs, the pricing page, and the license page on 10 December 2026.',
-  updatedDate: '2026-12-10',
+    'Last updated: 24 December 2026. Kiro facts checked against kiro.dev, the specs, steering, hooks, and MCP docs, the pricing page, and the license page on 10 December 2026; the CLI, models, Crew, and licence pages were checked again on 24 December 2026.',
+  updatedDate: '2026-12-24',
   breadcrumb: 'Articles',
   hero: [
     'Kiro is an agentic AI (artificial intelligence) engineering system available as an integrated development environment (IDE), a command-line interface (CLI), a web interface, mobile apps, and Kiro Crew. That definition is in the common questions on the ',
@@ -38,6 +44,34 @@ export const kiro: KiroArticleCopy = {
     page('SpecsCore vs Kiro', '/vs/kiro/'),
     ' is the comparison.',
   ],
+  glance: {
+    title: 'Kiro at a glance',
+    rows: [
+      { label: 'Maker', value: ['Amazon Web Services (AWS), which the ', them('Kiro homepage', home), ' says builds and runs Kiro.'] },
+      {
+        label: 'Surfaces',
+        value: ['The Kiro IDE, Kiro CLI, a web interface (Kiro Web), mobile apps, and Kiro Crew, per the ', them('homepage', home), ' and the ', them('Kiro FAQ', faq), ' (read 24 December 2026).'],
+      },
+      {
+        label: 'Spec directory',
+        value: [{ c: '.kiro/specs/<name>/' }, ', holding ', { c: 'requirements.md' }, ' (or ', { c: 'bugfix.md' }, ' for a bug), ', { c: 'design.md' }, ', and ', { c: 'tasks.md' }, ', per the ', them('specs docs', specs), '.'],
+      },
+      { label: 'Notation', value: ['EARS (Easy Approach to Requirements Syntax). Kiro’s feature specs page prints the pattern WHEN [condition/event], THE SYSTEM SHALL [expected behavior].'] },
+      {
+        label: 'Models',
+        value: ['Auto by default, or a chosen model from providers such as Anthropic, OpenAI, and others, per the ', them('models docs', models), ' (page updated 18 December 2026, read 24 December 2026).'],
+      },
+      {
+        label: 'Licence',
+        value: [
+          'The Kiro IDE and Kiro CLI are licensed as “AWS Content” under the AWS Customer Agreement, per the ', them('license page', license),
+          ' (read 24 December 2026). Kiro Crew is licensed under Apache-2.0, per the ', them('Kiro Crew page', crew),
+          '. SpecsCore’s format is ', us('open source', 'https://github.com/specscore/specscore'),
+          ' under Creative Commons Attribution 4.0, and the SpecsCore CLI is ', us('Apache-2.0', 'https://github.com/specscore/specscore-cli'), '.',
+        ],
+      },
+    ],
+  },
   sections: [
     {
       id: 'what',
@@ -62,6 +96,58 @@ export const kiro: KiroArticleCopy = {
           'The ',
           them('license page', license),
           ', read the same day, says the Kiro IDE and the Kiro CLI are each licensed as “AWS Content” under the AWS Customer Agreement, or another written agreement governing use of AWS services, and the AWS Intellectual Property License. The page also names other projects’ components inside those products, including Chromium in the IDE and Bun in the CLI, and the licenses those components use. The product license itself is the AWS terms on that page.',
+        ],
+      ],
+    },
+    {
+      id: 'surfaces',
+      title: 'Kiro IDE, Kiro CLI, and Kiro Crew, and the .kiro/ folder',
+      paragraphs: [
+        [
+          'The ',
+          them('CLI docs', cli),
+          ', which print “Page updated: December 17, 2026” and were read on 24 December 2026, say Kiro CLI runs the Kiro agent in your terminal. In Kiro CLI 3.0.0 or later it is a single standalone ',
+          { c: 'kiro-cli' },
+          ' binary, and its default agent harness is V3, the same harness the docs name for the Kiro IDE and Kiro Web. Because of that, your steering files, custom agents, hooks, permissions, and MCP servers apply in the terminal too. The same page lists chat in the terminal, headless runs for scripts and CI/CD pipelines, and connecting an editor such as a JetBrains IDE or Zed over ACP.',
+        ],
+        [
+          'The ',
+          them('Kiro FAQ', faq),
+          ' (read 24 December 2026) draws the lines between the surfaces. The Kiro IDE is for active, local development with the agent beside you. Kiro CLI is for terminal workflows, custom agents, and deployment pipelines. Kiro Web is for delegating and steering work from the browser, in sessions that run in isolated cloud sandboxes. The Android and iOS apps manage those cloud sessions from a phone. Kiro Crew is described there as a persistent, open source development workspace.',
+        ],
+        [
+          'The ',
+          them('Kiro Crew page', crew),
+          ' (read 24 December 2026) calls Kiro Crew an open source AI workspace where agents can drive work without you present, remember corrections and context, and use only the access you give them. It can run on your own hardware or a remote machine, and you reach it from a desktop app, a web dashboard, a CLI, or chat channels such as Slack and Discord. The same page says Kiro Crew is licensed under the ',
+          them('Apache License 2.0', crewRepo),
+          '. So “is Kiro open source?” has two answers: Crew is, under Apache-2.0; the IDE and CLI are AWS Content under the AWS terms.',
+        ],
+        [
+          'The ',
+          { c: '.kiro/' },
+          ' folder is where a project keeps its Kiro configuration. Specs go in ',
+          { c: '.kiro/specs/<name>/' },
+          ', one folder per spec, with ',
+          { c: 'requirements.md' },
+          ' or ',
+          { c: 'bugfix.md' },
+          ', ',
+          { c: 'design.md' },
+          ', and ',
+          { c: 'tasks.md' },
+          ', according to the ',
+          them('specs docs', specs),
+          '. Workspace steering files live in ',
+          { c: '.kiro/steering/' },
+          ', per the ',
+          them('steering docs', steering),
+          '. Project hooks are JSON files in ',
+          { c: '.kiro/hooks/' },
+          ', per the ',
+          them('hooks docs', hooks),
+          '. The CLI FAQ says Kiro CLI reads steering files and MCP configuration from the project’s ',
+          { c: '.kiro/' },
+          ' folder, the same context the IDE and Web sessions use.',
         ],
       ],
     },
@@ -246,6 +332,58 @@ export const kiro: KiroArticleCopy = {
   faqTitle: 'Frequently asked questions',
   faqs: [
     {
+      q: 'Does Kiro have a full form?',
+      a: [
+        'No official page gives one. The ',
+        them('Kiro homepage', home),
+        ', the ',
+        them('Kiro FAQ', faq),
+        ', and the docs pages read on 24 December 2026 use “Kiro” as the product name and never expand it into other words. Treat it as a name, not an acronym.',
+      ],
+    },
+    {
+      q: 'What is Kiro CLI, and is Kiro or Kiro CLI open source?',
+      a: [
+        'Kiro CLI is the Kiro agent in your terminal, according to the ',
+        them('CLI docs', cli),
+        ' (read 24 December 2026). The ',
+        them('license page', license),
+        ', read the same day, says the Kiro IDE and Kiro CLI are each licensed as “AWS Content” under the AWS Customer Agreement, so neither is open source, although both include open-source components such as Chromium and Bun. Kiro Crew is the exception: its ',
+        them('page', crew),
+        ' says it is licensed under the Apache License 2.0. By contrast, SpecsCore publishes its format in ',
+        us('specscore/specscore', 'https://github.com/specscore/specscore'),
+        ' under Creative Commons Attribution 4.0, and its CLI in ',
+        us('specscore/specscore-cli', 'https://github.com/specscore/specscore-cli'),
+        ' under Apache-2.0.',
+      ],
+    },
+    {
+      q: 'What is the .kiro directory?',
+      a: [
+        'It is the project folder that holds Kiro’s configuration: specs in ',
+        { c: '.kiro/specs/' },
+        ', steering files in ',
+        { c: '.kiro/steering/' },
+        ', and hook files in ',
+        { c: '.kiro/hooks/' },
+        '. A global ',
+        { c: '~/.kiro/' },
+        ' folder holds steering and hooks that apply across workspaces. The CLI FAQ says Kiro CLI reads the same project ',
+        { c: '.kiro/' },
+        ' folder as the IDE and Web.',
+      ],
+    },
+    {
+      q: 'Which AI models does Kiro use?',
+      a: [
+        'The ',
+        them('models docs', models),
+        ', which print “Page updated: December 18, 2026” and were read on 24 December 2026, say Kiro gives access to frontier and open-weight models from OpenAI, Anthropic, and other providers. By default prompts go to Auto, which the ',
+        them('Kiro FAQ', faq),
+        ' describes as a mix of frontier models and specialized models. The comparison table on the models page lists, among others, GPT-5.6 (Sol, Terra, and Luna), several Claude Opus, Sonnet, and Haiku versions, DeepSeek 3.2, Qwen3 Coder Next, GLM-5, and MiniMax models. Some models, such as Claude Fable 5.1 and 5.2, are limited to Kiro Enterprise. The list and the plan access change, so check that page for the current set.',
+      ],
+    },
+    {
       q: 'What is Kiro?',
       a: [
         'An agentic AI engineering system from AWS, available as an IDE, a CLI, a web interface, mobile apps, and Kiro Crew, according to the ',
@@ -313,7 +451,12 @@ export const kiro: KiroArticleCopy = {
     { href: mcp, label: 'Kiro docs — Model Context Protocol (page updated 27 November 2026)' },
     { href: acp, label: 'Kiro docs — Agent Client Protocol (page updated 8 December 2026)' },
     { href: pricing, label: 'Kiro — Pricing (read 10 December 2026)' },
-    { href: license, label: 'Kiro — License (read 10 December 2026)' },
+    { href: license, label: 'Kiro — License (read 10 December 2026 and 24 December 2026)' },
+    { href: cli, label: 'Kiro docs — CLI (page updated 17 December 2026, read 24 December 2026)' },
+    { href: models, label: 'Kiro docs — Models (page updated 18 December 2026, read 24 December 2026)' },
+    { href: faq, label: 'Kiro — FAQ (read 24 December 2026)' },
+    { href: crew, label: 'Kiro Crew (read 24 December 2026)' },
+    { href: crewRepo, label: 'Kiro Crew source repository (Apache-2.0)' },
     { href: 'https://github.com/specscore/specscore', label: 'SpecsCore format repository' },
     { href: 'https://github.com/specscore/specscore/blob/main/LICENSE', label: 'SpecsCore format licence (Creative Commons Attribution 4.0)' },
     { href: 'https://github.com/specscore/specscore-cli', label: 'SpecsCore CLI repository' },
