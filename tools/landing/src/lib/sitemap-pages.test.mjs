@@ -59,3 +59,11 @@ describe('withHreflang', () => {
     assert.ok(item.links.every((link) => link.url === url));
   });
 });
+
+describe('directory index slugs', () => {
+  it('gives lean-as-specification the trailing slash its canonical uses', () => {
+    assert.equal(urlForDocsSlug('lean-as-specification'), 'https://specscore.org/lean-as-specification/');
+    assert.equal(urlForDocsSlug('docs'), 'https://specscore.org/docs/');
+    assert.equal(urlForDocsSlug('specifications'), 'https://specscore.org/specifications');
+  });
+});

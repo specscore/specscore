@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConfig } from './lib/load-config.js';
 import { rewriteLinks } from './lib/rewrite-links.js';
+import { canonicalizeDomainLinks, canonicalizeBareDomainText } from './lib/canonical-links.js';
 import { renderMermaidBlocks } from './lib/render-mermaid.js';
 import { renderMarkdownToHtml, injectIntoTemplate } from './lib/render-page.js';
 import { descriptionFromMarkdown, htmlOutputRelative } from './lib/page-meta.js';
@@ -105,7 +106,7 @@ async function build() {
     const { markdown: mermaidRendered, hasMermaid } = renderMermaidBlocks(htmlMarkdown);
 
     // 3. Render markdown to HTML
-    const renderedContent = renderMarkdownToHtml(mermaidRendered);
+    const renderedContent = canonicalizeDomainLinks(canonicalizeBareDomainText(renderMarkdownToHtml(mermaidRendered)));
     const htmlContent = page.slug.endsWith('about/tech-stack')
       ? `<nav aria-label="Breadcrumb"><a href="/${page.locale === 'en' ? '' : `${page.locale}/`}">SpecsCore</a> / ${page.title}</nav>\n${renderedContent}`
       : renderedContent;
@@ -129,7 +130,7 @@ async function build() {
     await writeFile(htmlFile, htmlPage, 'utf-8');
 
     // 6. Rewrite links for markdown output and write .md file
-    const mdContent = rewriteLinks(rawMarkdown, page.source, config.sourceToSlug, 'md');
+    const mdContent = canonicalizeDomainLinks(rewriteLinks(rawMarkdown, page.source, config.sourceToSlug, 'md'));
     const mdFile = join(OUTPUT, `${page.slug}.md`);
     await mkdir(dirname(mdFile), { recursive: true });
     await writeFile(mdFile, mdContent, 'utf-8');

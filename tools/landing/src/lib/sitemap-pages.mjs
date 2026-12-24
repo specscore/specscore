@@ -18,7 +18,8 @@ export const SITEMAP_LOCALES = {
   ko: 'ko',
 };
 
-const DIRECTORY_INDEX_SLUGS = new Set(['docs', 'blog', 'new']);
+// Keep in sync with DIRECTORY_INDEX_SLUGS in tools/site-generator/lib/page-meta.js.
+const DIRECTORY_INDEX_SLUGS = new Set(['docs', 'blog', 'new', 'lean-as-specification']);
 const PREFIXES = Object.keys(SITEMAP_LOCALES).filter((code) => code !== 'en').sort((a, b) => b.length - a.length);
 
 export function urlForDocsSlug(slug) {
