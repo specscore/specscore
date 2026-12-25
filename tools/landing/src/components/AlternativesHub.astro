@@ -23,32 +23,76 @@ const rows = [
 ];
 const title = ru
   ? 'Аналоги инструментов разработки по спецификациям (2026)'
-  : 'Spec-driven development tool alternatives (2026)';
+  : 'SDD alternatives: spec-driven development tools | SpecsCore';
 const description = ru
   ? 'Статьи об аналогах инструментов разработки по спецификациям: OpenSpec, Spec Kit, Kiro, Tessl, BMAD Method, Task Master AI, Datarim и CodeSpeak.'
-  : 'Spec-driven development alternatives: guides to OpenSpec, Spec Kit, Kiro, Tessl, BMAD, Task Master AI, Datarim and CodeSpeak alternatives, with comparisons.';
+  : 'SDD alternatives: compare spec-driven development tools by approach and CI checks, plus alternatives to SDD like Markdown, ADRs, TDD and AGENTS.md.';
 const Footer = ru ? SiteFooterRu : SiteFooter;
+// English hub only. Each cell restates what the matching /vs/<tool>/ comparison
+// table says about the tool's role and how it checks a spec.
+const approach: Record<string, { category: string; ci: string }> = {
+  specscore: { category: 'Open spec format (Markdown + YAML) with a CLI', ci: 'Yes: specscore spec lint checks structure and references and exits non-zero' },
+  openspec: { category: 'Markdown change folders with commands for AI assistants', ci: 'openspec validate checks file structure' },
+  'spec-kit': { category: 'Agent workflow and methodology with slash commands', ci: 'No spec lint; /speckit.analyze reports gaps in the agent session' },
+  kiro: { category: 'Agentic IDE, CLI, and web app that drafts specs', ci: 'Analyze Requirements in the IDE and CLI; not a format linter for your own CI' },
+  tessl: { category: 'Agent-skills platform with a spec-driven tile', ci: 'Shell scripts shipped with the tile check its frontmatter and links' },
+  'bmad-method': { category: 'Agile method with agents, skills, and workflows', ci: 'Agent-run readiness gate and validate-PRD workflow' },
+  'task-master-ai': { category: 'PRD-to-task list for AI coding agents', ci: 'No documented linter for the PRD' },
+  datarim: { category: 'Claude Code workflow pack of slash commands', ci: 'No spec linting' },
+  codespeak: { category: 'Spec-to-code toolkit with an LLM compiler', ci: 'Spec linting not documented' },
+};
+const faqs = [
+  {
+    q: 'What are the main spec-driven development (SDD) tool alternatives?',
+    a: 'The guides on this page cover eight: OpenSpec, GitHub Spec Kit, Kiro, Tessl, BMAD Method, Task Master AI, Datarim, and CodeSpeak. They differ in approach. OpenSpec organizes proposed changes in Markdown folders, Spec Kit walks an agent through specify, plan, and tasks, Kiro is an IDE, CLI, and web app, Task Master AI turns a PRD into tasks, and BMAD Method runs an agile process with several agent roles. SpecsCore is the spec format and CLI that each comparison on this page measures them against.',
+  },
+  {
+    q: 'What are the alternatives to spec-driven development itself?',
+    a: 'Common ones are plain Markdown files with architecture decision records, issue trackers with product requirements documents, test-driven or behavior-driven development, AGENTS.md and other repository rules, and ad-hoc prompting. Each skips some of the written, checkable specification that SDD keeps, which is fine for small or short-lived work and costs more as a project and its contributors grow.',
+  },
+  {
+    q: 'Which SDD tools validate specs automatically in CI?',
+    a: 'SpecsCore runs specscore spec lint, which checks required sections, references, and lifecycle status and exits non-zero, so a CI job can fail on it. OpenSpec has openspec validate, which checks file structure. The comparison pages describe the other tools’ checks as session commands, agent-run reviews, tile scripts, or not documented, rather than a format lint for your own CI.',
+  },
+  {
+    q: 'Can I switch between SDD tools without rewriting every spec?',
+    a: 'Often you can keep the files, because most of these tools store specs as Markdown in the repository. The structure differs, though: SpecsCore uses YAML frontmatter, requirement IDs, and enforced lifecycle status, while OpenSpec references requirements by title. The SpecsCore vs OpenSpec comparison notes that SpecsCore can lint OpenSpec spec.md files, and the Spec Kit comparison says Spec Kit can produce SpecsCore files, so the tools can also run side by side.',
+  },
+  {
+    q: 'When is spec-driven development overkill?',
+    a: 'For a one-off script, a throwaway prototype, or a change one person can hold in their head, writing and maintaining a spec usually costs more than it saves. A CI-validated spec pays off when several people or agents change the same features over many pull requests, and a missing section, a broken link, or a requirement nobody implemented would otherwise go unnoticed.',
+  },
+];
 ---
 
 <BaseLayout title={title} description={description} canonical={`https://specscore.org${prefix}/alternatives/`} lang={locale} markdownHref={`${prefix}/alternatives.md`}>
   <SiteHeader />
   <main class="alternatives-page">
     <section class="hero" aria-labelledby="hero-title"><div class="hero__inner">
-      <h1 id="hero-title" class="hero__headline">{ru ? 'Аналоги инструментов разработки по спецификациям' : 'Spec-driven development tool alternatives'}</h1>
+      <h1 id="hero-title" class="hero__headline">{ru ? 'Аналоги инструментов разработки по спецификациям' : 'SDD alternatives: spec-driven development tools and alternatives to SDD'}</h1>
       {ru
         ? <p class="hero__sub"><a href="/ru/spec-driven-development/" class="xref">Разработка по спецификациям</a> (spec-driven development, SDD) означает: сначала записать, что должна делать программа, а затем по этой спецификации писать и проверять код. Статья об аналогах объясняет, что делает один инструмент SDD и какие другие инструменты решают ту же задачу иначе. SpecsCore — формат спецификаций на Markdown и YAML с интерфейсом командной строки (CLI), который <a href="/ru/articles/lint-specs-in-ci/" class="xref">проверяет спецификации в непрерывной интеграции (CI)</a>.</p>
-        : <p class="hero__sub"><a href="/spec-driven-development/" class="xref">Spec-driven development</a> (SDD) means writing down what software should do before coding, then using that specification to guide and check the work. An alternatives guide explains what one SDD tool does and which other tools solve the same problem differently. SpecsCore is a Markdown and YAML spec format with a command-line interface (CLI) that can <a href="/articles/lint-specs-in-ci/" class="xref">lint specs in continuous integration (CI)</a>.</p>}
+        : <p class="hero__sub"><a href="/spec-driven-development/" class="xref">Spec-driven development</a> (SDD) means writing down what software should do before coding, then using that specification to guide and check the work. An alternatives guide explains what one SDD tool does and which other tools solve the same problem differently. SpecsCore is a Markdown and YAML spec format with a command-line interface (CLI) that can <a href="/articles/lint-specs-in-ci/" class="xref">lint specs in continuous integration (CI)</a>. A product requirements document (PRD) is a prose description of a product or feature, and an integrated development environment (IDE) is the editor an agent works in. The alternatives to SDD itself include architecture decision records (ADRs), short notes on why a design choice was made, test-driven development (TDD), where tests are written before the code, and behavior-driven development (BDD), where expected behavior is written as scenarios. Compare the tools in the <a href="/spec-driven-development/tools/" class="xref">spec-driven development tools</a> roundup and in <a href="/vs/" class="xref">all comparisons</a>.</p>}
     </div></section>
 
     <section class="section table-section" aria-labelledby="guides-title"><div class="section-inner">
       <h2 id="guides-title" class="section-title">{ru ? 'Все статьи об аналогах' : 'All alternatives guides'}</h2>
       <div class="table-wrap"><table class="compare-table" aria-label={ru ? 'Статьи об аналогах инструментов' : 'Alternatives guides by tool'}>
-        <thead><tr><th scope="col">{ru ? 'Инструмент' : 'Tool'}</th><th scope="col">{ru ? 'Что это' : 'What it is'}</th><th scope="col">{ru ? 'Аналоги' : 'Alternatives'}</th><th scope="col">{ru ? 'Сравнение' : 'Comparison'}</th></tr></thead>
-        <tbody>{rows.map(({ id, summary }) => {
+        <thead><tr><th scope="col">{ru ? 'Инструмент' : 'Tool'}</th><th scope="col">{ru ? 'Что это' : 'What it is'}</th>{!ru && <><th scope="col">Category / approach</th><th scope="col">CI validation</th></>}<th scope="col">{ru ? 'Аналоги' : 'Alternatives'}</th><th scope="col">{ru ? 'Сравнение' : 'Comparison'}</th></tr></thead>
+        <tbody>{!ru && <tr>
+            <th scope="row">SpecsCore</th>
+            <td>SpecsCore is a Markdown and YAML spec format with a CLI that lints specs in CI.</td>
+            <td>{approach.specscore.category}</td>
+            <td>{approach.specscore.ci}</td>
+            <td><a href="/#what-is-title" class="xref">What SpecsCore is</a></td>
+            <td><a href="/vs/" class="xref">All comparisons</a></td>
+          </tr>}
+          {rows.map(({ id, summary }) => {
           const name = page.tools[id].name;
           return <tr>
             <th scope="row">{name}</th>
             <td>{summary}</td>
+            {!ru && <><td>{approach[id].category}</td><td>{approach[id].ci}</td></>}
             <td><a href={`${prefix}/alternatives/${id}/`} class="xref">{ru ? `Аналоги ${name}` : `${name} alternatives`}</a></td>
             <td><a href={`${prefix}/vs/${id}/`} class="xref">SpecsCore vs {name}</a></td>
           </tr>;
@@ -56,9 +100,52 @@ const Footer = ru ? SiteFooterRu : SiteFooter;
       </table></div>
     </div></section>
 
+    {!ru && <>
+    <section class="section" aria-labelledby="choose-title"><div class="section-inner section-inner--prose">
+      <h2 id="choose-title" class="section-title">How to choose an SDD alternative</h2>
+      <p class="prose-p">Start from the constraint that matters most to your team, then open the guide or comparison for that tool.</p>
+      <ul class="hub-list">
+        <li><strong>You want structure enforced in CI, in plain Git files.</strong> <a href="/#what-is-title" class="xref">SpecsCore</a> keeps specs as Markdown and YAML in a <code>spec/</code> tree, and <code>specscore spec lint</code> checks required sections, references, and lifecycle status on every pull request. The format is in <a href="https://github.com/specscore/specscore" class="xref">specscore/specscore</a> under Creative Commons Attribution 4.0, and the CLI is in <a href="https://github.com/specscore/specscore-cli" class="xref">specscore/specscore-cli</a> under Apache-2.0.</li>
+        <li><strong>You want change folders and commands inside an assistant you already use.</strong> <a href="/alternatives/openspec/" class="xref">OpenSpec</a> keeps each proposed change in a folder under <code>openspec/changes/</code> and generates commands for multiple AI assistants. <a href="/alternatives/spec-kit/" class="xref">GitHub Spec Kit</a> gives each workflow step a slash command, from constitution through specify, plan, tasks, and implement, with files under <code>specs/</code>.</li>
+        <li><strong>You want a dedicated IDE or CLI.</strong> <a href="/alternatives/kiro/" class="xref">Kiro</a> is an AWS environment with an IDE, a CLI, and a web app that drafts <code>requirements.md</code>, <code>design.md</code>, and <code>tasks.md</code> and implements the tasks.</li>
+        <li><strong>You want a PRD turned into a task list.</strong> <a href="/alternatives/task-master-ai/" class="xref">Task Master AI</a> parses a prose PRD into tasks with dependencies, tags, and a next-task pointer for AI coding agents.</li>
+        <li><strong>You want agile prompts for several roles.</strong> <a href="/alternatives/bmad-method/" class="xref">BMAD Method</a> is an agile method with agents, skills, and workflows that produce a brief, PRD, architecture, epics and stories, and sprint status.</li>
+      </ul>
+      <p class="prose-p">The other guides cover different needs: <a href="/alternatives/tessl/" class="xref">Tessl</a> for managing agent skills, <a href="/alternatives/datarim/" class="xref">Datarim</a> for an iterative Claude Code workflow, and <a href="/alternatives/codespeak/" class="xref">CodeSpeak</a> for capturing intent from chats as requirements mapped to code.</p>
+    </div></section>
+
+    <section class="section" aria-labelledby="beyond-title"><div class="section-inner section-inner--prose">
+      <h2 id="beyond-title" class="section-title">Alternatives to spec-driven development itself</h2>
+      <p class="prose-p">Some searches for alternatives to spec-driven development are about skipping SDD, not replacing one tool with another. These are the usual options, and what each one gives up.</p>
+      <ul class="hub-list">
+        <li><strong>Plain Markdown and ADRs.</strong> A docs folder of Markdown notes plus architecture decision records is light and needs no tooling. Nothing checks that the notes are complete or still match the code. <a href="/vs/plain-markdown/" class="xref">SpecsCore vs plain Markdown</a> compares the two.</li>
+        <li><strong>Issue trackers and PRDs.</strong> Tickets and product requirements documents are familiar to product teams and hold discussion well. They live outside the repository, so they drift from the code unless someone keeps them in sync.</li>
+        <li><strong>TDD and BDD.</strong> Tests written first, or behavior scenarios, act as an executable specification and are strong on concrete behavior. They say little about intent across features, open questions, or decisions not yet made.</li>
+        <li><strong>AGENTS.md and repository rules.</strong> These files tell coding agents how to work in a repository: conventions, commands, and boundaries. They describe the project as a whole, not the requirements of one feature.</li>
+        <li><strong>Ad-hoc prompting (“vibe coding”).</strong> Describing each change in chat is the fastest way to get a throwaway prototype. Across many pull requests, nobody can check the result against a written requirement, because none was written.</li>
+      </ul>
+      <p class="prose-p">SDD is overkill for one-off scripts, prototypes you will delete, and changes small enough that one person holds them in their head. Specs checked in CI pay off when several people or agents change the same features over time: the lint catches a missing section or a broken reference on the pull request, before it reaches the main branch. <a href="/articles/lint-specs-in-ci/" class="xref">Linting specs in CI</a> shows how that check runs.</p>
+    </div></section>
+
+    <section class="section" aria-labelledby="faq-title"><div class="section-inner section-inner--prose">
+      <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
+      {faqs.map((faq) => (
+        <div class="faq-item">
+          <h3 class="faq-item__q">{faq.q}</h3>
+          <div class="faq-item__a"><p>{faq.a}</p></div>
+        </div>
+      ))}
+    </div></section>
+    </>}
+
     <section class="section"><div class="section-inner section-inner--prose">
       <p class="prose-p">{ru ? 'Подробнее: ' : 'Read more: '}<a href={`${prefix}/spec-driven-development/tools/`} class="xref">{ru ? 'все инструменты разработки по спецификациям' : 'spec-driven development tools'}</a>, <a href={`${prefix}/vs/`} class="xref">{ru ? 'все сравнения' : 'all comparisons'}</a>, <a href={`${prefix}/#what-is-title`} class="xref">{ru ? 'что такое SpecsCore' : 'what SpecsCore is'}</a>.</p>
     </div></section>
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .alternatives-page .hub-list { margin: 0 0 var(--space-2) 1.25rem; padding: 0; }
+  .alternatives-page .hub-list li { line-height: 1.7; color: var(--mid-ink); margin-bottom: var(--space-2); }
+</style>
