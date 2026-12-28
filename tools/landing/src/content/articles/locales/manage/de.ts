@@ -34,11 +34,11 @@ export const manage: ManageArticleCopy = {
     [
       'Ein Produktanforderungsdokument (PRD, product requirements document) beschreibt das Problem und den Umfang. Die ',
       t('PRD-Vorlage in Markdown', manageHref.templateArticle),
-      ' ist eine SpecsCore-Feature-Datei in dieser Form. In ',
+      ' zeigt eine ausgefüllte SpecsCore-Feature-Datei. In ',
       t('SpecsCore', manageHref.home),
       ' ist eine Anforderung (REQ) eine benannte Regel in einem Feature, und ein ',
       t('Akzeptanzkriterium', manageHref.acceptanceArticle),
-      ' (AC, acceptance criterion) ist eine optionale abstrakte Bedingung, die auf eine oder mehrere dieser Regeln zeigt. Die Prüfung ist der CLI-Befehl ',
+      ' (AC, acceptance criterion) ist eine optionale abstrakte Bedingung, die auf eine oder mehrere dieser Regeln zeigt. SpecsCore prüft diese Dateien mit ',
       { c: 'specscore spec lint' },
       ', dokumentiert in ',
       t('Spezifikationen in CI linten', manageHref.lintArticle),
@@ -93,7 +93,7 @@ export const manage: ManageArticleCopy = {
     {
       title: 'Die Spezifikation als Markdown schreiben',
       body: [
-        'Ein Feature ist ein Verzeichnis unter ', { c: 'spec/features/' }, ' mit einer ', { c: 'README.md' }, '. Wie diese Datei aufgebaut ist, legt die ', t('Feature-Spezifikation', manageHref.feature), ' fest. Das Beispiel unten zeigt eine ausgefüllte Datei aus der ', t('PRD-Vorlage', manageHref.templateArticle), '. Committe deine Änderungen; die Git-Historie bewahrt jede Version auf. Mit ', { c: 'specscore feature list' }, ' listest du alle Features auf, mit ', { c: 'specscore feature show <slug>' }, ' zeigst du ein einzelnes Feature an.',
+        'Ein Feature ist ein Verzeichnis unter ', { c: 'spec/features/' }, ' mit einer ', { c: 'README.md' }, '. Wie diese Datei aufgebaut ist, legt die ', t('Feature-Spezifikation', manageHref.feature), ' fest. Das Beispiel unten zeigt eine ausgefüllte Datei aus der ', t('PRD-Vorlage', manageHref.templateArticle), '. Committe deine Änderungen; die Git-Historie bewahrt jede Version auf.',
       ],
     },
     {

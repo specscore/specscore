@@ -34,9 +34,9 @@ export const manage: ManageArticleCopy = {
     [
       'A product requirements document (PRD) describes the problem and the scope. The ',
       t('PRD template in Markdown', manageHref.templateArticle),
-      ' is one SpecsCore feature file in that shape. In SpecsCore, a requirement (REQ) is a named rule inside a feature, and an ',
+      ' shows a filled-in SpecsCore feature file. In SpecsCore, a requirement (REQ) is a named rule inside a feature, and an ',
       t('acceptance criterion', manageHref.acceptanceArticle),
-      ' (AC) is an optional abstract condition that points at one or more of those rules. The check is the CLI command ',
+      ' (AC) is an optional abstract condition that points at one or more of those rules. SpecsCore checks these files with ',
       { c: 'specscore spec lint' },
       ', documented in ',
       t('lint specs in CI', manageHref.lintArticle),
