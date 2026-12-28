@@ -299,7 +299,7 @@ export const drift: DriftArticleCopy = {
   ],
   relatedTitle: 'Related',
   related: [
-    { href: '/articles/spec-management/', label: 'Spec management: specification management in git' },
+    { href: '/articles/spec-management/', label: 'Spec management software and practices in git' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI with a spec linter' },
     { href: '/articles/acceptance-criteria/', label: 'How to write acceptance criteria AI agents can verify' },
     { href: '/spec-driven-development/', label: 'Spec-driven development' },

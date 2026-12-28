@@ -13,6 +13,7 @@ import {
   specReadme,
   thinAc,
   dogfoodLintSteps,
+  manageDogfoodLintSteps,
   lintCleanOutput,
   lintFailureOutput,
   agentSetupCommand,
@@ -367,6 +368,10 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
     lines.push(`${index + 1}. **${step.title}.** ${block(step.body, locale)}`);
   });
   lines.push('');
+  if (copy.howSample) {
+    lines.push(`### ${copy.howSampleCaption ?? 'Feature file'}`, '', fence('markdown', copy.howSample), '');
+  }
+  for (const paragraph of copy.howAfter ?? []) lines.push(block(paragraph, locale), '');
 
   lines.push(`## ${copy.storeTitle}`, '');
   for (const paragraph of copy.store) lines.push(block(paragraph, locale), '');
@@ -379,8 +384,18 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
 
   lines.push(`## ${copy.currentTitle}`, '');
   for (const paragraph of copy.current) lines.push(block(paragraph, locale), '');
-  lines.push(`### ${copy.workflowCaption}`, '', fence('yaml', dogfoodLintSteps), '');
+  lines.push(`### ${copy.workflowCaption}`, '', fence('yaml', locale === 'en' || locale === 'de' ? manageDogfoodLintSteps : dogfoodLintSteps), '');
   for (const paragraph of copy.currentAfter) lines.push(block(paragraph, locale), '');
+
+  if (copy.lookForTitle && copy.lookFor) {
+    lines.push(`## ${copy.lookForTitle}`, '');
+    for (const paragraph of copy.lookForIntro ?? []) lines.push(block(paragraph, locale), '');
+    for (const item of copy.lookFor) {
+      lines.push(`- **${item.title}.** ${block(item.body, locale)}`);
+    }
+    lines.push('');
+    for (const paragraph of copy.lookForAfter ?? []) lines.push(block(paragraph, locale), '');
+  }
 
   lines.push(`## ${copy.toolsTitle}`, '');
   for (const paragraph of copy.toolsIntro) lines.push(block(paragraph, locale), '');
