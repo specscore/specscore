@@ -13,6 +13,7 @@ import {
   specReadme,
   thinAc,
   dogfoodLintSteps,
+  manageDogfoodLintSteps,
   lintCleanOutput,
   lintFailureOutput,
   agentSetupCommand,
@@ -383,7 +384,7 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
 
   lines.push(`## ${copy.currentTitle}`, '');
   for (const paragraph of copy.current) lines.push(block(paragraph, locale), '');
-  lines.push(`### ${copy.workflowCaption}`, '', fence('yaml', dogfoodLintSteps), '');
+  lines.push(`### ${copy.workflowCaption}`, '', fence('yaml', locale === 'en' || locale === 'de' ? manageDogfoodLintSteps : dogfoodLintSteps), '');
   for (const paragraph of copy.currentAfter) lines.push(block(paragraph, locale), '');
 
   if (copy.lookForTitle && copy.lookFor) {

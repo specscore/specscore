@@ -21,6 +21,7 @@ import { langs, localeFromPath, localeHref, type LangCode } from '../lib/languag
 import {
   articlesIndexHref,
   dogfoodLintSteps,
+  manageDogfoodLintSteps,
   localizedPrefixes,
   manageArticleMdHref,
 } from '../content/articles/facts.ts';
@@ -155,7 +156,7 @@ const mdHref = manageArticleMdHref(locale);
         ))}
         <figure class="sample">
           <figcaption class="sample__caption">{page.workflowCaption}</figcaption>
-          <pre class="sample__pre"><code>{dogfoodLintSteps}</code></pre>
+          <pre class="sample__pre"><code>{locale === 'en' || locale === 'de' ? manageDogfoodLintSteps : dogfoodLintSteps}</code></pre>
         </figure>
         {page.currentAfter.map((paragraph) => (
           <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>

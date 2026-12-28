@@ -393,6 +393,15 @@ jobs:
 `;
 
 /**
+ * Current dogfood.yml pin, used by the English and German spec-management
+ * articles. Other articles still show the earlier captured excerpt above.
+ */
+export const manageDogfoodLintSteps = dogfoodLintSteps.replace(
+  'SPECSCORE_VERSION: v0.39.1',
+  'SPECSCORE_VERSION: v0.68.1',
+);
+
+/**
  * Text report captured from specscore 0.55.0 (v0.55.0 of specscore-cli)
  * on a feature whose Open Questions section was removed and whose index
  * omitted an empty child directory. The line shape is the formatter in
