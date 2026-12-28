@@ -357,6 +357,10 @@ export interface ManageArticleCopy {
   howTitle: string;
   how: Block[];
   howSteps: { title: string; body: Block }[];
+  /** Optional filled feature file shown after the how-to steps. */
+  howSampleCaption?: string;
+  howSample?: string;
+  howAfter?: Block[];
   storeTitle: string;
   store: Block[];
   versionTitle: string;
@@ -367,6 +371,11 @@ export interface ManageArticleCopy {
   current: Block[];
   workflowCaption: string;
   currentAfter: Block[];
+  /** Optional buyer checklist shown before the tools table. */
+  lookForTitle?: string;
+  lookForIntro?: Block[];
+  lookFor?: NamedBlock[];
+  lookForAfter?: Block[];
   toolsTitle: string;
   toolsIntro: Block[];
   toolsLabel: string;

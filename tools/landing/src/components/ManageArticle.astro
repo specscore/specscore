@@ -108,6 +108,15 @@ const mdHref = manageArticleMdHref(locale);
             </li>
           ))}
         </ol>
+        {page.howSample && (
+          <figure class="sample">
+            <figcaption class="sample__caption">{page.howSampleCaption}</figcaption>
+            <pre class="sample__pre"><code>{page.howSample}</code></pre>
+          </figure>
+        )}
+        {page.howAfter?.map((paragraph) => (
+          <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+        ))}
       </div>
     </section>
 
@@ -153,6 +162,29 @@ const mdHref = manageArticleMdHref(locale);
         ))}
       </div>
     </section>
+
+    {page.lookForTitle && page.lookFor && (
+      <section class="section" aria-labelledby="look-for-title">
+        <div class="section-inner section-inner--prose">
+          <h2 id="look-for-title" class="section-title">{page.lookForTitle}</h2>
+          {page.lookForIntro?.map((paragraph) => (
+            <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+          ))}
+          <ul class="steps">
+            {page.lookFor.map((item) => (
+              <li>
+                <strong>{item.title}.</strong>
+                {' '}
+                <Inlines parts={localize(item.body)} />
+              </li>
+            ))}
+          </ul>
+          {page.lookForAfter?.map((paragraph) => (
+            <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="section" aria-labelledby="tools-title">
       <div class="section-inner section-inner--prose">

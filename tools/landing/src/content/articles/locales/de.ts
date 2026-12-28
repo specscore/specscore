@@ -746,6 +746,7 @@ export const locale: ArticleLocale = {
     ],
     listLabel: 'Veröffentlicht',
     articles: [
+      manageCard,
       agentsCard,
       templateCard,
       indexCard,

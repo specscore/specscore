@@ -513,6 +513,8 @@ export const page: RoundupPage = {
           { c: 'openspec validate' },
           ' ist die am nächsten liegende strukturelle Prüfung unter den anderen Werkzeugen hier; sie prüft die eigene Änderungsform von OpenSpec. Die einzelnen Vergleiche beginnen unter ',
           t('/vs/', '/vs/'),
+          '. Diesen Baum in git zu speichern, den Diff zu prüfen und ihn aktuell zu halten, ist ',
+          t('Spezifikationsmanagement', '/articles/spec-management/'),
           '.',
         ],
       ],
