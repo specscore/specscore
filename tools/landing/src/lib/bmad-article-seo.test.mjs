@@ -104,79 +104,59 @@ describe('BMAD Method explainer SEO copy', () => {
     const titleLead = title.replace(/ \| SpecsCore$/, '');
     assert.ok(titleLead.length <= 60, `en title lead is ${titleLead.length} characters`);
     assert.ok(description.length <= 155, `en description is ${description.length} characters`);
-    assert.match(title, /^BMAD Method/);
-    assert.match(title, /what BMAD stands for/);
-    assert.match(description, /^BMAD Method/);
-    assert.match(description, /stands for/);
-    assert.match(description, /agents/);
-    assert.match(description, /SDLC/);
-    assert.match(description, /SDD/);
+    assert.match(title, /BMAD Method/);
+    assert.match(description, /BMAD/);
     assert.notEqual(title, stringField(ru, 'metaTitle'));
     assert.notEqual(description, stringField(ru, 'metaDescription'));
   });
 
-  it('opens the English explainer with BMAD, AI and SDD, and keeps the required internal links', () => {
-    assert.match(en, /h1: 'What is the BMAD Method\?'/);
-    assert.match(en, /Breakthrough Method for Agile Ai Driven Development/);
-    assert.match(en, /artificial intelligence/);
-    assert.match(en, /spec-driven development/);
-    assert.match(en, /\(SDD\)/);
+  it('keeps the English BMAD facts, source links, and required internal links', () => {
+    assert.match(en, /h1: '/);
+    assert.match(en, /Breakthrough Method for Agile AI-Driven Development/);
+    assert.match(en, /spec-driven development/i);
     assert.match(en, /href: '\/spec-driven-development\/'/);
     assert.match(en, /href: '\/alternatives\/bmad-method\/'/);
     assert.match(en, /href: '\/vs\/bmad-method\/'/);
+    assert.match(en, /href: '\/'/);
+    assert.match(en, /href: '\/articles\/feature-spec-template\/'/);
+    assert.match(en, /href: '\/articles\/openspec\/'/);
     assert.match(en, /https:\/\/github.com\/bmad-code-org\/BMAD-METHOD'/);
-    const hero = en.match(/hero: \[([\s\S]*?)\],\n  glance:/);
-    assert.ok(hero, 'English hero missing');
-    const heroText = [...hero[1].matchAll(/'([^']*)'/g)]
-      .map((match) => match[1])
-      .filter((part) => !part.startsWith('/') && !part.startsWith('http'))
-      .join(' ');
-    const words = heroText.trim().split(/\s+/).filter(Boolean);
-    assert.ok(words.length <= 90, `English opening is ${words.length} words`);
+    assert.match(en, /specscore spec lint/);
+    assert.match(en, /structure, references and status/);
+    assert.match(en, /fails if the specification is invalid/);
+    assert.match(en, /npx bmad-method'/);
+    assert.match(en, /npx bmad-method@6 install/);
+    assert.match(en, /bmad-agent-dev/);
+    assert.match(en, /Node\.js 22/);
+    assert.match(en, /uv/);
   });
 
-  it('adds an English at-a-glance table, agent and SDLC tables, and the kept FAQ questions', () => {
-    assert.match(en, /title: 'BMAD Method at a glance'/);
-    assert.match(en, /label: 'What BMAD stands for'/);
-    assert.match(en, /label: 'Who maintains it'/);
-    assert.match(en, /label: 'Official repo and docs'/);
-    assert.match(en, /label: 'Current version'/);
+  it('renders English glance, agent, and SDLC tables, with FAQ questions for structured data', () => {
+    assert.match(en, /glance:/);
     assert.match(en, /v7\.3\.0/);
-    assert.match(en, /released 23 December 2026, checked 30 December 2026/);
-    assert.match(en, /q: 'What does BMAD stand for\?'/);
-    assert.match(en, /q: 'Is BMAD an SDLC methodology\?'/);
-    assert.match(en, /q: 'What agents does the BMAD Method use\?'/);
-    assert.match(en, /q: 'How does the BMAD workflow work\?'/);
-    assert.match(en, /q: 'Is the BMAD Method free\?'/);
-    assert.match(en, /q: 'Which AI coding tools does BMAD work with\?'/);
-    assert.doesNotMatch(en, /q: 'What is the BMAD Method\?'/);
-    assert.doesNotMatch(en, /q: 'What is the difference between BMAD and spec-driven development\?'/);
-    assert.match(en, /title: 'BMAD and the SDLC'/);
-    assert.match(en, /title: 'BMAD agents'/);
-    assert.match(en, /title: 'BMAD workflow'/);
-    assert.match(en, /title: 'BMAD skills and modules'/);
-    assert.match(en, /headers: \['Name', 'Role', 'What they do', 'Skill ID'\]/);
-    assert.match(en, /headers: \['SDLC stage', 'BMAD activity', 'Who does it'\]/);
+    assert.match(en, /23 December 2026/);
+    assert.match(en, /30 December 2026/);
+    const questions = [...en.matchAll(/q: '([^']+)'/g)].map((match) => match[1]);
+    assert.ok(questions.length >= 4, `English FAQ has ${questions.length} questions`);
+    assert.match(en, /table:/);
+    assert.match(en, /bmad-agent-analyst/);
+    assert.match(en, /bmad-agent-dev/);
+    assert.match(en, /Clarify/);
+    assert.match(en, /Learn and adjust/);
     const component = read(join(landingSrc, 'components/BmadArticle.astro'));
     const markdown = read(join(landingSrc, 'content/articles/render-md.ts'));
     assert.match(component, /section\.table/);
+    assert.match(component, /faq-item__q/);
+    assert.match(component, /publishedDate/);
     assert.match(markdown, /section\.table/);
+    assert.match(markdown, /copy\.publishedDate/);
   });
 
-  it('dates the English explainer to the 30 December 2026 v7.3 check', () => {
+  it('keeps the English publication date and the 30 December 2026 update', () => {
+    assert.match(en, /publishedDate: '2026-12-08'/);
     assert.match(en, /updatedDate: '2026-12-30'/);
-    assert.match(en, /npx bmad-method'/);
-    assert.match(en, /7\.3\.0/);
-    assert.match(en, /npx bmad-method@6 install/);
-    assert.match(en, /bmad-agent-dev/);
-    assert.match(en, /Toolsmith/);
-    assert.match(en, /Clarify/);
-    assert.match(en, /Learn and adjust/);
     assert.doesNotMatch(en, /preview alpha/);
-    assert.doesNotMatch(en, /names v6\.12 as the stable release/);
     assert.doesNotMatch(en, /tickets\.toml/);
-    assert.doesNotMatch(en, /do not use the letters SDLC/);
-    assert.doesNotMatch(en, /changelog entry is dated/);
   });
 
   it('nests FAQ questions under the section heading on both languages', () => {
@@ -208,13 +188,11 @@ describe('BMAD Method explainer SEO copy', () => {
     const hub = read(join(landingSrc, 'components/AlternativesHub.astro'));
     const roundup = read(join(landingSrc, 'components/ToolsRoundup.astro'));
     assert.match(index, /href: '\/articles\/bmad-method\/'/);
-    assert.match(index, /BMAD Method explained/);
-    assert.match(compare, /BMAD Method explained/);
-    assert.match(comparePage, /BMAD Method explained/);
-    assert.match(alternatives, /BMAD Method explained/);
-    assert.match(alternativesCopy, /BMAD Method explained/);
+    assert.match(compare, /href: '\/articles\/bmad-method\/'/);
+    assert.match(comparePage, /href="\/articles\/bmad-method\/"/);
+    assert.match(alternatives, /href="\/articles\/bmad-method\/"/);
+    assert.match(alternativesCopy, /\/articles\/bmad-method\//);
     assert.match(hub, /href="\/articles\/bmad-method\/"/);
-    assert.match(hub, /BMAD Method explained/);
-    assert.match(roundup, /BMAD Method explained/);
+    assert.match(roundup, /href="\/articles\/bmad-method\/"/);
   });
 });

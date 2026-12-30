@@ -425,7 +425,11 @@ export function renderManageMarkdown(copy: ManageArticleCopy, locale: LangCode, 
 }
 
 export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string, locale: LangCode = 'en'): string {
-  const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, '', copy.updated, '', block(copy.hero, locale), ''];
+  const lines: string[] = [`# ${copy.h1}`, '', `Canonical: ${canonical}`, ''];
+  if (copy.publishedDate && copy.publishedDate !== copy.updatedDate) {
+    lines.push(`Published: ${copy.publishedDate}`, '');
+  }
+  lines.push(copy.updated, '', block(copy.hero, locale), '');
   if (copy.glance) {
     lines.push(`## ${copy.glance.title}`, '');
     lines.push('| | |', '| --- | --- |');

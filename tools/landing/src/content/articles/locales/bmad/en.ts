@@ -13,6 +13,7 @@ const agents = 'https://docs.bmad-method.org/agents/agents/';
 const skills = 'https://docs.bmad-method.org/reference/skills-and-agents/';
 const tickets = 'https://docs.bmad-method.org/reference/ticket-tree/';
 const bmadAgent = 'https://docs.bmad-method.org/start/the-bmad-agent/';
+const upgrade = 'https://docs.bmad-method.org/start/upgrade-from-v6/';
 const maintainer = 'https://bmadcode.com';
 
 const formatRepo = 'https://github.com/specscore/specscore';
@@ -28,26 +29,27 @@ const page = (a: string, href: string): Block[number] => ({ a, href });
 export const bmad: BmadArticleCopy = {
   metaTitle: 'BMAD Method: what BMAD stands for, agents, workflow (2026) | SpecsCore',
   metaDescription:
-    'BMAD Method stands for Breakthrough Method for Agile AI-Driven Development. This page covers its agents, SDLC workflow phases, and how it relates to SDD.',
+    'BMAD stands for Breakthrough Method for Agile AI-Driven Development. Meet its agents and workflow, and learn how to install it.',
   h1: 'What is the BMAD Method?',
   updated: 'Last updated: 30 December 2026. BMAD facts checked that day against the official repository and docs.bmad-method.org.',
   updatedDate: '2026-12-30',
+  publishedDate: '2026-12-08',
   breadcrumb: 'Articles',
   hero: [
-    'BMAD stands for Breakthrough Method for Agile Ai Driven Development, the expansion on the ',
-    them('BMAD-METHOD repository', repo),
-    '. The BMAD Method is an ',
+    'According to its ',
+    them('GitHub repository', repo),
+    ', BMAD stands for Breakthrough Method for Agile AI-Driven Development. The BMAD Method is an ',
     them('open-source', repo),
-    ' agile method that runs as skills inside AI (artificial intelligence) coding tools such as Claude Code, Codex, or Cursor. People use it to turn an idea or a change request into working software while keeping the important decisions written down. The nearby practice of writing intended behavior before code is ',
-    page('spec-driven development', '/spec-driven-development/'),
-    ' (SDD).',
+    ' agile method that runs as skills inside AI coding tools such as Claude Code, Codex, or Cursor. People use it to turn an idea or a change request into working software while keeping the important decisions written down. ',
+    page('Spec-driven development', '/spec-driven-development/'),
+    ' (SDD) means writing down what software should do before writing the code. BMAD is one way to work this way.',
   ],
   glance: {
     title: 'BMAD Method at a glance',
     rows: [
       {
         label: 'What BMAD stands for',
-        value: ['Breakthrough Method for Agile Ai Driven Development. The docs write the product name as BMad.'],
+        value: ['Breakthrough Method for Agile AI-Driven Development. The docs write the product name as BMad.'],
       },
       {
         label: 'Who maintains it',
@@ -64,10 +66,7 @@ export const bmad: BmadArticleCopy = {
       },
       {
         label: 'Current version',
-        value: [
-          them('v7.3.0', release),
-          ', released 23 December 2026, checked 30 December 2026.',
-        ],
+        value: [them('v7.3.0', release), ', released 23 December 2026, checked 30 December 2026.'],
       },
       {
         label: 'Licence',
@@ -76,7 +75,9 @@ export const bmad: BmadArticleCopy = {
       {
         label: 'Difference from SpecsCore',
         value: [
-          'SpecsCore is a specification format. Its CLI can lint that format in continuous integration (CI). See the ',
+          'SpecsCore is a specification format. Its CLI checks that format in continuous integration (CI). See ',
+          page('SpecsCore', '/'),
+          ' and the ',
           page('SpecsCore CLI', '/cli/'),
           '.',
         ],
@@ -89,7 +90,7 @@ export const bmad: BmadArticleCopy = {
       title: 'What the BMAD Method is',
       paragraphs: [
         [
-          'AI-driven development covers the whole effort: what to build, how it holds together, and how it changes as you learn. The BMAD Method is the agile way to do that work. Decisions stay explicit, context carries forward, and the process sizes itself to the job (',
+          'BMAD is an agile way to use AI for the whole development process: deciding what to build, designing it, and changing it as you learn. Decisions stay explicit, context carries forward, and the process sizes itself to the job (',
           them('BMAD-METHOD README', readme),
           ').',
         ],
@@ -109,28 +110,23 @@ export const bmad: BmadArticleCopy = {
         [
           'Every install includes the BMad Agent. The BMad Method module adds six specialists. You can talk to one of them in plain language; a small, clear code change can go straight to Amelia (',
           them('Meet the Agents', agents),
-          '). User experience (UX) is how a product looks, feels, and works. A PRFAQ is a press release written with frequently asked questions, used to test whether an idea is worth building. A product requirements document (PRD) is the written agreement on what a product or feature must do, who it serves, and what is out of scope.',
+          ').',
         ],
       ],
       table: {
         headers: ['Name', 'Role', 'What they do', 'Skill ID'],
         rows: [
-          [
-            ['BMad'],
-            ['Chief of Staff'],
-            ['Setup, updates, modules, and what to run next'],
-            [{ c: 'bmad' }],
-          ],
+          [['BMad'], ['Chief of Staff'], ['Setup, updates, modules, and what to run next'], [{ c: 'bmad' }]],
           [
             ['Mary'],
             ['Business analyst'],
-            ['Ideas, research, briefs, business cases, and PRFAQs'],
+            ['Ideas, research, briefs, and draft launch announcements with customer questions (PRFAQs)'],
             [{ c: 'bmad-agent-analyst' }],
           ],
           [
             ['John'],
             ['Product manager'],
-            ['Plans from a small change or prototype through a PRD or launch plan'],
+            ['Plans from a small change or prototype through a product requirements document (PRD) or launch plan'],
             [{ c: 'bmad-agent-pm' }],
           ],
           [
@@ -141,8 +137,8 @@ export const bmad: BmadArticleCopy = {
           ],
           [
             ['Sally'],
-            ['UX designer'],
-            ['Brand, screens, flows, and design handoff'],
+            ['User experience (UX) designer'],
+            ['Designs how the product looks and works'],
             [{ c: 'bmad-agent-ux-designer' }],
           ],
           [
@@ -175,13 +171,13 @@ export const bmad: BmadArticleCopy = {
           ').',
         ],
         [
-          'To install, run ',
+          'You need uv, Node.js 22 or later with npm, Git, and an AI coding tool that supports skills. Then run ',
           { c: 'npx bmad-method' },
-          ', then ask ',
+          ' and ask ',
           { c: 'bmad' },
           ' to run ',
           { c: 'bmad setup' },
-          ' in the coding tool. Setup writes configuration under ',
+          '. Setup writes configuration under ',
           { c: '_bmad/' },
           '. Planning documents and tickets go in ',
           { c: '_bmad-output/' },
@@ -196,7 +192,7 @@ export const bmad: BmadArticleCopy = {
       title: 'A small change and a larger one',
       paragraphs: [
         [
-          'The official routes split on what you already know. One clear, self-contained change or a small new app goes to Make a Small Change: you run ',
+          'Where you start depends on how clear the work is. One clear, self-contained change or a small new app goes to Make a Small Change: you run ',
           { c: 'bmad-agent-dev' },
           ' and describe the change. Amelia plans it, writes the code, reviews it, and records the result.',
         ],
@@ -210,11 +206,28 @@ export const bmad: BmadArticleCopy = {
       ],
     },
     {
+      id: 'documents',
+      title: 'What documents BMAD produces',
+      paragraphs: [
+        [
+          'Typical outputs are Mary’s briefs, John’s PRDs, Sally’s ',
+          { c: 'DESIGN.md' },
+          ' and ',
+          { c: 'EXPERIENCE.md' },
+          ', Winston’s architecture documents, and Sofia’s tickets (',
+          them('Meet the Agents', agents),
+          '). A PRD is useful when several people must agree on what the product is. A SpecsCore ',
+          page('PRD and feature spec template', '/articles/feature-spec-template/'),
+          ' is one way to keep those agreed requirements in a file CI can check.',
+        ],
+      ],
+    },
+    {
       id: 'sdlc',
       title: 'BMAD and the SDLC',
       paragraphs: [
         [
-          'The software development life cycle (SDLC) is the usual sequence of work from an idea through planning, building, testing, and later change. BMAD does not call itself an SDLC method. Its activities still map onto those usual stages. The table below is our mapping, using the activity names on ',
+          'The software development life cycle (SDLC) is the usual path from an idea through planning, building, testing, and later change. BMAD does not call itself an SDLC method. Here’s how BMAD’s activities correspond to the stages of software development. The mapping is ours, using the activity names on ',
           them('How BMad Works', how),
           '.',
         ],
@@ -235,7 +248,7 @@ export const bmad: BmadArticleCopy = {
       title: 'BMAD skills and modules',
       paragraphs: [
         [
-          'A skill is a named command you invoke in the coding tool. Core Tools, required on every install, includes the ',
+          'Core Tools, required on every install, includes the ',
           { c: 'bmad' },
           ' agent plus shared jobs such as brainstorming, research, and facilitation. The Method module adds the six specialists and delivery skills such as ',
           { c: 'bmad-code-review' },
@@ -254,15 +267,15 @@ export const bmad: BmadArticleCopy = {
       title: 'BMAD v7 and the v6.12 line',
       paragraphs: [
         [
-          'v7 installs as skills and uses a ticket tree for planning files. The older v6 installer and its planning layout are a separate line. To stay on v6.12, run ',
+          'v7 installs as skills and uses a ticket tree for planning files. v6 is the legacy version and uses a different installer. To stay on v6.12, run ',
           { c: 'npx bmad-method@6 install' },
           ' and use the ',
           them('V6.12 README', v6),
           '. Before upgrading from v6, back up ',
           { c: '_bmad/' },
-          ' and the output folder (',
-          them('BMAD-METHOD README', readme),
-          ').',
+          ' and the output folder. The official steps are on ',
+          them('Upgrade from BMad v6', upgrade),
+          '.',
         ],
       ],
     },
@@ -271,25 +284,29 @@ export const bmad: BmadArticleCopy = {
       title: 'BMAD, SDD, and SpecsCore',
       paragraphs: [
         [
-          'BMAD writes specifications as it goes: tickets, and sometimes a short spec file Amelia drafts from a plain prompt. That is one way to practice SDD. SpecsCore is a different piece: a Markdown and YAML format for features, requirements, and acceptance criteria, published in ',
+          'BMAD writes specifications as it goes: tickets, and sometimes a short spec file Amelia drafts from a plain prompt. SpecsCore is a Markdown and YAML format for features, requirements, and acceptance criteria, published in ',
           us('specscore/specscore', formatRepo),
           ' under ',
           us('Creative Commons Attribution 4.0', formatLicense),
-          '.',
+          '. ',
+          page('SpecsCore', '/'),
+          ' is the format home page.',
         ],
         [
-          'Continuous integration (CI) is an automatic check on every proposed change. SpecsCore’s CLI, in ',
+          'The SpecsCore CLI’s ',
+          { c: 'specscore spec lint' },
+          ' checks a specification’s structure, references and status. When CI runs it on every pull request, the check fails if the specification is invalid. The CLI is in ',
           us('specscore/specscore-cli', cliRepo),
           ' under ',
           us('Apache-2.0', cliLicense),
-          ', can lint the SpecsCore format in CI. In the format repository, ',
+          '. In the format repository, ',
           us('dogfood.yml', dogfood),
-          ' runs ',
-          { c: 'specscore spec lint' },
-          ' on every pull request. BMAD’s own delivery path includes Build and verify, code review, and tests. The two can sit together: BMAD can run the work, and a SpecsCore file can hold the requirements a pull request must still lint. See ',
+          ' runs that lint on every pull request. BMAD’s own delivery path includes Build and verify, code review, and tests. A team can use BMAD to plan and build the work, and write the agreed requirements as SpecsCore files that CI checks on each pull request. See ',
           page('SpecsCore vs the BMAD Method', '/vs/bmad-method/'),
-          ' and ',
+          ', ',
           page('BMAD Method alternatives', '/alternatives/bmad-method/'),
+          ', and ',
+          page('What is OpenSpec?', '/articles/openspec/'),
           '.',
         ],
       ],
@@ -300,28 +317,24 @@ export const bmad: BmadArticleCopy = {
     {
       q: 'What does BMAD stand for?',
       a: [
-        'Breakthrough Method for Agile Ai Driven Development, the expansion on the ',
+        'According to its ',
         them('GitHub repository', repo),
-        '. The documentation writes BMad.',
+        ', BMAD stands for Breakthrough Method for Agile AI-Driven Development. The documentation writes BMad.',
       ],
     },
     {
       q: 'Is BMAD an SDLC methodology?',
       a: [
-        'BMAD does not call itself an SDLC method. Its Clarify, Plan, Build and verify, and Learn and adjust activities still cover the usual stages of a software development life cycle.',
+        'BMAD describes its work as four flexible activities: Clarify, Plan, Build and verify, and Learn and adjust. Together they cover the usual stages of software development.',
       ],
     },
     {
       q: 'What agents does the BMAD Method use?',
-      a: [
-        'The BMad Agent, plus Mary, John, Sofia, Sally, Winston, and Amelia. The table above lists each role and skill ID.',
-      ],
+      a: ['The BMad Agent, plus Mary, John, Sofia, Sally, Winston, and Amelia.'],
     },
     {
       q: 'How does the BMAD workflow work?',
-      a: [
-        'You start at Clarify, Plan, Build and verify, or Learn and adjust, depending on what you already have. The ticket holds the specification for the next session.',
-      ],
+      a: ['You start at the activity that matches what you already have, and the ticket carries the specification into the next session.'],
     },
     {
       q: 'Is the BMAD Method free?',
@@ -336,7 +349,7 @@ export const bmad: BmadArticleCopy = {
     {
       q: 'Which AI coding tools does BMAD work with?',
       a: [
-        'An AI coding tool that supports skills. The README names Claude Code, Codex, and Cursor as examples (',
+        'An AI coding tool that supports skills. The install guide names Claude Code, Codex, and Cursor as examples (',
         them('How to Install BMad', install),
         ').',
       ],
@@ -350,6 +363,7 @@ export const bmad: BmadArticleCopy = {
     { href: docs, label: 'BMad documentation: Build Software with BMad' },
     { href: how, label: 'BMad documentation: How BMad Works' },
     { href: install, label: 'BMad documentation: How to Install BMad' },
+    { href: upgrade, label: 'BMad documentation: Upgrade from BMad v6' },
     { href: bmadAgent, label: 'BMad documentation: The BMad Agent' },
     { href: agents, label: 'BMad documentation: Meet the Agents' },
     { href: skills, label: 'BMad documentation: Skills and Agents' },
@@ -366,6 +380,7 @@ export const bmad: BmadArticleCopy = {
   ],
   relatedTitle: 'Related',
   related: [
+    { href: '/', label: 'SpecsCore' },
     { href: '/vs/bmad-method/', label: 'SpecsCore vs the BMAD Method' },
     { href: '/alternatives/bmad-method/', label: 'BMAD Method alternatives' },
     { href: '/alternatives/', label: 'SDD alternatives' },
@@ -373,6 +388,8 @@ export const bmad: BmadArticleCopy = {
     { href: '/spec-driven-development/', label: 'Spec-driven development' },
     { href: '/cli/', label: 'SpecsCore CLI' },
     { href: '/articles/', label: 'Articles' },
+    { href: '/articles/feature-spec-template/', label: 'PRD and feature spec template in Markdown' },
+    { href: '/articles/openspec/', label: 'What is OpenSpec?' },
     { href: '/articles/lint-specs-in-ci/', label: 'Lint specs in CI' },
   ],
   ctaTitle: 'Keep the specification checkable.',

@@ -251,6 +251,20 @@ describe('injectHtml', () => {
     assert.deepEqual(names, ['SpecsCore', 'Articles', 'How to write acceptance criteria AI agents can verify']);
   });
 
+  it('uses the first time as datePublished and the last time as dateModified', () => {
+    const html = `<!doctype html>
+<html lang="en"><head><link rel="canonical" href="https://specscore.org/articles/bmad-method/"></head><body>
+<a href="/" class="wordmark">SpecsCore</a>
+<p class="hero__breadcrumb"><a href="/articles/">Articles</a></p>
+<h1 class="hero__headline">What is the BMAD Method?</h1>
+<p class="hero__sub">BMAD stands for Breakthrough Method for Agile AI-Driven Development.</p>
+<p class="article-updated">Published <time datetime="2026-12-08">8 December 2026</time>. <time datetime="2026-12-30">Last updated: 30 December 2026.</time></p>
+</body></html>`;
+    const article = graph(html)['@graph'].find((node) => node['@type'] === 'Article');
+    assert.equal(article.datePublished, '2026-12-08');
+    assert.equal(article.dateModified, '2026-12-30');
+  });
+
   it('reads FAQ questions nested as h3 under the section title', () => {
     const html = `<!doctype html>
 <html lang="en"><head><link rel="canonical" href="https://specscore.org/articles/bmad-method/"></head><body>

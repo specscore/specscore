@@ -33,6 +33,9 @@ function localize(parts: Block): Block {
 const Footer = locale === 'ru' ? SiteFooterRu : SiteFooter;
 const canonical = `https://specscore.org${localeHref(locale, '/articles/bmad-method/')}`;
 const mdHref = localeHref(locale, '/articles/bmad-method.md');
+const publishedLabel = page.publishedDate
+  ? new Date(`${page.publishedDate}T00:00:00Z`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
 ---
 
 <BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang={lang} ogType="article">
@@ -62,7 +65,12 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
             </div>
           </div>
         )}
-        <p class="article-updated"><time datetime={page.updatedDate}>{page.updated}</time></p>
+        <p class="article-updated">
+          {page.publishedDate && page.publishedDate !== page.updatedDate && (
+            <>Published <time datetime={page.publishedDate}>{publishedLabel}</time>. </>
+          )}
+          <time datetime={page.updatedDate}>{page.updated}</time>
+        </p>
       </div>
     </section>
 
@@ -90,7 +98,7 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
                       {row.map((cell, index) => (
                         index === 0
                           ? <th scope="row"><Inlines parts={localize(cell)} /></th>
-                          : <td><Inlines parts={localize(cell)} /></td>
+                          : <td data-label={section.table?.headers[index]}><Inlines parts={localize(cell)} /></td>
                       ))}
                     </tr>
                   ))}
@@ -238,6 +246,29 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
   }
   .article-glance td {
     color: var(--mid-ink);
+  }
+  @media (max-width: 40rem) {
+    .article-glance tr {
+      display: block;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .article-glance th,
+    .article-glance td {
+      display: block;
+      width: auto;
+      border-bottom: 0;
+      padding: 0.15rem 0;
+    }
+    .article-table thead {
+      display: none;
+    }
+    .article-table td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+    }
   }
   .section-title {
     font-size: var(--fs-h2);

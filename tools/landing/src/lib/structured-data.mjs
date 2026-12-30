@@ -84,9 +84,9 @@ function githubSameAs(html) {
 }
 
 function contentDates(html) {
-  const match = html.match(/<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"/i);
-  if (!match) return {};
-  return { datePublished: match[1], dateModified: match[1] };
+  const dates = [...html.matchAll(/<time\b[^>]*\bdatetime="(\d{4}-\d{2}-\d{2})"/gi)].map((match) => match[1]);
+  if (!dates.length) return {};
+  return { datePublished: dates[0], dateModified: dates[dates.length - 1] };
 }
 
 function canonicalUrl(html) {
