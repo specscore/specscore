@@ -474,6 +474,11 @@ export interface BmadArticleCopy {
     id: string;
     title: string;
     paragraphs: Block[];
+    table?: {
+      caption?: string;
+      headers: string[];
+      rows: Block[][];
+    };
     subsections?: { id: string; title: string; paragraphs: Block[] }[];
   }[];
   faqTitle: string;
@@ -488,6 +493,8 @@ export interface BmadArticleCopy {
   ctaSkills: string;
   ctaGithub: string;
   updatedDate: string;
+  /** Original publication date, when it differs from updatedDate. */
+  publishedDate?: string;
 }
 
 /** English-only explainer at /articles/task-master-ai/. Same shape as the BMAD article. */

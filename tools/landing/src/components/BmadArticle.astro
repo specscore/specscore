@@ -33,6 +33,9 @@ function localize(parts: Block): Block {
 const Footer = locale === 'ru' ? SiteFooterRu : SiteFooter;
 const canonical = `https://specscore.org${localeHref(locale, '/articles/bmad-method/')}`;
 const mdHref = localeHref(locale, '/articles/bmad-method.md');
+const publishedLabel = page.publishedDate
+  ? new Date(`${page.publishedDate}T00:00:00Z`).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  : '';
 ---
 
 <BaseLayout title={page.metaTitle} description={page.metaDescription} canonical={canonical} lang={lang} ogType="article">
@@ -45,29 +48,31 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
         <p class="hero__breadcrumb"><a href={articlesIndexHref(locale)} class="xref">{page.breadcrumb}</a></p>
         <h1 id="article-title" class="hero__headline">{page.h1}</h1>
         <p class="hero__sub"><Inlines parts={localize(page.hero)} /></p>
-        <p class="article-updated"><time datetime={page.updatedDate}>{page.updated}</time></p>
+        {page.glance && (
+          <div class="article-glance-hero">
+            <h2 id="glance-title" class="section-title">{page.glance.title}</h2>
+            <div class="article-glance-wrap">
+              <table class="article-glance">
+                <tbody>
+                  {page.glance.rows.map((row) => (
+                    <tr>
+                      <th scope="row">{row.label}</th>
+                      <td><Inlines parts={localize(row.value)} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+        <p class="article-updated">
+          {page.publishedDate && page.publishedDate !== page.updatedDate && (
+            <>Published <time datetime={page.publishedDate}>{publishedLabel}</time>. </>
+          )}
+          <time datetime={page.updatedDate}>{page.updated}</time>
+        </p>
       </div>
     </section>
-
-    {page.glance && (
-      <section class="section" aria-labelledby="glance-title">
-        <div class="section-inner section-inner--prose">
-          <h2 id="glance-title" class="section-title">{page.glance.title}</h2>
-          <div class="article-glance-wrap">
-            <table class="article-glance">
-              <tbody>
-                {page.glance.rows.map((row) => (
-                  <tr>
-                    <th scope="row">{row.label}</th>
-                    <td><Inlines parts={localize(row.value)} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    )}
 
     {page.sections.map((section) => (
       <section class="section" aria-labelledby={`${section.id}-title`}>
@@ -75,6 +80,39 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
           <h2 id={`${section.id}-title`} class="section-title">{section.title}</h2>
           {section.paragraphs.map((paragraph) => (
             <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+          ))}
+          {section.table && (
+            <div class="article-glance-wrap">
+              {section.table.caption && <p class="section-note">{section.table.caption}</p>}
+              <table class="article-glance article-table">
+                <thead>
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th scope="col">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) => (
+                        index === 0
+                          ? <th scope="row"><Inlines parts={localize(cell)} /></th>
+                          : <td data-label={section.table?.headers[index]}><Inlines parts={localize(cell)} /></td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {(section.subsections ?? []).map((subsection) => (
+            <>
+              <h3 id={`${subsection.id}-title`} class="faq-item__q">{subsection.title}</h3>
+              {subsection.paragraphs.map((paragraph) => (
+                <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
+              ))}
+            </>
           ))}
         </div>
       </section>
@@ -171,6 +209,13 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
     font-size: var(--fs-small);
     color: var(--pale-ink);
   }
+  .article-glance-hero {
+    margin-top: var(--space-4);
+  }
+  .article-glance-hero .section-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
   .article-glance-wrap {
     overflow-x: auto;
   }
@@ -192,8 +237,38 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
     font-weight: 600;
     width: 12rem;
   }
+  .article-table th,
+  .article-table td {
+    width: auto;
+  }
+  .article-table thead th {
+    border-bottom: 1px solid var(--ink);
+  }
   .article-glance td {
     color: var(--mid-ink);
+  }
+  @media (max-width: 40rem) {
+    .article-glance tr {
+      display: block;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .article-glance th,
+    .article-glance td {
+      display: block;
+      width: auto;
+      border-bottom: 0;
+      padding: 0.15rem 0;
+    }
+    .article-table thead {
+      display: none;
+    }
+    .article-table td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+    }
   }
   .section-title {
     font-size: var(--fs-h2);

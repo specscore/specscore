@@ -47,7 +47,7 @@ describe('BMAD Method alternatives English SEO', () => {
     assert.match(copy, /\(SDD\)/);
     assert.match(copy, /Continuous integration \(CI\)/);
     assert.match(copy, /product requirements document \(PRD\)/);
-    assert.match(copy, /page\('What is the BMAD Method\?', '\/articles\/bmad-method\/'\)/);
+    assert.match(copy, /page\('BMAD Method explained', '\/articles\/bmad-method\/'\)/);
     assert.match(copy, /page\('Spec-driven development', '\/spec-driven-development\/'\)/);
     assert.match(copy, /page\('lint specs in CI', '\/articles\/lint-specs-in-ci\/'\)/);
     assert.match(copy, /them\('GitHub repository', repo\)/);
