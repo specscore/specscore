@@ -32,8 +32,8 @@ export const bmadMethod: ComparePage = {
     ' (CLI). ',
     { a: 'Continuous integration', href: '/validators/' },
     ' (CI) — an automatic check on every proposed change — can fail when a SpecsCore file is structurally wrong. ',
-    { a: 'What is the BMAD Method?', href: '/articles/bmad-method/' },
-    ' explains the method on its own.',
+    { a: 'BMAD Method explained', href: '/articles/bmad-method/' },
+    ' covers the method on its own.',
   ],
   shared: [
     ['Both refuse to let an agent invent the product while it writes the code.'],

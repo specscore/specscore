@@ -98,20 +98,68 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(ru, /явно запущенный им скрипт или сессия агента/);
   });
 
-  it('dates the English explainer to the 8 December 2026 v7 release check', () => {
-    assert.match(en, /updatedDate: '2026-12-08'/);
+  it('keeps a unique English title and description within the length limits', () => {
+    const title = stringField(en, 'metaTitle');
+    const description = stringField(en, 'metaDescription');
+    const titleLead = title.replace(/ \| SpecsCore$/, '');
+    assert.ok(titleLead.length <= 60, `en title lead is ${titleLead.length} characters`);
+    assert.ok(description.length <= 155, `en description is ${description.length} characters`);
+    assert.match(title, /^BMAD Method/);
+    assert.match(title, /what BMAD stands for/);
+    assert.match(description, /^BMAD Method/);
+    assert.match(description, /stands for/);
+    assert.match(description, /agents/);
+    assert.match(description, /SDLC/);
+    assert.match(description, /SDD/);
+    assert.notEqual(title, stringField(ru, 'metaTitle'));
+    assert.notEqual(description, stringField(ru, 'metaDescription'));
+  });
+
+  it('defines BMAD, SDD, SDLC, AI, PRD and CI in the English first paragraph and links the required pages', () => {
+    assert.match(en, /Breakthrough Method for Agile Ai Driven Development/);
+    assert.match(en, /artificial intelligence/);
+    assert.match(en, /Spec-driven development/);
+    assert.match(en, /\(SDD\)/);
+    assert.match(en, /software development life cycle \(SDLC\)/);
+    assert.match(en, /product requirements document \(PRD\)/);
+    assert.match(en, /Continuous integration \(CI\)/);
+    assert.match(en, /href: '\/spec-driven-development\/'/);
+    assert.match(en, /href: '\/alternatives\/bmad-method\/'/);
+    assert.match(en, /href: '\/vs\/bmad-method\/'/);
+    assert.match(en, /https:\/\/github.com\/bmad-code-org\/BMAD-METHOD'/);
+  });
+
+  it('adds an English at-a-glance table and the extra FAQ questions', () => {
+    assert.match(en, /title: 'BMAD Method at a glance'/);
+    assert.match(en, /label: 'What BMAD stands for'/);
+    assert.match(en, /label: 'Who maintains it'/);
+    assert.match(en, /label: 'Official repo and docs'/);
+    assert.match(en, /label: 'Current version'/);
+    assert.match(en, /As of 30 December 2026/);
+    assert.match(en, /q: 'What does BMAD stand for\?'/);
+    assert.match(en, /q: 'Is BMAD an SDLC methodology\?'/);
+    assert.match(en, /q: 'What agents does the BMAD Method use\?'/);
+    assert.match(en, /q: 'How does the BMAD workflow work\?'/);
+    assert.match(en, /title: 'BMAD and the SDLC \(software development life cycle\)'/);
+    assert.match(en, /title: 'BMAD agents'/);
+    assert.match(en, /title: 'BMAD workflow'/);
+    assert.match(en, /title: 'BMAD skills and modules'/);
+  });
+
+  it('dates the English explainer to the 30 December 2026 v7.3 check', () => {
+    assert.match(en, /updatedDate: '2026-12-30'/);
     assert.match(en, /npx bmad-method'/);
-    assert.match(en, /7\.2\.1/);
-    assert.match(en, /published 7 December 2026/);
+    assert.match(en, /7\.3\.0/);
+    assert.match(en, /published 23 December 2026/);
     assert.match(en, /npx bmad-method@6 install/);
-    assert.match(en, /v6\.12\.0/);
-    assert.match(en, /3 September 2026/);
-    assert.match(en, /two-section spec/);
-    assert.match(en, /npx skills add/);
+    assert.match(en, /bmad-agent-dev/);
     assert.match(en, /Toolsmith/);
-    assert.match(en, /advanced elicitation/);
+    assert.match(en, /Clarify/);
+    assert.match(en, /Learn and adjust/);
     assert.doesNotMatch(en, /preview alpha/);
     assert.doesNotMatch(en, /names v6\.12 as the stable release/);
+    assert.match(en, /retired /);
+    assert.doesNotMatch(en, /tickets\.toml/);
   });
 
   it('nests FAQ questions under the section heading on both languages', () => {
@@ -132,5 +180,24 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(alternatives, /href="\/ru\/articles\/bmad-method\/"/);
     assert.match(roundup, /href="\/ru\/articles\/bmad-method\/"/);
     assert.match(page, /BmadArticle/);
+  });
+
+  it('links the English explainer from the articles hub, comparison, alternatives, and tools pages', () => {
+    const index = read(join(landingSrc, 'content/articles/locales/en.ts'));
+    const compare = read(join(landingSrc, 'content/compare/locales/en/bmad.ts'));
+    const comparePage = read(join(landingSrc, 'components/CompareArticle.astro'));
+    const alternatives = read(join(landingSrc, 'components/CompetitorAlternatives.astro'));
+    const alternativesCopy = read(join(landingSrc, 'content/bmad-alternatives-en.ts'));
+    const hub = read(join(landingSrc, 'components/AlternativesHub.astro'));
+    const roundup = read(join(landingSrc, 'components/ToolsRoundup.astro'));
+    assert.match(index, /href: '\/articles\/bmad-method\/'/);
+    assert.match(index, /BMAD Method explained/);
+    assert.match(compare, /BMAD Method explained/);
+    assert.match(comparePage, /BMAD Method explained/);
+    assert.match(alternatives, /BMAD Method explained/);
+    assert.match(alternativesCopy, /BMAD Method explained/);
+    assert.match(hub, /href="\/articles\/bmad-method\/"/);
+    assert.match(hub, /BMAD Method explained/);
+    assert.match(roundup, /BMAD Method explained/);
   });
 });
