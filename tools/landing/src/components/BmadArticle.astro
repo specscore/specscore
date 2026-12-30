@@ -73,6 +73,31 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
           {section.paragraphs.map((paragraph) => (
             <p class="prose-p"><Inlines parts={localize(paragraph)} /></p>
           ))}
+          {section.table && (
+            <div class="article-glance-wrap">
+              {section.table.caption && <p class="section-note">{section.table.caption}</p>}
+              <table class="article-glance article-table">
+                <thead>
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th scope="col">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, index) => (
+                        index === 0
+                          ? <th scope="row"><Inlines parts={localize(cell)} /></th>
+                          : <td><Inlines parts={localize(cell)} /></td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {(section.subsections ?? []).map((subsection) => (
             <>
               <h3 id={`${subsection.id}-title`} class="faq-item__q">{subsection.title}</h3>
@@ -203,6 +228,13 @@ const mdHref = localeHref(locale, '/articles/bmad-method.md');
     color: var(--ink);
     font-weight: 600;
     width: 12rem;
+  }
+  .article-table th,
+  .article-table td {
+    width: auto;
+  }
+  .article-table thead th {
+    border-bottom: 1px solid var(--ink);
   }
   .article-glance td {
     color: var(--mid-ink);

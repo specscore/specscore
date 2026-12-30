@@ -474,6 +474,11 @@ export interface BmadArticleCopy {
     id: string;
     title: string;
     paragraphs: Block[];
+    table?: {
+      caption?: string;
+      headers: string[];
+      rows: Block[][];
+    };
     subsections?: { id: string; title: string; paragraphs: Block[] }[];
   }[];
   faqTitle: string;

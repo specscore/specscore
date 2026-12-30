@@ -115,42 +115,58 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.notEqual(description, stringField(ru, 'metaDescription'));
   });
 
-  it('defines BMAD, SDD, SDLC, AI, PRD and CI in the English first paragraph and links the required pages', () => {
+  it('opens the English explainer with BMAD, AI and SDD, and keeps the required internal links', () => {
+    assert.match(en, /h1: 'What is the BMAD Method\?'/);
     assert.match(en, /Breakthrough Method for Agile Ai Driven Development/);
     assert.match(en, /artificial intelligence/);
-    assert.match(en, /Spec-driven development/);
+    assert.match(en, /spec-driven development/);
     assert.match(en, /\(SDD\)/);
-    assert.match(en, /software development life cycle \(SDLC\)/);
-    assert.match(en, /product requirements document \(PRD\)/);
-    assert.match(en, /Continuous integration \(CI\)/);
     assert.match(en, /href: '\/spec-driven-development\/'/);
     assert.match(en, /href: '\/alternatives\/bmad-method\/'/);
     assert.match(en, /href: '\/vs\/bmad-method\/'/);
     assert.match(en, /https:\/\/github.com\/bmad-code-org\/BMAD-METHOD'/);
+    const hero = en.match(/hero: \[([\s\S]*?)\],\n  glance:/);
+    assert.ok(hero, 'English hero missing');
+    const heroText = [...hero[1].matchAll(/'([^']*)'/g)]
+      .map((match) => match[1])
+      .filter((part) => !part.startsWith('/') && !part.startsWith('http'))
+      .join(' ');
+    const words = heroText.trim().split(/\s+/).filter(Boolean);
+    assert.ok(words.length <= 90, `English opening is ${words.length} words`);
   });
 
-  it('adds an English at-a-glance table and the extra FAQ questions', () => {
+  it('adds an English at-a-glance table, agent and SDLC tables, and the kept FAQ questions', () => {
     assert.match(en, /title: 'BMAD Method at a glance'/);
     assert.match(en, /label: 'What BMAD stands for'/);
     assert.match(en, /label: 'Who maintains it'/);
     assert.match(en, /label: 'Official repo and docs'/);
     assert.match(en, /label: 'Current version'/);
-    assert.match(en, /As of 30 December 2026/);
+    assert.match(en, /v7\.3\.0/);
+    assert.match(en, /released 23 December 2026, checked 30 December 2026/);
     assert.match(en, /q: 'What does BMAD stand for\?'/);
     assert.match(en, /q: 'Is BMAD an SDLC methodology\?'/);
     assert.match(en, /q: 'What agents does the BMAD Method use\?'/);
     assert.match(en, /q: 'How does the BMAD workflow work\?'/);
-    assert.match(en, /title: 'BMAD and the SDLC \(software development life cycle\)'/);
+    assert.match(en, /q: 'Is the BMAD Method free\?'/);
+    assert.match(en, /q: 'Which AI coding tools does BMAD work with\?'/);
+    assert.doesNotMatch(en, /q: 'What is the BMAD Method\?'/);
+    assert.doesNotMatch(en, /q: 'What is the difference between BMAD and spec-driven development\?'/);
+    assert.match(en, /title: 'BMAD and the SDLC'/);
     assert.match(en, /title: 'BMAD agents'/);
     assert.match(en, /title: 'BMAD workflow'/);
     assert.match(en, /title: 'BMAD skills and modules'/);
+    assert.match(en, /headers: \['Name', 'Role', 'What they do', 'Skill ID'\]/);
+    assert.match(en, /headers: \['SDLC stage', 'BMAD activity', 'Who does it'\]/);
+    const component = read(join(landingSrc, 'components/BmadArticle.astro'));
+    const markdown = read(join(landingSrc, 'content/articles/render-md.ts'));
+    assert.match(component, /section\.table/);
+    assert.match(markdown, /section\.table/);
   });
 
   it('dates the English explainer to the 30 December 2026 v7.3 check', () => {
     assert.match(en, /updatedDate: '2026-12-30'/);
     assert.match(en, /npx bmad-method'/);
     assert.match(en, /7\.3\.0/);
-    assert.match(en, /published 23 December 2026/);
     assert.match(en, /npx bmad-method@6 install/);
     assert.match(en, /bmad-agent-dev/);
     assert.match(en, /Toolsmith/);
@@ -158,8 +174,9 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(en, /Learn and adjust/);
     assert.doesNotMatch(en, /preview alpha/);
     assert.doesNotMatch(en, /names v6\.12 as the stable release/);
-    assert.match(en, /retired /);
     assert.doesNotMatch(en, /tickets\.toml/);
+    assert.doesNotMatch(en, /do not use the letters SDLC/);
+    assert.doesNotMatch(en, /changelog entry is dated/);
   });
 
   it('nests FAQ questions under the section heading on both languages', () => {

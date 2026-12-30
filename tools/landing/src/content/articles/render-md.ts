@@ -438,6 +438,16 @@ export function renderBmadMarkdown(copy: BmadArticleCopy, canonical: string, loc
   for (const section of copy.sections) {
     lines.push(`## ${section.title}`, '');
     for (const paragraph of section.paragraphs) lines.push(block(paragraph, locale), '');
+    if (section.table) {
+      if (section.table.caption) lines.push(section.table.caption, '');
+      lines.push(`| ${section.table.headers.join(' | ')} |`);
+      lines.push(`| ${section.table.headers.map(() => '---').join(' | ')} |`);
+      for (const row of section.table.rows) {
+        const cells = row.map((cell) => block(cell, locale).replace(/\|/g, '\\|').replace(/\n/g, ' '));
+        lines.push(`| ${cells.join(' | ')} |`);
+      }
+      lines.push('');
+    }
     for (const subsection of section.subsections ?? []) {
       lines.push(`### ${subsection.title}`, '');
       for (const paragraph of subsection.paragraphs) lines.push(block(paragraph, locale), '');
