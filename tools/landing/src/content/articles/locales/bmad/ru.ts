@@ -1,9 +1,10 @@
 import type { Block, BmadArticleCopy } from '../../types.ts';
 
-// Официальные источники BMAD, сверены 21 декабря 2026 года.
+// Официальные источники BMAD, сверены 1 января 2027 года.
 const repo = 'https://github.com/bmad-code-org/BMAD-METHOD';
 const readme = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/README.md';
 const license = 'https://github.com/bmad-code-org/BMAD-METHOD/blob/main/LICENSE';
+const release = 'https://github.com/bmad-code-org/BMAD-METHOD/releases/tag/v7.3.0';
 const docs = 'https://docs.bmad-method.org/';
 const how = 'https://docs.bmad-method.org/start/how-bmad-works/';
 const install = 'https://docs.bmad-method.org/start/install-bmad/';
@@ -21,20 +22,21 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmad: BmadArticleCopy = {
-  metaTitle: 'BMAD Method: BMAD метод, роли агентов, фазы, файлы и SDD | SpecsCore',
+  metaTitle: 'BMAD Method: что это, агенты, фазы и связь с SDD | SpecsCore',
   metaDescription:
-    'BMAD Method (BMAD метод) — это метод разработки с ИИ-агентами: роли, фазы цикла, файлы, SDD и отличие от SpecsCore, который проверяет спецификации в CI.',
-  h1: 'Что такое BMAD Method — BMAD метод, агенты и SDD',
+    'BMAD Method: агенты, фазы разработки и связь с SDD. Отличие от SpecsCore, который проверяет спецификации в CI.',
+  h1: 'Что такое BMAD Method — агенты и SDD',
   updated:
-    'Обновлено: 21 декабря 2026. Факты о BMAD сверены с README репозитория bmad-code-org/BMAD-METHOD, лицензией MIT и docs.bmad-method.org.',
-  updatedDate: '2026-12-21',
+    'Обновлено: 1 января 2027. Факты о BMAD сверены с репозиторием bmad-code-org/BMAD-METHOD, релизом v7.3.0, лицензией MIT и docs.bmad-method.org.',
+  updatedDate: '2027-01-01',
+  publishedDate: '2026-12-08',
   breadcrumb: 'Статьи',
   hero: [
-    'BMAD Method (BMAD метод) — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
+    'BMAD Method — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
     them('README репозитория', readme),
-    ', а на странице ',
-    them('bmad-code-org/BMAD-METHOD', repo),
-    ' аббревиатура BMAD раскрывается как Breakthrough Method for Agile Ai Driven Development. Разработка по спецификациям (spec-driven development, SDD) — это практика, при которой сначала записывают, что программа должна делать, и сверяют код с этой записью. Подробнее — в руководстве ',
+    '. Согласно ',
+    them('странице bmad-code-org/BMAD-METHOD', repo),
+    ', BMAD расшифровывается как Breakthrough Method for Agile AI-Driven Development. Разработка на основе спецификаций (spec-driven development, SDD) — это практика, при которой сначала записывают, что программа должна делать, и сверяют код с этой записью. Подробнее — в руководстве ',
     page('«Разработка по спецификациям»', '/spec-driven-development/'),
     '. ИИ-ассистент программирования — это программа, которая по запросу предлагает и правит код. Документ требований к продукту (product requirements document, PRD) — это письменное соглашение о том, что продукт или функция должны делать, кому они служат и что остаётся за рамками; так термин определён на странице ',
     them('How BMad Works', how),
@@ -52,7 +54,7 @@ export const bmad: BmadArticleCopy = {
       {
         label: 'Расшифровка',
         value: [
-          'Breakthrough Method for Agile Ai Driven Development — так имя записано на странице ',
+          'Breakthrough Method for Agile AI-Driven Development — так имя записано на странице ',
           them('bmad-code-org/BMAD-METHOD', repo),
           '. В документации проект пишет BMad.',
         ],
@@ -135,7 +137,7 @@ export const bmad: BmadArticleCopy = {
           ', а документы планирования и тикеты — в ',
           { c: '_bmad-output/' },
           '. Дальше либо передают изменение навыку ',
-          { c: 'bmad-build' },
+          { c: 'bmad-agent-dev' },
           ', либо спрашивают ',
           { c: 'bmad' },
           ', с чего начать. Проверить состав установки можно командой ',
@@ -147,7 +149,7 @@ export const bmad: BmadArticleCopy = {
         [
           them('README', readme),
           ' делит работу по объёму. Небольшое изменение идёт сразу в ',
-          { c: 'bmad-build' },
+          { c: 'bmad-agent-dev' },
           '. Для более крупной инициативы появляются общие спецификации, проектирование пользовательского опыта (user experience, UX), архитектура и тикеты, если работе это нужно. Текущая линия в README — v7. Прежнюю v6.12 ставят командой ',
           { c: 'npx bmad-method@6 install' },
           '. Перед переходом с v6 README просит сохранить ',
@@ -163,11 +165,11 @@ export const bmad: BmadArticleCopy = {
         [
           them('Главная страница документации', docs),
           ' говорит, что BMad (так это имя пишут в документации) добавляет в инструменты вроде Claude Code, Codex и Cursor именованные команды — навыки (skills). Одни навыки помогают думать: разобрать идею, исследовать её, найти слабые места и записать, на чём остановились. Другие помогают строить: навыку ',
-          { c: 'bmad-build' },
+          { c: 'bmad-agent-dev' },
           ' передают изменение, и он планирует его, пишет код, проверяет результат и делает коммит.',
         ],
         [
-          'BMAD метод в этой схеме — не отдельный формат файла, а способ вести работу с агентами. Сравнение с практикой SDD и с форматом SpecsCore — ниже и на странице ',
+          'Метод BMAD в этой схеме — не отдельный формат файла, а способ вести работу с агентами. Сравнение с практикой SDD и с форматом SpecsCore — ниже и на странице ',
           page('SpecsCore vs BMAD Method', '/vs/bmad-method/'),
           '.',
         ],
@@ -202,7 +204,7 @@ export const bmad: BmadArticleCopy = {
         [
           'Sally, дизайнер UX (',
           { c: 'bmad-agent-ux-designer' },
-          '): отвечает за то, как продукт выглядит и как им пользуются. Среди типичных файлов на странице ',
+          '): отвечает за бренд, экраны, сценарии и передачу дизайна. Среди типичных файлов на странице ',
           them('Meet the Agents', agents),
           ' — ',
           { c: 'DESIGN.md' },
@@ -220,7 +222,9 @@ export const bmad: BmadArticleCopy = {
         [
           'Amelia, разработчик (',
           { c: 'bmad-agent-dev' },
-          '): сборка изменения, независимое ревью кода, сквозные тесты и ретроспектива эпика.',
+          '): интерактивная сборка изменения или сборка в режиме ',
+          { c: 'auto' },
+          ', независимое ревью кода, сквозные тесты и ретроспектива эпика.',
         ],
         [
           'Говорить со всеми шестью на каждой задаче не нужно. ',
@@ -244,12 +248,24 @@ export const bmad: BmadArticleCopy = {
         ],
         [
           'Сборка идёт по одной истории. Та же страница описывает одну сессию сборки как работу над одной целью: примерно 500 изменённых строк без учёта тестов, в нескольких файлах. Навык ',
-          { c: 'bmad-build' },
-          ' делает это в диалоге. Навык ',
-          { c: 'bmad-build-auto' },
+          { c: 'bmad-agent-dev' },
+          ' делает это в диалоге. Тот же навык в режиме ',
+          { c: 'auto' },
           ', по странице ',
           them('Skills and Agents', skills),
-          ', проводит одну итерацию без участия человека — для оркестратора или автономного цикла. История остаётся в статусе built, пока человек, либо явно запущенный им скрипт или сессия агента, не отметит её сделанной.',
+          ', проводит сборку без участия человека — для оркестратора или автономного цикла. В ',
+          them('документации', skills),
+          ' ',
+          { c: 'bmad-build' },
+          ' и ',
+          { c: 'bmad-build-auto' },
+          ' отмечены как устаревшие псевдонимы ',
+          { c: 'bmad-agent-dev' },
+          '. Согласно описанию ',
+          them('релиза v7.3.0', release),
+          ', старые имена пока работают, но для новых задач нужен ',
+          { c: 'bmad-agent-dev' },
+          '. История остаётся в статусе built, пока человек, либо явно запущенный им скрипт или сессия агента, не отметит её сделанной.',
         ],
       ],
     },
@@ -262,7 +278,7 @@ export const bmad: BmadArticleCopy = {
           them('How BMad Works', how),
           ' дерево лежит в каталоге ',
           { c: '_bmad-output/' },
-          '. У инициативы свой файл-спецификация, рядом папки PRD, UX и архитектуры. У эпика свой файл, внутри — файлы историй и план сборки истории. Имена в примере условные. Страница говорит, что каждый файл инициативы и эпика — источник правды своего уровня: нумерованные требования, ограничения, что считается готовым, то, что за рамками, и ссылки на общие документы UX и архитектуры.',
+          '. У инициативы свой файл-спецификация, рядом папки PRD, UX и архитектуры. У эпика свой файл, внутри — файлы историй и файл результата сборки истории. Имена в примере условные. Страница говорит, что каждый файл инициативы и эпика — источник правды своего уровня: нумерованные требования, ограничения, что считается готовым, то, что за рамками, и ссылки на общие документы UX и архитектуры.',
         ],
         [
           'Что именно появляется, зависит от роли. ',
@@ -273,13 +289,17 @@ export const bmad: BmadArticleCopy = {
           { c: 'EXPERIENCE.md' },
           ' и ',
           { c: 'BRAND.md' },
-          ', у Winston — архитектурные документы и записи решений, у Amelia — код, тесты, план сборки и ретроспектива. Навык ',
+          ', у Winston — архитектурные документы и записи решений, у Amelia — код, тесты, файл результата и ретроспектива. Навык ',
           { c: 'bmad-brainstorming' },
           ' из ',
           them('Skills and Agents', skills),
-          ' оставляет ',
+          ' оставляет журнал ',
+          { c: 'ideas.md' },
+          ' и по желанию ',
           { c: 'brainstorm.html' },
-          ' и по желанию markdown-заметку. Навык ',
+          ' и отдельную заметку ',
+          { c: 'brainstorm-<topic>.md' },
+          '. Навык ',
           { c: 'bmad-facilitate' },
           ' ведёт структурированный документ по шаблону модуля: бриф, PRFAQ, PRD, UX, архитектуру и другие.',
         ],
@@ -360,13 +380,13 @@ export const bmad: BmadArticleCopy = {
         them('README', readme),
         '. На странице репозитория ',
         them('BMAD-METHOD', repo),
-        ' аббревиатура раскрывается как Breakthrough Method for Agile Ai Driven Development. В документации имя пишут BMad.',
+        ' аббревиатура раскрывается как Breakthrough Method for Agile AI-Driven Development. В документации имя пишут BMad.',
       ],
     },
     {
-      q: 'Как расшифровывается BMAD метод?',
+      q: 'Как расшифровывается BMAD?',
       a: [
-        'BMAD метод расшифровывается как Breakthrough Method for Agile Ai Driven Development. Так имя записано на странице репозитория ',
+        'BMAD расшифровывается как Breakthrough Method for Agile AI-Driven Development. Так имя записано на странице репозитория ',
         them('bmad-code-org/BMAD-METHOD', repo),
         '. Документация пишет то же имя как BMad.',
       ],
@@ -376,7 +396,9 @@ export const bmad: BmadArticleCopy = {
       a: [
         'Модуль Core Tools ставит агента BMad (',
         { c: 'bmad' },
-        '). Модуль BMad Method добавляет Mary, John, Sofia, Sally, Winston и Amelia. Роли и идентификаторы навыков перечислены на страницах ',
+        '). Модуль BMad Method добавляет Mary, John, Sofia, Sally, Winston и Amelia. Сборку изменения ведёт Amelia (',
+        { c: 'bmad-agent-dev' },
+        '). Роли и идентификаторы навыков перечислены на страницах ',
         them('Meet the Agents', agents),
         ' и ',
         them('Skills and Agents', skills),
@@ -411,10 +433,12 @@ export const bmad: BmadArticleCopy = {
     },
   ],
   sourcesTitle: 'Источники',
-  sourcesNote: 'Факты о BMAD сверены 21 декабря 2026 года с README, лицензией MIT и документацией docs.bmad-method.org. Отдельной цены в README нет: там сказано только, что метод бесплатный.',
+  sourcesNote:
+    'Факты о BMAD сверены 1 января 2027 года с README, релизом v7.3.0, лицензией MIT и документацией docs.bmad-method.org. Отдельной цены в README нет: там сказано только, что метод бесплатный.',
   sources: [
     { href: readme, label: 'bmad-code-org/BMAD-METHOD — README' },
     { href: repo, label: 'Репозиторий bmad-code-org/BMAD-METHOD' },
+    { href: release, label: 'BMAD-METHOD — релиз v7.3.0 (23 декабря 2026)' },
     { href: license, label: 'BMAD-METHOD — лицензия MIT' },
     { href: docs, label: 'Документация BMad: Build Software with BMad' },
     { href: how, label: 'BMad: How BMad Works' },
