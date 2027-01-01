@@ -27,7 +27,7 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmad: BmadArticleCopy = {
-  metaTitle: 'BMAD Method: what BMAD stands for, agents, workflow (2026) | SpecsCore',
+  metaTitle: 'BMAD Method: what BMAD stands for, agents, workflow (2027) | SpecsCore',
   metaDescription:
     'BMAD stands for Breakthrough Method for Agile AI-Driven Development. Meet its agents, see how it works, and learn how to install it.',
   h1: 'What is the BMAD Method?',

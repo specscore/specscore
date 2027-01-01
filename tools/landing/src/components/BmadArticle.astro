@@ -67,7 +67,7 @@ const publishedLabel = page.publishedDate
         )}
         <p class="article-updated">
           {page.publishedDate && page.publishedDate !== page.updatedDate && (
-            <>Published <time datetime={page.publishedDate}>{publishedLabel}</time>. </>
+            <>{locale === 'ru' ? 'Опубликовано' : 'Published'} <time datetime={page.publishedDate}>{publishedLabel}</time>. </>
           )}
           <time datetime={page.updatedDate}>{page.updated}</time>
         </p>
