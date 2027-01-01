@@ -22,16 +22,16 @@ const us = (a: string, href: string): Block[number] => ({ a, href, kind: 'us' })
 const page = (a: string, href: string): Block[number] => ({ a, href });
 
 export const bmad: BmadArticleCopy = {
-  metaTitle: 'BMAD Method: что это, BMAD метод, агенты, фазы и SDD | SpecsCore',
+  metaTitle: 'BMAD Method: что это, агенты, фазы и связь с SDD | SpecsCore',
   metaDescription:
-    'BMAD Method — это BMAD метод: Breakthrough Method for Agile AI-Driven Development. Агенты, SDD и отличие от SpecsCore, который проверяет спецификации в CI.',
-  h1: 'Что такое BMAD Method — BMAD метод, агенты и SDD',
+    'BMAD Method (Breakthrough Method for Agile AI-Driven Development): агенты, фазы, связь с SDD и чем метод отличается от SpecsCore.',
+  h1: 'Что такое BMAD Method — агенты и SDD',
   updated:
     'Обновлено: 1 января 2027. Факты о BMAD сверены с репозиторием bmad-code-org/BMAD-METHOD, релизом v7.3.0, лицензией MIT и docs.bmad-method.org.',
   updatedDate: '2027-01-01',
   breadcrumb: 'Статьи',
   hero: [
-    'BMAD Method (BMAD метод) — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
+    'BMAD Method — это гибкий (agile) метод разработки с помощью искусственного интеллекта (ИИ): решения фиксируются явно, контекст сохраняется для следующей работы, а процесс подстраивается под объём задачи. Так метод описан в ',
     them('README репозитория', readme),
     '. BMAD расшифровывается как Breakthrough Method for Agile AI-Driven Development: так имя записано на странице ',
     them('bmad-code-org/BMAD-METHOD', repo),
@@ -168,7 +168,7 @@ export const bmad: BmadArticleCopy = {
           ' передают изменение, и он планирует его, пишет код, проверяет результат и делает коммит.',
         ],
         [
-          'BMAD метод в этой схеме — не отдельный формат файла, а способ вести работу с агентами. Сравнение с практикой SDD и с форматом SpecsCore — ниже и на странице ',
+          'Метод BMAD в этой схеме — не отдельный формат файла, а способ вести работу с агентами. Сравнение с практикой SDD и с форматом SpecsCore — ниже и на странице ',
           page('SpecsCore vs BMAD Method', '/vs/bmad-method/'),
           '.',
         ],
@@ -379,9 +379,9 @@ export const bmad: BmadArticleCopy = {
       ],
     },
     {
-      q: 'Как расшифровывается BMAD метод?',
+      q: 'Как расшифровывается метод BMAD?',
       a: [
-        'BMAD метод расшифровывается как Breakthrough Method for Agile AI-Driven Development. Так имя записано на странице репозитория ',
+        'Метод BMAD расшифровывается как Breakthrough Method for Agile AI-Driven Development. Так имя записано на странице репозитория ',
         them('bmad-code-org/BMAD-METHOD', repo),
         '. Документация пишет то же имя как BMad.',
       ],

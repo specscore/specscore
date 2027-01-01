@@ -30,20 +30,22 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.ok(titleLead.length <= 60, `ru title lead is ${titleLead.length} characters`);
     assert.ok(description.length <= 155, `ru description is ${description.length} characters`);
     assert.match(title, /^BMAD Method/);
-    assert.match(title, /BMAD метод/);
     assert.match(title, /что это/);
     assert.match(title, /SDD/);
     assert.match(description, /BMAD Method/);
-    assert.match(description, /BMAD метод/);
+    assert.match(description, /Breakthrough Method for Agile AI-Driven Development/);
     assert.match(description, /SDD/);
     assert.match(description, /SpecsCore/);
+    assert.doesNotMatch(title, /BMAD метод/);
+    assert.doesNotMatch(description, /BMAD метод/);
     assert.notEqual(title, stringField(en, 'metaTitle'));
     assert.notEqual(description, stringField(en, 'metaDescription'));
   });
 
   it('defines BMAD, SDD, the assistant, PRD and CI in the first paragraph and links the required pages', () => {
-    assert.match(ru, /BMAD Method \(BMAD метод\) — это/);
+    assert.match(ru, /BMAD Method — это/);
     assert.match(ru, /Breakthrough Method for Agile AI-Driven Development/);
+    assert.equal([...ru.matchAll(/BMAD метод/g)].length, 0);
     assert.match(ru, /искусственного интеллекта \(ИИ\)/);
     assert.match(ru, /spec-driven development, SDD/);
     assert.match(ru, /Разработка на основе спецификаций/);
@@ -85,7 +87,8 @@ describe('BMAD Method explainer SEO copy', () => {
 
   it('asks the FAQ questions and links the public repository for open source and the licence', () => {
     assert.match(ru, /q: 'Что такое BMAD Method\?'/);
-    assert.match(ru, /q: 'Как расшифровывается BMAD метод\?'/);
+    assert.match(ru, /q: 'Как расшифровывается метод BMAD\?'/);
+    assert.match(ru, /Метод BMAD расшифровывается как/);
     assert.match(ru, /q: 'Какие агенты входят в BMAD Method\?'/);
     assert.match(ru, /q: 'BMAD — это open source\?'/);
     assert.match(ru, /q: 'Чем BMAD отличается от SpecsCore\?'/);
@@ -101,7 +104,8 @@ describe('BMAD Method explainer SEO copy', () => {
   it('says SpecsCore checks specifications in CI, and includes the directed agent session', () => {
     const index = read(join(landingSrc, 'content/articles/locales/ru.ts'));
     const compare = read(join(landingSrc, 'components/CompareArticle.astro'));
-    assert.match(ru, /SpecsCore, который проверяет спецификации в CI/);
+    assert.match(ru, /specscore spec lint/);
+    assert.match(ru, /проверяет в CI|проверяет дерево в CI/);
     assert.doesNotMatch(ru, /который проверяется в CI/);
     assert.match(index, /формата SpecsCore, который проверяет спецификации в CI/);
     assert.match(compare, /отличие от SpecsCore, который проверяет спецификации в CI/);
