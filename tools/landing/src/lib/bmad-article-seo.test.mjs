@@ -27,12 +27,15 @@ describe('BMAD Method explainer SEO copy', () => {
     const title = stringField(ru, 'metaTitle');
     const description = stringField(ru, 'metaDescription');
     const titleLead = title.replace(/ \| SpecsCore$/, '');
-    assert.ok(titleLead.length >= 55 && titleLead.length <= 65, `ru title lead is ${titleLead.length} characters`);
-    assert.ok(description.length >= 145 && description.length <= 158, `ru description is ${description.length} characters`);
+    assert.ok(titleLead.length <= 60, `ru title lead is ${titleLead.length} characters`);
+    assert.ok(description.length <= 155, `ru description is ${description.length} characters`);
     assert.match(title, /^BMAD Method/);
     assert.match(title, /BMAD метод/);
+    assert.match(title, /что это/);
+    assert.match(title, /SDD/);
     assert.match(description, /BMAD Method/);
     assert.match(description, /BMAD метод/);
+    assert.match(description, /SDD/);
     assert.match(description, /SpecsCore/);
     assert.notEqual(title, stringField(en, 'metaTitle'));
     assert.notEqual(description, stringField(en, 'metaDescription'));
@@ -40,8 +43,10 @@ describe('BMAD Method explainer SEO copy', () => {
 
   it('defines BMAD, SDD, the assistant, PRD and CI in the first paragraph and links the required pages', () => {
     assert.match(ru, /BMAD Method \(BMAD метод\) — это/);
-    assert.match(ru, /Breakthrough Method for Agile Ai Driven Development/);
+    assert.match(ru, /Breakthrough Method for Agile AI-Driven Development/);
+    assert.match(ru, /искусственного интеллекта \(ИИ\)/);
     assert.match(ru, /spec-driven development, SDD/);
+    assert.match(ru, /Разработка на основе спецификаций/);
     assert.match(ru, /ИИ-ассистент программирования/);
     assert.match(ru, /product requirements document, PRD/);
     assert.match(ru, /continuous integration, CI/);
@@ -60,10 +65,15 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(ru, /label: 'Лицензия'/);
     assert.match(ru, /label: 'Отличие от SpecsCore'/);
     assert.match(ru, /title: 'Как устроен старт с BMAD'/);
-    assert.match(ru, /updatedDate: '2026-12-21'/);
-    assert.match(ru, /21 декабря 2026/);
+    assert.match(ru, /updatedDate: '2027-01-01'/);
+    assert.match(ru, /1 января 2027/);
     assert.match(ru, /npx bmad-method'/);
     assert.match(ru, /bmad setup/);
+    assert.match(ru, /bmad-agent-dev/);
+    assert.match(ru, /устаревшими псевдонимами/);
+    assert.match(ru, /v7\.3\.0/);
+    assert.doesNotMatch(ru, /переда[^\n]*bmad-build/);
+    assert.doesNotMatch(ru, /Навык',\s*\n\s*\{ c: 'bmad-build'/);
     assert.match(ru, /href: '\/cli\/'/);
     assert.match(ru, /href: '\/articles\/'/);
     const component = read(join(landingSrc, 'components/BmadArticle.astro'));
@@ -112,6 +122,13 @@ describe('BMAD Method explainer SEO copy', () => {
 
   it('keeps the English BMAD facts, source links, and required internal links', () => {
     assert.match(en, /h1: '/);
+    assert.match(en, /BMAD stands for Breakthrough Method for Agile AI-Driven Development, according to the '/);
+    assert.match(en, /BMAD-METHOD repository on GitHub/);
+    assert.match(en, /Meet its agents, see how it works, and learn how to install it/);
+    assert.match(en, /Here’s how BMAD’s activities, as named on /);
+    assert.match(en, /Brand, screens, flows, and design handoff/);
+    assert.match(en, /page\('SpecsCore', '\/'\)/);
+    assert.doesNotMatch(en, /SpecsCore is the format home page/);
     assert.match(en, /Breakthrough Method for Agile AI-Driven Development/);
     assert.match(en, /spec-driven development/i);
     assert.match(en, /href: '\/spec-driven-development\/'/);
@@ -152,9 +169,9 @@ describe('BMAD Method explainer SEO copy', () => {
     assert.match(markdown, /copy\.publishedDate/);
   });
 
-  it('keeps the English publication date and the 30 December 2026 update', () => {
+  it('keeps the English publication date and the 1 January 2027 update', () => {
     assert.match(en, /publishedDate: '2026-12-08'/);
-    assert.match(en, /updatedDate: '2026-12-30'/);
+    assert.match(en, /updatedDate: '2027-01-01'/);
     assert.doesNotMatch(en, /preview alpha/);
     assert.doesNotMatch(en, /tickets\.toml/);
   });

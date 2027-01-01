@@ -29,16 +29,16 @@ const page = (a: string, href: string): Block[number] => ({ a, href });
 export const bmad: BmadArticleCopy = {
   metaTitle: 'BMAD Method: what BMAD stands for, agents, workflow (2026) | SpecsCore',
   metaDescription:
-    'BMAD stands for Breakthrough Method for Agile AI-Driven Development. Meet its agents and workflow, and learn how to install it.',
+    'BMAD stands for Breakthrough Method for Agile AI-Driven Development. Meet its agents, see how it works, and learn how to install it.',
   h1: 'What is the BMAD Method?',
-  updated: 'Last updated: 30 December 2026. BMAD facts checked that day against the official repository and docs.bmad-method.org.',
-  updatedDate: '2026-12-30',
+  updated: 'Last updated: 1 January 2027. BMAD facts checked against the official repository and docs.bmad-method.org.',
+  updatedDate: '2027-01-01',
   publishedDate: '2026-12-08',
   breadcrumb: 'Articles',
   hero: [
-    'According to its ',
-    them('GitHub repository', repo),
-    ', BMAD stands for Breakthrough Method for Agile AI-Driven Development. The BMAD Method is an ',
+    'BMAD stands for Breakthrough Method for Agile AI-Driven Development, according to the ',
+    them('BMAD-METHOD repository on GitHub', repo),
+    '. The BMAD Method is an ',
     them('open-source', repo),
     ' agile method that runs as skills inside AI coding tools such as Claude Code, Codex, or Cursor. People use it to turn an idea or a change request into working software while keeping the important decisions written down. ',
     page('Spec-driven development', '/spec-driven-development/'),
@@ -138,7 +138,7 @@ export const bmad: BmadArticleCopy = {
           [
             ['Sally'],
             ['User experience (UX) designer'],
-            ['Designs how the product looks and works'],
+            ['Brand, screens, flows, and design handoff'],
             [{ c: 'bmad-agent-ux-designer' }],
           ],
           [
@@ -227,9 +227,9 @@ export const bmad: BmadArticleCopy = {
       title: 'BMAD and the SDLC',
       paragraphs: [
         [
-          'The software development life cycle (SDLC) is the usual path from an idea through planning, building, testing, and later change. BMAD does not call itself an SDLC method. Here’s how BMAD’s activities correspond to the stages of software development. The mapping is ours, using the activity names on ',
+          'The software development life cycle (SDLC) is the usual path from an idea through planning, building, testing, and later change. BMAD does not call itself an SDLC method. Here’s how BMAD’s activities, as named on ',
           them('How BMad Works', how),
-          '.',
+          ', correspond to the stages of software development.',
         ],
       ],
       table: {
@@ -284,13 +284,13 @@ export const bmad: BmadArticleCopy = {
       title: 'BMAD, SDD, and SpecsCore',
       paragraphs: [
         [
-          'BMAD writes specifications as it goes: tickets, and sometimes a short spec file Amelia drafts from a plain prompt. SpecsCore is a Markdown and YAML format for features, requirements, and acceptance criteria, published in ',
+          'BMAD writes specifications as it goes: tickets, and sometimes a short spec file Amelia drafts from a plain prompt. ',
+          page('SpecsCore', '/'),
+          ' is a Markdown and YAML format for features, requirements, and acceptance criteria, published in ',
           us('specscore/specscore', formatRepo),
           ' under ',
           us('Creative Commons Attribution 4.0', formatLicense),
-          '. ',
-          page('SpecsCore', '/'),
-          ' is the format home page.',
+          '.',
         ],
         [
           'The SpecsCore CLI’s ',
@@ -317,9 +317,9 @@ export const bmad: BmadArticleCopy = {
     {
       q: 'What does BMAD stand for?',
       a: [
-        'According to its ',
-        them('GitHub repository', repo),
-        ', BMAD stands for Breakthrough Method for Agile AI-Driven Development. The documentation writes BMad.',
+        'BMAD stands for Breakthrough Method for Agile AI-Driven Development, according to the ',
+        them('BMAD-METHOD repository on GitHub', repo),
+        '. The documentation writes BMad.',
       ],
     },
     {
