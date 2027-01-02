@@ -14,6 +14,8 @@ The guiding idea is **progressive formalization**: a specification should be as 
 - [How greedy may you be?](https://sneat.games/en/articles/greed-game-in-lean/) — The Greed Game, and the settings that switch it off.
 - [Change a Catan rule, see what breaks](https://hextlers.com/catan-rules-in-lean) — the rule of the seven and Longest Road, and how a proof stays tied to its requirement.
 
+**Ready for a rule of your own?** [Using Lean as specification for your game rules](https://sneat.games/en/articles/lean-as-specification-for-game-rules/) goes through it in six steps, with a [small demo project](https://github.com/sneat-games/sneat.games/tree/main/examples/game-rules) to copy.
+
 ## Explained by example: a credit wallet
 
 A wallet holds **paid credits** (real money, in cents) and **bonus credits** (promotional units that are never paid out). One paid unit is 100 cents.
